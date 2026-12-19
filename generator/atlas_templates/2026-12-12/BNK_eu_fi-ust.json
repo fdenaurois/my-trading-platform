@@ -1,0 +1,5528 @@
+{
+ "id": "fi-ust",
+ "name": "Government Bonds",
+ "title": "Euro Government Bonds, Secondary and Auction",
+ "institution": "Banks",
+ "jurisdiction": "European Union",
+ "page": "BNK_EU",
+ "url": "https://atlas.naurois.net/Flows/BNK/FinMktsAtlas_Flows_BNK_EU.html#fi-ust",
+ "source": "The screen is the one the site shows: the authored terms joined with the trade file (parties, identifiers, lifecycle) and the schedules computed from it. The trade file is returned with it; amendable_fields lists what atlas_trade_amend recomputes.",
+ "screen": {
+  "trades": [
+   {
+    "tpl": "bond",
+    "sub": "Secondary",
+    "name": "3.00% Bund 15/08/2036, EUR 50,000,000 sold on Tradeweb at 97.135",
+    "status": "Settled 10/30/26",
+    "persp": [
+     "Hargrove Bank",
+     "Granberry Asset Management"
+    ],
+    "side": [
+     "Sell EUR 50,000,000 at 97.135",
+     "Buy EUR 50,000,000 at 97.135"
+    ],
+    "head": [
+     [
+      "Face",
+      "EUR 50,000,000"
+     ],
+     [
+      "Traded",
+      "10/28/26 14:15 CET"
+     ],
+     [
+      "Venue",
+      "Tradeweb, RFQ to 4"
+     ],
+     [
+      "Settlement",
+      "10/30/26, T2S DVP"
+     ]
+    ],
+    "blocks": [
+     {
+      "h": "Security",
+      "rows": [
+       [
+        "Bond",
+        "3.00% Bund 15/08/2036, 10-year benchmark",
+        "s",
+        ""
+       ],
+       [
+        "ISIN",
+        "DE000EX30362",
+        "s",
+        ""
+       ],
+       [
+        "Coupon",
+        "3.00% annual, ACT/ACT (ICMA)",
+        "s",
+        ""
+       ],
+       [
+        "Accrual from",
+        "08/15/26",
+        "s",
+        ""
+       ],
+       [
+        "Maturity",
+        "08/15/36",
+        "",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Price",
+      "rows": [
+       [
+        "Interdealer",
+        "97.120 / 97.135",
+        "s",
+        ""
+       ],
+       [
+        "Yields",
+        "3.349% / 3.347%",
+        "s",
+        ""
+       ],
+       [
+        "Done",
+        "97.135, 3.347%",
+        "s",
+        ""
+       ],
+       [
+        "Cover bought",
+        "97.120 on MTS, EUR 7,500",
+        "d",
+        "50,000,000 x 0.015 / 100"
+       ]
+      ]
+     },
+     {
+      "h": "Amounts",
+      "rows": [
+       [
+        "Principal",
+        "EUR 48,567,500.00",
+        "d",
+        "50,000,000 x 97.135 / 100"
+       ],
+       [
+        "Accrued",
+        "EUR 312,328.77, 76 days",
+        "d",
+        "50,000,000 x 3.00% x 76 / 365"
+       ],
+       [
+        "Net amount",
+        "EUR 48,879,828.77",
+        "d",
+        "principal + accrued"
+       ],
+       [
+        "Settlement",
+        "10/30/26, T+2",
+        "s",
+        ""
+       ]
+      ]
+     }
+    ],
+    "ids": [
+     [
+      "ISIN",
+      "DE000EX30362"
+     ],
+     [
+      "CTM confirmation",
+      "HRGV-CNF-2026102894"
+     ],
+     [
+      "T2S instruction",
+      "HRGV-T2S-2610280421"
+     ]
+    ],
+    "flows": {
+     "dirs": [
+      null,
+      null,
+      null,
+      null,
+      "*"
+     ],
+     "rdirs": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "legs": 1,
+     "left": [
+      1,
+      2
+     ],
+     "cols": [
+      "Pay date",
+      "Leg",
+      "Accrual",
+      "Days",
+      "Amount"
+     ],
+     "rows": [
+      [
+       "08/16/27",
+       "Coupon 3.00%",
+       "08/17/26 to 08/16/27",
+       "364",
+       "1,500,000.00"
+      ],
+      [
+       "08/15/28",
+       "Coupon 3.00%",
+       "08/16/27 to 08/15/28",
+       "365",
+       "1,500,000.00"
+      ],
+      [
+       "08/15/29",
+       "Coupon 3.00%",
+       "08/15/28 to 08/15/29",
+       "365",
+       "1,500,000.00"
+      ],
+      [
+       "08/15/30",
+       "Coupon 3.00%",
+       "08/15/29 to 08/15/30",
+       "365",
+       "1,500,000.00"
+      ],
+      [
+       "08/15/31",
+       "Coupon 3.00%",
+       "08/15/30 to 08/15/31",
+       "365",
+       "1,500,000.00"
+      ],
+      [
+       "08/16/32",
+       "Coupon 3.00%",
+       "08/15/31 to 08/16/32",
+       "367",
+       "1,500,000.00"
+      ],
+      [
+       "08/15/33",
+       "Coupon 3.00%",
+       "08/16/32 to 08/15/33",
+       "364",
+       "1,500,000.00"
+      ],
+      [
+       "08/15/34",
+       "Coupon 3.00%",
+       "08/15/33 to 08/15/34",
+       "365",
+       "1,500,000.00"
+      ],
+      [
+       "08/15/35",
+       "Coupon 3.00%",
+       "08/15/34 to 08/15/35",
+       "365",
+       "1,500,000.00"
+      ],
+      [
+       "08/15/36",
+       "Coupon 3.00%",
+       "08/15/35 to 08/15/36",
+       "366",
+       "1,500,000.00"
+      ],
+      [
+       "08/15/36",
+       "Coupon 3.00%",
+       "principal",
+       "",
+       "50,000,000.00"
+      ]
+     ]
+    },
+    "flownote": "Annual coupons of EUR 1,500,000.00 to the holder through Clearstream Banking Frankfurt, then the face in 2036. The purchase settles DVP on T2S on 10/30/26 for EUR 48,879,828.77.",
+    "risk": [
+     [
+      "Short after the sale",
+      "EUR 50,000,000, covered at 97.120 on MTS",
+      "s",
+      ""
+     ],
+     [
+      "Hedge alternative",
+      "Bund futures, keeping the short against repo",
+      "s",
+      ""
+     ]
+    ],
+    "settle": [
+     [
+      "Bonds to the client",
+      "T2S via Clearstream Banking Frankfurt, DVP",
+      "EUR 48,879,828.77",
+      "10/30/26",
+      "HRGV-T2S-2610280421"
+     ],
+     [
+      "Net with LCH SA",
+      "T2S, deliver 100,000,000",
+      "EUR 97,737,157.53",
+      "10/30/26",
+      "HRGV-T2S-2610300090"
+     ],
+     [
+      "Liquidity",
+      "T2 RTGS to T2S DCA, camt.050",
+      "EUR 2,842,328.77",
+      "10/30/26",
+      "HRGV20261030LT0001"
+     ]
+    ],
+    "report": [
+     [
+      "MTF publication",
+      "Tradeweb publishes the on-venue trade",
+      "10/28/26 14:15",
+      ""
+     ],
+     [
+      "MiFIR transaction report",
+      "Bank to its NCA by T+1",
+      "10/29/26",
+      "HRGV-FIUST-2610280001"
+     ]
+    ],
+    "docs": [
+     [
+      "RFQ ticket",
+      "Tradeweb, 4 dealers, done 97.135",
+      "5s|Tradeweb"
+     ],
+     [
+      "Order book",
+      "MTS Germany",
+      "2s|MTS"
+     ],
+     [
+      "Cover",
+      "MTS buy at 97.120",
+      "7s|MTS"
+     ],
+     [
+      "Confirmation",
+      "CTM 35=AK",
+      "9|CTM"
+     ],
+     [
+      "VCON",
+      "Bloomberg VCON",
+      "9|Bloomberg"
+     ],
+     [
+      "Delivery",
+      "sese.023",
+      "13|T2S"
+     ],
+     [
+      "Settled",
+      "sese.025",
+      "17|T2S"
+     ]
+    ],
+    "view": "dealer"
+   },
+   {
+    "tpl": "primary",
+    "sub": "Auction",
+    "name": "Reopening of the 3.00% Bund 2036, EUR 5.5 billion; the bank\u2019s award and the client\u2019s EUR 50,000,000",
+    "status": "Settled 10/30/26",
+    "persp": [
+     "Hargrove Bank",
+     "Granberry Asset Management"
+    ],
+    "side": [
+     "Sell EUR 50,000,000 at 97.08 from the award",
+     "Buy EUR 50,000,000 at 97.08"
+    ],
+    "head": [
+     [
+      "Auction",
+      "EUR 5,500,000,000"
+     ],
+     [
+      "Results",
+      "10/28/26 11:35 CET"
+     ],
+     [
+      "Bank award",
+      "EUR 250,000,000"
+     ],
+     [
+      "Settlement",
+      "10/30/26, T2S"
+     ]
+    ],
+    "blocks": [
+     {
+      "h": "Auction",
+      "rows": [
+       [
+        "Offered",
+        "EUR 5,500,000,000",
+        "s",
+        ""
+       ],
+       [
+        "Bids",
+        "EUR 6,820,000,000, cover 1.55",
+        "d",
+        "5,000,000,000 x 2.5"
+       ],
+       [
+        "Weighted average",
+        "3.351%",
+        "s",
+        ""
+       ],
+       [
+        "Lowest accepted",
+        "3.354%",
+        "s",
+        ""
+       ],
+       [
+        "Format",
+        "Multiple price, Bund Bidding System",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Bank",
+      "rows": [
+       [
+        "Own bids",
+        "EUR 400,000,000",
+        "s",
+        ""
+       ],
+       [
+        "Award",
+        "EUR 250,000,000, 62.5% filled",
+        "d",
+        "250 / 400"
+       ],
+       [
+        "Sold on MTS",
+        "EUR 150,000,000 at 97.115",
+        "i",
+        ""
+       ],
+       [
+        "Kept, financed in repo",
+        "EUR 50,000,000",
+        "d",
+        "250 - 50 - 150"
+       ]
+      ]
+     },
+     {
+      "h": "Client",
+      "rows": [
+       [
+        "Bid",
+        "EUR 50,000,000 at 3.365%, not filled",
+        "s",
+        ""
+       ],
+       [
+        "Allocation",
+        "EUR 50,000,000 at 3.354% from the award",
+        "s",
+        ""
+       ],
+       [
+        "Price",
+        "97.08",
+        "i",
+        ""
+       ],
+       [
+        "Net amount",
+        "EUR 48,852,328.77",
+        "d",
+        "48,540,000.00 + 312,328.77"
+       ]
+      ]
+     }
+    ],
+    "ids": [
+     [
+      "ISIN",
+      "DE000EX30362"
+     ],
+     [
+      "APA report",
+      "HRGV20261028GB0211"
+     ]
+    ],
+    "flows": {
+     "dirs": [
+      null,
+      null,
+      "*"
+     ],
+     "rdirs": [
+      "-",
+      "+",
+      "+",
+      "+"
+     ],
+     "cols": [
+      "Date",
+      "Event",
+      "Amount"
+     ],
+     "rows": [
+      [
+       "10/30/26",
+       "Award paid, 250,000,000 at 97.10 average plus accrued",
+       "EUR 244,311,643.84"
+      ],
+      [
+       "10/30/26",
+       "Client pays for 50,000,000 at 97.08",
+       "EUR 48,852,328.77"
+      ],
+      [
+       "10/30/26",
+       "LCH SA net, deliver 100,000,000",
+       "EUR 97,737,157.53"
+      ],
+      [
+       "10/30/26",
+       "Repo cash on 50,000,000 (illustrative)",
+       "EUR 46,000,000.00"
+      ]
+     ]
+    },
+    "flownote": "Cash on the bank\u2019s T2S account on 10/30/26; the net debit is covered by a liquidity transfer from T2.",
+    "risk": [
+     [
+      "Award risk",
+      "Distributed into the grey market or hedged with futures",
+      "s",
+      ""
+     ],
+     [
+      "Repo",
+      "EUR 50,000,000 overnight at LCH SA, 10/30 to 11/02 (rate illustrative)",
+      "i",
+      ""
+     ]
+    ],
+    "settle": [
+     [
+      "Repo start",
+      "LCH SA RepoClear, T2S",
+      "EUR 46,000,000.00",
+      "10/30/26",
+      "RC-REPO-1030-EXD"
+     ]
+    ],
+    "report": [
+     [
+      "APA (TRADEcho)",
+      "Off-venue sale to the client",
+      "10/28/26 11:50",
+      "HRGV20261028GB0211"
+     ]
+    ],
+    "docs": [
+     [
+      "Invitation and result",
+      "Bundesbank press notice",
+      "ts"
+     ],
+     [
+      "Client bid",
+      "Recorded line",
+      "3p|Voice"
+     ],
+     [
+      "Result and allocation",
+      "Bloomberg chat",
+      "3p|Bloomberg"
+     ],
+     [
+      "Allocation VCON",
+      "97.08",
+      "7p|Bloomberg"
+     ],
+     [
+      "Distribution",
+      "MTS sale",
+      "8p|MTS"
+     ],
+     [
+      "APA",
+      "FIX 35=AE",
+      "10|APA"
+     ],
+     [
+      "CCP",
+      "LCH SA net",
+      "12|LCH SA"
+     ],
+     [
+      "Liquidity",
+      "camt.050",
+      "14|T2"
+     ],
+     [
+      "Repo",
+      "LCH SA",
+      "16|LCH SA"
+     ],
+     [
+      "T2S cash",
+      "statement",
+      "17|MT950"
+     ]
+    ],
+    "view": "dealer"
+   }
+  ],
+  "pay": [],
+  "life": [
+   [
+    "10/28/26 14:15",
+    "1s",
+    "RFQ in competition",
+    "Client \u2192 Bank",
+    [
+     "1s|Tradeweb",
+     "1s|Bloomberg",
+     "1s|Voice"
+    ]
+   ],
+   [
+    "10/28/26 14:10",
+    "2s",
+    "Market prices",
+    "Bank \u2192 Market",
+    [
+     "2s|MTS"
+    ]
+   ],
+   [
+    "10/28/26 14:15",
+    "3s",
+    "Auto-quoter prices off the interdealer market plus inventory skew",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26 14:15",
+    "4s",
+    "Quote",
+    "Bank \u2192 Client",
+    [
+     "4s|Tradeweb",
+     "4s|Bloomberg"
+    ]
+   ],
+   [
+    "10/27/26",
+    "1p",
+    "Auction announcement",
+    "euro government \u2192 Bank",
+    [
+     "1p|Auction system"
+    ]
+   ],
+   [
+    "10/28/26 09:40",
+    "2p",
+    "Pre-auction trading",
+    "Bank \u2192 Market",
+    [
+     "2p|MTS",
+     "2p|Voice"
+    ]
+   ],
+   [
+    "10/28/26 10:41",
+    "3p",
+    "Auction bid instruction",
+    "Client \u2192 Bank",
+    [
+     "3p|Voice",
+     "3p|Bloomberg",
+     "3p|Prime portal"
+    ]
+   ],
+   [
+    "10/28/26 11:00",
+    "4p",
+    "The bank builds its book as a member of the Bund issues group",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26 14:15",
+    "5s",
+    "Done on the platform",
+    "Client \u2192 Bank",
+    [
+     "5s|Tradeweb",
+     "5s|Bloomberg"
+    ]
+   ],
+   [
+    "10/28/26 14:16",
+    "6s",
+    "Trade captured",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26 14:16",
+    "7s",
+    "Cover or run the short",
+    "Bank \u2192 Market",
+    [
+     "7s|MTS"
+    ]
+   ],
+   [
+    "10/28/26 11:25",
+    "5p",
+    "Submit bids",
+    "Bank \u2192 euro government",
+    [
+     "5p|Auction system"
+    ]
+   ],
+   [
+    "10/28/26 11:35",
+    "6p",
+    "Auction results",
+    "euro government \u2192 Bank",
+    [
+     "6p|Auction system"
+    ]
+   ],
+   [
+    "10/28/26 11:50",
+    "7p",
+    "Allocation",
+    "Bank \u2192 Client",
+    [
+     "7p|Voice",
+     "7p|Bloomberg"
+    ]
+   ],
+   [
+    "10/28/26 12:10",
+    "8p",
+    "Distribute the award",
+    "Bank \u2192 Market",
+    [
+     "8p|MTS",
+     "8p|Voice"
+    ]
+   ],
+   [
+    "10/28/26 14:40",
+    "9",
+    "Confirmation and allocation",
+    "Bank \u2192 Client",
+    [
+     "9|CTM",
+     "9|Bloomberg",
+     "9|Email"
+    ]
+   ],
+   [
+    "10/28/26 11:50",
+    "10",
+    "Trade report",
+    "Bank \u2192 Market",
+    [
+     "10|APA"
+    ]
+   ],
+   [
+    "10/28/26",
+    "11",
+    "Submit interdealer trades for clearing",
+    "Bank \u2192 LCH SA RepoClear",
+    [
+     "11|LCH SA"
+    ]
+   ],
+   [
+    "10/28/26",
+    "12",
+    "Net settlement obligations",
+    "LCH SA RepoClear \u2192 Bank",
+    [
+     "12|LCH SA"
+    ]
+   ],
+   [
+    "10/30/26",
+    "13",
+    "Deliver EUR 50,000,000 to the client\u2019s custodian",
+    "Bank \u2192 T2S",
+    [
+     "13|T2S"
+    ]
+   ],
+   [
+    "10/30/26",
+    "14",
+    "Cash versus securities",
+    "T2S \u2192 Bank",
+    [
+     "14|T2S",
+     "14|T2"
+    ]
+   ],
+   [
+    "10/30/26",
+    "15",
+    "LCH SA and Eurex Clearing net settlement",
+    "LCH SA RepoClear \u2192 T2S",
+    [
+     "15|T2S",
+     "15|LCH SA"
+    ]
+   ],
+   [
+    "10/30/26",
+    "16",
+    "Finance the position",
+    "Bank \u2192 Market",
+    [
+     "16|Euroclear triparty",
+     "16|LCH SA"
+    ]
+   ],
+   [
+    "10/30/26, end of day",
+    "17",
+    "Statements",
+    "T2S \u2192 Bank",
+    [
+     "17|T2S",
+     "17|MT535",
+     "17|MT950"
+    ]
+   ]
+  ],
+  "parties": [
+   [
+    "Bank",
+    "Hargrove Bank, Frankfurt Branch",
+    "ZZHARGROVEUSBK000065",
+    "HRGVDEFF"
+   ],
+   [
+    "Client",
+    "Granberry Asset Management, for Granberry Global Fund",
+    "ZZGRANBE03USX0000050",
+    "GRNBDEFF"
+   ],
+   [
+    "Fund",
+    "Granberry Global Fund",
+    "ZZGRANBERRUSFD000079",
+    ""
+   ],
+   [
+    "Custodian",
+    "Bascom Bank and Trust",
+    "ZZBASCOM00DETR000068",
+    "BSCMDEFF"
+   ],
+   [
+    "Issuer",
+    "Federal Republic of Germany (German Finance Agency)",
+    "",
+    ""
+   ],
+   [
+    "Auction agent",
+    "Deutsche Bundesbank",
+    "",
+    "MARKDEFF"
+   ],
+   [
+    "CCP",
+    "LCH SA RepoClear",
+    "",
+    ""
+   ],
+   [
+    "CSD",
+    "Clearstream Banking Frankfurt, on T2S",
+    "",
+    "DAKVDEFF"
+   ]
+  ],
+  "refs": [
+   [
+    "ISIN",
+    "DE000EX30362"
+   ]
+  ]
+ },
+ "trade_file": {
+  "id": "BNK_EU/fi-ust",
+  "title": "Euro Government Bonds, Secondary and Auction",
+  "cls": "Fixed Income",
+  "trade_date": "2026-10-28",
+  "parties": [
+   {
+    "role": "Client",
+    "registry": "party:exgf",
+    "steps": 6,
+    "entity": "exgf",
+    "institution_type": "fund",
+    "basis": "messages",
+    "lei": "ZZGRANBERRUSFD000079"
+   },
+   {
+    "role": "Bank",
+    "registry": "party:exdb",
+    "steps": 23,
+    "lei": "ZZHARGROVEUSBK000065",
+    "bic": "HRGVDEFF"
+   },
+   {
+    "role": "Market",
+    "registry": "sys:tradeweb-eu",
+    "steps": 6,
+    "institution_type": "market",
+    "basis": "assumed"
+   },
+   {
+    "role": "euro government",
+    "registry": null,
+    "steps": 3
+   },
+   {
+    "role": "LCH SA RepoClear",
+    "registry": "sys:lch-sa",
+    "steps": 3
+   },
+   {
+    "role": "T2S",
+    "registry": "sys:t2s",
+    "steps": 4
+   }
+  ],
+  "references": [
+   {
+    "name": "ISIN",
+    "value": "DE000EX30362",
+    "rule": "valid_isin",
+    "source": "messages"
+   }
+  ],
+  "econ": [
+   [
+    "Face bought by the client, EUR",
+    "EUR 50,000,000",
+    "in",
+    ""
+   ],
+   [
+    "Interdealer bid, 10-year Bund",
+    "97.120",
+    "in",
+    ""
+   ],
+   [
+    "Interdealer offer and price to the client",
+    "97.135",
+    "in",
+    ""
+   ],
+   [
+    "Yield at the offer, %",
+    "3.347%",
+    "in",
+    ""
+   ],
+   [
+    "Coupon, % (3.00% Bund August 15, 2036, reopened at the auction)",
+    "3.00%",
+    "in",
+    ""
+   ],
+   [
+    "10-year Bund allotted at the auction, after the EUR 1,100,000,000 retention, EUR",
+    "EUR 4,400,000,000",
+    "in",
+    ""
+   ],
+   [
+    "Bid-to-cover",
+    "1.55",
+    "in",
+    ""
+   ],
+   [
+    "Bank's own competitive bids, EUR",
+    "EUR 400,000,000",
+    "in",
+    ""
+   ],
+   [
+    "Bank's award, EUR",
+    "EUR 250,000,000",
+    "in",
+    ""
+   ],
+   [
+    "Client's bid yield, %",
+    "3.365%",
+    "in",
+    ""
+   ],
+   [
+    "Yield at the lowest accepted price, %",
+    "3.354%",
+    "in",
+    ""
+   ],
+   [
+    "Trade date",
+    "2026-10-28",
+    "in",
+    ""
+   ],
+   [
+    "Settlement date",
+    "2026-10-30",
+    "der",
+    "T+2, TARGET"
+   ],
+   [
+    "Principal at 97.135",
+    "EUR 48,567,500.00",
+    "der",
+    "EUR 50,000,000 \u00d7 97.135 / 100"
+   ],
+   [
+    "Last coupon date",
+    "2026-08-15",
+    "in",
+    "annual coupon on August 15"
+   ],
+   [
+    "Days of accrued interest",
+    "76",
+    "der",
+    "August 15 to October 30, ACT/ACT (ICMA), 365 in the period"
+   ],
+   [
+    "Accrued interest",
+    "EUR 312,328.77",
+    "der",
+    "EUR 50,000,000 \u00d7 3.00% \u00d7 76 / 365"
+   ],
+   [
+    "Settlement amount on T2S",
+    "EUR 48,879,828.77",
+    "der",
+    "principal + accrued"
+   ],
+   [
+    "Cover profit, bought at 97.120",
+    "EUR 7,500",
+    "der",
+    "1.5 cents on EUR 50,000,000"
+   ],
+   [
+    "Bids received at the auction",
+    "EUR 6,820,000,000",
+    "der",
+    "EUR 4.4 billion allotted \u00d7 1.55"
+   ],
+   [
+    "Bank's fill on its own bids, %",
+    "62.50%",
+    "der",
+    "EUR 250,000,000 / EUR 400,000,000"
+   ],
+   [
+    "Client's bid above the stop, bp",
+    "1.1 bp",
+    "der",
+    "3.365% - 3.354%: not filled"
+   ],
+   [
+    "Value date of the auction",
+    "2026-10-30",
+    "der",
+    "auction Wednesday, settlement two TARGET days later"
+   ],
+   [
+    "Award left after the client's EUR 50,000,000",
+    "EUR 200,000,000",
+    "der",
+    "sold into the grey market or hedged"
+   ],
+   [
+    "Coupon payments a year",
+    "1",
+    "in",
+    "annual coupons"
+   ],
+   [
+    "Maturity",
+    "2036-08-15",
+    "in",
+    "nominal maturity date"
+   ],
+   [
+    "MiFIR transaction report, report date",
+    "2026-10-29",
+    "in",
+    "stated on the screen: report to MiFIR transaction report"
+   ],
+   [
+    "Yields",
+    "3.349% / 3.347%",
+    "in",
+    "stated on the screen"
+   ],
+   [
+    "Done",
+    "97.135, 3.347%",
+    "in",
+    "stated on the screen"
+   ],
+   [
+    "Cover bought",
+    "97.120 on MTS, EUR 7,500",
+    "in",
+    "stated on the screen: 50,000,000 x 0.015 / 100"
+   ],
+   [
+    "Coupon rate of one period, %",
+    "3",
+    "der",
+    "coupon / payments a year, as the event label shows it"
+   ],
+   [
+    "Coupon schedule, accrual start",
+    "2026-08-17",
+    "der",
+    "last coupon date paid on the next business day"
+   ],
+   [
+    "Coupon 1, nominal date",
+    "2027-08-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 1, pay date",
+    "2027-08-16",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 1, days",
+    "364",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 1, amount",
+    "1,500,000.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 2, nominal date",
+    "2028-08-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 2, pay date",
+    "2028-08-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 2, days",
+    "365",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 2, amount",
+    "1,500,000.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 3, nominal date",
+    "2029-08-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 3, pay date",
+    "2029-08-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 3, days",
+    "365",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 3, amount",
+    "1,500,000.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 4, nominal date",
+    "2030-08-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 4, pay date",
+    "2030-08-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 4, days",
+    "365",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 4, amount",
+    "1,500,000.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 5, nominal date",
+    "2031-08-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 5, pay date",
+    "2031-08-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 5, days",
+    "365",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 5, amount",
+    "1,500,000.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 6, nominal date",
+    "2032-08-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 6, pay date",
+    "2032-08-16",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 6, days",
+    "367",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 6, amount",
+    "1,500,000.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 7, nominal date",
+    "2033-08-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 7, pay date",
+    "2033-08-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 7, days",
+    "364",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 7, amount",
+    "1,500,000.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 8, nominal date",
+    "2034-08-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 8, pay date",
+    "2034-08-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 8, days",
+    "365",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 8, amount",
+    "1,500,000.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 9, nominal date",
+    "2035-08-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 9, pay date",
+    "2035-08-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 9, days",
+    "365",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 9, amount",
+    "1,500,000.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 10, nominal date",
+    "2036-08-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 10, pay date",
+    "2036-08-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 10, days",
+    "366",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 10, amount",
+    "1,500,000.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Principal, pay date",
+    "2036-08-15",
+    "der",
+    "maturity paid on the next business day"
+   ],
+   [
+    "Principal, amount",
+    "50,000,000.00",
+    "der",
+    "face"
+   ],
+   [
+    "Calc: cover bought on MTS, principal",
+    "EUR 48,560,000.00",
+    "der",
+    "EUR 50,000,000 x 97.120 / 100; the figure a panel message states (message records of the 93, Dec 11, 2026)"
+   ],
+   [
+    "Calc: cover bought on MTS, net amount",
+    "EUR 48,872,328.77",
+    "der",
+    "the cover principal plus the accrued interest of the trade (76 days, actual/actual); the figure a panel message states (message records of the 93, Dec 11, 2026)"
+   ],
+   [
+    "Calc: auction stop price passed to the fund (P)",
+    "97.08",
+    "in",
+    "the lowest accepted price of the auction, stated in the VCON of step 7p (yield 3.354%), illustrative"
+   ],
+   [
+    "Calc: allotment passed to the fund at the stop, principal (P)",
+    "EUR 48,540,000.00",
+    "der",
+    "EUR 50,000,000 x 97.08 / 100; the figure a panel message states (message records of the 93, Dec 11, 2026)"
+   ],
+   [
+    "Calc: allotment passed to the fund at the stop, net amount (P)",
+    "EUR 48,852,328.77",
+    "der",
+    "principal plus the accrued interest to October 30 (76 days); the figure a panel message states (message records of the 93, Dec 11, 2026)"
+   ]
+  ],
+  "dates": {
+   "td": "2026-10-28",
+   "sd": "2026-10-30",
+   "lcd": "2026-08-15",
+   "iss": "2026-10-30",
+   "mat": "2036-08-15",
+   "rx1": "2026-10-29"
+  },
+  "coverage": "full",
+  "as_of": "2026-11-23",
+  "instruments": [
+   {
+    "coupon": {
+     "freq": 1,
+     "rate": 3,
+     "text": "3.00% annual, ACT/ACT (ICMA)"
+    },
+    "ids": {
+     "ISIN": "DE000EX30362"
+    },
+    "name": "3.00% Bund 15/08/2036, 10-year benchmark",
+    "trade": 0,
+    "maturity": {
+     "text": "08/15/36",
+     "date": "2036-08-15"
+    },
+    "issuer_short": "FEDERAL REPUBLIC OF GERMANY",
+    "issuer_short_note": "derived: the issuer name in capitals without punctuation"
+   }
+  ],
+  "party_details": [
+   {
+    "bic": "HRGVDEFF",
+    "label": "Bank",
+    "lei": "ZZHARGROVEUSBK000065",
+    "name": "Hargrove Bank, Frankfurt Branch",
+    "role": "Bank"
+   },
+   {
+    "bic": "GRNBDEFF",
+    "label": "Client",
+    "lei": "ZZGRANBE03USX0000050",
+    "name": "Granberry Asset Management, for Granberry Global Fund"
+   },
+   {
+    "label": "Fund",
+    "lei": "ZZGRANBERRUSFD000079",
+    "name": "Granberry Global Fund",
+    "role": "Client"
+   },
+   {
+    "bic": "BSCMDEFF",
+    "label": "Custodian",
+    "lei": "ZZBASCOM00DETR000068",
+    "name": "Bascom Bank and Trust"
+   },
+   {
+    "label": "Issuer",
+    "name": "Federal Republic of Germany (German Finance Agency)"
+   },
+   {
+    "bic": "MARKDEFF",
+    "label": "Auction agent",
+    "name": "Deutsche Bundesbank"
+   },
+   {
+    "label": "CCP",
+    "name": "LCH SA RepoClear"
+   },
+   {
+    "bic": "DAKVDEFF",
+    "label": "CSD",
+    "name": "Clearstream Banking Frankfurt, on T2S"
+   },
+   {
+    "name": "Banque Vernoux",
+    "lei": "ZZVERNOUX0GBX0000002",
+    "bic": "VRNXCATT",
+    "label": "Dealer in competition",
+    "note": "a dealer the RFQ asked (added Dec 9, 2026)"
+   },
+   {
+    "name": "Pomeroy Securities LLC",
+    "lei": "ZZPOMEROY0USX0000012",
+    "bic": "PMRYUS33",
+    "label": "Dealer in competition",
+    "note": "a dealer the RFQ asked (added Dec 9, 2026)"
+   },
+   {
+    "name": "Wendlinger Bank",
+    "lei": "ZZWENDLINGUSBK000089",
+    "bic": "WNDLUS33",
+    "label": "Dealer in competition",
+    "note": "a dealer the RFQ asked (added Dec 9, 2026)"
+   }
+  ],
+  "identifiers": [
+   {
+    "field": "ISIN",
+    "label": "ISIN",
+    "messages": 20,
+    "pos": [
+     0,
+     0
+    ],
+    "ref": 1,
+    "source": "screen+messages",
+    "steps": [
+     "10|APA",
+     "13|T2S",
+     "14|T2S",
+     "15|T2S",
+     "16|Euroclear triparty",
+     "17|MT535",
+     "17|T2S",
+     "1s|Bloomberg",
+     "1s|Tradeweb",
+     "2p|MTS",
+     "2s|MTS",
+     "3p|Prime portal",
+     "4s|Bloomberg",
+     "4s|Tradeweb",
+     "5s|Bloomberg",
+     "5s|Tradeweb",
+     "7p|Bloomberg",
+     "7s|MTS",
+     "8p|MTS",
+     "9|Bloomberg",
+     "9|CTM",
+     "9|Email",
+     "ts"
+    ],
+    "trades": [
+     0,
+     1
+    ],
+    "value": "DE000EX30362"
+   },
+   {
+    "field": "664 ConfirmID",
+    "label": "CTM confirmation",
+    "messages": 1,
+    "pos": [
+     1
+    ],
+    "source": "screen+messages",
+    "steps": [
+     "9|CTM"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "HRGV-CNF-2026102894"
+   },
+   {
+    "field": "TxId",
+    "label": "T2S instruction",
+    "messages": 2,
+    "pos": [
+     2
+    ],
+    "source": "screen+messages",
+    "steps": [
+     "13|T2S",
+     "17|T2S"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "HRGV-T2S-2610280421"
+   },
+   {
+    "field": "1041 FirmTradeID",
+    "label": "APA report",
+    "messages": 1,
+    "pos": [
+     1
+    ],
+    "source": "screen+messages",
+    "steps": [
+     "10|APA"
+    ],
+    "trades": [
+     1
+    ],
+    "value": "HRGV20261028GB0211"
+   },
+   {
+    "field": "TxId",
+    "label": "Net with LCH SA",
+    "messages": 1,
+    "section": "settlement",
+    "source": "screen+messages",
+    "steps": [
+     "15|T2S"
+    ],
+    "value": "HRGV-T2S-2610300090"
+   },
+   {
+    "field": "MsgId",
+    "label": "Liquidity",
+    "messages": 1,
+    "section": "settlement",
+    "source": "screen+messages",
+    "steps": [
+     "14|T2"
+    ],
+    "value": "HRGV20261030LT0001"
+   },
+   {
+    "label": "MiFIR transaction report",
+    "section": "reporting",
+    "source": "screen",
+    "value": "HRGV-FIUST-2610280001"
+   },
+   {
+    "label": "Repo start",
+    "section": "settlement",
+    "source": "screen",
+    "value": "RC-REPO-1030-EXD"
+   },
+   {
+    "field": "70 AllocID",
+    "label": "70 AllocID",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "9|CTM"
+    ],
+    "value": "GRNB-ALC-60301-1"
+   },
+   {
+    "field": "79 AllocAccount",
+    "label": "79 AllocAccount",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "9|CTM"
+    ],
+    "value": "0042-SAFE"
+   },
+   {
+    "field": "448 PartyID",
+    "label": "448 PartyID",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "10|APA"
+    ],
+    "value": "ZZHARGRO01USX0000028"
+   },
+   {
+    "field": "CshAcct",
+    "label": "CshAcct",
+    "messages": 4,
+    "source": "messages",
+    "steps": [
+     "13|T2S",
+     "14|T2",
+     "15|T2S",
+     "17|MT950"
+    ],
+    "value": "DEUREXDBDEF0EUR0001"
+   },
+   {
+    "field": "TxId",
+    "label": "TxId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|T2S"
+    ],
+    "value": "BSCM-T2S-2610280442"
+   },
+   {
+    "field": "CshAcct",
+    "label": "CshAcct",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|T2S"
+    ],
+    "value": "DEUREXCBDEF0EUR0042"
+   },
+   {
+    "field": "UETR",
+    "label": "UETR",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|T2"
+    ],
+    "value": "597ba508-8245-4783-b67c-4668ae8df6c2"
+   },
+   {
+    "field": "DbtrAcct",
+    "label": "DbtrAcct",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|T2"
+    ],
+    "value": "REXDBDEF0EUR0001"
+   },
+   {
+    "field": ":20C:",
+    "label": ":20C:",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "17|MT535"
+    ],
+    "value": "CBF-535-1030"
+   },
+   {
+    "field": ":20:",
+    "label": ":20:",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "17|MT950"
+    ],
+    "value": "T2S2610300001"
+   },
+   {
+    "field": "Reference",
+    "label": "Reference",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "1p|Auction system"
+    ],
+    "value": "AS2026102748459577"
+   },
+   {
+    "field": "Reference",
+    "label": "Reference",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "5p|Auction system"
+    ],
+    "value": "AS2026102884857813"
+   },
+   {
+    "field": "Reference",
+    "label": "Reference",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "6p|Auction system"
+    ],
+    "value": "AS2026102872071952"
+   }
+  ],
+  "reporting": [
+   {
+    "trade": 0,
+    "regime": "MTF publication",
+    "who": "Tradeweb publishes the on-venue trade",
+    "date": {
+     "text": "10/28/26 14:15"
+    },
+    "reference": {
+     "text": ""
+    }
+   },
+   {
+    "trade": 0,
+    "regime": "MiFIR transaction report",
+    "who": "Bank to its NCA by T+1",
+    "date": {
+     "text": "10/29/26",
+     "iso": "2026-10-29",
+     "key": "rx1"
+    },
+    "reference": {
+     "text": "HRGV-FIUST-2610280001",
+     "id": true
+    }
+   },
+   {
+    "trade": 1,
+    "regime": "APA (TRADEcho)",
+    "who": "Off-venue sale to the client",
+    "date": {
+     "text": "10/28/26 11:50"
+    },
+    "reference": {
+     "text": "HRGV20261028GB0211",
+     "id": true
+    }
+   }
+  ],
+  "risk": [
+   {
+    "trade": 0,
+    "measure": "Short after the sale",
+    "text": "EUR 50,000,000, covered at 97.120 on MTS",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 0,
+    "measure": "Hedge alternative",
+    "text": "Bund futures, keeping the short against repo",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 1,
+    "measure": "Award risk",
+    "text": "Distributed into the grey market or hedged with futures",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 1,
+    "measure": "Repo",
+    "text": "EUR 50,000,000 overnight at LCH SA, 10/30 to 11/02 (rate illustrative)",
+    "tag": "i",
+    "note": ""
+   }
+  ],
+  "settlement": [
+   {
+    "trade": 0,
+    "what": "Bonds to the client",
+    "rail": "T2S via Clearstream Banking Frankfurt, DVP",
+    "amount": {
+     "text": "EUR 48,879,828.77",
+     "currency": "EUR",
+     "value": 48879828.77,
+     "econ": "Settlement amount on T2S"
+    },
+    "date": {
+     "text": "10/30/26",
+     "iso": "2026-10-30",
+     "key": "iss"
+    },
+    "reference": {
+     "text": "HRGV-T2S-2610280421",
+     "id": true
+    }
+   },
+   {
+    "trade": 0,
+    "what": "Net with LCH SA",
+    "rail": "T2S, deliver 100,000,000",
+    "amount": {
+     "text": "EUR 97,737,157.53",
+     "currency": "EUR",
+     "value": 97737157.53
+    },
+    "date": {
+     "text": "10/30/26",
+     "iso": "2026-10-30",
+     "key": "iss"
+    },
+    "reference": {
+     "text": "HRGV-T2S-2610300090",
+     "id": true
+    }
+   },
+   {
+    "trade": 0,
+    "what": "Liquidity",
+    "rail": "T2 RTGS to T2S DCA, camt.050",
+    "amount": {
+     "text": "EUR 2,842,328.77",
+     "currency": "EUR",
+     "value": 2842328.77
+    },
+    "date": {
+     "text": "10/30/26",
+     "iso": "2026-10-30",
+     "key": "iss"
+    },
+    "reference": {
+     "text": "HRGV20261030LT0001",
+     "id": true
+    }
+   },
+   {
+    "trade": 1,
+    "what": "Repo start",
+    "rail": "LCH SA RepoClear, T2S",
+    "amount": {
+     "text": "EUR 46,000,000.00",
+     "currency": "EUR",
+     "value": 46000000
+    },
+    "date": {
+     "text": "10/30/26",
+     "iso": "2026-10-30",
+     "key": "iss"
+    },
+    "reference": {
+     "text": "RC-REPO-1030-EXD",
+     "id": true
+    }
+   }
+  ],
+  "display": {
+   "Amounts": [
+    [
+     "Principal",
+     [
+      "Principal at 97.135"
+     ],
+     "50,000,000 x 97.135 / 100",
+     "d"
+    ],
+    [
+     "Accrued",
+     [
+      "Accrued interest"
+     ],
+     "50,000,000 x 3.00% x 76 / 365",
+     "d"
+    ],
+    [
+     "Net amount",
+     [
+      "Settlement amount on T2S"
+     ],
+     "principal + accrued",
+     "d"
+    ],
+    [
+     "Settlement",
+     [
+      "Settlement date"
+     ],
+     "",
+     "s"
+    ]
+   ],
+   "Price": [
+    [
+     "Interdealer",
+     [
+      "Interdealer bid, 10-year Bund",
+      "Interdealer offer and price to the client"
+     ],
+     "",
+     "s"
+    ],
+    [
+     "Yields",
+     [
+      "Yields"
+     ],
+     "",
+     "s"
+    ],
+    [
+     "Done",
+     [
+      "Done"
+     ],
+     "",
+     "s"
+    ],
+    [
+     "Cover bought",
+     [
+      "Cover bought"
+     ],
+     "50,000,000 x 0.015 / 100",
+     "d"
+    ]
+   ],
+   "Security": [
+    [
+     "Accrual from",
+     [
+      "Last coupon date"
+     ],
+     "",
+     "s"
+    ]
+   ],
+   "head": [
+    [
+     "Face",
+     "{0}",
+     [
+      "Face bought by the client, EUR"
+     ]
+    ],
+    [
+     "Traded",
+     "{0} 14:15 CET",
+     [
+      "Trade date"
+     ]
+    ],
+    [
+     "Venue",
+     "Tradeweb, RFQ to 4",
+     []
+    ],
+    [
+     "Settlement",
+     "{0}, T2S DVP",
+     [
+      "Settlement date"
+     ]
+    ]
+   ],
+   "side": [
+    [
+     "Sell {0} at {1}",
+     [
+      "Face bought by the client, EUR",
+      "Interdealer offer and price to the client"
+     ]
+    ],
+    [
+     "Buy {0} at {1}",
+     [
+      "Face bought by the client, EUR",
+      "Interdealer offer and price to the client"
+     ]
+    ]
+   ],
+   "status": [
+    [
+     "Settled {0}",
+     [
+      "Settlement date"
+     ]
+    ]
+   ]
+  },
+  "messages": {
+   "Term sheet": [
+    {
+     "meta": {
+      "std": "Bund auction press notice, Bundesbank Bund Bidding System rules",
+      "fam": "doc",
+      "name": "Term sheet",
+      "code": "Invitation to bid",
+      "title": "The Bundesbank\u2019s invitation to bid for the reopening of the 3.00% Bund 2036, with the auction result and the client\u2019s trades",
+      "frm": "Deutsche Bundesbank",
+      "to": "Bund Issues Auction Group",
+      "note": "Illustrative: the ISIN, the volumes and the result are fictional and follow the card\u2019s Bund; the layout follows the Bundesbank\u2019s press notices for Bund auctions. The settlement at Clearstream on the value date comes next.",
+      "check": "Volume \u20ac5,500 million = \u20ac4,400 million allotted + \u20ac1,100 million retained; cover \u20ac6,820 / \u20ac4,400 million = 1.55; at value October 30, 97.10 gives 3.3513% and 97.08 gives 3.3538%; client: \u20ac50,000,000 \u00d7 97.135% = \u20ac48,567,500.00, accrued 3.00 \u00d7 76 / 365 = 0.624658 per 100, \u20ac312,328.77",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Notice",
+       "invitation to bid",
+       [],
+       "Published in the week before the auction",
+       "k0"
+      ],
+      [
+       "Issue",
+       "{0}",
+       [
+        "issue/1"
+       ],
+       "The 10-year benchmark reopened, including the Finanzagentur\u2019s retention",
+       "k1"
+      ],
+      [
+       "Issuer",
+       "Federal Republic of Germany",
+       [],
+       "The German Finance Agency manages the issuance",
+       "k2"
+      ],
+      [
+       "Volume",
+       "{0}",
+       [
+        "issue/3"
+       ],
+       "The amount offered",
+       "k3"
+      ],
+      [
+       "ISIN",
+       "{0}",
+       [
+        "references/0/value"
+       ],
+       "The line reopened",
+       "k4"
+      ],
+      [
+       "Maturity",
+       "{0}",
+       [
+        "econ:Maturity"
+       ],
+       "Ten years",
+       "k5"
+      ],
+      [
+       "Coupon",
+       "{0}",
+       [
+        "econ:Coupon, % (3.00% Bund August 15, 2036, reopened at the auction)"
+       ],
+       "Actual/actual (ICMA)",
+       "k6"
+      ],
+      [
+       "Interest accrual",
+       "{0}",
+       [
+        "econ:Last coupon date"
+       ],
+       "76 days at the value date",
+       "k7"
+      ],
+      [
+       "Auction date",
+       "{0}",
+       [
+        "econ:Trade date"
+       ],
+       "Wednesday",
+       "k8"
+      ],
+      [
+       "Bidding",
+       "{0}",
+       [
+        "issue/4"
+       ],
+       "Deadline 11:30 CET",
+       "k9"
+      ],
+      [
+       "Value date",
+       "{0}",
+       [
+        "econ:Settlement date"
+       ],
+       "Two TARGET days after the auction",
+       "k10"
+      ],
+      [
+       "Bidders",
+       "Auction group",
+       [],
+       "Others bid through a member",
+       "k11"
+      ],
+      [
+       "Bids",
+       "price",
+       [],
+       "Bids are prices; yields shown for reference",
+       "k12"
+      ],
+      [
+       "Allotment",
+       "multiple price",
+       [],
+       "Bids at the lowest accepted price may be scaled",
+       "k13"
+      ],
+      [
+       "Settlement",
+       "T2S",
+       [],
+       "Delivery versus payment",
+       "k14"
+      ],
+      [
+       "Bids",
+       "{0}",
+       [
+        "issue/9"
+       ],
+       "Bid-to-cover 1.55",
+       "k15"
+      ],
+      [
+       "Allotted",
+       "{0}",
+       [
+        "issue/10"
+       ],
+       "EUR 1,100 million retained by the Finanzagentur",
+       "k16"
+      ],
+      [
+       "Average",
+       "{0}",
+       [
+        "issue/11"
+       ],
+       "Price 97.10",
+       "k17"
+      ],
+      [
+       "Stop",
+       "{0}",
+       [
+        "econ:Yield at the lowest accepted price, %"
+       ],
+       "Price 97.08",
+       "k18"
+      ],
+      [
+       "Award",
+       "{0}",
+       [
+        "econ:Bank's award, EUR"
+       ],
+       "62.5% of the bank\u2019s bids",
+       "k19"
+      ],
+      [
+       "Client bid",
+       "not allotted",
+       [],
+       "Below the lowest accepted price",
+       "k20"
+      ],
+      [
+       "Client trades",
+       "{0}",
+       [
+        "econ:Settlement amount on T2S"
+       ],
+       "48,567,500.00 plus 312,328.77 accrued for the Tradeweb trade",
+       "k21"
+      ]
+     ],
+     "lines": [
+      [
+       "DEUTSCHE BUNDESBANK, FOR THE GERMAN FINANCE AGENCY",
+       []
+      ],
+      [
+       "Press Notice, Tuesday, October 20, 2026: Invitation to Bid,",
+       []
+      ],
+      [
+       "Reopening of a Federal Bond",
+       []
+      ],
+      [
+       "{0} Bond of the Federal Republic of Germany of 2026 (2036),",
+       [
+        "econ:Coupon, % (3.00% Bund August 15, 2036, reopened at the auction)"
+       ]
+      ],
+      [
+       "reopening of {0}",
+       [
+        "issue/1"
+       ]
+      ],
+      [
+       "Auction Wednesday, {0:long}; the result and the client\u2019s trades added below",
+       [
+        "econ:Trade date"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "The Issue",
+       []
+      ],
+      [
+       "Issuer                  Federal Republic of Germany, represented",
+       []
+      ],
+      [
+       "                        by the German Finance Agency",
+       []
+      ],
+      [
+       "Volume                  {0}",
+       [
+        "issue/3"
+       ]
+      ],
+      [
+       "ISIN                    {0}",
+       [
+        "references/0/value"
+       ]
+      ],
+      [
+       "Maturity                {0:long}",
+       [
+        "econ:Maturity"
+       ]
+      ],
+      [
+       "Coupon                  {0}, paid annually on August 15;",
+       [
+        "econ:Coupon, % (3.00% Bund August 15, 2036, reopened at the auction)"
+       ]
+      ],
+      [
+       "                        first coupon August 15, 2027",
+       []
+      ],
+      [
+       "Interest Accrual        From {0:long}: buyers pay",
+       [
+        "econ:Last coupon date"
+       ]
+      ],
+      [
+       "                        accrued interest from that date",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "The Auction",
+       []
+      ],
+      [
+       "Auction Date            Wednesday, {0:long}",
+       [
+        "econ:Trade date"
+       ]
+      ],
+      [
+       "Bidding Period          8:00 a.m. to {0} a.m. Frankfurt time,",
+       [
+        "issue/4"
+       ]
+      ],
+      [
+       "                        in the Bund Bidding System (BBS)",
+       []
+      ],
+      [
+       "Value Date              Friday, {0:long}",
+       [
+        "econ:Settlement date"
+       ]
+      ],
+      [
+       "Bidders                 Members of the Bund Issues Auction Group",
+       []
+      ],
+      [
+       "Price Bids              In full 0.01 percentage points; bids",
+       []
+      ],
+      [
+       "                        without a price at the weighted average",
+       []
+      ],
+      [
+       "Allotment               Multiple price: each accepted bid at its",
+       []
+      ],
+      [
+       "                        own price",
+       []
+      ],
+      [
+       "Settlement              DVP through Clearstream Banking Frankfurt",
+       []
+      ],
+      [
+       "                        on T2S",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Auction Result and the Client\u2019s Trades",
+       []
+      ],
+      [
+       "Bids                    {0}",
+       [
+        "issue/9"
+       ]
+      ],
+      [
+       "Allotment               {0}",
+       [
+        "issue/10"
+       ]
+      ],
+      [
+       "Weighted Average        97.10, a yield of {0}",
+       [
+        "issue/11"
+       ]
+      ],
+      [
+       "Lowest Accepted         97.08, a yield of {0}",
+       [
+        "econ:Yield at the lowest accepted price, %"
+       ]
+      ],
+      [
+       "Bank\u2019s Award            EUR 250 million of its EUR 400 million",
+       []
+      ],
+      [
+       "                        of competitive bids",
+       []
+      ],
+      [
+       "Client\u2019s Bid            EUR 50 million at {0} (96.99)",
+       [
+        "econ:Client's bid yield, %"
+       ]
+      ],
+      [
+       "                        through the bank, not allotted",
+       []
+      ],
+      [
+       "Client\u2019s Trades         {0} at 97.08 from the award;",
+       [
+        "econ:Face bought by the client, EUR"
+       ]
+      ],
+      [
+       "                        {0} at {1} on Tradeweb,",
+       [
+        "econ:Face bought by the client, EUR",
+        "econ:Interdealer offer and price to the client"
+       ]
+      ],
+      [
+       "                        value October 30: {0}",
+       [
+        "econ:Settlement amount on T2S"
+       ]
+      ]
+     ]
+    }
+   ],
+   "Tradeweb RFQ": [
+    {
+     "meta": {
+      "std": "Tradeweb RFQ ticket, illustrative layout",
+      "fam": "doc",
+      "name": "Tradeweb RFQ",
+      "code": "RFQ",
+      "title": "Granberry Asset Management buys EUR 50,000,000 of the 10-year Bund at 97.135 (3.347%) by RFQ to four dealers on Tradeweb",
+      "frm": "Granberry Asset Management (Tradeweb)",
+      "to": "Dealers, then the OMS",
+      "note": "The fill reaches the OMS by FIX and the allocations go to the dealer; the custodians then match the dealer\u2019s settlement instructions (MT541 or sese.023).",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Venue",
+       "Tradeweb EU B.V.",
+       [],
+       "The EU MTF the request runs on",
+       "k0"
+      ],
+      [
+       "Client",
+       "Granberry Asset Management",
+       [],
+       "The buy-side trader sending the request",
+       "k1"
+      ],
+      [
+       "Protocol",
+       "RFQ to 4 dealers",
+       [],
+       "Request for quote in competition",
+       "k2"
+      ],
+      [
+       "Security",
+       "{0}",
+       [
+        "references/0/value"
+       ],
+       "The 10-year benchmark Bund, reopened at the auction on the trade date; annual coupon, actual/actual (ICMA), interest from August 15, 2026",
+       "k3"
+      ],
+      [
+       "Side and size",
+       "buy 50mm",
+       [],
+       "The client\u2019s side and nominal",
+       "k4"
+      ],
+      [
+       "Settlement",
+       "{0}",
+       [
+        "econ:Settlement date"
+       ],
+       "Bunds settle T+2 at Clearstream Banking Frankfurt on T2S",
+       "k5"
+      ],
+      [
+       "Sent",
+       "14:15:20",
+       [],
+       "The request goes out to the dealers with a short response window",
+       "k6"
+      ],
+      [
+       "Best quote",
+       "{0} 3.3470%",
+       [
+        "econ:Interdealer offer and price to the client"
+       ],
+       "The winning quote",
+       "k7"
+      ],
+      [
+       "Cover",
+       "97.145 3.3458%",
+       [],
+       "The second best quote: each dealer learns whether it won, covered or missed",
+       "k8"
+      ],
+      [
+       "Done",
+       "{0}",
+       [
+        "econ:Interdealer offer and price to the client"
+       ],
+       "The interdealer offer, no spread added",
+       "k9"
+      ],
+      [
+       "Principal",
+       "{0}",
+       [
+        "econ:Principal at 97.135"
+       ],
+       "50,000,000 x 97.135 / 100",
+       "k10"
+      ],
+      [
+       "Accrued interest",
+       "{0}",
+       [
+        "econ:Accrued interest"
+       ],
+       "August 15 to October 30 at 3.00%, actual/actual (ICMA)",
+       "k11"
+      ],
+      [
+       "Net amount",
+       "{0}",
+       [
+        "econ:Settlement amount on T2S"
+       ],
+       "Principal plus accrued, paid against delivery",
+       "k12"
+      ],
+      [
+       "Post-trade transparency",
+       "MiFIR",
+       [],
+       "The venue publishes the trade; large sizes may be deferred",
+       "k13"
+      ],
+      [
+       "Execution report",
+       "FIX 35=8",
+       [],
+       "The fill reaches the manager\u2019s order management system; FIX times in UTC",
+       "k14"
+      ],
+      [
+       "Allocation",
+       "Granberry Global Fund",
+       [],
+       "The block goes to one fund\u2019s account at its custodian",
+       "k15"
+      ]
+     ],
+     "lines": [
+      [
+       "TRADEWEB   RFQ TICKET   EUROPEAN GOVERNMENT BONDS",
+       []
+      ],
+      [
+       "Venue      Tradeweb EU B.V., EU MTF (Amsterdam)",
+       []
+      ],
+      [
+       "Client     Granberry Asset Management, Frankfurt, rates desk,",
+       []
+      ],
+      [
+       "           for Granberry Global Fund",
+       []
+      ],
+      [
+       "Protocol   RFQ to 4 dealers, disclosed, competitive",
+       []
+      ],
+      [
+       "Security   {0} Bund 15-Aug-2036, the 10-year benchmark",
+       [
+        "econ:Coupon, % (3.00% Bund August 15, 2036, reopened at the auction)"
+       ]
+      ],
+      [
+       "           ISIN {0}",
+       [
+        "references/0/value"
+       ]
+      ],
+      [
+       "Side/size  BUY  {0} face",
+       [
+        "econ:Face bought by the client, EUR"
+       ]
+      ],
+      [
+       "Settle     T+2, Fri Oct 30, 2026, Clearstream Banking Frankfurt (T2S)",
+       []
+      ],
+      [
+       "Sent       Wed Oct 28, 2026 14:15:20 CET",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "           Dealer                   Offer     Yield      Received",
+       []
+      ],
+      [
+       "           Hargrove Bank      {0}    3.3470%    14:15:24  DONE",
+       [
+        "econ:Interdealer offer and price to the client"
+       ]
+      ],
+      [
+       "           Banque Vernoux       97.145    3.3458%    14:15:25  COVER",
+       []
+      ],
+      [
+       "           Pomeroy Securities       97.150    3.3451%    14:15:27",
+       []
+      ],
+      [
+       "           Wendlinger Bank     PASS                 14:15:28",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Done       14:15:41 CET, Hargrove Bank, {0}",
+       [
+        "econ:Done"
+       ]
+      ],
+      [
+       "Principal  {0}",
+       [
+        "econ:Principal at 97.135"
+       ]
+      ],
+      [
+       "Accrued    {0}, 76 of 365 days",
+       [
+        "econ:Accrued interest"
+       ]
+      ],
+      [
+       "Net        {0}",
+       [
+        "econ:Settlement amount on T2S"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "           After the trade",
+       []
+      ],
+      [
+       "Published  by the MTF, real time or deferred by size",
+       []
+      ],
+      [
+       "FIX to OMS 35=8 150=F 39=2 54=1 48={0} 22=4 32=50000000",
+       [
+        "references/0/value"
+       ]
+      ],
+      [
+       "           31={0} 64=20261030 60=20261028-13:15:41",
+       [
+        "econ:Interdealer offer and price to the client"
+       ]
+      ],
+      [
+       "Allocation 35=J 71=0 78=1 79={0} 80=50000000",
+       [
+        "identifiers/9/value"
+       ]
+      ]
+     ]
+    }
+   ],
+   "Bloomberg RFQ": [
+    {
+     "meta": {
+      "std": "Bloomberg RFQ ticket, illustrative layout",
+      "fam": "doc",
+      "name": "Bloomberg RFQ",
+      "code": "RFQ",
+      "title": "The same RFQ on Bloomberg, as an example: the manager could have sent its EUR 50,000,000 request there; it chose Tradeweb",
+      "frm": "Granberry Asset Management (Bloomberg)",
+      "to": "Dealers",
+      "note": "The fill reaches the OMS by FIX and the allocations go to the dealer; the custodians then match the dealer\u2019s settlement instructions (MT541 or sese.023).",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Venue",
+       "Bloomberg Trading Facility B.V.",
+       [],
+       "The EU MTF the request runs on",
+       "k0"
+      ],
+      [
+       "Client",
+       "Granberry Asset Management",
+       [],
+       "The buy-side trader sending the request",
+       "k1"
+      ],
+      [
+       "Protocol",
+       "FIT RFQ to 4 dealers",
+       [],
+       "Request for quote in competition",
+       "k2"
+      ],
+      [
+       "Security",
+       "{0}",
+       [
+        "references/0/value"
+       ],
+       "The 10-year benchmark Bund, reopened at the auction on the trade date; annual coupon, actual/actual (ICMA), interest from August 15, 2026",
+       "k3"
+      ],
+      [
+       "Side and size",
+       "buy 50mm",
+       [],
+       "The client\u2019s side and nominal",
+       "k4"
+      ],
+      [
+       "Settlement",
+       "{0}",
+       [
+        "econ:Settlement date"
+       ],
+       "Bunds settle T+2 at Clearstream Banking Frankfurt on T2S",
+       "k5"
+      ],
+      [
+       "Sent",
+       "14:15:20",
+       [],
+       "The request goes out to the dealers with a short response window",
+       "k6"
+      ],
+      [
+       "Best quote",
+       "{0} 3.3470%",
+       [
+        "econ:Interdealer offer and price to the client"
+       ],
+       "The winning quote",
+       "k7"
+      ],
+      [
+       "Cover",
+       "97.145 3.3458%",
+       [],
+       "The second best quote: each dealer learns whether it won, covered or missed",
+       "k8"
+      ],
+      [
+       "Done",
+       "{0}",
+       [
+        "econ:Interdealer offer and price to the client"
+       ],
+       "The interdealer offer, no spread added",
+       "k9"
+      ],
+      [
+       "Principal",
+       "{0}",
+       [
+        "econ:Principal at 97.135"
+       ],
+       "50,000,000 x 97.135 / 100",
+       "k10"
+      ],
+      [
+       "Accrued interest",
+       "{0}",
+       [
+        "econ:Accrued interest"
+       ],
+       "August 15 to October 30 at 3.00%, actual/actual (ICMA)",
+       "k11"
+      ],
+      [
+       "Net amount",
+       "{0}",
+       [
+        "econ:Settlement amount on T2S"
+       ],
+       "Principal plus accrued, paid against delivery",
+       "k12"
+      ],
+      [
+       "Post-trade transparency",
+       "MiFIR",
+       [],
+       "The venue publishes the trade; large sizes may be deferred",
+       "k13"
+      ],
+      [
+       "Execution report",
+       "FIX 35=8",
+       [],
+       "The fill reaches the manager\u2019s order management system; FIX times in UTC",
+       "k14"
+      ],
+      [
+       "Allocation",
+       "Granberry Global Fund",
+       [],
+       "The block goes to one fund\u2019s account at its custodian",
+       "k15"
+      ]
+     ],
+     "lines": [
+      [
+       "BLOOMBERG BTFE   RFQ TICKET   EUROPEAN GOVERNMENT BONDS",
+       []
+      ],
+      [
+       "Venue      Bloomberg Trading Facility B.V., EU MTF (Amsterdam)",
+       []
+      ],
+      [
+       "Client     Granberry Asset Management, Frankfurt, rates desk,",
+       []
+      ],
+      [
+       "           for Granberry Global Fund",
+       []
+      ],
+      [
+       "Protocol   FIT RFQ to 4 dealers, disclosed",
+       []
+      ],
+      [
+       "Security   {0} Bund 15-Aug-2036, the 10-year benchmark",
+       [
+        "econ:Coupon, % (3.00% Bund August 15, 2036, reopened at the auction)"
+       ]
+      ],
+      [
+       "           ISIN {0}",
+       [
+        "references/0/value"
+       ]
+      ],
+      [
+       "Side/size  BUY  {0} face",
+       [
+        "econ:Face bought by the client, EUR"
+       ]
+      ],
+      [
+       "Settle     T+2, Fri Oct 30, 2026, Clearstream Banking Frankfurt (T2S)",
+       []
+      ],
+      [
+       "Sent       Wed Oct 28, 2026 14:15:20 CET",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "           Dealer                   Offer     Yield      Received",
+       []
+      ],
+      [
+       "           Hargrove Bank      {0}    3.3470%    14:15:24",
+       [
+        "econ:Interdealer offer and price to the client"
+       ]
+      ],
+      [
+       "           Banque Vernoux       97.145    3.3458%    14:15:25",
+       []
+      ],
+      [
+       "           Pomeroy Securities       97.150    3.3451%    14:15:27",
+       []
+      ],
+      [
+       "           Wendlinger Bank     PASS                 14:15:28",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Done       14:15:41 CET, Hargrove Bank, {0}",
+       [
+        "econ:Done"
+       ]
+      ],
+      [
+       "Principal  {0}",
+       [
+        "econ:Principal at 97.135"
+       ]
+      ],
+      [
+       "Accrued    {0}, 76 of 365 days",
+       [
+        "econ:Accrued interest"
+       ]
+      ],
+      [
+       "Net        {0}",
+       [
+        "econ:Settlement amount on T2S"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "           After the trade",
+       []
+      ],
+      [
+       "Published  by the MTF, real time or deferred by size",
+       []
+      ],
+      [
+       "FIX to OMS 35=8 150=F 39=2 54=1 48={0} 22=4 32=50000000",
+       [
+        "references/0/value"
+       ]
+      ],
+      [
+       "           31={0} 64=20261030 60=20261028-13:15:41",
+       [
+        "econ:Interdealer offer and price to the client"
+       ]
+      ],
+      [
+       "Allocation 35=J 71=0 78=1 79={0} 80=50000000",
+       [
+        "identifiers/9/value"
+       ]
+      ]
+     ]
+    }
+   ],
+   "Confirmation": [
+    {
+     "meta": {
+      "std": "FIX Latest",
+      "fam": "fix",
+      "name": "Confirmation",
+      "code": "35=AK",
+      "title": "The bank confirms Granberry Global Fund\u2019s EUR 50,000,000 at 97.135 on CTM, matched with Bascom Bank and Trust",
+      "frm": "Bank",
+      "to": "CTM",
+      "note": "The matching platform compares the broker\u2019s confirmation with the manager\u2019s allocation and, once matched, sends the settlement instructions on. It accepts FIX and SWIFT formats; its own specifications need a DTCC login.",
+      "check": "Checked against the FIX Latest repository (FIX Trading Community Orchestra): tags allowed in the message, code values, required fields, data types, BodyLength and CheckSum",
+      "wire": "8=FIXT.1.1|9=262|35=AK|1128=10|49=HRGV|56=CTM|34=31394|52=20261028-13:40:02.100|664=HRGV-CNF-2026102894|666=0|773=1|665=4|70=GRNB-ALC-60301-1|75=20261028|48=DE000EX30362|22=4|80=50000000|54=1|79=0042-SAFE|6=97.135|15=EUR|381=48567500.00|159=312328.77|118=48879828.77|64=20261030|10=076|",
+      "generic": false
+     },
+     "rows": [
+      [
+       "8 BeginString",
+       "FIXT.1.1",
+       [],
+       "Session protocol version",
+       "k0"
+      ],
+      [
+       "9 BodyLength",
+       "262",
+       [],
+       "Number of characters from tag 35 to the delimiter before tag 10",
+       "k1"
+      ],
+      [
+       "35 MsgType",
+       "AK",
+       [],
+       "Confirmation",
+       "k2"
+      ],
+      [
+       "1128 ApplVerID",
+       "10",
+       [],
+       "FIX Latest",
+       "k3"
+      ],
+      [
+       "49 SenderCompID",
+       "HRGV",
+       [],
+       "Sender session",
+       "k4"
+      ],
+      [
+       "56 TargetCompID",
+       "CTM",
+       [],
+       "Target session",
+       "k5"
+      ],
+      [
+       "34 MsgSeqNum",
+       "31394",
+       [],
+       "Message sequence number on the session",
+       "k6"
+      ],
+      [
+       "52 SendingTime",
+       "20261028-13:40:02.100",
+       [],
+       "Sending time, UTC",
+       "k7"
+      ],
+      [
+       "664 ConfirmID",
+       "{0}",
+       [
+        "identifiers/1/value"
+       ],
+       "Confirmation reference",
+       "k8"
+      ],
+      [
+       "666 ConfirmTransType",
+       "0",
+       [],
+       "New",
+       "k9"
+      ],
+      [
+       "773 ConfirmType",
+       "1",
+       [],
+       "Status",
+       "k10"
+      ],
+      [
+       "665 ConfirmStatus",
+       "4",
+       [],
+       "Confirmed",
+       "k11"
+      ],
+      [
+       "70 AllocID",
+       "{0}",
+       [
+        "identifiers/8/value"
+       ],
+       "The manager\u2019s allocation it confirms",
+       "k12"
+      ],
+      [
+       "75 TradeDate",
+       "20261028",
+       [],
+       "Trade date",
+       "k13"
+      ],
+      [
+       "48 SecurityID",
+       "{0}",
+       [
+        "references/0/value"
+       ],
+       "ISIN",
+       "k14"
+      ],
+      [
+       "22 SecurityIDSource",
+       "4",
+       [],
+       "ISIN",
+       "k15"
+      ],
+      [
+       "80 AllocQty",
+       "50000000",
+       [],
+       "EUR 50,000,000 face",
+       "k16"
+      ],
+      [
+       "54 Side",
+       "1",
+       [],
+       "The fund buys",
+       "k17"
+      ],
+      [
+       "79 AllocAccount",
+       "{0}",
+       [
+        "identifiers/9/value"
+       ],
+       "Granberry Global Fund\u2019s safekeeping account at Bascom Bank and Trust",
+       "k18"
+      ],
+      [
+       "6 AvgPx",
+       "{0}",
+       [
+        "econ:Interdealer offer and price to the client"
+       ],
+       "Price",
+       "k19"
+      ],
+      [
+       "15 Currency",
+       "EUR",
+       [],
+       "Currency",
+       "k20"
+      ],
+      [
+       "381 GrossTradeAmt",
+       "48567500.00",
+       [],
+       "Principal",
+       "k21"
+      ],
+      [
+       "159 AccruedInterestAmt",
+       "312328.77",
+       [],
+       "August 15 to October 30 at 3.00%, actual/actual (ICMA)",
+       "k22"
+      ],
+      [
+       "118 NetMoney",
+       "48879828.77",
+       [],
+       "Net settlement amount",
+       "k23"
+      ],
+      [
+       "64 SettlDate",
+       "20261030",
+       [],
+       "Settlement date",
+       "k24"
+      ],
+      [
+       "10 CheckSum",
+       "076",
+       [],
+       "Sum of the bytes modulo 256",
+       "k25"
+      ]
+     ],
+     "lines": [
+      [
+       "8=FIXT.1.1",
+       []
+      ],
+      [
+       "9=262",
+       []
+      ],
+      [
+       "35=AK",
+       []
+      ],
+      [
+       "1128=10",
+       []
+      ],
+      [
+       "49=HRGV",
+       []
+      ],
+      [
+       "56=CTM",
+       []
+      ],
+      [
+       "34=31394",
+       []
+      ],
+      [
+       "52=20261028-13:40:02.100",
+       []
+      ],
+      [
+       "664={0}",
+       [
+        "identifiers/1/value"
+       ]
+      ],
+      [
+       "666=0",
+       []
+      ],
+      [
+       "773=1",
+       []
+      ],
+      [
+       "665=4",
+       []
+      ],
+      [
+       "70={0}",
+       [
+        "identifiers/8/value"
+       ]
+      ],
+      [
+       "75=20261028",
+       []
+      ],
+      [
+       "48={0}",
+       [
+        "references/0/value"
+       ]
+      ],
+      [
+       "22=4",
+       []
+      ],
+      [
+       "80=50000000",
+       []
+      ],
+      [
+       "54=1",
+       []
+      ],
+      [
+       "79={0}",
+       [
+        "identifiers/9/value"
+       ]
+      ],
+      [
+       "6={0}",
+       [
+        "econ:Interdealer offer and price to the client"
+       ]
+      ],
+      [
+       "15=EUR",
+       []
+      ],
+      [
+       "381=48567500.00",
+       []
+      ],
+      [
+       "159=312328.77",
+       []
+      ],
+      [
+       "118=48879828.77",
+       []
+      ],
+      [
+       "64=20261030",
+       []
+      ],
+      [
+       "10=076",
+       []
+      ]
+     ]
+    }
+   ],
+   "Allocation report": [
+    {
+     "meta": {
+      "std": "Illustrative layout of the triparty agent\u2019s allocation report",
+      "fam": "doc",
+      "name": "Allocation report",
+      "code": "Allocation report",
+      "title": "Example: the same EUR 50,000,000 residual long financed in Euroclear triparty; the bank used LCH SA RepoClear instead",
+      "frm": "Triparty agent",
+      "to": "Both sides",
+      "note": "Tomorrow the agent unwinds the repo: the cash plus interest goes back to the lender and the securities to the dealer, or the trade rolls and the collateral is reallocated.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Report",
+       "Euroclear triparty",
+       [],
+       "The triparty agent\u2019s allocation report",
+       "k0"
+      ],
+      [
+       "Provider",
+       "Hargrove Bank",
+       [],
+       "The cash taker, giving collateral",
+       "k1"
+      ],
+      [
+       "Receiver",
+       "a money market fund",
+       [],
+       "Illustrative counterparty",
+       "k2"
+      ],
+      [
+       "Cash",
+       "EUR 46,000,000.00",
+       [],
+       "The same financing as the RepoClear repo",
+       "k3"
+      ],
+      [
+       "Collateral",
+       "{0}",
+       [
+        "references/0/value"
+       ],
+       "The residual long",
+       "k4"
+      ]
+     ],
+     "lines": [
+      [
+       "EUROCLEAR BANK   TRIPARTY COLLATERAL MANAGEMENT",
+       []
+      ],
+      [
+       "COLLATERAL ALLOCATION, END OF DAY      Friday, {0:long}",
+       [
+        "econ:Settlement date"
+       ]
+      ],
+      [
+       "Provider      HARGROVE BANK          account HRGV-TP-0001",
+       []
+      ],
+      [
+       "Receiver      MOOSRIED LIQUIDITY FUND   (example)",
+       []
+      ],
+      [
+       "Cash          EUR 46,000,000.00 overnight, 2.50% (illustrative)",
+       []
+      ],
+      [
+       "Collateral    {0} 50,000,000 face",
+       [
+        "references/0/value"
+       ]
+      ],
+      [
+       "Shown as an example: the bank financed this position at LCH SA RepoClear instead (16|LCH SA)",
+       []
+      ]
+     ]
+    }
+   ],
+   "TRADEcho TCR-C": [
+    {
+     "meta": {
+      "std": "FIX 5.0 SP2 TradeCaptureReport (LSEG TRADEcho APA FIX specification)",
+      "fam": "doc",
+      "name": "TRADEcho TCR-C",
+      "code": "35=AE",
+      "title": "The bank\u2019s report to the APA of the EUR 50,000,000 sold to the client off venue at 97.08",
+      "frm": "Bank",
+      "to": "APA (TRADEcho)",
+      "note": "TRADEcho acknowledges the report (TCR-Ack, 35=AR) and publishes it as close to real time as possible, a large or illiquid trade deferred under the MiFIR review\u2019s deferral categories, with its transaction identification code and the venue of execution (XOFF). The seller reports: for an SI trade the SI, between two firms the seller unless agreed otherwise. The trade also goes to the national authority through the ARM by T+1.",
+      "check": "Standard tags, code values and the group structure checked against the FIX Latest repository; the TRADEcho tags 25011 and 25026 follow the TRADEcho APA FIX specification; BodyLength and CheckSum computed",
+      "generic": false,
+      "wire": "8=FIXT.1.1|9=240|35=AE|1128=10|49=HRGV|56=TRADECHO|34=1311|52=20261028-10:50:31.002|1041=HRGV20261028GB0211|487=0|570=N|22=4|48=DE000EX30362|15=EUR|31=97.08|32=50000000|423=1|60=20261028-10:50:10|64=20261030|1430=O|552=1|54=2|448=ZZHARGRO01USX0000028|452=1|10=148|"
+     },
+     "rows": [
+      [
+       "8 BeginString",
+       "FIXT.1.1",
+       [],
+       "Session protocol version",
+       "k0"
+      ],
+      [
+       "9 BodyLength",
+       "240",
+       [],
+       "Number of characters from tag 35 to the delimiter before tag 10",
+       "k1"
+      ],
+      [
+       "35 MsgType",
+       "AE",
+       [],
+       "TradeCaptureReport to the APA",
+       "k2"
+      ],
+      [
+       "1128 ApplVerID",
+       "10",
+       [],
+       "FIX Latest",
+       "k3"
+      ],
+      [
+       "49 SenderCompID",
+       "HRGV",
+       [],
+       "Sender session",
+       "k4"
+      ],
+      [
+       "56 TargetCompID",
+       "TRADECHO",
+       [],
+       "Target session",
+       "k5"
+      ],
+      [
+       "34 MsgSeqNum",
+       "1311",
+       [],
+       "Message sequence number on the session",
+       "k6"
+      ],
+      [
+       "52 SendingTime",
+       "20261028-10:50:31.002",
+       [],
+       "Sending time, UTC",
+       "k7"
+      ],
+      [
+       "1041 FirmTradeID",
+       "{0}",
+       [
+        "identifiers/3/value"
+       ],
+       "The firm\u2019s own reference for the report",
+       "k8"
+      ],
+      [
+       "487 TradeReportTransType",
+       "0",
+       [],
+       "New",
+       "k9"
+      ],
+      [
+       "570 PreviouslyReported",
+       "N",
+       [],
+       "First report",
+       "k10"
+      ],
+      [
+       "22 SecurityIDSource",
+       "4",
+       [],
+       "ISIN",
+       "k11"
+      ],
+      [
+       "48 SecurityID",
+       "{0}",
+       [
+        "references/0/value"
+       ],
+       "3.00% Bund 2036",
+       "k12"
+      ],
+      [
+       "15 Currency",
+       "EUR",
+       [],
+       "Currency",
+       "k13"
+      ],
+      [
+       "31 LastPx",
+       "97.08",
+       [],
+       "Price",
+       "k14"
+      ],
+      [
+       "32 LastQty",
+       "50000000",
+       [],
+       "EUR 50,000,000 face",
+       "k15"
+      ],
+      [
+       "423 PriceType",
+       "1",
+       [],
+       "Percentage of par",
+       "k16"
+      ],
+      [
+       "60 TransactTime",
+       "20261028-10:50:10",
+       [],
+       "Execution time, UTC",
+       "k17"
+      ],
+      [
+       "64 SettlDate",
+       "20261030",
+       [],
+       "Settlement date",
+       "k18"
+      ],
+      [
+       "1430 VenueType",
+       "O",
+       [],
+       "Off-book: the bank reports its OTC trade; trades on an MTF are published by the venue",
+       "k19"
+      ],
+      [
+       "552 NoSides",
+       "1",
+       [],
+       "One side",
+       "k20"
+      ],
+      [
+       "54 Side",
+       "2",
+       [],
+       "The reporting firm sells",
+       "k21"
+      ],
+      [
+       "448 PartyID",
+       "{0}",
+       [
+        "identifiers/10/value"
+       ],
+       "The reporting investment firm by LEI",
+       "k22"
+      ],
+      [
+       "452 PartyRole",
+       "1",
+       [],
+       "Executing firm",
+       "k23"
+      ],
+      [
+       "10 CheckSum",
+       "148",
+       [],
+       "Sum of the bytes modulo 256",
+       "k24"
+      ]
+     ],
+     "lines": [
+      [
+       "8=FIXT.1.1",
+       []
+      ],
+      [
+       "9=240",
+       []
+      ],
+      [
+       "35=AE",
+       []
+      ],
+      [
+       "1128=10",
+       []
+      ],
+      [
+       "49=HRGV",
+       []
+      ],
+      [
+       "56=TRADECHO",
+       []
+      ],
+      [
+       "34=1311",
+       []
+      ],
+      [
+       "52=20261028-10:50:31.002",
+       []
+      ],
+      [
+       "1041={0}",
+       [
+        "identifiers/3/value"
+       ]
+      ],
+      [
+       "487=0",
+       []
+      ],
+      [
+       "570=N",
+       []
+      ],
+      [
+       "22=4",
+       []
+      ],
+      [
+       "48={0}",
+       [
+        "references/0/value"
+       ]
+      ],
+      [
+       "15=EUR",
+       []
+      ],
+      [
+       "31=97.08",
+       []
+      ],
+      [
+       "32=50000000",
+       []
+      ],
+      [
+       "423=1",
+       []
+      ],
+      [
+       "60=20261028-10:50:10",
+       []
+      ],
+      [
+       "64=20261030",
+       []
+      ],
+      [
+       "1430=O",
+       []
+      ],
+      [
+       "552=1",
+       []
+      ],
+      [
+       "54=2",
+       []
+      ],
+      [
+       "448={0}",
+       [
+        "identifiers/10/value"
+       ]
+      ],
+      [
+       "452=1",
+       []
+      ],
+      [
+       "10=148",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  "issue": [
+   [
+    "Notice",
+    "invitation to bid",
+    "Published in the week before the auction"
+   ],
+   [
+    "Issue",
+    "EUR 5.5 billion",
+    "The 10-year benchmark reopened, including the Finanzagentur\u2019s retention"
+   ],
+   [
+    "Issuer",
+    "Federal Republic of Germany",
+    "The German Finance Agency manages the issuance"
+   ],
+   [
+    "Volume",
+    "EUR 5,500 million",
+    "The amount offered"
+   ],
+   [
+    "Bidding",
+    "11:30",
+    "Deadline 11:30 CET"
+   ],
+   [
+    "Bidders",
+    "Auction group",
+    "Others bid through a member"
+   ],
+   [
+    "Bids",
+    "price",
+    "Bids are prices; yields shown for reference"
+   ],
+   [
+    "Allotment",
+    "multiple price",
+    "Bids at the lowest accepted price may be scaled"
+   ],
+   [
+    "Settlement",
+    "T2S",
+    "Delivery versus payment"
+   ],
+   [
+    "Bids",
+    "EUR 6,820 million",
+    "Bid-to-cover 1.55"
+   ],
+   [
+    "Allotted",
+    "EUR 4,400 million",
+    "EUR 1,100 million retained by the Finanzagentur"
+   ],
+   [
+    "Average",
+    "3.351%",
+    "Price 97.10"
+   ],
+   [
+    "Client bid",
+    "not allotted",
+    "Below the lowest accepted price"
+   ]
+  ],
+  "execution": [
+   [
+    "TransactTime",
+    "2026-10-28T11:50:10+01:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "SendingTime",
+    "2026-10-28T11:50:31.002+01:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Sent",
+    "2026-10-28T14:15:20+01:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Hargrove Bank 97.135 3.3470%",
+    "2026-10-28T14:15:24+01:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Banque Vernoux 97.145 3.3458%",
+    "2026-10-28T14:15:25+01:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Pomeroy Securities 97.150 3.3451%",
+    "2026-10-28T14:15:27+01:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Wendlinger Bank PASS",
+    "2026-10-28T14:15:28+01:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Done",
+    "2026-10-28T14:15:41+01:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Best quote",
+    "3.3470%",
+    "rate",
+    "stated in the messages"
+   ],
+   [
+    "Cover",
+    "97.145",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "Cover",
+    "3.3458%",
+    "rate",
+    "stated in the messages"
+   ],
+   [
+    "Pomeroy Securities",
+    "97.150",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "Pomeroy Securities 97.150",
+    "3.3451%",
+    "rate",
+    "stated in the messages"
+   ],
+   [
+    "Cash EUR 46,000,000.00 overnight",
+    "2.50%",
+    "rate",
+    "stated in the messages"
+   ],
+   [
+    "MsgSeqNum",
+    "1311",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "LastPx",
+    "97.08",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "1128=10",
+    "1128",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "1041=HRGV20261028GB0",
+    "1041",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "1430=O",
+    "1430",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "Provider HARGROVE BANK account",
+    "HRGV-TP-0001",
+    "id",
+    "stated in the Allocation report"
+   ],
+   [
+    "Settle",
+    "T+2",
+    "spread",
+    "stated in the Tradeweb RFQ"
+   ],
+   [
+    "Tick",
+    "0.005",
+    "number",
+    "message MTS (step 2s)"
+   ],
+   [
+    "85 97.115",
+    "97.140",
+    "number",
+    "message MTS (step 2s)"
+   ],
+   [
+    "your RFQ on TW: 97.135 offered in 50 DBR",
+    "3.0",
+    "number",
+    "message Bloomberg IB chat (step 4s)"
+   ],
+   [
+    "Top of book",
+    "97.090",
+    "number",
+    "message MTS (step 2p)"
+   ],
+   [
+    "Top of book",
+    "97.105",
+    "number",
+    "message MTS (step 2p)"
+   ],
+   [
+    "Fill",
+    "3.350%",
+    "rate",
+    "message MTS (step 2p)"
+   ],
+   [
+    "85",
+    "97.085",
+    "number",
+    "message MTS (step 2p)"
+   ],
+   [
+    "85 97.085",
+    "97.110",
+    "number",
+    "message MTS (step 2p)"
+   ],
+   [
+    "Order SELL EUR",
+    "25,000,000",
+    "number",
+    "message MTS (step 2p)"
+   ],
+   [
+    "Top of book",
+    "97.125",
+    "number",
+    "message MTS (step 8p)"
+   ],
+   [
+    "Principal",
+    "145,672,500.00",
+    "number",
+    "message MTS (step 8p)"
+   ],
+   [
+    "Accrued",
+    "936,986.30",
+    "number",
+    "message MTS (step 8p)"
+   ],
+   [
+    "Net",
+    "146,609,486.30",
+    "number",
+    "message MTS (step 8p)"
+   ],
+   [
+    "85 97.110",
+    "97.130",
+    "number",
+    "message MTS (step 8p)"
+   ],
+   [
+    "SfkpgAcct",
+    "7001000",
+    "id",
+    "message sese.023.001.13 (step 13)"
+   ],
+   [
+    "RcvgSttlmPties",
+    "7123000",
+    "number",
+    "message sese.023.001.13 (step 13)"
+   ],
+   [
+    "<EndToEndId>",
+    "HRGV-LT-1030",
+    "id",
+    "message camt.050.001.06 (step 14)"
+   ],
+   [
+    "FaceAmt",
+    "100,000,000.00",
+    "number",
+    "message sese.023.001.13 (step 15)"
+   ],
+   [
+    "Repo close",
+    "46,009,583.33",
+    "number",
+    "message Net settlement positions (step 16)"
+   ],
+   [
+    "repo close DE000EX30362 +50,000,000",
+    "-46,009,583.33",
+    "number",
+    "message Net settlement positions (step 16)"
+   ],
+   [
+    ":90A:",
+    "97.14",
+    "number",
+    "message MT535 (step 17)"
+   ],
+   [
+    ":61:2610301030D244311643,84NTRF",
+    "BUND-AUCTION-1028",
+    "id",
+    "message MT950 (step 17)"
+   ],
+   [
+    ":61:2610301030C48879828,77NTRFHRGV-T2",
+    "S-2610280421",
+    "id",
+    "message MT950 (step 17)"
+   ],
+   [
+    ":61:2610301030C48852328,77NTRFHRGV-T2",
+    "S-2610280422",
+    "id",
+    "message MT950 (step 17)"
+   ],
+   [
+    ":61:2610301030C97737157,53NTRFHRGV-T2",
+    "S-2610300090",
+    "id",
+    "message MT950 (step 17)"
+   ]
+  ],
+  "roles": {
+   "buyer": 1,
+   "seller": 0,
+   "source": "rule: the bank sells to the client (seller \"Bank\", buyer \"Client\"); trade identifier by rule: \"CTM confirmation\"",
+   "trade_id": 1,
+   "trade_id_issuer": "seller"
+  },
+  "trades": [
+   {
+    "id": "1",
+    "label": "the trade",
+    "facts": {
+     "face": "econ:Face bought by the client, EUR",
+     "price": "econ:Interdealer offer and price to the client",
+     "yield": "econ:Yield at the offer, %",
+     "settlement": "econ:Settlement date",
+     "accrued_amount": "econ:Accrued interest"
+    },
+    "roles": {
+     "buyer": 1,
+     "seller": 0,
+     "source": "rule: the bank sells to the client (seller \"Bank\", buyer \"Client\"); trade identifier by rule: \"CTM confirmation\"",
+     "trade_id": 1,
+     "trade_id_issuer": "seller"
+    },
+    "note": "the roles of the file"
+   }
+  ],
+  "issue_facts": [
+   [
+    "Press Notice, Tuesday",
+    "2026-10-20",
+    "date",
+    "stated in the Term sheet"
+   ],
+   [
+    "Price Bids In full",
+    "0.01",
+    "number",
+    "stated in the Term sheet"
+   ],
+   [
+    "Weighted Average",
+    "97.10",
+    "number",
+    "stated in the Term sheet"
+   ],
+   [
+    "Client\u2019s Bid EUR 50 million at 3.365% (",
+    "96.99",
+    "number",
+    "stated in the Term sheet"
+   ],
+   [
+    "nd of the Federal Republic of Germany of",
+    "2026",
+    "number",
+    "stated in the Term sheet"
+   ],
+   [
+    "he Federal Republic of Germany of 2026 (",
+    "2036",
+    "number",
+    "stated in the Term sheet"
+   ],
+   [
+    "e 97.08 (3.354%), bid-to-cover 1.55, EUR",
+    "1.1",
+    "number",
+    "message Auction system (step 6p)"
+   ]
+  ],
+  "quotes": [
+   {
+    "dealer": "Hargrove Bank",
+    "k": 0,
+    "party": 0,
+    "rfq": "Tradeweb RFQ",
+    "status": "DONE",
+    "time": "execution/3/1",
+    "values": {
+     "Offer": "econ:Interdealer offer and price to the client",
+     "Yield": "execution/8/1"
+    }
+   },
+   {
+    "dealer": "Banque Vernoux",
+    "k": 0,
+    "party": 8,
+    "rfq": "Tradeweb RFQ",
+    "status": "COVER",
+    "time": "execution/4/1",
+    "values": {
+     "Offer": "execution/9/1",
+     "Yield": "execution/10/1"
+    }
+   },
+   {
+    "dealer": "Pomeroy Securities",
+    "k": 0,
+    "party": 9,
+    "rfq": "Tradeweb RFQ",
+    "time": "execution/5/1",
+    "values": {
+     "Offer": "execution/11/1",
+     "Yield": "execution/12/1"
+    }
+   },
+   {
+    "dealer": "Wendlinger Bank",
+    "k": 0,
+    "party": 10,
+    "rfq": "Tradeweb RFQ",
+    "status": "PASS",
+    "time": "execution/6/1",
+    "values": {}
+   },
+   {
+    "dealer": "Hargrove Bank",
+    "k": 0,
+    "party": 0,
+    "rfq": "Bloomberg RFQ",
+    "time": "execution/3/1",
+    "values": {
+     "Offer": "econ:Interdealer offer and price to the client",
+     "Yield": "execution/8/1"
+    }
+   },
+   {
+    "dealer": "Banque Vernoux",
+    "k": 0,
+    "party": 8,
+    "rfq": "Bloomberg RFQ",
+    "time": "execution/4/1",
+    "values": {
+     "Offer": "execution/9/1",
+     "Yield": "execution/10/1"
+    }
+   },
+   {
+    "dealer": "Pomeroy Securities",
+    "k": 0,
+    "party": 9,
+    "rfq": "Bloomberg RFQ",
+    "time": "execution/5/1",
+    "values": {
+     "Offer": "execution/11/1",
+     "Yield": "execution/12/1"
+    }
+   },
+   {
+    "dealer": "Wendlinger Bank",
+    "k": 0,
+    "party": 10,
+    "rfq": "Bloomberg RFQ",
+    "status": "PASS",
+    "time": "execution/6/1",
+    "values": {}
+   }
+  ],
+  "screen_facts": [
+   [
+    "Cover bought",
+    "0.015",
+    "number",
+    "stated on the screen (trade 1, blocks)"
+   ],
+   [
+    "Auction",
+    "EUR 5,500,000,000",
+    "amount",
+    "stated on the screen (trade 2, head)"
+   ],
+   [
+    "Bids",
+    "5,000,000,000",
+    "number",
+    "stated on the screen (trade 2, blocks)"
+   ],
+   [
+    "Bids",
+    "2.5",
+    "number",
+    "stated on the screen (trade 2, blocks)"
+   ],
+   [
+    "Award",
+    "62.5%",
+    "rate",
+    "stated on the screen (trade 2, blocks)"
+   ],
+   [
+    "Sold on MTS",
+    "EUR 150,000,000",
+    "amount",
+    "stated on the screen (trade 2, blocks)"
+   ],
+   [
+    "Sold on MTS",
+    "97.115",
+    "number",
+    "stated on the screen (trade 2, blocks)"
+   ],
+   [
+    "Net amount",
+    "EUR 48,852,328.77",
+    "amount",
+    "stated on the screen (trade 2, blocks)"
+   ],
+   [
+    "Net amount",
+    "48,540,000.00",
+    "number",
+    "stated on the screen (trade 2, blocks)"
+   ],
+   [
+    "flows",
+    "EUR 244,311,643.84",
+    "amount",
+    "stated on the screen (trade 2, flows)"
+   ],
+   [
+    "flows",
+    "100,000,000",
+    "number",
+    "stated on the screen (trade 2, flows)"
+   ]
+  ],
+  "allocations": [
+   {
+    "confirm_id": {
+     "ref": "identifiers/1/value",
+     "form": "",
+     "ann": ""
+    },
+    "confirm_type": {
+     "text": "1",
+     "ann": ""
+    },
+    "alloc_id": {
+     "ref": "identifiers/8/value",
+     "form": "",
+     "ann": ""
+    },
+    "trade_date": {
+     "ref": "econ:Trade date",
+     "form": "fixd",
+     "ann": ""
+    },
+    "security_id": {
+     "ref": "references/0/value",
+     "form": "",
+     "ann": ""
+    },
+    "security_id_source": {
+     "text": "4",
+     "ann": ""
+    },
+    "qty": {
+     "ref": "econ:Face bought by the client, EUR",
+     "form": "num",
+     "ann": ""
+    },
+    "side": {
+     "text": "1",
+     "ann": ""
+    },
+    "account": {
+     "ref": "identifiers/9/value",
+     "form": "",
+     "ann": ""
+    },
+    "price": {
+     "ref": "econ:Interdealer offer and price to the client",
+     "form": "",
+     "ann": ""
+    },
+    "currency": {
+     "text": "EUR",
+     "ann": ""
+    },
+    "principal": {
+     "ref": "econ:Principal at 97.135",
+     "form": "num",
+     "ann": ""
+    },
+    "accrued": {
+     "ref": "econ:Accrued interest",
+     "form": "num",
+     "ann": ""
+    },
+    "net": {
+     "ref": "econ:Settlement amount on T2S",
+     "form": "num",
+     "ann": ""
+    },
+    "settle_date": {
+     "ref": "econ:Settlement date",
+     "form": "fixd",
+     "ann": ""
+    },
+    "trade": 0,
+    "source": "the FIX confirmation Confirmation of the panel"
+   }
+  ],
+  "process": {
+   "version": 1,
+   "seeded": "2026-12-11",
+   "calendar": "TARGET",
+   "calendar_basis": "settlement rail T2S via Clearstream Banking Frankfurt",
+   "trade_date": {
+    "ref": "trade_date"
+   },
+   "lanes": [
+    {
+     "id": "client",
+     "name": "Client",
+     "party": 0,
+     "type": "client",
+     "text": {
+      "role": "map:spec/parties/client/role"
+     }
+    },
+    {
+     "id": "bank",
+     "name": "Bank",
+     "party": 1,
+     "type": "bank_s",
+     "text": {
+      "role": "map:spec/parties/bank/role"
+     }
+    },
+    {
+     "id": "market",
+     "name": "Market",
+     "party": 2,
+     "type": "market_participants",
+     "text": {
+      "role": "map:spec/parties/market/role"
+     }
+    },
+    {
+     "id": "eurogovernme",
+     "name": "euro government",
+     "party": 3,
+     "type": "service_providers",
+     "text": {
+      "role": "map:spec/parties/eurogovernme/role"
+     }
+    },
+    {
+     "id": "lchsarepocle",
+     "name": "LCH SA RepoClear",
+     "party": 4,
+     "type": "market_infrastructure",
+     "text": {
+      "role": "map:spec/parties/lchsarepocle/role"
+     }
+    },
+    {
+     "id": "t2s",
+     "name": "T2S",
+     "party": 5,
+     "type": "market_infrastructure",
+     "text": {
+      "role": "map:spec/parties/t2s/role"
+     }
+    }
+   ],
+   "phases": [
+    {
+     "id": "pres",
+     "text": {
+      "name": "map:spec/phases/pres/name",
+      "note": "map:spec/phases/pres/note"
+     },
+     "route": "s",
+     "timing": {
+      "text": "map:spec/phases/pres/timing",
+      "anchors": [
+       {
+        "i": 0,
+        "kind": "T",
+        "when": {
+         "ref": "trade_date"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "prep",
+     "text": {
+      "name": "map:spec/phases/prep/name",
+      "note": "map:spec/phases/prep/note"
+     },
+     "route": "p",
+     "timing": {
+      "text": "map:spec/phases/prep/timing"
+     }
+    },
+    {
+     "id": "exes",
+     "text": {
+      "name": "map:spec/phases/exes/name",
+      "note": "map:spec/phases/exes/note"
+     },
+     "route": "s",
+     "timing": {
+      "text": "map:spec/phases/exes/timing",
+      "anchors": [
+       {
+        "i": 0,
+        "kind": "T",
+        "when": {
+         "ref": "trade_date"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "exep",
+     "text": {
+      "name": "map:spec/phases/exep/name",
+      "note": "map:spec/phases/exep/note"
+     },
+     "route": "p",
+     "timing": {
+      "text": "map:spec/phases/exep/timing"
+     }
+    },
+    {
+     "id": "post",
+     "text": {
+      "name": "map:spec/phases/post/name",
+      "note": "map:spec/phases/post/note"
+     },
+     "timing": {
+      "text": "map:spec/phases/post/timing",
+      "anchors": [
+       {
+        "i": 0,
+        "kind": "T",
+        "when": {
+         "ref": "trade_date"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "stl",
+     "text": {
+      "name": "map:spec/phases/stl/name"
+     },
+     "timing": {
+      "text": "map:spec/phases/stl/timing",
+      "anchors": [
+       {
+        "i": 0,
+        "kind": "T",
+        "when": {
+         "event": "e16"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "id": "e1s",
+     "n": "1s",
+     "phase": "pres",
+     "kind": "msg",
+     "type": "execution",
+     "actor": {
+      "lane": "client",
+      "party": 0
+     },
+     "cpty": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "ref": "execution/2/1"
+     },
+     "when_basis": "message records (execution rule)",
+     "channels": [
+      {
+       "name": "Tradeweb",
+       "msgs": [
+        "Tradeweb RFQ#0"
+       ]
+      },
+      {
+       "name": "Bloomberg",
+       "msgs": [
+        "Bloomberg RFQ#0"
+       ]
+      },
+      {
+       "name": "Voice",
+       "msgs": [
+        "Recorded line#0"
+       ]
+      }
+     ],
+     "route": "s",
+     "text": {
+      "label": "map:spec/steps/1s/label",
+      "key": "map:spec/steps/1s/key",
+      "detail": "map:spec/steps/1s/detail"
+     }
+    },
+    {
+     "id": "e2s",
+     "n": "2s",
+     "phase": "pres",
+     "kind": "msg",
+     "type": "execution",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "market",
+      "party": 2
+     },
+     "when": {
+      "ref": "econ:Settlement date"
+     },
+     "when_basis": "message records (execution rule)",
+     "channels": [
+      {
+       "name": "MTS",
+       "msgs": [
+        "MTS#0"
+       ]
+      },
+      {
+       "name": "Market data",
+       "msgs": []
+      }
+     ],
+     "style": "both dashed",
+     "route": "s",
+     "text": {
+      "label": "map:spec/steps/2s/label",
+      "key": "map:spec/steps/2s/key",
+      "detail": "map:spec/steps/2s/detail"
+     }
+    },
+    {
+     "id": "e3s",
+     "n": "3s",
+     "phase": "pres",
+     "kind": "self",
+     "type": "execution",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "ref": "trade_date"
+     },
+     "when_basis": "panel record date (phase: trade date)",
+     "channels": [],
+     "route": "s",
+     "text": {
+      "label": "sharpen:steps/3s/label"
+     }
+    },
+    {
+     "id": "e4s",
+     "n": "4s",
+     "phase": "pres",
+     "kind": "msg",
+     "type": "execution",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "client",
+      "party": 0
+     },
+     "when": {
+      "ref": "execution/2/1"
+     },
+     "when_basis": "message records (execution rule)",
+     "channels": [
+      {
+       "name": "Tradeweb",
+       "msgs": [
+        "Tradeweb RFQ#0"
+       ]
+      },
+      {
+       "name": "Bloomberg",
+       "msgs": [
+        "Bloomberg IB chat#0"
+       ]
+      }
+     ],
+     "route": "s",
+     "text": {
+      "label": "map:spec/steps/4s/label",
+      "key": "map:spec/steps/4s/key",
+      "detail": "map:spec/steps/4s/detail"
+     }
+    },
+    {
+     "id": "e1p",
+     "n": "1p",
+     "phase": "prep",
+     "kind": "msg",
+     "type": "auction",
+     "actor": {
+      "lane": "eurogovernme",
+      "party": 3
+     },
+     "cpty": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "rule": "T+n",
+      "n": -1,
+      "cal": "TARGET"
+     },
+     "when_basis": "panel record date (fixed), no trade file row",
+     "channels": [
+      {
+       "name": "Auction system",
+       "msgs": [
+        "Auction system#0"
+       ]
+      },
+      {
+       "name": "Market data",
+       "msgs": []
+      }
+     ],
+     "style": "dashed",
+     "route": "p",
+     "text": {
+      "label": "map:spec/steps/1p/label",
+      "key": "map:spec/steps/1p/key",
+      "detail": "sharpen:steps/1p/detail"
+     }
+    },
+    {
+     "id": "e2p",
+     "n": "2p",
+     "phase": "prep",
+     "kind": "msg",
+     "type": "auction",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "market",
+      "party": 2
+     },
+     "when": {
+      "ref": "econ:Trade date"
+     },
+     "when_basis": "message records (auction rule)",
+     "channels": [
+      {
+       "name": "MTS",
+       "msgs": [
+        "MTS#1"
+       ]
+      },
+      {
+       "name": "Voice",
+       "msgs": [
+        "Call transcript#0"
+       ]
+      }
+     ],
+     "style": "both dashed",
+     "route": "p",
+     "text": {
+      "label": "map:spec/steps/2p/label",
+      "key": "map:spec/steps/2p/key",
+      "detail": "map:spec/steps/2p/detail"
+     }
+    },
+    {
+     "id": "e3p",
+     "n": "3p",
+     "phase": "prep",
+     "kind": "msg",
+     "type": "instruction",
+     "actor": {
+      "lane": "client",
+      "party": 0
+     },
+     "cpty": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "ref": "execution/0/1"
+     },
+     "when_basis": "message records (instruction rule)",
+     "channels": [
+      {
+       "name": "Voice",
+       "msgs": [
+        "Recorded line#1"
+       ]
+      },
+      {
+       "name": "Bloomberg",
+       "msgs": [
+        "Bloomberg IB chat#1"
+       ]
+      },
+      {
+       "name": "Prime portal",
+       "msgs": [
+        "Prime portal#0"
+       ]
+      }
+     ],
+     "route": "p",
+     "text": {
+      "label": "map:spec/steps/3p/label",
+      "key": "map:spec/steps/3p/key",
+      "detail": "map:spec/steps/3p/detail"
+     }
+    },
+    {
+     "id": "e4p",
+     "n": "4p",
+     "phase": "prep",
+     "kind": "self",
+     "type": "auction",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "ref": "trade_date"
+     },
+     "when_basis": "panel record date (phase: trade date)",
+     "channels": [],
+     "route": "p",
+     "text": {
+      "label": "sharpen:steps/4p/label"
+     }
+    },
+    {
+     "id": "e5s",
+     "n": "5s",
+     "phase": "exes",
+     "kind": "msg",
+     "type": "execution",
+     "actor": {
+      "lane": "client",
+      "party": 0
+     },
+     "cpty": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "ref": "execution/2/1"
+     },
+     "when_basis": "message records (execution rule)",
+     "channels": [
+      {
+       "name": "Tradeweb",
+       "msgs": [
+        "Tradeweb RFQ#0"
+       ]
+      },
+      {
+       "name": "Bloomberg",
+       "msgs": [
+        "Bloomberg RFQ#0"
+       ]
+      }
+     ],
+     "route": "s",
+     "text": {
+      "label": "map:spec/steps/5s/label",
+      "key": "map:spec/steps/5s/key",
+      "detail": "map:spec/steps/5s/detail"
+     }
+    },
+    {
+     "id": "e6s",
+     "n": "6s",
+     "phase": "exes",
+     "kind": "self",
+     "type": "execution",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "ref": "trade_date"
+     },
+     "when_basis": "panel record date (phase: trade date)",
+     "channels": [],
+     "route": "s",
+     "text": {
+      "label": "sharpen:steps/6s/label"
+     }
+    },
+    {
+     "id": "e7s",
+     "n": "7s",
+     "phase": "exes",
+     "kind": "msg",
+     "type": "message",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "market",
+      "party": 2
+     },
+     "when": {
+      "ref": "econ:Settlement date"
+     },
+     "when_basis": "message records (message rule)",
+     "channels": [
+      {
+       "name": "MTS",
+       "msgs": [
+        "MTS#2"
+       ]
+      }
+     ],
+     "style": "both",
+     "route": "s",
+     "text": {
+      "label": "map:spec/steps/7s/label",
+      "key": "map:spec/steps/7s/key",
+      "detail": "map:spec/steps/7s/detail"
+     }
+    },
+    {
+     "id": "e5p",
+     "n": "5p",
+     "phase": "exep",
+     "kind": "msg",
+     "type": "auction",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "eurogovernme",
+      "party": 3
+     },
+     "when": {
+      "ref": "econ:Trade date"
+     },
+     "when_basis": "message records (auction rule)",
+     "channels": [
+      {
+       "name": "Auction system",
+       "msgs": [
+        "Auction system#1"
+       ]
+      }
+     ],
+     "route": "p",
+     "text": {
+      "label": "map:spec/steps/5p/label",
+      "key": "map:spec/steps/5p/key",
+      "detail": "map:spec/steps/5p/detail"
+     }
+    },
+    {
+     "id": "e6p",
+     "n": "6p",
+     "phase": "exep",
+     "kind": "msg",
+     "type": "auction",
+     "actor": {
+      "lane": "eurogovernme",
+      "party": 3
+     },
+     "cpty": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "ref": "econ:Trade date"
+     },
+     "when_basis": "message records (auction rule)",
+     "channels": [
+      {
+       "name": "Auction system",
+       "msgs": [
+        "Auction system#2"
+       ]
+      },
+      {
+       "name": "Market data",
+       "msgs": []
+      }
+     ],
+     "route": "p",
+     "text": {
+      "label": "map:spec/steps/6p/label",
+      "key": "map:spec/steps/6p/key",
+      "detail": "map:spec/steps/6p/detail"
+     }
+    },
+    {
+     "id": "e7p",
+     "n": "7p",
+     "phase": "exep",
+     "kind": "msg",
+     "type": "confirmation",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "client",
+      "party": 0
+     },
+     "when": {
+      "ref": "execution/0/1"
+     },
+     "when_basis": "message records (confirmation rule)",
+     "channels": [
+      {
+       "name": "Voice",
+       "msgs": [
+        "Call transcript#1"
+       ]
+      },
+      {
+       "name": "Bloomberg",
+       "msgs": [
+        "VCON#0"
+       ]
+      }
+     ],
+     "route": "p",
+     "text": {
+      "label": "map:spec/steps/7p/label",
+      "key": "map:spec/steps/7p/key",
+      "detail": "sharpen:steps/7p/detail"
+     }
+    },
+    {
+     "id": "e8p",
+     "n": "8p",
+     "phase": "exep",
+     "kind": "msg",
+     "type": "auction",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "market",
+      "party": 2
+     },
+     "when": {
+      "ref": "econ:Trade date"
+     },
+     "when_basis": "message records (auction rule)",
+     "channels": [
+      {
+       "name": "MTS",
+       "msgs": [
+        "MTS#3"
+       ]
+      },
+      {
+       "name": "Voice",
+       "msgs": [
+        "Call transcript#2"
+       ]
+      }
+     ],
+     "style": "both",
+     "route": "p",
+     "text": {
+      "label": "map:spec/steps/8p/label",
+      "detail": "map:spec/steps/8p/detail"
+     }
+    },
+    {
+     "id": "e9",
+     "n": 9,
+     "phase": "post",
+     "kind": "msg",
+     "type": "confirmation",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "client",
+      "party": 0
+     },
+     "when": {
+      "ref": "execution/0/1"
+     },
+     "when_basis": "message records (confirmation rule)",
+     "channels": [
+      {
+       "name": "CTM",
+       "msgs": [
+        "Confirmation#0"
+       ]
+      },
+      {
+       "name": "Bloomberg",
+       "msgs": [
+        "VCON#1"
+       ]
+      },
+      {
+       "name": "Email",
+       "msgs": [
+        "Email#0"
+       ]
+      },
+      {
+       "name": "CDM",
+       "msgs": [
+        "CDM Confirmation#0=CDM"
+       ],
+       "button": true
+      }
+     ],
+     "style": "both",
+     "text": {
+      "label": "map:spec/steps/9/label",
+      "detail": "sharpen:steps/9/detail"
+     }
+    },
+    {
+     "id": "e10",
+     "n": 10,
+     "phase": "post",
+     "kind": "msg",
+     "type": "report",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "market",
+      "party": 2
+     },
+     "when": {
+      "ref": "execution/0/1"
+     },
+     "when_basis": "message records (report rule)",
+     "channels": [
+      {
+       "name": "APA",
+       "msgs": [
+        "TRADEcho TCR-C#0"
+       ]
+      }
+     ],
+     "text": {
+      "label": "map:spec/steps/10/label",
+      "key": "map:spec/steps/10/key",
+      "detail": "sharpen:steps/10/detail"
+     }
+    },
+    {
+     "id": "e11",
+     "n": 11,
+     "phase": "post",
+     "kind": "msg",
+     "type": "settlement",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "lchsarepocle",
+      "party": 4
+     },
+     "when": {
+      "ref": "econ:Settlement date"
+     },
+     "when_basis": "message records (settlement rule)",
+     "channels": [
+      {
+       "name": "LCH SA",
+       "msgs": [
+        "Net settlement positions#0"
+       ]
+      }
+     ],
+     "text": {
+      "label": "map:spec/steps/11/label",
+      "detail": "sharpen:steps/11/detail"
+     }
+    },
+    {
+     "id": "e12",
+     "n": 12,
+     "phase": "post",
+     "kind": "msg",
+     "type": "settlement",
+     "actor": {
+      "lane": "lchsarepocle",
+      "party": 4
+     },
+     "cpty": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "ref": "econ:Settlement date"
+     },
+     "when_basis": "message records (settlement rule)",
+     "channels": [
+      {
+       "name": "LCH SA",
+       "msgs": [
+        "Net settlement positions#1"
+       ]
+      }
+     ],
+     "text": {
+      "label": "map:spec/steps/12/label",
+      "key": "map:spec/steps/12/key",
+      "detail": "sharpen:steps/12/detail"
+     }
+    },
+    {
+     "id": "e13",
+     "n": 13,
+     "phase": "stl",
+     "kind": "msg",
+     "type": "instruction",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "t2s",
+      "party": 5
+     },
+     "when": {
+      "ref": "econ:Trade date"
+     },
+     "when_basis": "message records (instruction rule)",
+     "channels": [
+      {
+       "name": "T2S",
+       "msgs": [
+        "sese.023.001.13#0"
+       ]
+      }
+     ],
+     "text": {
+      "label": "map:spec/steps/13/label",
+      "key": "map:spec/steps/13/key",
+      "detail": "sharpen:steps/13/detail"
+     }
+    },
+    {
+     "id": "e14",
+     "n": 14,
+     "phase": "stl",
+     "kind": "msg",
+     "type": "instruction",
+     "actor": {
+      "lane": "t2s",
+      "party": 5
+     },
+     "cpty": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "ref": "econ:Trade date"
+     },
+     "when_basis": "message records (instruction rule)",
+     "channels": [
+      {
+       "name": "T2S",
+       "msgs": [
+        "sese.023.001.13#1"
+       ]
+      },
+      {
+       "name": "T2",
+       "msgs": [
+        "camt.050.001.06#0"
+       ]
+      }
+     ],
+     "style": "both",
+     "text": {
+      "label": "map:spec/steps/14/label",
+      "key": "map:spec/steps/14/key",
+      "detail": "sharpen:steps/14/detail"
+     }
+    },
+    {
+     "id": "e15",
+     "n": 15,
+     "phase": "stl",
+     "kind": "msg",
+     "type": "instruction",
+     "actor": {
+      "lane": "lchsarepocle",
+      "party": 4
+     },
+     "cpty": {
+      "lane": "t2s",
+      "party": 5
+     },
+     "when": {
+      "ref": "econ:Trade date"
+     },
+     "when_basis": "message records (instruction rule)",
+     "channels": [
+      {
+       "name": "T2S",
+       "msgs": [
+        "sese.023.001.13#2"
+       ]
+      },
+      {
+       "name": "LCH SA",
+       "msgs": [
+        "Net settlement positions#2"
+       ]
+      }
+     ],
+     "style": "both",
+     "text": {
+      "label": "map:spec/steps/15/label",
+      "detail": "map:spec/steps/15/detail"
+     }
+    },
+    {
+     "id": "e16",
+     "n": 16,
+     "phase": "stl",
+     "kind": "msg",
+     "type": "settlement",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "market",
+      "party": 2
+     },
+     "when": {
+      "ref": "econ:Settlement date"
+     },
+     "when_basis": "message records (settlement rule)",
+     "channels": [
+      {
+       "name": "Euroclear triparty",
+       "msgs": [
+        "Allocation report#0"
+       ]
+      },
+      {
+       "name": "LCH SA",
+       "msgs": [
+        "Net settlement positions#3"
+       ]
+      }
+     ],
+     "style": "both dashed",
+     "text": {
+      "label": "map:spec/steps/16/label",
+      "detail": "map:spec/steps/16/detail"
+     }
+    },
+    {
+     "id": "e17",
+     "n": 17,
+     "phase": "stl",
+     "kind": "msg",
+     "type": "settlement",
+     "actor": {
+      "lane": "t2s",
+      "party": 5
+     },
+     "cpty": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "ref": "econ:Settlement date"
+     },
+     "when_basis": "message records (settlement rule)",
+     "channels": [
+      {
+       "name": "T2S",
+       "msgs": [
+        "sese.025.001.12#0"
+       ]
+      },
+      {
+       "name": "MT535",
+       "msgs": [
+        "MT535#0"
+       ]
+      },
+      {
+       "name": "MT950",
+       "msgs": [
+        "MT950#0"
+       ]
+      }
+     ],
+     "text": {
+      "label": "map:spec/steps/17/label",
+      "detail": "map:spec/steps/17/detail"
+     }
+    }
+   ],
+   "layout": {
+    "routes": {
+     "s": "#1A1A1A",
+     "p": "#C2410C"
+    }
+   }
+  }
+ },
+ "amendable_fields": [
+  {
+   "field": "face",
+   "label": "Face bought by the client, EUR",
+   "value": "EUR 50,000,000",
+   "format": "eur0"
+  },
+  {
+   "field": "bid",
+   "label": "Interdealer bid, 10-year Bund",
+   "value": "97.120",
+   "format": "num3"
+  },
+  {
+   "field": "ask",
+   "label": "Interdealer offer and price to the client",
+   "value": "97.135",
+   "format": "num3"
+  },
+  {
+   "field": "yld",
+   "label": "Yield at the offer, %",
+   "value": "3.347%",
+   "format": "pct3"
+  },
+  {
+   "field": "cpn",
+   "label": "Coupon, % (3.00% Bund August 15, 2036, reopened at the auction)",
+   "value": "3.00%",
+   "format": "pct2"
+  },
+  {
+   "field": "auc",
+   "label": "10-year Bund allotted at the auction, after the EUR 1,100,000,000 retention, EUR",
+   "value": "EUR 4,400,000,000",
+   "format": "eur0"
+  },
+  {
+   "field": "btc",
+   "label": "Bid-to-cover",
+   "value": "1.55",
+   "format": "num2"
+  },
+  {
+   "field": "own",
+   "label": "Bank's own competitive bids, EUR",
+   "value": "EUR 400,000,000",
+   "format": "eur0"
+  },
+  {
+   "field": "awd",
+   "label": "Bank's award, EUR",
+   "value": "EUR 250,000,000",
+   "format": "eur0"
+  },
+  {
+   "field": "cy",
+   "label": "Client's bid yield, %",
+   "value": "3.365%",
+   "format": "pct3"
+  },
+  {
+   "field": "stop",
+   "label": "Yield at the lowest accepted price, %",
+   "value": "3.354%",
+   "format": "pct3"
+  }
+ ],
+ "trade_file_matches_spec": true,
+ "disclaimer": "Illustrative: all trades, firms, prices and figures in the Atlas are examples, not market data. Documentation by Ferr\u00e9ol de Naurois, atlas.naurois.net.",
+ "_snapshot": {
+  "fetched": "2026-12-12",
+  "tool": "atlas_trade_screen",
+  "institution": "BNK",
+  "jurisdiction": "eu"
+ }
+}

@@ -1,0 +1,33 @@
+/* Stream C screens: exceptions, calendar, regulatory reporting, product control, limits, inquiries. Shell tokens only. */
+.scr .cstrip{display:flex;flex-wrap:wrap;gap:6px}
+.scr .cchip{font:inherit;background:var(--bg2);color:var(--fg);border:1px solid var(--bd);border-radius:12px;padding:1px 10px;cursor:pointer}
+.scr .cchip:hover{border-color:var(--acc)}
+.scr .cchip.on{border-color:var(--acc);background:var(--sel)}
+.scr .cgh{padding:6px 2px 3px;border-bottom:1px solid var(--bd);color:var(--lab);display:flex;gap:8px;align-items:baseline}
+.scr .cgh:not(:first-child){margin-top:8px}
+.scr .ctitle{font-weight:700}
+.scr .ctitle.big{font-size:13px;margin:0 0 6px}
+.scr .cdet{margin:0 0 6px;white-space:normal}
+.scr .clinks{margin:0 0 8px}
+.scr .csub{color:var(--lab);text-transform:uppercase;font-size:11px;letter-spacing:.04em;margin:12px 0 4px;border-bottom:1px solid var(--bd2);padding-bottom:2px}
+.scr .cform{margin-top:10px}
+.scr .cform textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit}
+.scr .cform input,.scr .cform select{min-width:0}
+.scr .clog>div{padding:2px 0;border-bottom:1px dotted var(--bd2);white-space:normal}
+.scr .cnote{font-size:11.5px;line-height:1.3;white-space:normal}
+.scr .ctabs{display:inline-flex;gap:4px}
+.scr .cmail{white-space:pre-wrap;font:inherit;background:var(--bg);border:1px solid var(--bd2);border-radius:4px;padding:8px 10px;margin:8px 0;max-height:320px;overflow:auto}
+.scr .crep{margin-bottom:6px}
+.scr .cbar{display:inline-block;position:relative;width:90px;height:8px;background:var(--bg);border:1px solid var(--bd);border-radius:2px;vertical-align:middle}
+.scr .cbar i{position:absolute;left:0;top:0;bottom:0;background:var(--pos)}
+.scr .cbar.warn i{background:var(--lab)}
+.scr .cbar.bad i{background:var(--neg)}
+.scr .cbar b{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--mut)}
+.scr .cup{color:var(--lab)}
+.scr .cdn{color:var(--link)}
+.scr .cbk{display:flex;flex-wrap:wrap;gap:6px}
+.scr .cbk>div{display:flex;flex-direction:column;align-items:flex-end;min-width:70px;padding:3px 8px;border:1px solid var(--bd2);border-radius:4px}
+.scr .ctop .panel{margin:0}
+.scr td.lk{cursor:pointer}
+.scr td.lk:hover{background:var(--sel)}
+.scr td.csel{outline:1px solid var(--acc)}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-ts-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Trading Application</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="webfonts/fonts.css">
+<link rel="stylesheet" href="blotter.css">
+<link rel="stylesheet" href="atlas/atlas_screen.css">
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<div class="app">
+  <div class="top"><button id="navT" type="button" title="Show or hide the menu" aria-label="Menu" aria-expanded="false">&#9776;</button><span class="tk">Trading Application</span><span id="scrTitle">Trade blotter</span><span class="sp"></span>
+    <span class="clk" title="Simulated clock of the live day"><span class="clkd">Tue 15 Dec 2026</span><b id="clkT">07:00:00</b>
+      <button id="clkPlay" type="button" title="Play or pause the day">&#9654;</button>
+      <select id="clkSpeed" title="Simulated seconds per real second"><option value="1">1&times;</option><option value="10">10&times;</option>
+        <option value="60" selected>60&times;</option><option value="300">300&times;</option><option value="900">900&times;</option></select>
+      <button id="clkSod" type="button" title="Back to 07:00: events after the open are replayed">07:00</button></span>
+    <button id="rpts" type="button" title="GL journal, reconciliations, P&amp;L, risk, margin and market data">Reports</button>
+    <button id="msgs" type="button" title="Confirmations, payments, notices and statements">Messages</button>
+    <button id="chg" type="button" title="Amendments made in the working copy">Changes <span id="chgn">0</span></button>
+    <button id="rst" type="button" title="Reload the base into the working copy">Reset</button>
+    <button id="theme" type="button" title="Dark or light">&#9788;</button></div>
+  <div class="body">
+    <nav class="nav" id="nav" aria-label="Screens"></nav>
+    <main class="main" id="main">
+      <section class="scr" id="scr-blotter" data-screen="blotter">
+        <div class="fam" role="tablist" aria-label="Families"></div>
+        <div class="ctl">
+          <input id="q" type="search" placeholder="Search trade, counterparty, instrument, UTI" aria-label="Search">
+          <label for="asof">As of close</label><select id="asof"></select>
+          <label for="fbook">Book</label><select id="fbook"></select>
+          <label for="fcp">Counterparty</label><select id="fcp"></select>
+          <label for="fccy">Ccy</label><select id="fccy"></select>
+          <label for="fst">Status</label><select id="fst"></select>
+          <label><input id="fchg" type="checkbox"> Amended only</label>
+          <label for="grp">Group by</label><select id="grp">
+            <option value="">None</option><option value="book">Book</option><option value="desk">Desk</option><option value="family">Family</option><option value="product">Product</option>
+            <option value="cpty">Counterparty</option><option value="ccy">Currency</option><option value="status">Status</option><option value="trade_date">Trade date</option></select>
+          <label for="grp2">then by</label><select id="grp2" disabled><option value="">None</option><option value="book">Book</option><option value="desk">Desk</option><option value="family">Family</option><option value="product">Product</option>
+            <option value="cpty">Counterparty</option><option value="ccy">Currency</option><option value="status">Status</option><option value="trade_date">Trade date</option></select>
+          <label for="grp3">then by</label><select id="grp3" disabled><option value="">None</option><option value="book">Book</option><option value="desk">Desk</option><option value="family">Family</option><option value="product">Product</option>
+            <option value="cpty">Counterparty</option><option value="ccy">Currency</option><option value="status">Status</option><option value="trade_date">Trade date</option></select>
+          <button id="exp" type="button">Expand all</button><button id="col" type="button">Collapse all</button><button id="clr" type="button">Clear filters</button>
+          <span class="cnt" id="cnt"></span>
+        </div>
+        <div class="tw" id="tw"><table><thead><tr id="hd"></tr></thead><tbody id="bd"></tbody><tfoot><tr id="ft"></tr></tfoot></table></div>
+      </section>
+    </main>
+  </div>
+  <div class="evs" id="evs" aria-live="polite"><span class="evl">LIVE</span><span id="evsText" class="evt">Clock paused at 07:00. Press play to run the day.</span></div>
+  <div class="foot"><span>NOT AN ACTUAL VENDOR SCREEN</span><span class="bl">Synthetic demo data: fictional parties, identifiers and prices. Working copy, editable through the service.</span><span>Trade structure and screens created with <a class="ext" href="https://atlas.naurois.net" target="_blank" rel="noopener">atlas.naurois.net</a></span></div>
+</div>
+
+<dialog id="chdlg" aria-label="Changes">
+  <div class="chh"><b>Amendments in the working copy</b><span class="sp"></span><button type="button" class="chx" aria-label="Close">&times;</button></div>
+  <div class="chb"><table><thead><tr><th class="l">#</th><th class="l">When</th><th class="l">System</th><th class="l">Trade</th><th class="l">Table.field</th><th class="l">Old</th><th class="l">New</th><th class="l">Reason</th><th class="l">Planted</th></tr></thead><tbody id="chbd"></tbody></table></div>
+</dialog>
+
+<dialog id="tsdlg" aria-label="Trade screen">
+  <div class="tb"><span class="tk"></span><span class="tt"></span><button class="ti" type="button" aria-label="Legend" aria-expanded="false" title="Legend">i</button><button class="th" type="button" aria-label="Switch to light theme" title="Dark or light"></button><button class="tx" type="button" aria-label="Close">&times;</button><div class="lg" role="note" hidden><b>s</b> stated in the trade file &nbsp; <b>d</b> derived from it (hover for the formula) &nbsp; <b>i</b> illustrative</div></div>
+  <div class="tsb">
+    <div class="trs" hidden></div>
+    <div class="hs"></div>
+    <div class="gr"></div>
+    <div class="fk" role="tablist" aria-label="Sections"></div>
+    <div class="pane" role="tabpanel"></div>
+  </div>
+  <div class="bands"><div class="band rd"><span>NOT AN ACTUAL VENDOR SCREEN</span><span class="bl">Fictional parties, identifiers and references; layout illustrative; no market data</span><span>Trade structure and screens created with <a class="ext" href="https://atlas.naurois.net" target="_blank" rel="noopener">atlas.naurois.net</a></span></div></div>
+</dialog>
+
+<dialog id="mlist" aria-label="Messages">
+  <div class="chh"><b>Messages</b><span class="mlh">confirmations, payments, booking notices and bank statements</span><span class="sp"></span><button type="button" class="mx" aria-label="Close">&times;</button></div>
+  <div class="mlf">
+    <input id="ml_q" type="search" placeholder="Search reference, trade, UETR, BIC" aria-label="Search messages">
+    <label for="ml_event">Event</label><select id="ml_event"><option value="">All</option><option value="confirmation">Confirmation</option><option value="clearing">Clearing</option>
+      <option value="payment">Payment</option><option value="booking notice">Booking notice</option><option value="statement">Statement</option>
+      <option value="securities settlement">Securities settlement</option><option value="trade report">Trade report</option><option value="margin call">Margin call</option>
+      <option value="cdm">CDM event</option></select>
+    <label for="ml_direction">Direction</label><select id="ml_direction"><option value="">All</option><option value="out">Sent</option><option value="in">Received</option></select>
+    <label for="ml_ccy">Ccy</label><select id="ml_ccy"><option value="">All</option><option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option></select>
+    <label for="ml_date">Date</label><input id="ml_date" type="date" aria-label="Date">
+    <span class="cnt" id="ml_cnt"></span>
+  </div>
+  <div class="mlb" id="ml_body"></div>
+</dialog>
+
+<dialog id="msgdlg" aria-label="Message">
+  <div class="mtb"><span class="tk" id="mtk"></span><span class="tt" id="mtt"></span><span class="sp"></span><button type="button" id="mcopy" title="Copy the message text">Copy</button><button type="button" class="mx" aria-label="Close">&times;</button></div>
+  <div class="mhs" id="mhs"></div>
+  <div class="mchg" id="mchg" hidden></div>
+  <div class="mtabs" id="mtabs" role="tablist" aria-label="Sections"></div>
+  <div class="mpane" id="mpane" role="tabpanel"></div>
+  <div class="mband"><span>NOT AN ACTUAL VENDOR SCREEN</span><span class="bl">Synthetic messages: fictional parties, BICs, references and amounts; layouts follow the published standards</span></div>
+</dialog>
+
+<dialog id="rlist" aria-label="Reports">
+  <div class="chh"><b>Reports</b><span class="mlh">daily outputs: GL, reconciliations, P&amp;L, risk, margin, market data</span><span class="sp"></span><button type="button" class="mx" aria-label="Close">&times;</button></div>
+  <div class="mlf">
+    <label for="rl_type">Report</label><select id="rl_type"><option value="">All</option><option value="gl_journal">GL journal batch</option>
+      <option value="subledger_gl_recon">Sub-ledger to GL reconciliation</option><option value="trial_balance">Trial balance</option><option value="gl_balances">GL balances</option>
+      <option value="pnl_flash">P&amp;L flash</option><option value="pnl_attribution">P&amp;L attribution</option><option value="pnl_to_gl">P&amp;L to GL attestation</option>
+      <option value="risk_dv01">Risk: DV01 by maturity</option><option value="risk_fx">Risk: FX exposure</option><option value="ccp_margin">CCP margin statement</option>
+      <option value="market_data">Market data snapshot</option></select>
+    <label for="rl_date">Date</label><select id="rl_date"><option value="">All</option></select>
+    <span class="cnt" id="rl_cnt"></span>
+  </div>
+  <div class="mlb" id="rl_body"></div>
+</dialog>
+
+<dialog id="rptdlg" aria-label="Report">
+  <div class="mtb"><span class="tk">REPORT</span><span class="tt" id="rtt"></span><span class="sp"></span><button type="button" id="rcsv">Download CSV</button><button type="button" class="mx" aria-label="Close">&times;</button></div>
+  <div class="mhs" id="rhs"></div>
+  <div class="mpane rpane" id="rpane"></div>
+  <div class="mband"><span>NOT AN ACTUAL VENDOR SCREEN</span><span class="bl">Synthetic outputs, built from the working copy when opened</span></div>
+</dialog>
+
+<script src="atlas/atlas_screen.js"></script>
+<script src="blotter.js"></script>
+<script src="messages.js"></script>
+<script src="reports.js"></script>
+<script src="shell.js"></script>
+<script src="split.js"></script>
+</body>
+</html>

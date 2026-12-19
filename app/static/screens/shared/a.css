@@ -1,0 +1,11 @@
+/* Stream A screens: trade validation and confirmation matching. Shared components come from shell.css. */
+.scr .a-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;font-weight:700}
+.scr .a-sub{color:var(--lab);text-transform:uppercase;font-size:11px;letter-spacing:.04em;margin:12px 0 4px}
+.scr .a-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 4px}
+.scr .a-act input{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:3px;padding:3px 6px;min-width:120px;flex:1}
+.scr .a-log{padding:2px 0;border-bottom:1px dotted var(--bd2)}
+.scr table.a-checks{margin-bottom:4px}
+.scr table.a-checks tr.fail td:first-child{color:var(--neg);font-weight:700}
+.scr table.a-cmp{margin-top:8px}
+.scr table.a-cmp tr.dif{background:rgba(255,90,80,.08)}
+.scr td.neg,.scr span.neg{color:var(--neg)}

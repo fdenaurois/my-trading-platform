@@ -1,0 +1,4631 @@
+{
+ "id": "fx-spot",
+ "name": "FX Spot",
+ "title": "FX Spot, EUR/USD",
+ "institution": "Banks",
+ "jurisdiction": "United States",
+ "page": "BNK_US",
+ "url": "https://atlas.naurois.net/Flows/BNK/FinMktsAtlas_Flows_BNK_US.html#fx-spot",
+ "source": "The screen is the one the site shows: the authored terms joined with the trade file (parties, identifiers, lifecycle) and the schedules computed from it. The trade file is returned with it; amendable_fields lists what atlas_trade_amend recomputes.",
+ "screen": {
+  "trades": [
+   {
+    "tpl": "fxcash",
+    "sub": "Voice, 1.1173",
+    "name": "EUR/USD spot, client buys EUR 10,000,000 by voice",
+    "status": "Settled 10/30/26",
+    "persp": [
+     "Hargrove Bank",
+     "Granberry Global Fund"
+    ],
+    "side": [
+     "Sell EUR 10,000,000 at 1.1173",
+     "Buy EUR 10,000,000 at 1.1173"
+    ],
+    "head": [
+     [
+      "Amount",
+      "EUR 10,000,000"
+     ],
+     [
+      "Rate",
+      "1.1173"
+     ],
+     [
+      "Traded",
+      "10/28/26, voice RFQ"
+     ],
+     [
+      "Value",
+      "10/30/26"
+     ],
+     [
+      "Settlement",
+      "CLS or gross (T2 and Fedwire)"
+     ]
+    ],
+    "blocks": [
+     {
+      "h": [
+       "Bank sells",
+       "Client buys"
+      ],
+      "rows": [
+       [
+        "EUR",
+        "EUR 10,000,000.00",
+        "s",
+        ""
+       ],
+       [
+        "Paid to",
+        "Bascom Bank and Trust, Frankfurt, account 0042EURFUND",
+        "s",
+        ""
+       ],
+       [
+        "Rail, gross",
+        "T2, from the bank's Frankfurt nostro",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": [
+       "Bank buys",
+       "Client sells"
+      ],
+      "rows": [
+       [
+        "USD",
+        "USD 11,173,000.00",
+        "s",
+        ""
+       ],
+       [
+        "Paid to",
+        "Hargrove Bank, N.A., New York",
+        "s",
+        ""
+       ],
+       [
+        "Rail, gross",
+        "Fedwire or CHIPS from the custodian",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Pricing",
+      "rows": [
+       [
+        "Market",
+        "1.1170 / 1.1171",
+        "s",
+        ""
+       ],
+       [
+        "Client rate",
+        "1.1173, offer plus 2 pips",
+        "s",
+        ""
+       ],
+       [
+        "Trade date",
+        "10/28/26",
+        "s",
+        ""
+       ],
+       [
+        "Value date",
+        "10/30/26, T+2 New York and TARGET",
+        "s",
+        ""
+       ],
+       [
+        "Cover",
+        "Buy EUR 10,000,000 at 1.1171 from Banque Vernoux",
+        "s",
+        ""
+       ],
+       [
+        "Margin",
+        "USD 2,000",
+        "s",
+        "(1.1173 \u2212 1.1171) \u00d7 10,000,000"
+       ]
+      ]
+     }
+    ],
+    "ids": [
+     [
+      "Bank reference",
+      "HRGV-FXSPOT-2610280001"
+     ],
+     [
+      "MT300 ref",
+      "FXS2610280001"
+     ],
+     [
+      "Common ref",
+      "GRNB301173HRGV30"
+     ],
+     [
+      "Hedge MT300",
+      "FXS2610280002"
+     ],
+     [
+      "Hedge common ref",
+      "HRGV301171VRNX20"
+     ],
+     [
+      "CLS instruction",
+      "CLS2610280001"
+     ],
+     [
+      "CLS hedge instruction",
+      "CLS2610280002"
+     ]
+    ],
+    "flows": {
+     "cols": [
+      "Date",
+      "Event",
+      "Amount"
+     ],
+     "dirs": [
+      null,
+      null,
+      "*"
+     ],
+     "rows": [
+      [
+       "10/30/26",
+       "EUR to the client (gross: T2; or PvP in CLS)",
+       "EUR 10,000,000.00"
+      ],
+      [
+       "10/30/26",
+       "USD from the client",
+       "USD 11,173,000.00"
+      ],
+      [
+       "10/30/26",
+       "Hedge: EUR from Banque Vernoux",
+       "EUR 10,000,000.00"
+      ],
+      [
+       "10/30/26",
+       "Hedge: USD to Banque Vernoux",
+       "USD 11,171,000.00"
+      ],
+      [
+       "10/30/26",
+       "CLS route: net USD pay-out to the bank",
+       "USD 2,000.00"
+      ]
+     ],
+     "rdirs": [
+      "-",
+      "+",
+      "+",
+      "-",
+      "+"
+     ]
+    },
+    "flownote": "Gross, the bank pays EUR in the Frankfurt morning before the USD arrives in New York. In CLS the client trade and the hedge net to EUR nil and USD 2,000 to receive.",
+    "risk": [
+     [
+      "Position",
+      [
+       "Short EUR 10,000,000, covered at 1.1171",
+       "Long EUR 10,000,000"
+      ],
+      "s",
+      ""
+     ],
+     [
+      "Settlement risk, gross",
+      "EUR 10,000,000 until the USD arrives (Herstatt)",
+      "s",
+      ""
+     ],
+     [
+      "Settlement risk, CLS",
+      "None, payment versus payment",
+      "s",
+      ""
+     ],
+     [
+      "Limit check",
+      "Client settlement limit and CLS eligibility, before the quote",
+      "s",
+      ""
+     ]
+    ],
+    "settle": [
+     [
+      "CLS instruction, client trade",
+      "MT300 to CLS Bank",
+      "EUR 10,000,000 / USD 11,173,000",
+      "10/28/26",
+      "CLS2610280001"
+     ],
+     [
+      "CLS instruction, hedge",
+      "MT300 to CLS Bank",
+      "EUR 10,000,000 / USD 11,171,000",
+      "10/28/26",
+      "CLS2610280002"
+     ],
+     [
+      "Nostro statement, EUR",
+      "MT950 and camt.053, HRGVNY-EUR-0001",
+      "EUR 10,000,000.00 in and out, nets to nil",
+      "10/30/26",
+      "STM2610300212, T2-1030-55190, T2-1030-55204"
+     ]
+    ],
+    "report": [
+     [
+      "None",
+      "Spot: not a swap under the Commodity Exchange Act, no SDR report",
+      "",
+      ""
+     ]
+    ],
+    "docs": [
+     [
+      "Deal summary",
+      "FX Global Code spot deal summary",
+      "ts"
+     ],
+     [
+      "Confirmation",
+      "MT300 to the asset manager",
+      "9|MT300"
+     ],
+     [
+      "Confirmation e-mail",
+      "Rate, amount and SSI check",
+      "9|Email"
+     ],
+     [
+      "Hedge confirmation",
+      "MT300 to Banque Vernoux",
+      "10|MT300"
+     ],
+     [
+      "EUR payment",
+      "pacs.009 over T2, EUR 10,000,000.00",
+      "11g|T2"
+     ],
+     [
+      "USD receipt",
+      "pacs.009 over Fedwire, USD 11,173,000.00",
+      "12g|Fedwire"
+     ],
+     [
+      "CLS instruction",
+      "MT300 to CLS Bank",
+      "11c|MT300"
+     ],
+     [
+      "CLS pay-out",
+      "USD 2,000.00 over Fedwire",
+      "15c|Fedwire"
+     ],
+     [
+      "Nostro statement",
+      "MT950, EUR nostro",
+      "14g|MT950"
+     ],
+     [
+      "Master agreement",
+      "ISDA 2002 dated March 2, 2026, with a CSA",
+      ""
+     ],
+     [
+      "CLS statement",
+      "camt.053 of the CLS USD account",
+      "16c|camt.053"
+     ]
+    ],
+    "view": "dealer"
+   },
+   {
+    "tpl": "fxcash",
+    "sub": "Streaming, 1.11715",
+    "name": "EUR/USD spot, client clicks the bank's stream for EUR 10,000,000",
+    "status": "Settled 10/30/26",
+    "persp": [
+     "Hargrove Bank",
+     "Granberry Global Fund"
+    ],
+    "side": [
+     "Sell EUR 10,000,000 at 1.11715",
+     "Buy EUR 10,000,000 at 1.11715"
+    ],
+    "head": [
+     [
+      "Amount",
+      "EUR 10,000,000"
+     ],
+     [
+      "Rate",
+      "1.11715"
+     ],
+     [
+      "Traded",
+      "10/28/26 10:15 ET"
+     ],
+     [
+      "Venue",
+      "Bank's single-dealer platform, FIX API"
+     ],
+     [
+      "Value",
+      "10/30/26"
+     ]
+    ],
+    "blocks": [
+     {
+      "h": "Stream and click",
+      "rows": [
+       [
+        "Stream",
+        "1.11695 / 1.11715, EUR 10,000,000 tradeable",
+        "s",
+        ""
+       ],
+       [
+        "Client tier",
+        "Tier 2, 1 pip each side of mid",
+        "s",
+        ""
+       ],
+       [
+        "Order",
+        "Buy EUR 10,000,000 at 1.11715, fill or kill",
+        "s",
+        ""
+       ],
+       [
+        "Last look",
+        "Accepted in 60 ms",
+        "d",
+        "order 14:15:02.480, fill 14:15:02.540 UTC"
+       ],
+       [
+        "Fill",
+        "1.11715",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Amounts",
+      "rows": [
+       [
+        "Client buys",
+        "EUR 10,000,000.00",
+        "s",
+        ""
+       ],
+       [
+        "Client pays",
+        "USD 11,171,500.00",
+        "s",
+        ""
+       ],
+       [
+        "Trade date",
+        "10/28/26",
+        "s",
+        ""
+       ],
+       [
+        "Value date",
+        "10/30/26",
+        "s",
+        ""
+       ],
+       [
+        "Margin",
+        "1 pip, USD 1,000",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Hedge",
+      "rows": [
+       [
+        "Auto-hedger",
+        "Nets against opposite client flow",
+        "s",
+        ""
+       ],
+       [
+        "Residual",
+        "Hedged on ECNs when a risk limit is breached",
+        "s",
+        ""
+       ],
+       [
+        "Account",
+        "GRNB-FX-0042",
+        "s",
+        ""
+       ]
+      ]
+     }
+    ],
+    "ids": [
+     [
+      "Order ID",
+      "HRGV-FXS-2026102800987"
+     ],
+     [
+      "Exec ID",
+      "HRGV-FXS-2026102800987-1"
+     ],
+     [
+      "Client order",
+      "GRNB-ORD-77412"
+     ],
+     [
+      "Quote entry",
+      "HRGV-889201-O"
+     ],
+     [
+      "Stream request",
+      "GRNB-STRM-EURUSD-10M"
+     ]
+    ],
+    "flows": {
+     "cols": [
+      "Date",
+      "Event",
+      "Amount"
+     ],
+     "dirs": [
+      null,
+      null,
+      "*"
+     ],
+     "rows": [
+      [
+       "10/30/26",
+       "EUR to the client",
+       "EUR 10,000,000.00"
+      ],
+      [
+       "10/30/26",
+       "USD from the client",
+       "USD 11,171,500.00"
+      ]
+     ],
+     "rdirs": [
+      "-",
+      "+"
+     ]
+    },
+    "flownote": "Settles like the voice trade, gross or in CLS; the payment messages on the Settlement tab are those of the voice trade at 1.1173.",
+    "risk": [
+     [
+      "Position",
+      [
+       "Short EUR 10,000,000 into the auto-hedger",
+       "Long EUR 10,000,000"
+      ],
+      "s",
+      ""
+     ],
+     [
+      "Pre-checks",
+      "Credit and settlement limits, before the stream",
+      "s",
+      ""
+     ],
+     [
+      "Last look",
+      "Window disclosed to the client",
+      "s",
+      ""
+     ]
+    ],
+    "settle": [],
+    "report": [
+     [
+      "None",
+      "Spot: no SDR report",
+      "",
+      ""
+     ]
+    ],
+    "docs": [
+     [
+      "Price stream",
+      "FIX market data, 1.11695 / 1.11715",
+      "3e|FIX API"
+     ],
+     [
+      "Click and fill",
+      "FIX order and execution report",
+      "4e|FIX API"
+     ],
+     [
+      "Venue ticket",
+      "Multi-dealer ESP ticket, illustrative",
+      "4e|Multi-dealer venue"
+     ]
+    ],
+    "view": "dealer"
+   }
+  ],
+  "pay": [
+   [
+    "The bank pays USD 11,171,000 for the hedge over Fedwire",
+    "Fedwire Funds, pacs.009",
+    "USD 11,171,000.00",
+    "10/30/26",
+    "UETR 0210798c-7ca3-46d3-ba33-2401b97ae744; IMAD HRGV20261030FW00733",
+    "Bank \u2192 Hedge counterparty\u2019s New York branch",
+    [
+     "-",
+     ""
+    ],
+    "13g|pacs.009"
+   ],
+   [
+    "The fund\u2019s custodian, its CLS settlement member, pays in the fund\u2019s USD 11,173,000 to CLS Bank over Fedwire; the bank pays nothing in",
+    "Fedwire Funds, pacs.009",
+    "USD 11,173,000.00",
+    "10/30/26",
+    "UETR 6980d6f7-2936-4a1a-92fb-2a10bde5a3a7; IMAD BSCM20261030CLS0417",
+    "Client\u2019s settlement member \u2192 CLS Bank",
+    [
+     "+",
+     ""
+    ],
+    "13c|Fedwire"
+   ],
+   [
+    "The fund\u2019s custodian pays USD 11,173,000 over Fedwire",
+    "Fedwire Funds, pacs.009",
+    "USD 11,173,000.00",
+    "10/30/26",
+    "UETR bce21fa7-b1b0-40ed-893a-90b89e73d9e4; IMAD BSCM20261030FW00512",
+    "Custodian, for the fund \u2192 Bank",
+    [
+     "+",
+     "-"
+    ],
+    "12g|Fedwire"
+   ],
+   [
+    "Banque Vernoux delivers the EUR 10,000,000 the bank bought",
+    "T2 (TARGET), pacs.009",
+    "EUR 10,000,000.00",
+    "10/30/26",
+    "UETR c7953e98-3c2a-479b-a4d5-dd8b20798b0c; Msg ID VRNX20261030T200877",
+    "Hedge counterparty\u2019s Frankfurt branch \u2192 Bank\u2019s Frankfurt branch",
+    [
+     "+",
+     ""
+    ],
+    "13g|pacs.009"
+   ],
+   [
+    "CLS Bank pays out the bank\u2019s net USD 2,000 over Fedwire",
+    "Fedwire Funds, pacs.009",
+    "USD 2,000.00",
+    "10/30/26",
+    "UETR e4cd4745-b265-464e-a544-8be9b468707a; IMAD CLSB20261030FW10457",
+    "CLS Bank \u2192 Bank",
+    [
+     "-",
+     ""
+    ],
+    "15c|CLS"
+   ],
+   [
+    "The bank pays EUR 10,000,000 to the fund\u2019s custodian through T2",
+    "T2 (TARGET), pacs.009",
+    "EUR 10,000,000.00",
+    "10/30/26",
+    "UETR eca72dba-7479-42da-97ff-2165196fd3dd; Msg ID HRGV20261030T200301",
+    "Bank\u2019s Frankfurt branch (its EUR nostro) \u2192 Custodian\u2019s Frankfurt branch",
+    [
+     "-",
+     "+"
+    ],
+    "11g|pacs.009"
+   ]
+  ],
+  "life": [
+   [
+    "10/28/26",
+    "1v",
+    "Request for quote",
+    "Client \u2192 Bank",
+    [
+     "1v|Voice",
+     "1v|Chat",
+     "1v|RFQ platform"
+    ]
+   ],
+   [
+    "10/28/26",
+    "2v",
+    "Sales checks the client\u2019s settlement limit and whether the client settles in CLS",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26",
+    "3v",
+    "Market prices",
+    "Bank \u2192 Market",
+    [
+     "3v|ECN"
+    ]
+   ],
+   [
+    "10/28/26",
+    "4v",
+    "Quote",
+    "Bank \u2192 Client",
+    [
+     "4v|Voice",
+     "4v|Chat",
+     "4v|RFQ platform"
+    ]
+   ],
+   [
+    "10/28/26 10:15",
+    "1e",
+    "Market prices",
+    "Bank \u2192 Market",
+    [
+     "1e|ECN",
+     "1e|Bank API"
+    ]
+   ],
+   [
+    "10/28/26 10:15",
+    "2e",
+    "Pricing engine adds the client-tier spread",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26 10:15",
+    "3e",
+    "Client price stream",
+    "Bank \u2192 Client",
+    [
+     "3e|SDP",
+     "3e|Multi-dealer venue",
+     "3e|FIX API"
+    ]
+   ],
+   [
+    "10/28/26",
+    "5v",
+    "Deal done",
+    "Client \u2192 Bank",
+    [
+     "5v|Voice",
+     "5v|Chat",
+     "5v|RFQ platform"
+    ]
+   ],
+   [
+    "10/28/26",
+    "6v",
+    "Trade captured",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26",
+    "7v",
+    "Hedge or warehouse",
+    "Bank \u2192 Market",
+    [
+     "7v|ECN",
+     "7v|Bank API",
+     "7v|Voice"
+    ]
+   ],
+   [
+    "10/28/26 10:15",
+    "4e",
+    "Click to deal",
+    "Client \u2192 Bank",
+    [
+     "4e|SDP",
+     "4e|Multi-dealer venue",
+     "4e|FIX API"
+    ]
+   ],
+   [
+    "10/28/26 10:15",
+    "5e",
+    "Last look and limit check in milliseconds",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26",
+    "6e",
+    "Auto-hedge the net flow",
+    "Bank \u2192 Market",
+    [
+     "6e|ECN",
+     "6e|Bank API"
+    ]
+   ],
+   [
+    "10/28/26",
+    "8",
+    "Trade booked straight through",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26",
+    "9",
+    "Confirmation",
+    "Bank \u2192 Client",
+    [
+     "9|MT300",
+     "9|Platform",
+     "9|Email"
+    ]
+   ],
+   [
+    "10/28/26",
+    "10",
+    "Confirmation",
+    "Bank \u2192 Market",
+    [
+     "10|MT300"
+    ]
+   ],
+   [
+    "10/30/26, Frankfurt morning",
+    "11g",
+    "Pay EUR 10,000,000 to the client",
+    "Bank \u2192 Payment rails",
+    [
+     "11g|pacs.009",
+     "11g|T2"
+    ]
+   ],
+   [
+    "10/30/26, New York hours",
+    "12g",
+    "Client pays USD 11,173,000",
+    "Client \u2192 Payment rails",
+    [
+     "12g|Fedwire",
+     "12g|CHIPS"
+    ]
+   ],
+   [
+    "10/30/26",
+    "13g",
+    "Settle the hedge",
+    "Bank \u2192 Payment rails",
+    [
+     "13g|pacs.009",
+     "13g|T2",
+     "13g|Fedwire"
+    ]
+   ],
+   [
+    "10/30/26, end of day",
+    "14g",
+    "Nostro statements",
+    "Payment rails \u2192 Bank",
+    [
+     "14g|MT950",
+     "14g|camt.053"
+    ]
+   ],
+   [
+    "10/28/26",
+    "11c",
+    "Instruct the trades",
+    "Bank \u2192 CLS",
+    [
+     "11c|CLS",
+     "11c|MT300"
+    ]
+   ],
+   [
+    "10/30/26, 00:00 to 06:30 CET",
+    "12c",
+    "Matched",
+    "CLS \u2192 Bank",
+    [
+     "12c|CLS"
+    ]
+   ],
+   [
+    "10/30/26, 07:00 to 12:00 CET",
+    "13c",
+    "Pay in net short currencies",
+    "Bank \u2192 Payment rails",
+    [
+     "13c|T2",
+     "13c|Fedwire"
+    ]
+   ],
+   [
+    "10/30/26, 07:00 to 09:00 CET",
+    "14c",
+    "Settle payment versus payment",
+    "CLS \u2192 Payment rails",
+    [
+     "14c|CLS"
+    ]
+   ],
+   [
+    "10/30/26",
+    "15c",
+    "Pay-outs",
+    "CLS \u2192 Bank",
+    [
+     "15c|CLS",
+     "15c|Fedwire"
+    ]
+   ],
+   [
+    "10/30/26, end of day",
+    "16c",
+    "Nostro statements",
+    "Payment rails \u2192 Bank",
+    [
+     "16c|MT950",
+     "16c|camt.053"
+    ]
+   ]
+  ],
+  "parties": [
+   [
+    "Client",
+    "Granberry Global Fund",
+    "ZZGRANBERRUSFD000079",
+    ""
+   ],
+   [
+    "Investment manager",
+    "Granberry Asset Management",
+    "",
+    "GRNBUS33"
+   ],
+   [
+    "Bank",
+    "Hargrove Bank, N.A.",
+    "ZZHARGROVEUSBK000065",
+    "HRGVUS33"
+   ],
+   [
+    "Bank's EUR nostro (Frankfurt branch)",
+    "Hargrove Bank",
+    "",
+    "HRGVDEFF"
+   ],
+   [
+    "Fund custodian",
+    "Bascom Bank and Trust",
+    "",
+    "BSCMUS33"
+   ],
+   [
+    "Hedge counterparty",
+    "Banque Vernoux",
+    "",
+    "VRNXGB2L"
+   ],
+   [
+    "PvP settlement",
+    "CLS Bank International",
+    "",
+    "CLSBUS33"
+   ]
+  ],
+  "refs": [
+   [
+    "Bank trade reference",
+    "HRGV-FXSPOT-2610280001"
+   ],
+   [
+    "MT300 ref",
+    "FXS2610280001"
+   ],
+   [
+    "Common ref",
+    "GRNB301173HRGV30"
+   ],
+   [
+    "Hedge MT300",
+    "FXS2610280002"
+   ],
+   [
+    "Hedge common ref",
+    "HRGV301171VRNX20"
+   ],
+   [
+    "CLS instruction",
+    "CLS2610280001"
+   ],
+   [
+    "CLS hedge instruction",
+    "CLS2610280002"
+   ],
+   [
+    "Order ID",
+    "HRGV-FXS-2026102800987"
+   ],
+   [
+    "Exec ID",
+    "HRGV-FXS-2026102800987-1"
+   ],
+   [
+    "Client order",
+    "GRNB-ORD-77412"
+   ],
+   [
+    "Quote entry",
+    "HRGV-889201-O"
+   ],
+   [
+    "Stream request",
+    "GRNB-STRM-EURUSD-10M"
+   ]
+  ]
+ },
+ "trade_file": {
+  "id": "BNK_US/fx-spot",
+  "title": "FX Spot, EUR/USD",
+  "cls": "FX",
+  "trade_date": "2026-10-28",
+  "parties": [
+   {
+    "role": "Client",
+    "registry": "exind",
+    "steps": 7,
+    "entity": "exind",
+    "institution_type": "corporate",
+    "basis": "assumed"
+   },
+   {
+    "role": "Bank",
+    "registry": "party:exdb",
+    "steps": 24
+   },
+   {
+    "role": "Market",
+    "registry": "sys:ebs",
+    "steps": 5,
+    "institution_type": "market",
+    "basis": "assumed"
+   },
+   {
+    "role": "Payment rails",
+    "registry": "sys:fedwire-funds",
+    "steps": 7
+   },
+   {
+    "role": "CLS",
+    "registry": "sys:cls",
+    "steps": 4
+   }
+  ],
+  "references": [
+   {
+    "name": "Bank trade reference",
+    "value": "HRGV-FXSPOT-2610280001",
+    "rule": "valid_iso_ref35"
+   },
+   {
+    "name": "UETR (cash leg)",
+    "value": "184d276d-3193-4c59-9ed8-ba6447193e15",
+    "rule": "valid_uetr"
+   },
+   {
+    "name": "IMAD (cash leg)",
+    "value": "20261028HRGVF001000001",
+    "rule": "valid_imad"
+   }
+  ],
+  "econ": [
+   [
+    "EUR bought",
+    "EUR 10,000,000",
+    "in",
+    ""
+   ],
+   [
+    "Value date",
+    "2026-10-30",
+    "der",
+    "T+2, New York and TARGET"
+   ],
+   [
+    "CLS instruction, client trade, settlement date",
+    "2026-10-28",
+    "in",
+    "stated on the screen: settlement of CLS instruction, client trade"
+   ]
+  ],
+  "dates": {
+   "sp": "2026-10-30",
+   "sx1": "2026-10-28"
+  },
+  "coverage": "inputs and dates",
+  "as_of": "2026-11-23",
+  "party_details": [
+   {
+    "label": "Client",
+    "lei": "ZZGRANBERRUSFD000079",
+    "name": "Granberry Global Fund"
+   },
+   {
+    "bic": "GRNBUS33",
+    "label": "Investment manager",
+    "name": "Granberry Asset Management"
+   },
+   {
+    "bic": "HRGVUS33",
+    "label": "Bank",
+    "lei": "ZZHARGROVEUSBK000065",
+    "name": "Hargrove Bank, N.A."
+   },
+   {
+    "bic": "HRGVDEFF",
+    "label": "Bank's EUR nostro (Frankfurt branch)",
+    "name": "Hargrove Bank"
+   },
+   {
+    "bic": "BSCMUS33",
+    "label": "Fund custodian",
+    "name": "Bascom Bank and Trust"
+   },
+   {
+    "bic": "VRNXGB2L",
+    "label": "Hedge counterparty",
+    "name": "Banque Vernoux"
+   },
+   {
+    "bic": "CLSBUS33",
+    "label": "PvP settlement",
+    "name": "CLS Bank International"
+   }
+  ],
+  "identifiers": [
+   {
+    "field": "Bank reference",
+    "label": "Bank reference",
+    "messages": 8,
+    "pos": [
+     0
+    ],
+    "ref": 1,
+    "ref_label": "Bank trade reference",
+    "source": "screen+messages",
+    "steps": [
+     "1v|Chat",
+     "1v|Voice",
+     "4v|Chat",
+     "4v|Voice",
+     "5v|Chat",
+     "5v|Voice",
+     "9|Email",
+     "9|Platform"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "HRGV-FXSPOT-2610280001"
+   },
+   {
+    "label": "MT300 ref",
+    "pos": [
+     1
+    ],
+    "ref": 2,
+    "source": "screen",
+    "trades": [
+     0
+    ],
+    "value": "FXS2610280001"
+   },
+   {
+    "field": ":22C:",
+    "label": "Common ref",
+    "messages": 3,
+    "pos": [
+     2
+    ],
+    "ref": 3,
+    "source": "screen+messages",
+    "steps": [
+     "11c|CLS",
+     "11c|MT300",
+     "9|MT300",
+     "9|Platform"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "GRNB301173HRGV30"
+   },
+   {
+    "label": "Hedge MT300",
+    "pos": [
+     3
+    ],
+    "ref": 4,
+    "source": "screen",
+    "trades": [
+     0
+    ],
+    "value": "FXS2610280002"
+   },
+   {
+    "field": ":22C:",
+    "label": "Hedge common ref",
+    "messages": 2,
+    "pos": [
+     4
+    ],
+    "ref": 5,
+    "source": "screen+messages",
+    "steps": [
+     "10|MT300",
+     "11c|CLS",
+     "11c|MT300"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "HRGV301171VRNX20"
+   },
+   {
+    "label": "CLS instruction",
+    "pos": [
+     5
+    ],
+    "ref": 6,
+    "source": "screen",
+    "trades": [
+     0
+    ],
+    "value": "CLS2610280001"
+   },
+   {
+    "label": "CLS hedge instruction",
+    "pos": [
+     6
+    ],
+    "ref": 7,
+    "source": "screen",
+    "trades": [
+     0
+    ],
+    "value": "CLS2610280002"
+   },
+   {
+    "field": "37 OrderID",
+    "label": "Order ID",
+    "messages": 1,
+    "pos": [
+     0
+    ],
+    "ref": 8,
+    "source": "screen+messages",
+    "steps": [
+     "4e|FIX API"
+    ],
+    "trades": [
+     1
+    ],
+    "value": "HRGV-FXS-2026102800987"
+   },
+   {
+    "field": "17 ExecID",
+    "label": "Exec ID",
+    "messages": 1,
+    "pos": [
+     1
+    ],
+    "ref": 9,
+    "source": "screen+messages",
+    "steps": [
+     "4e|FIX API"
+    ],
+    "trades": [
+     1
+    ],
+    "value": "HRGV-FXS-2026102800987-1"
+   },
+   {
+    "field": "11 ClOrdID",
+    "label": "Client order",
+    "messages": 2,
+    "pos": [
+     2
+    ],
+    "ref": 10,
+    "source": "screen+messages",
+    "steps": [
+     "4e|FIX API"
+    ],
+    "trades": [
+     1
+    ],
+    "value": "GRNB-ORD-77412"
+   },
+   {
+    "field": "278 MDEntryID",
+    "label": "Quote entry",
+    "messages": 2,
+    "pos": [
+     3
+    ],
+    "ref": 11,
+    "source": "screen+messages",
+    "steps": [
+     "3e|FIX API",
+     "4e|FIX API"
+    ],
+    "trades": [
+     1
+    ],
+    "value": "HRGV-889201-O"
+   },
+   {
+    "field": "262 MDReqID",
+    "label": "Stream request",
+    "messages": 1,
+    "pos": [
+     4
+    ],
+    "ref": 12,
+    "source": "screen+messages",
+    "steps": [
+     "3e|FIX API"
+    ],
+    "trades": [
+     1
+    ],
+    "value": "GRNB-STRM-EURUSD-10M"
+   },
+   {
+    "field": "278 MDEntryID",
+    "label": "278 MDEntryID",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "3e|FIX API"
+    ],
+    "value": "HRGV-889201-B"
+   },
+   {
+    "field": "1 Account",
+    "label": "1 Account",
+    "messages": 2,
+    "source": "messages",
+    "steps": [
+     "4e|FIX API"
+    ],
+    "value": "GRNB-FX-0042"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "11g|T2",
+     "11g|pacs.009"
+    ],
+    "value": "HRGV20261030T200301"
+   },
+   {
+    "field": "CdtrAcct",
+    "label": "CdtrAcct",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "11g|T2",
+     "11g|pacs.009"
+    ],
+    "value": "0042EURFUND"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "12g|Fedwire"
+    ],
+    "value": "BSCM20261030FW00512"
+   },
+   {
+    "field": "DbtrAcct",
+    "label": "DbtrAcct",
+    "messages": 2,
+    "source": "messages",
+    "steps": [
+     "12g|CHIPS",
+     "12g|Fedwire"
+    ],
+    "value": "0042USDFUND"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "12g|CHIPS"
+    ],
+    "value": "BSCM20261030CH00512"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13g|T2",
+     "13g|pacs.009"
+    ],
+    "value": "VRNX20261030T200877"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "EndToEndId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13g|T2",
+     "13g|pacs.009"
+    ],
+    "value": "VRNX-FX-551902"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13g|Fedwire",
+     "13g|pacs.009"
+    ],
+    "value": "HRGV20261030FW00733"
+   },
+   {
+    "field": ":25:",
+    "label": ":25:",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14g|MT950"
+    ],
+    "value": "HRGVNY-EUR-0001"
+   },
+   {
+    "field": "AcctSvcrRef",
+    "label": "AcctSvcrRef",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14g|camt.053"
+    ],
+    "value": "T2-1030-55190"
+   },
+   {
+    "field": "AcctSvcrRef",
+    "label": "AcctSvcrRef",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14g|camt.053"
+    ],
+    "value": "T2-1030-55204"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "15c|CLS",
+     "15c|Fedwire"
+    ],
+    "value": "CLSB20261030FW10457"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "EndToEndId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "15c|CLS",
+     "15c|Fedwire"
+    ],
+    "value": "CLS-PO-26103000457"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13c|T2"
+    ],
+    "value": "HRGV20261030T200881"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "EndToEndId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13c|T2"
+    ],
+    "value": "FX261030T20417"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13c|Fedwire"
+    ],
+    "value": "BSCM20261030CLS0417"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "EndToEndId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13c|Fedwire"
+    ],
+    "value": "CLS2610280001-PI"
+   },
+   {
+    "field": "UETR",
+    "label": "UETR",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13c|Fedwire"
+    ],
+    "value": "6980d6f7-2936-4a1a-92fb-2a10bde5a3a7"
+   },
+   {
+    "field": ":20:",
+    "label": ":20:",
+    "messages": 2,
+    "source": "messages",
+    "steps": [
+     "16c|MT950",
+     "16c|camt.053"
+    ],
+    "value": "CLSST2610300001"
+   },
+   {
+    "field": ":25:",
+    "label": ":25:",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "16c|MT950"
+    ],
+    "value": "HRGVUS33-CLS-USD"
+   },
+   {
+    "field": "Ticket",
+    "label": "Ticket",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "1e|Bank API"
+    ],
+    "value": "BA261028204798"
+   },
+   {
+    "field": "Ticket",
+    "label": "Ticket",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "7v|Bank API"
+    ],
+    "value": "BA261028123161"
+   },
+   {
+    "field": "Ticket",
+    "label": "Ticket",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "6e|Bank API"
+    ],
+    "value": "BA261028136185"
+   }
+  ],
+  "reporting": [
+   {
+    "trade": 0,
+    "regime": "None",
+    "who": "Spot: not a swap under the Commodity Exchange Act, no SDR report",
+    "date": {
+     "text": ""
+    },
+    "reference": {
+     "text": ""
+    }
+   },
+   {
+    "trade": 1,
+    "regime": "None",
+    "who": "Spot: no SDR report",
+    "date": {
+     "text": ""
+    },
+    "reference": {
+     "text": ""
+    }
+   }
+  ],
+  "risk": [
+   {
+    "trade": 0,
+    "measure": "Position",
+    "text": [
+     "Short EUR 10,000,000, covered at 1.1171",
+     "Long EUR 10,000,000"
+    ],
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 0,
+    "measure": "Settlement risk, gross",
+    "text": "EUR 10,000,000 until the USD arrives (Herstatt)",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 0,
+    "measure": "Settlement risk, CLS",
+    "text": "None, payment versus payment",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 0,
+    "measure": "Limit check",
+    "text": "Client settlement limit and CLS eligibility, before the quote",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 1,
+    "measure": "Position",
+    "text": [
+     "Short EUR 10,000,000 into the auto-hedger",
+     "Long EUR 10,000,000"
+    ],
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 1,
+    "measure": "Pre-checks",
+    "text": "Credit and settlement limits, before the stream",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 1,
+    "measure": "Last look",
+    "text": "Window disclosed to the client",
+    "tag": "s",
+    "note": ""
+   }
+  ],
+  "settlement": [
+   {
+    "trade": 0,
+    "what": "CLS instruction, client trade",
+    "rail": "MT300 to CLS Bank",
+    "amount": {
+     "text": "EUR 10,000,000 / USD 11,173,000",
+     "currency": "EUR",
+     "value": 10000000,
+     "econ": "EUR bought"
+    },
+    "date": {
+     "text": "10/28/26",
+     "iso": "2026-10-28",
+     "key": "sx1"
+    },
+    "reference": {
+     "text": "CLS2610280001",
+     "id": true
+    }
+   },
+   {
+    "trade": 0,
+    "what": "CLS instruction, hedge",
+    "rail": "MT300 to CLS Bank",
+    "amount": {
+     "text": "EUR 10,000,000 / USD 11,171,000",
+     "currency": "EUR",
+     "value": 10000000,
+     "econ": "EUR bought"
+    },
+    "date": {
+     "text": "10/28/26",
+     "iso": "2026-10-28",
+     "key": "sx1"
+    },
+    "reference": {
+     "text": "CLS2610280002",
+     "id": true
+    }
+   },
+   {
+    "trade": 0,
+    "what": "Nostro statement, EUR",
+    "rail": "MT950 and camt.053, HRGVNY-EUR-0001",
+    "amount": {
+     "text": "EUR 10,000,000.00 in and out, nets to nil",
+     "currency": "EUR",
+     "value": 10000000,
+     "econ": "EUR bought"
+    },
+    "date": {
+     "text": "10/30/26",
+     "iso": "2026-10-30",
+     "key": "sp"
+    },
+    "reference": {
+     "text": "STM2610300212, T2-1030-55190, T2-1030-55204"
+    }
+   }
+  ],
+  "messages": {
+   "Term sheet": [
+    {
+     "meta": {
+      "std": "Dealer deal summary, FX Global Code",
+      "fam": "doc",
+      "name": "Term sheet",
+      "code": "Spot deal summary",
+      "title": "The bank\u2019s deal summary for the EUR/USD spot, sent to the fund manager at execution",
+      "frm": "Bank (FX sales)",
+      "to": "Asset manager",
+      "note": "Illustrative: the bank, the fund, its manager and the agreement date are fictional. The next documents are the MT300 and, on the value date, the CLS pay-out or the gross payments.",
+      "check": "EUR 10,000,000 \u00d7 1.1173 = USD 11,173,000.00; markup 10,000,000 \u00d7 (1.1173 \u2212 1.1171) = USD 2,000.00; electronic offer 1.11705 + 0.0001 = 1.11715; value date T+2 from Wednesday, October 28 = Friday, October 30, 2026"
+     },
+     "rows": [
+      [
+       "Document",
+       "Spot deal summary",
+       [],
+       "Spot FX has no term sheet: the terms are agreed by phone or on a platform and confirmed by MT300. The document that plays the role is the deal summary the bank\u2019s FX sales desk emails to the fund manager at execution, before the MT300 is matched.",
+       "k0"
+      ],
+      [
+       "Bank",
+       "Hargrove Bank, N.A. (LEI {0})",
+       [
+        "party_details/2/lei"
+       ],
+       "The dealer, principal to the trade, booked at its New York head office",
+       "k1"
+      ],
+      [
+       "Counterparty",
+       "Granberry Global Fund (LEI {0}), acting through Granberry Asset Management",
+       [
+        "party_details/0/lei"
+       ],
+       "A US registered fund; its investment adviser, Granberry Asset Management, deals and instructs for it",
+       "k2"
+      ],
+      [
+       "Trade Date",
+       "Wednesday, {0:long}",
+       [
+        "econ:CLS instruction, client trade, settlement date"
+       ],
+       "The day the rate is agreed",
+       "k3"
+      ],
+      [
+       "Execution",
+       "By voice on the Bank\u2019s recorded line, request for quote",
+       [],
+       "The voice route of the worked example; the Bank\u2019s electronic stream would have offered the same amount at 1.11715, 1 pip over the mid",
+       "k4"
+      ],
+      [
+       "Currency Pair",
+       "EUR/USD, quoted in USD per EUR",
+       [],
+       "EUR is the base currency and USD the terms currency: the rate is the number of USD for one EUR",
+       "k5"
+      ],
+      [
+       "Counterparty Buys",
+       "{0}.00",
+       [
+        "econ:EUR bought"
+       ],
+       "The base currency amount the fund asked for",
+       "k6"
+      ],
+      [
+       "Counterparty Sells",
+       "{0}",
+       [
+        "issue/3"
+       ],
+       "EUR 10,000,000 \u00d7 1.1173: what the fund pays on the value date",
+       "k7"
+      ],
+      [
+       "Spot Rate",
+       "{0}",
+       [
+        "issue/4"
+       ],
+       "The interdealer offer 1.1171 plus 2 pips of sales markup, USD 2,000 on this amount, included in the all-in rate",
+       "k8"
+      ],
+      [
+       "Market at Execution",
+       "{0}",
+       [
+        "issue/5"
+       ],
+       "The interdealer bid and offer when the price was given; a buyer deals on the offer side",
+       "k9"
+      ],
+      [
+       "Value Date",
+       "Friday, {0:long} (T+2)",
+       [
+        "econ:Value date"
+       ],
+       "Two business days after the trade date, a business day in New York and in TARGET: both currencies move on this day",
+       "k10"
+      ],
+      [
+       "Settlement Method",
+       "CLS, payment versus payment; gross payments if the trade is not settled in CLS",
+       [],
+       "The fund settles in CLS as a third party of its custodian, so the EUR and the USD settle together; a trade not matched in time falls back to gross payments",
+       "k11"
+      ],
+      [
+       "Bank Pays",
+       "{0}.00 to the Counterparty\u2019s account at Bascom Bank and Trust, Frankfurt Branch",
+       [
+        "econ:EUR bought"
+       ],
+       "Paid out by CLS in the European morning; on the gross route, through T2",
+       "k12"
+      ],
+      [
+       "Counterparty Pays",
+       "{0}",
+       [
+        "issue/7"
+       ],
+       "Paid in to CLS through the custodian; on the gross route, by Fedwire Funds or CHIPS in New York hours",
+       "k13"
+      ],
+      [
+       "Standing Settlement Instructions",
+       "As on file: EUR to BSCMDEFF for the Counterparty; USD to {0}",
+       [
+        "party_details/2/bic"
+       ],
+       "Held by both sides since onboarding; a change needs an authenticated message and a call-back",
+       "k14"
+      ],
+      [
+       "Confirmation",
+       "{0}",
+       [
+        "issue/8"
+       ],
+       "The confirmation, with the master agreement, governs the trade; the manager matches it on its platform",
+       "k15"
+      ],
+      [
+       "Capacity",
+       "Principal",
+       [],
+       "The Bank deals for its own account, not as the fund\u2019s agent: the markup is in the rate",
+       "k16"
+      ],
+      [
+       "Last Look",
+       "Not applicable to this voice transaction",
+       [],
+       "Last look applies to clicks on the Bank\u2019s electronic prices, as described in its FX Global Code disclosure",
+       "k17"
+      ],
+      [
+       "Hedging",
+       "The Bank may cover its position in the market after execution",
+       [],
+       "In the worked example the trader bought the EUR back at 1.1171, keeping the 2 pips",
+       "k18"
+      ],
+      [
+       "Agreement",
+       "{0}",
+       [
+        "issue/12"
+       ],
+       "The master agreement covers the fund\u2019s FX trades with the Bank; a spot trade needs no collateral",
+       "k19"
+      ],
+      [
+       "Governing Law",
+       "New York law",
+       [],
+       "The law of the master agreement, elected in its schedule",
+       "k20"
+      ],
+      [
+       "Regulatory Status",
+       "Spot transaction: not a swap under the Commodity Exchange Act; no swap data report",
+       [],
+       "Settled within the spot period, the trade is outside the Dodd-Frank swap rules; the Bank keeps the records and the audit trail for its supervisors",
+       "k21"
+      ]
+     ],
+     "lines": [
+      [
+       "HARGROVE BANK, N.A., FOREIGN EXCHANGE SALES",
+       []
+      ],
+      [
+       "Spot Deal Summary, Reference {0}",
+       [
+        "identifiers/1/value"
+       ]
+      ],
+      [
+       "Spot Foreign Exchange: Counterparty Buys {0} Against",
+       [
+        "econ:EUR bought"
+       ]
+      ],
+      [
+       "USD",
+       []
+      ],
+      [
+       "Executed {0:long}, 10:42 a.m. New York time",
+       [
+        "econ:CLS instruction, client trade, settlement date"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Parties",
+       []
+      ],
+      [
+       "Bank                    Hargrove Bank, N.A. (LEI",
+       []
+      ],
+      [
+       "                        {0})",
+       [
+        "party_details/2/lei"
+       ]
+      ],
+      [
+       "Counterparty            Granberry Global Fund (LEI",
+       []
+      ],
+      [
+       "                        {0}), acting through",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       "                        Granberry Asset Management",
+       []
+      ],
+      [
+       "Trade Date              Wednesday, {0:long}",
+       [
+        "econ:CLS instruction, client trade, settlement date"
+       ]
+      ],
+      [
+       "Execution               By voice on the Bank\u2019s recorded line,",
+       []
+      ],
+      [
+       "                        request for quote",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Transaction",
+       []
+      ],
+      [
+       "Currency Pair           EUR/USD, quoted in USD per EUR",
+       []
+      ],
+      [
+       "Counterparty Buys       {0}.00",
+       [
+        "econ:EUR bought"
+       ]
+      ],
+      [
+       "Counterparty Sells      {0}",
+       [
+        "issue/3"
+       ]
+      ],
+      [
+       "Spot Rate               {0}",
+       [
+        "issue/4"
+       ]
+      ],
+      [
+       "Market at Execution     {0}",
+       [
+        "issue/5"
+       ]
+      ],
+      [
+       "Value Date              Friday, {0:long} (T+2)",
+       [
+        "econ:Value date"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Settlement",
+       []
+      ],
+      [
+       "Settlement Method       CLS, payment versus payment; gross",
+       []
+      ],
+      [
+       "                        payments if the trade is not settled in",
+       []
+      ],
+      [
+       "                        CLS",
+       []
+      ],
+      [
+       "Bank Pays               {0}.00 to the Counterparty\u2019s",
+       [
+        "econ:EUR bought"
+       ]
+      ],
+      [
+       "                        account at Bascom Bank and Trust,",
+       []
+      ],
+      [
+       "                        Frankfurt Branch",
+       []
+      ],
+      [
+       "Counterparty Pays       {0} to Hargrove",
+       [
+        "issue/3"
+       ]
+      ],
+      [
+       "                        Bank, N.A., New York",
+       []
+      ],
+      [
+       "Standing Settlement Instructions",
+       []
+      ],
+      [
+       "                        As on file: EUR to BSCMDEFF for the",
+       []
+      ],
+      [
+       "                        Counterparty; USD to {0}",
+       [
+        "party_details/2/bic"
+       ]
+      ],
+      [
+       "Confirmation            MT300 to Granberry Asset Management on the",
+       []
+      ],
+      [
+       "                        Trade Date",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Terms of Dealing",
+       []
+      ],
+      [
+       "Capacity                Principal",
+       []
+      ],
+      [
+       "Last Look               Not applicable to this voice transaction",
+       []
+      ],
+      [
+       "Hedging                 The Bank may cover its position in the",
+       []
+      ],
+      [
+       "                        market after execution",
+       []
+      ],
+      [
+       "Agreement               ISDA 2002 Master Agreement dated as of",
+       []
+      ],
+      [
+       "                        March 2, 2026, with a Credit Support",
+       []
+      ],
+      [
+       "                        Annex",
+       []
+      ],
+      [
+       "Governing Law           New York law",
+       []
+      ],
+      [
+       "Regulatory Status       Spot transaction: not a swap under the",
+       []
+      ],
+      [
+       "                        Commodity Exchange Act; no swap data",
+       []
+      ],
+      [
+       "                        report",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "This summary records the terms agreed on the recorded line on",
+       []
+      ],
+      [
+       "the Trade Date. The MT300 confirmation follows and, with the",
+       []
+      ],
+      [
+       "master agreement, governs the transaction.",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "The Bank deals as principal and not as agent, adviser or",
+       []
+      ],
+      [
+       "fiduciary. It has adopted the FX Global Code; its disclosure of",
+       []
+      ],
+      [
+       "execution practices, including last look and pre-hedging, is",
+       []
+      ],
+      [
+       "available on request.",
+       []
+      ]
+     ]
+    }
+   ],
+   "NewOrderSingle": [
+    {
+     "meta": {
+      "std": "FIX Latest",
+      "fam": "fix",
+      "name": "NewOrderSingle",
+      "code": "35=D",
+      "title": "The fund clicks to buy EUR 10,000,000 at 1.11715",
+      "frm": "Asset manager",
+      "to": "Bank\u2019s pricing engine",
+      "check": "Checked against the FIX Latest repository (FIX Trading Community Orchestra): tags allowed in the message, code values, required fields, data types, BodyLength and CheckSum",
+      "wire": "8=FIXT.1.1|9=240|35=D|1128=10|49=GRNBAM|56=HRGVFX|34=1902|52=20261028-14:15:02.480|11=GRNB-ORD-77412|1=GRNB-FX-0042|117=HRGV-889201-O|55=EUR/USD|460=4|167=FXSPOT|54=1|60=20261028-14:15:02.480|38=10000000|15=EUR|40=D|44=1.11715|59=4|63=0|64=20261030|120=USD|10=188|"
+     },
+     "rows": [
+      [
+       "8 BeginString",
+       "FIXT.1.1",
+       [],
+       "Session protocol version: FIXT 1.1 carries the application messages",
+       "k0"
+      ],
+      [
+       "9 BodyLength",
+       "240",
+       [],
+       "Number of characters from the next field to the checksum",
+       "k1"
+      ],
+      [
+       "35 MsgType",
+       "D",
+       [],
+       "New order single",
+       "k2"
+      ],
+      [
+       "1128 ApplVerID",
+       "10",
+       [],
+       "Application version: FIX Latest",
+       "k3"
+      ],
+      [
+       "49 SenderCompID",
+       "GRNBAM",
+       [],
+       "Sender: the asset manager\u2019s session",
+       "k4"
+      ],
+      [
+       "56 TargetCompID",
+       "HRGVFX",
+       [],
+       "Target: the bank\u2019s FX session",
+       "k5"
+      ],
+      [
+       "34 MsgSeqNum",
+       "1902",
+       [],
+       "Message sequence number on the session, checked for gaps",
+       "k6"
+      ],
+      [
+       "52 SendingTime",
+       "20261028-14:15:02.480",
+       [],
+       "Sending time, UTC",
+       "k7"
+      ],
+      [
+       "11 ClOrdID",
+       "{0}",
+       [
+        "identifiers/9/value"
+       ],
+       "The manager\u2019s order reference",
+       "k8"
+      ],
+      [
+       "1 Account",
+       "{0}",
+       [
+        "identifiers/13/value"
+       ],
+       "The fund\u2019s trading account with the bank",
+       "k9"
+      ],
+      [
+       "117 QuoteID",
+       "{0}",
+       [
+        "identifiers/10/value"
+       ],
+       "The offer it deals on, by its price identifier from the stream",
+       "k10"
+      ],
+      [
+       "55 Symbol",
+       "EUR/USD",
+       [],
+       "The currency pair",
+       "k11"
+      ],
+      [
+       "460 Product",
+       "4 (CURRENCY)",
+       [],
+       "Asset class: currency",
+       "k12"
+      ],
+      [
+       "167 SecurityType",
+       "FXSPOT (FX Spot)",
+       [],
+       "FX spot",
+       "k13"
+      ],
+      [
+       "54 Side",
+       "1 (Buy)",
+       [],
+       "The client buys EUR",
+       "k14"
+      ],
+      [
+       "60 TransactTime",
+       "20261028-14:15:02.480",
+       [],
+       "Time the order left the manager",
+       "k15"
+      ],
+      [
+       "38 OrderQty",
+       "10000000",
+       [],
+       "EUR 10,000,000",
+       "k16"
+      ],
+      [
+       "15 Currency",
+       "EUR",
+       [],
+       "Quantity in EUR",
+       "k17"
+      ],
+      [
+       "40 OrdType",
+       "D (Previously Quoted)",
+       [],
+       "Previously quoted: deal on the price named in 117",
+       "k18"
+      ],
+      [
+       "44 Price",
+       "1.11715",
+       [],
+       "The offer price clicked: 1.11715",
+       "k19"
+      ],
+      [
+       "59 TimeInForce",
+       "4 (Fill Or Kill)",
+       [],
+       "Fill or kill: all or nothing, at once",
+       "k20"
+      ],
+      [
+       "63 SettlType",
+       "0 (Regular)",
+       [],
+       "Regular settlement: the spot date",
+       "k21"
+      ],
+      [
+       "64 SettlDate",
+       "20261030",
+       [],
+       "Value date October 30, 2026",
+       "k22"
+      ],
+      [
+       "120 SettlCurrency",
+       "USD",
+       [],
+       "The fund pays in USD",
+       "k23"
+      ],
+      [
+       "10 CheckSum",
+       "188",
+       [],
+       "Sum of the bytes modulo 256: the receiver rejects the message if it does not match",
+       "k24"
+      ]
+     ],
+     "lines": [
+      [
+       "8=FIXT.1.1",
+       []
+      ],
+      [
+       "9=240",
+       []
+      ],
+      [
+       "35=D",
+       []
+      ],
+      [
+       "1128=10",
+       []
+      ],
+      [
+       "49=GRNBAM",
+       []
+      ],
+      [
+       "56=HRGVFX",
+       []
+      ],
+      [
+       "34=1902",
+       []
+      ],
+      [
+       "52=20261028-14:15:02.480",
+       []
+      ],
+      [
+       "11={0}",
+       [
+        "identifiers/9/value"
+       ]
+      ],
+      [
+       "1={0}",
+       [
+        "identifiers/13/value"
+       ]
+      ],
+      [
+       "117={0}",
+       [
+        "identifiers/10/value"
+       ]
+      ],
+      [
+       "55=EUR/USD",
+       []
+      ],
+      [
+       "460=4",
+       []
+      ],
+      [
+       "167=FXSPOT",
+       []
+      ],
+      [
+       "54=1",
+       []
+      ],
+      [
+       "60=20261028-14:15:02.480",
+       []
+      ],
+      [
+       "38=10000000",
+       []
+      ],
+      [
+       "15=EUR",
+       []
+      ],
+      [
+       "40=D",
+       []
+      ],
+      [
+       "44=1.11715",
+       []
+      ],
+      [
+       "59=4",
+       []
+      ],
+      [
+       "63=0",
+       []
+      ],
+      [
+       "64=20261030",
+       []
+      ],
+      [
+       "120=USD",
+       []
+      ],
+      [
+       "10=188",
+       []
+      ]
+     ]
+    }
+   ],
+   "ExecutionReport": [
+    {
+     "meta": {
+      "std": "FIX Latest",
+      "fam": "fix",
+      "name": "ExecutionReport",
+      "code": "35=8",
+      "title": "The bank accepts after last look: the fund buys EUR 10,000,000 at 1.11715",
+      "frm": "Bank\u2019s pricing engine",
+      "to": "Asset manager",
+      "note": "The margin on this click is 1 pip, USD 1,000. The auto-hedger nets the position against other client flow before it trades in the market.",
+      "check": "Checked against the FIX Latest repository (FIX Trading Community Orchestra): tags allowed in the message, code values, required fields, data types, BodyLength and CheckSum",
+      "wire": "8=FIXT.1.1|9=355|35=8|1128=10|49=HRGVFX|56=GRNBAM|34=50214|52=20261028-14:15:02.540|37=HRGV-FXS-2026102800987|11=GRNB-ORD-77412|17=HRGV-FXS-2026102800987-1|150=F|39=2|1=GRNB-FX-0042|55=EUR/USD|460=4|167=FXSPOT|54=1|38=10000000|15=EUR|32=10000000|31=1.11715|151=0|14=10000000|6=1.11715|75=20261028|60=20261028-14:15:02.530|63=0|64=20261030|119=11171500|120=USD|194=1.11715|10=004|"
+     },
+     "rows": [
+      [
+       "8 BeginString",
+       "FIXT.1.1",
+       [],
+       "Session protocol version: FIXT 1.1 carries the application messages",
+       "k0"
+      ],
+      [
+       "9 BodyLength",
+       "355",
+       [],
+       "Number of characters from the next field to the checksum",
+       "k1"
+      ],
+      [
+       "35 MsgType",
+       "8",
+       [],
+       "Execution report",
+       "k2"
+      ],
+      [
+       "1128 ApplVerID",
+       "10",
+       [],
+       "Application version: FIX Latest",
+       "k3"
+      ],
+      [
+       "49 SenderCompID",
+       "HRGVFX",
+       [],
+       "Sender: the bank\u2019s FX session",
+       "k4"
+      ],
+      [
+       "56 TargetCompID",
+       "GRNBAM",
+       [],
+       "Target: the asset manager\u2019s session",
+       "k5"
+      ],
+      [
+       "34 MsgSeqNum",
+       "50214",
+       [],
+       "Message sequence number on the session, checked for gaps",
+       "k6"
+      ],
+      [
+       "52 SendingTime",
+       "20261028-14:15:02.540",
+       [],
+       "Sending time, UTC",
+       "k7"
+      ],
+      [
+       "37 OrderID",
+       "{0}",
+       [
+        "identifiers/7/value"
+       ],
+       "The bank\u2019s trade reference",
+       "k8"
+      ],
+      [
+       "11 ClOrdID",
+       "{0}",
+       [
+        "identifiers/9/value"
+       ],
+       "The order it fills",
+       "k9"
+      ],
+      [
+       "17 ExecID",
+       "{0}",
+       [
+        "identifiers/8/value"
+       ],
+       "Execution reference",
+       "k10"
+      ],
+      [
+       "150 ExecType",
+       "F (Trade)",
+       [],
+       "Trade",
+       "k11"
+      ],
+      [
+       "39 OrdStatus",
+       "2 (Filled)",
+       [],
+       "Filled",
+       "k12"
+      ],
+      [
+       "1 Account",
+       "{0}",
+       [
+        "identifiers/13/value"
+       ],
+       "The fund\u2019s trading account",
+       "k13"
+      ],
+      [
+       "55 Symbol",
+       "EUR/USD",
+       [],
+       "The currency pair",
+       "k14"
+      ],
+      [
+       "460 Product",
+       "4 (CURRENCY)",
+       [],
+       "Asset class: currency",
+       "k15"
+      ],
+      [
+       "167 SecurityType",
+       "FXSPOT (FX Spot)",
+       [],
+       "FX spot",
+       "k16"
+      ],
+      [
+       "54 Side",
+       "1 (Buy)",
+       [],
+       "The client buys EUR",
+       "k17"
+      ],
+      [
+       "38 OrderQty",
+       "10000000",
+       [],
+       "Ordered: EUR 10,000,000",
+       "k18"
+      ],
+      [
+       "15 Currency",
+       "EUR",
+       [],
+       "Quantity in EUR",
+       "k19"
+      ],
+      [
+       "32 LastQty",
+       "10000000",
+       [],
+       "Filled: EUR 10,000,000",
+       "k20"
+      ],
+      [
+       "31 LastPx",
+       "1.11715",
+       [],
+       "Rate 1.11715",
+       "k21"
+      ],
+      [
+       "151 LeavesQty",
+       "0",
+       [],
+       "Nothing left open",
+       "k22"
+      ],
+      [
+       "14 CumQty",
+       "10000000",
+       [],
+       "Total filled",
+       "k23"
+      ],
+      [
+       "6 AvgPx",
+       "1.11715",
+       [],
+       "Average rate",
+       "k24"
+      ],
+      [
+       "75 TradeDate",
+       "20261028",
+       [],
+       "Trade date",
+       "k25"
+      ],
+      [
+       "60 TransactTime",
+       "20261028-14:15:02.530",
+       [],
+       "Execution time: 50 milliseconds after the order arrived, the last-look and limit checks included",
+       "k26"
+      ],
+      [
+       "63 SettlType",
+       "0 (Regular)",
+       [],
+       "Regular settlement: the spot date",
+       "k27"
+      ],
+      [
+       "64 SettlDate",
+       "20261030",
+       [],
+       "Value date October 30, 2026",
+       "k28"
+      ],
+      [
+       "119 SettlCurrAmt",
+       "11171500",
+       [],
+       "USD 11,171,500 for the fund to pay: EUR 10,000,000 at 1.11715",
+       "k29"
+      ],
+      [
+       "120 SettlCurrency",
+       "USD",
+       [],
+       "Paid in USD",
+       "k30"
+      ],
+      [
+       "194 LastSpotRate",
+       "1.11715",
+       [],
+       "Spot rate of the deal; on a forward the points would follow in tag 195",
+       "k31"
+      ],
+      [
+       "10 CheckSum",
+       "004",
+       [],
+       "Sum of the bytes modulo 256: the receiver rejects the message if it does not match",
+       "k32"
+      ]
+     ],
+     "lines": [
+      [
+       "8=FIXT.1.1",
+       []
+      ],
+      [
+       "9=355",
+       []
+      ],
+      [
+       "35=8",
+       []
+      ],
+      [
+       "1128=10",
+       []
+      ],
+      [
+       "49=HRGVFX",
+       []
+      ],
+      [
+       "56=GRNBAM",
+       []
+      ],
+      [
+       "34=50214",
+       []
+      ],
+      [
+       "52=20261028-14:15:02.540",
+       []
+      ],
+      [
+       "37={0}",
+       [
+        "identifiers/7/value"
+       ]
+      ],
+      [
+       "11={0}",
+       [
+        "identifiers/9/value"
+       ]
+      ],
+      [
+       "17={0}",
+       [
+        "identifiers/8/value"
+       ]
+      ],
+      [
+       "150=F",
+       []
+      ],
+      [
+       "39=2",
+       []
+      ],
+      [
+       "1={0}",
+       [
+        "identifiers/13/value"
+       ]
+      ],
+      [
+       "55=EUR/USD",
+       []
+      ],
+      [
+       "460=4",
+       []
+      ],
+      [
+       "167=FXSPOT",
+       []
+      ],
+      [
+       "54=1",
+       []
+      ],
+      [
+       "38=10000000",
+       []
+      ],
+      [
+       "15=EUR",
+       []
+      ],
+      [
+       "32=10000000",
+       []
+      ],
+      [
+       "31=1.11715",
+       []
+      ],
+      [
+       "151=0",
+       []
+      ],
+      [
+       "14=10000000",
+       []
+      ],
+      [
+       "6=1.11715",
+       []
+      ],
+      [
+       "75=20261028",
+       []
+      ],
+      [
+       "60=20261028-14:15:02.530",
+       []
+      ],
+      [
+       "63=0",
+       []
+      ],
+      [
+       "64=20261030",
+       []
+      ],
+      [
+       "119=11171500",
+       []
+      ],
+      [
+       "120=USD",
+       []
+      ],
+      [
+       "194=1.11715",
+       []
+      ],
+      [
+       "10=004",
+       []
+      ]
+     ]
+    }
+   ],
+   "FXall RFQ": [
+    {
+     "meta": {
+      "std": "FXall RFQ ticket, illustrative layout",
+      "fam": "doc",
+      "name": "FXall RFQ",
+      "code": "RFQ",
+      "title": "The fund's RFQ for EUR 10,000,000 spot on FXall, sent to four banks",
+      "frm": "Client",
+      "to": "Bank",
+      "note": "The forward is rolled at maturity with an FX swap; the trade feeds the fund\u2019s hedge records and the custodian\u2019s CLS instructions.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Venue",
+       "FXall",
+       [],
+       "LSEG's dealer-to-client FX platform; layout illustrative",
+       "k0"
+      ],
+      [
+       "Client",
+       "Granberry Asset Management",
+       [],
+       "The manager buys EUR for Granberry Global Fund, LEI ZZGRANBERRUSFD000079",
+       "k1"
+      ],
+      [
+       "Protocol",
+       "RFQ to 4",
+       [],
+       "The banks on the fund's panel answer with firm offers for a few seconds",
+       "k2"
+      ],
+      [
+       "Side and amount",
+       "buy EUR 10mm",
+       [],
+       "The fund buys EUR 10,000,000: the banks answer with offers",
+       "k3"
+      ],
+      [
+       "Value date",
+       "{0}",
+       [
+        "econ:Value date"
+       ],
+       "Spot, two business days after the trade date in New York and TARGET",
+       "k4"
+      ],
+      [
+       "Sent",
+       "10:41:44 ET",
+       [],
+       "The request goes to the four banks at once",
+       "k5"
+      ],
+      [
+       "Best offer",
+       "{0}",
+       [
+        "issue/4"
+       ],
+       "The interdealer offer 1.1171 plus 2 pips; the other banks' offers are illustrative",
+       "k6"
+      ],
+      [
+       "Cover",
+       "1.1174",
+       [],
+       "The second best offer, illustrative; the banks learn whether they won or covered",
+       "k7"
+      ],
+      [
+       "Done",
+       "10:42:04",
+       [],
+       "The trader deals on the best offer while it is live",
+       "k8"
+      ],
+      [
+       "Amounts",
+       "{0}",
+       [
+        "issue/3"
+       ],
+       "EUR 10,000,000 x 1.1173: what the fund pays on the value date",
+       "k9"
+      ],
+      [
+       "Market",
+       "{0}",
+       [
+        "issue/5"
+       ],
+       "The interdealer bid and offer when the bank priced",
+       "k10"
+      ],
+      [
+       "Confirmation",
+       "MT300",
+       [],
+       "The bank confirms to the manager's BIC GRNBUS33 with its reference FXS2610280001",
+       "k11"
+      ],
+      [
+       "Settlement",
+       "CLS",
+       [],
+       "Both currencies settle in CLS through the fund's custodian on the value date",
+       "k12"
+      ],
+      [
+       "Execution report",
+       "FIX 35=8",
+       [],
+       "54=1 buy, 15 the dealt currency, 32 the amount, 31 the rate, 64 the value date, sent to the manager's OMS",
+       "k13"
+      ]
+     ],
+     "lines": [
+      [
+       "FXALL   RFQ TICKET   FX SPOT",
+       []
+      ],
+      [
+       "Venue      FXall (LSEG FX), spot",
+       []
+      ],
+      [
+       "Client     Granberry Asset Management, FX desk, New York, for Granberry Global Fund",
+       []
+      ],
+      [
+       "Protocol   RFQ to 4 banks, disclosed, quotes live 15 seconds",
+       []
+      ],
+      [
+       "Trade      BUY {0}, EUR/USD spot",
+       [
+        "econ:EUR bought"
+       ]
+      ],
+      [
+       "Value      SPOT, Fri Oct 30, 2026",
+       []
+      ],
+      [
+       "Sent       Wed Oct 28, 2026 10:41:44 ET",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Bank                  Offer     Received",
+       []
+      ],
+      [
+       "Hargrove Bank   {0}    10:41:46 DONE",
+       [
+        "issue/4"
+       ]
+      ],
+      [
+       "Banque Vernoux    1.1174    10:41:46 COVER",
+       []
+      ],
+      [
+       "Pomeroy Securities    1.1174    10:41:47",
+       []
+      ],
+      [
+       "Wendlinger Bank  1.1175    10:41:49",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Done       10:42:04 ET, Hargrove Bank, {0}",
+       [
+        "issue/4"
+       ]
+      ],
+      [
+       "Amounts    {0} / {1}",
+       [
+        "econ:EUR bought",
+        "issue/3"
+       ]
+      ],
+      [
+       "Market     {0}",
+       [
+        "issue/5"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "After the trade",
+       []
+      ],
+      [
+       "Confirm    MT300 {0} from Hargrove Bank",
+       [
+        "identifiers/1/value"
+       ]
+      ],
+      [
+       "Settlement CLS, Fri Oct 30, 2026, payment versus payment",
+       []
+      ],
+      [
+       "FIX to OMS 35=8 150=F 39=2 54=1 55=EUR/USD 15=EUR 32=10000000 31={0} 64=20261030",
+       [
+        "issue/4"
+       ]
+      ]
+     ]
+    },
+    {
+     "meta": {
+      "std": "FXall RFQ ticket, illustrative layout",
+      "fam": "doc",
+      "name": "FXall RFQ",
+      "code": "RFQ",
+      "title": "The bank's 1.1173 offer for EUR 10,000,000 among the four FXall quotes",
+      "frm": "Bank",
+      "to": "Client",
+      "note": "The forward is rolled at maturity with an FX swap; the trade feeds the fund\u2019s hedge records and the custodian\u2019s CLS instructions.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Venue",
+       "FXall",
+       [],
+       "LSEG's dealer-to-client FX platform; layout illustrative",
+       "k0"
+      ],
+      [
+       "Client",
+       "Granberry Asset Management",
+       [],
+       "The manager buys EUR for Granberry Global Fund, LEI ZZGRANBERRUSFD000079",
+       "k1"
+      ],
+      [
+       "Protocol",
+       "RFQ to 4",
+       [],
+       "The banks on the fund's panel answer with firm offers for a few seconds",
+       "k2"
+      ],
+      [
+       "Side and amount",
+       "buy EUR 10mm",
+       [],
+       "The fund buys EUR 10,000,000: the banks answer with offers",
+       "k3"
+      ],
+      [
+       "Value date",
+       "{0}",
+       [
+        "econ:Value date"
+       ],
+       "Spot, two business days after the trade date in New York and TARGET",
+       "k4"
+      ],
+      [
+       "Sent",
+       "10:41:44 ET",
+       [],
+       "The request goes to the four banks at once",
+       "k5"
+      ],
+      [
+       "Best offer",
+       "{0}",
+       [
+        "issue/4"
+       ],
+       "The interdealer offer 1.1171 plus 2 pips; the other banks' offers are illustrative",
+       "k6"
+      ],
+      [
+       "Cover",
+       "1.1174",
+       [],
+       "The second best offer, illustrative; the banks learn whether they won or covered",
+       "k7"
+      ],
+      [
+       "Done",
+       "10:42:04",
+       [],
+       "The trader deals on the best offer while it is live",
+       "k8"
+      ],
+      [
+       "Amounts",
+       "{0}",
+       [
+        "issue/3"
+       ],
+       "EUR 10,000,000 x 1.1173: what the fund pays on the value date",
+       "k9"
+      ],
+      [
+       "Market",
+       "{0}",
+       [
+        "issue/5"
+       ],
+       "The interdealer bid and offer when the bank priced",
+       "k10"
+      ],
+      [
+       "Confirmation",
+       "MT300",
+       [],
+       "The bank confirms to the manager's BIC GRNBUS33 with its reference FXS2610280001",
+       "k11"
+      ],
+      [
+       "Settlement",
+       "CLS",
+       [],
+       "Both currencies settle in CLS through the fund's custodian on the value date",
+       "k12"
+      ],
+      [
+       "Execution report",
+       "FIX 35=8",
+       [],
+       "54=1 buy, 15 the dealt currency, 32 the amount, 31 the rate, 64 the value date, sent to the manager's OMS",
+       "k13"
+      ]
+     ],
+     "lines": [
+      [
+       "FXALL   RFQ TICKET   FX SPOT",
+       []
+      ],
+      [
+       "Venue      FXall (LSEG FX), spot",
+       []
+      ],
+      [
+       "Client     Granberry Asset Management, FX desk, New York, for Granberry Global Fund",
+       []
+      ],
+      [
+       "Protocol   RFQ to 4 banks, disclosed, quotes live 15 seconds",
+       []
+      ],
+      [
+       "Trade      BUY {0}, EUR/USD spot",
+       [
+        "econ:EUR bought"
+       ]
+      ],
+      [
+       "Value      SPOT, Fri Oct 30, 2026",
+       []
+      ],
+      [
+       "Sent       Wed Oct 28, 2026 10:41:44 ET",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Bank                  Offer     Received",
+       []
+      ],
+      [
+       "Hargrove Bank   {0}    10:41:46 DONE",
+       [
+        "issue/4"
+       ]
+      ],
+      [
+       "Banque Vernoux    1.1174    10:41:46 COVER",
+       []
+      ],
+      [
+       "Pomeroy Securities    1.1174    10:41:47",
+       []
+      ],
+      [
+       "Wendlinger Bank  1.1175    10:41:49",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Done       10:42:04 ET, Hargrove Bank, {0}",
+       [
+        "issue/4"
+       ]
+      ],
+      [
+       "Amounts    {0} / {1}",
+       [
+        "econ:EUR bought",
+        "issue/3"
+       ]
+      ],
+      [
+       "Market     {0}",
+       [
+        "issue/5"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "After the trade",
+       []
+      ],
+      [
+       "Confirm    MT300 {0} from Hargrove Bank",
+       [
+        "identifiers/1/value"
+       ]
+      ],
+      [
+       "Settlement CLS, Fri Oct 30, 2026, payment versus payment",
+       []
+      ],
+      [
+       "FIX to OMS 35=8 150=F 39=2 54=1 55=EUR/USD 15=EUR 32=10000000 31={0} 64=20261030",
+       [
+        "issue/4"
+       ]
+      ]
+     ]
+    },
+    {
+     "meta": {
+      "std": "FXall RFQ ticket, illustrative layout",
+      "fam": "doc",
+      "name": "FXall RFQ",
+      "code": "RFQ",
+      "title": "The fund deals on the bank's 1.1173 offer on FXall",
+      "frm": "Client",
+      "to": "Bank",
+      "note": "The forward is rolled at maturity with an FX swap; the trade feeds the fund\u2019s hedge records and the custodian\u2019s CLS instructions.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Venue",
+       "FXall",
+       [],
+       "LSEG's dealer-to-client FX platform; layout illustrative",
+       "k0"
+      ],
+      [
+       "Client",
+       "Granberry Asset Management",
+       [],
+       "The manager buys EUR for Granberry Global Fund, LEI ZZGRANBERRUSFD000079",
+       "k1"
+      ],
+      [
+       "Protocol",
+       "RFQ to 4",
+       [],
+       "The banks on the fund's panel answer with firm offers for a few seconds",
+       "k2"
+      ],
+      [
+       "Side and amount",
+       "buy EUR 10mm",
+       [],
+       "The fund buys EUR 10,000,000: the banks answer with offers",
+       "k3"
+      ],
+      [
+       "Value date",
+       "{0}",
+       [
+        "econ:Value date"
+       ],
+       "Spot, two business days after the trade date in New York and TARGET",
+       "k4"
+      ],
+      [
+       "Sent",
+       "10:41:44 ET",
+       [],
+       "The request goes to the four banks at once",
+       "k5"
+      ],
+      [
+       "Best offer",
+       "{0}",
+       [
+        "issue/4"
+       ],
+       "The interdealer offer 1.1171 plus 2 pips; the other banks' offers are illustrative",
+       "k6"
+      ],
+      [
+       "Cover",
+       "1.1174",
+       [],
+       "The second best offer, illustrative; the banks learn whether they won or covered",
+       "k7"
+      ],
+      [
+       "Done",
+       "10:42:04",
+       [],
+       "The trader deals on the best offer while it is live",
+       "k8"
+      ],
+      [
+       "Amounts",
+       "{0}",
+       [
+        "issue/3"
+       ],
+       "EUR 10,000,000 x 1.1173: what the fund pays on the value date",
+       "k9"
+      ],
+      [
+       "Market",
+       "{0}",
+       [
+        "issue/5"
+       ],
+       "The interdealer bid and offer when the bank priced",
+       "k10"
+      ],
+      [
+       "Confirmation",
+       "MT300",
+       [],
+       "The bank confirms to the manager's BIC GRNBUS33 with its reference FXS2610280001",
+       "k11"
+      ],
+      [
+       "Settlement",
+       "CLS",
+       [],
+       "Both currencies settle in CLS through the fund's custodian on the value date",
+       "k12"
+      ],
+      [
+       "Execution report",
+       "FIX 35=8",
+       [],
+       "54=1 buy, 15 the dealt currency, 32 the amount, 31 the rate, 64 the value date, sent to the manager's OMS",
+       "k13"
+      ]
+     ],
+     "lines": [
+      [
+       "FXALL   RFQ TICKET   FX SPOT",
+       []
+      ],
+      [
+       "Venue      FXall (LSEG FX), spot",
+       []
+      ],
+      [
+       "Client     Granberry Asset Management, FX desk, New York, for Granberry Global Fund",
+       []
+      ],
+      [
+       "Protocol   RFQ to 4 banks, disclosed, quotes live 15 seconds",
+       []
+      ],
+      [
+       "Trade      BUY {0}, EUR/USD spot",
+       [
+        "econ:EUR bought"
+       ]
+      ],
+      [
+       "Value      SPOT, Fri Oct 30, 2026",
+       []
+      ],
+      [
+       "Sent       Wed Oct 28, 2026 10:41:44 ET",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Bank                  Offer     Received",
+       []
+      ],
+      [
+       "Hargrove Bank   {0}    10:41:46 DONE",
+       [
+        "issue/4"
+       ]
+      ],
+      [
+       "Banque Vernoux    1.1174    10:41:46 COVER",
+       []
+      ],
+      [
+       "Pomeroy Securities    1.1174    10:41:47",
+       []
+      ],
+      [
+       "Wendlinger Bank  1.1175    10:41:49",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Done       10:42:04 ET, Hargrove Bank, {0}",
+       [
+        "issue/4"
+       ]
+      ],
+      [
+       "Amounts    {0} / {1}",
+       [
+        "econ:EUR bought",
+        "issue/3"
+       ]
+      ],
+      [
+       "Market     {0}",
+       [
+        "issue/5"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "After the trade",
+       []
+      ],
+      [
+       "Confirm    MT300 {0} from Hargrove Bank",
+       [
+        "identifiers/1/value"
+       ]
+      ],
+      [
+       "Settlement CLS, Fri Oct 30, 2026, payment versus payment",
+       []
+      ],
+      [
+       "FIX to OMS 35=8 150=F 39=2 54=1 55=EUR/USD 15=EUR 32=10000000 31={0} 64=20261030",
+       [
+        "issue/4"
+       ]
+      ]
+     ]
+    }
+   ],
+   "MT300": [
+    {
+     "meta": {
+      "std": "Swift MT (SR 2025)",
+      "fam": "mt",
+      "name": "MT300",
+      "code": "MT300",
+      "title": "Confirmation of the spot, bank to the asset manager",
+      "frm": "Bank",
+      "to": "Asset manager",
+      "note": "Sent over Swift FIN to the asset manager\u2019s BIC, or matched on the venue\u2019s confirmation service. MT300 reads from the sender\u2019s side: 32B is what the bank buys.",
+      "check": "Checked against the MT300 field formats and mandatory fields (Swift Standards Release 2025, structures from Prowide Core)"
+     },
+     "rows": [
+      [
+       "Blocks 1 and 2",
+       "{0} to {1}",
+       [
+        "party_details/2/bic",
+        "party_details/1/bic"
+       ],
+       "Sender and receiver BICs; I for an input message, N for normal priority",
+       "hdr"
+      ],
+      [
+       ":15A:",
+       "",
+       [],
+       "Start of sequence A, general information",
+       "k0"
+      ],
+      [
+       ":20:",
+       "{0}",
+       [
+        "identifiers/1/value"
+       ],
+       "The bank\u2019s reference for the spot",
+       "k1"
+      ],
+      [
+       ":22A:",
+       "NEWT",
+       [],
+       "New confirmation (NEWT)",
+       "k2"
+      ],
+      [
+       ":94A:",
+       "BILA",
+       [],
+       "Bilateral trade between the two parties",
+       "k3"
+      ],
+      [
+       ":22C:",
+       "{0}",
+       [
+        "identifiers/2/value"
+       ],
+       "Common reference both sides rebuild: the two bank and location codes in alphabetical order around the four rightmost digits of the rate",
+       "k4"
+      ],
+      [
+       ":82A:",
+       "{0}",
+       [
+        "party_details/2/bic"
+       ],
+       "Party A, the sender: the bank",
+       "k5"
+      ],
+      [
+       ":87A:",
+       "{0}",
+       [
+        "party_details/1/bic"
+       ],
+       "Party B: the asset manager that traded for the fund",
+       "k6"
+      ],
+      [
+       ":83J:",
+       "/NAME/GRANBERRY GLOBAL FUND /LEIC/ZZGRANBERRUSFD000079",
+       [],
+       "The fund the trade is for, by name and LEI (option J, party identifier codes)",
+       "k7"
+      ],
+      [
+       ":77H:",
+       "ISDA",
+       [],
+       "Master agreement: ISDA",
+       "k8"
+      ],
+      [
+       ":15B:",
+       "",
+       [],
+       "Start of sequence B, transaction details",
+       "k9"
+      ],
+      [
+       ":30T:",
+       "20261028",
+       [],
+       "Trade date, October 28, 2026",
+       "k10"
+      ],
+      [
+       ":30V:",
+       "20261030",
+       [],
+       "Value date: October 30, 2026, T+2",
+       "k11"
+      ],
+      [
+       ":36:",
+       "1,1173",
+       [],
+       "Rate 1.1173: the 1.1171 market offer plus 2 pips of sales margin (Swift amounts use a decimal comma)",
+       "k12"
+      ],
+      [
+       ":32B:",
+       "USD11173000,",
+       [],
+       "Amount bought by the bank (sequence B1): USD 11,173,000, the fund pays EUR 10,000,000 at 1.1173",
+       "k13"
+      ],
+      [
+       ":57A:",
+       "{0}",
+       [
+        "party_details/2/bic"
+       ],
+       "Where the bank receives the USD: its own account",
+       "k14"
+      ],
+      [
+       ":33B:",
+       "EUR10000000,",
+       [],
+       "Amount sold by the bank (sequence B2): EUR 10,000,000",
+       "k15"
+      ],
+      [
+       ":57A:",
+       "/0042EURFUND BSCMDEFF",
+       [],
+       "Where the fund receives the EUR: its account at the custodian\u2019s Frankfurt branch, from its standing settlement instructions",
+       "k16"
+      ]
+     ],
+     "lines": [
+      [
+       "{{1:F01HRGVUS33AXXX0000000000}}{{2:I300GRNBUS33XXXXN}}{{4:",
+       []
+      ],
+      [
+       ":15A:",
+       []
+      ],
+      [
+       ":20:{0}",
+       [
+        "identifiers/1/value"
+       ]
+      ],
+      [
+       ":22A:NEWT",
+       []
+      ],
+      [
+       ":94A:BILA",
+       []
+      ],
+      [
+       ":22C:{0}",
+       [
+        "identifiers/2/value"
+       ]
+      ],
+      [
+       ":82A:{0}",
+       [
+        "party_details/2/bic"
+       ]
+      ],
+      [
+       ":87A:{0}",
+       [
+        "party_details/1/bic"
+       ]
+      ],
+      [
+       ":83J:/NAME/GRANBERRY GLOBAL FUND",
+       []
+      ],
+      [
+       "/LEIC/ZZGRANBERRUSFD000079",
+       []
+      ],
+      [
+       ":77H:ISDA",
+       []
+      ],
+      [
+       ":15B:",
+       []
+      ],
+      [
+       ":30T:20261028",
+       []
+      ],
+      [
+       ":30V:20261030",
+       []
+      ],
+      [
+       ":36:1,1173",
+       []
+      ],
+      [
+       ":32B:USD11173000,",
+       []
+      ],
+      [
+       ":57A:{0}",
+       [
+        "party_details/2/bic"
+       ]
+      ],
+      [
+       ":33B:EUR10000000,",
+       []
+      ],
+      [
+       ":57A:/0042EURFUND",
+       []
+      ],
+      [
+       "BSCMDEFF",
+       []
+      ],
+      [
+       "-}}",
+       []
+      ]
+     ]
+    },
+    {
+     "meta": {
+      "std": "Swift MT (SR 2025)",
+      "fam": "mt",
+      "name": "MT300",
+      "code": "MT300",
+      "title": "Confirmation of the hedge, bank to the market counterparty",
+      "frm": "Bank",
+      "to": "Hedge counterparty (Banque Vernoux)",
+      "note": "Between banks the MT300 is matched by both sides\u2019 confirmation systems; each side sends its own, and the common reference in 22C lets them pair up.",
+      "check": "Checked against the MT300 field formats and mandatory fields (Swift Standards Release 2025, structures from Prowide Core)"
+     },
+     "rows": [
+      [
+       "Blocks 1 and 2",
+       "{0} to {1}",
+       [
+        "party_details/2/bic",
+        "party_details/5/bic"
+       ],
+       "Sender and receiver BICs; I for an input message, N for normal priority",
+       "hdr"
+      ],
+      [
+       ":15A:",
+       "",
+       [],
+       "Start of sequence A, general information",
+       "k0"
+      ],
+      [
+       ":20:",
+       "{0}",
+       [
+        "identifiers/3/value"
+       ],
+       "The bank\u2019s reference for the hedge",
+       "k1"
+      ],
+      [
+       ":22A:",
+       "NEWT",
+       [],
+       "New confirmation (NEWT)",
+       "k2"
+      ],
+      [
+       ":94A:",
+       "BILA",
+       [],
+       "Bilateral trade between the two parties",
+       "k3"
+      ],
+      [
+       ":22C:",
+       "{0}",
+       [
+        "identifiers/4/value"
+       ],
+       "Common reference both sides rebuild: the two bank and location codes in alphabetical order around the four rightmost digits of the rate",
+       "k4"
+      ],
+      [
+       ":82A:",
+       "{0}",
+       [
+        "party_details/2/bic"
+       ],
+       "Party A, the sender: the bank",
+       "k5"
+      ],
+      [
+       ":87A:",
+       "{0}",
+       [
+        "party_details/5/bic"
+       ],
+       "Party B: Banque Vernoux, the dealer that sold the EUR",
+       "k6"
+      ],
+      [
+       ":77H:",
+       "ISDA",
+       [],
+       "Master agreement: ISDA",
+       "k7"
+      ],
+      [
+       ":15B:",
+       "",
+       [],
+       "Start of sequence B, transaction details",
+       "k8"
+      ],
+      [
+       ":30T:",
+       "20261028",
+       [],
+       "Trade date, October 28, 2026",
+       "k9"
+      ],
+      [
+       ":30V:",
+       "20261030",
+       [],
+       "Value date: October 30, 2026",
+       "k10"
+      ],
+      [
+       ":36:",
+       "1,1171",
+       [],
+       "Rate 1.1171: the market offer; the client paid 1.1173, so the bank keeps 2 pips, USD 2,000",
+       "k11"
+      ],
+      [
+       ":32B:",
+       "EUR10000000,",
+       [],
+       "Amount bought by the bank: EUR 10,000,000, the cover of the client trade",
+       "k12"
+      ],
+      [
+       ":57A:",
+       "HRGVDEFF",
+       [],
+       "Where the bank receives the EUR: its Frankfurt branch, its T2 participant",
+       "k13"
+      ],
+      [
+       ":33B:",
+       "USD11171000,",
+       [],
+       "Amount sold by the bank: USD 11,171,000 at 1.1171",
+       "k14"
+      ],
+      [
+       ":57A:",
+       "VRNXUS33",
+       [],
+       "Where Banque Vernoux receives the USD: its New York branch",
+       "k15"
+      ]
+     ],
+     "lines": [
+      [
+       "{{1:F01HRGVUS33AXXX0000000000}}{{2:I300VRNXGB2LXXXXN}}{{4:",
+       []
+      ],
+      [
+       ":15A:",
+       []
+      ],
+      [
+       ":20:{0}",
+       [
+        "identifiers/3/value"
+       ]
+      ],
+      [
+       ":22A:NEWT",
+       []
+      ],
+      [
+       ":94A:BILA",
+       []
+      ],
+      [
+       ":22C:{0}",
+       [
+        "identifiers/4/value"
+       ]
+      ],
+      [
+       ":82A:{0}",
+       [
+        "party_details/2/bic"
+       ]
+      ],
+      [
+       ":87A:{0}",
+       [
+        "party_details/5/bic"
+       ]
+      ],
+      [
+       ":77H:ISDA",
+       []
+      ],
+      [
+       ":15B:",
+       []
+      ],
+      [
+       ":30T:20261028",
+       []
+      ],
+      [
+       ":30V:20261030",
+       []
+      ],
+      [
+       ":36:1,1171",
+       []
+      ],
+      [
+       ":32B:EUR10000000,",
+       []
+      ],
+      [
+       ":57A:HRGVDEFF",
+       []
+      ],
+      [
+       ":33B:USD11171000,",
+       []
+      ],
+      [
+       ":57A:VRNXUS33",
+       []
+      ],
+      [
+       "-}}",
+       []
+      ]
+     ]
+    },
+    {
+     "meta": {
+      "std": "Swift MT (SR 2025)",
+      "fam": "mt",
+      "name": "MT300",
+      "code": "MT300",
+      "title": "The bank instructs CLS with its side of the client trade",
+      "frm": "Bank",
+      "to": "CLS",
+      "note": "Sent over Swift FIN to CLS Bank as the member\u2019s settlement instruction; CLS matches it with the counterparty\u2019s instruction and settles both legs payment versus payment on the value date, so both receiving agents are CLS Bank. The fund\u2019s settlement member, the custodian, submits the other side for it.",
+      "check": "Checked against the MT300 field formats and mandatory fields (Swift Standards Release 2025, structures from Prowide Core)"
+     },
+     "rows": [
+      [
+       "Blocks 1 and 2",
+       "{0} to {1}",
+       [
+        "party_details/2/bic",
+        "party_details/6/bic"
+       ],
+       "Sender and receiver BICs; I for an input message, N for normal priority",
+       "hdr"
+      ],
+      [
+       ":15A:",
+       "",
+       [],
+       "Start of sequence A, general information",
+       "k0"
+      ],
+      [
+       ":20:",
+       "{0}",
+       [
+        "identifiers/5/value"
+       ],
+       "The bank\u2019s reference for the CLS instruction",
+       "k1"
+      ],
+      [
+       ":22A:",
+       "NEWT",
+       [],
+       "New confirmation (NEWT)",
+       "k2"
+      ],
+      [
+       ":94A:",
+       "BILA",
+       [],
+       "Bilateral trade between the two parties",
+       "k3"
+      ],
+      [
+       ":22C:",
+       "{0}",
+       [
+        "identifiers/2/value"
+       ],
+       "Common reference both sides rebuild: the two bank and location codes in alphabetical order around the four rightmost digits of the rate",
+       "k4"
+      ],
+      [
+       ":17I:",
+       "Y",
+       [],
+       "Payment versus payment: the trade settles in CLS",
+       "k5"
+      ],
+      [
+       ":82A:",
+       "{0}",
+       [
+        "party_details/2/bic"
+       ],
+       "Party A, the sender: the bank",
+       "k6"
+      ],
+      [
+       ":87A:",
+       "{0}",
+       [
+        "party_details/1/bic"
+       ],
+       "Party B: the asset manager, for the fund, which settles in CLS as a third party of its custodian",
+       "k7"
+      ],
+      [
+       ":83J:",
+       "/NAME/GRANBERRY GLOBAL FUND /LEIC/ZZGRANBERRUSFD000079",
+       [],
+       "The fund the trade is for, by name and LEI (option J, party identifier codes)",
+       "k8"
+      ],
+      [
+       ":15B:",
+       "",
+       [],
+       "Start of sequence B, transaction details",
+       "k9"
+      ],
+      [
+       ":30T:",
+       "20261028",
+       [],
+       "Trade date",
+       "k10"
+      ],
+      [
+       ":30V:",
+       "20261030",
+       [],
+       "Value date: the CLS settlement date, October 30, 2026",
+       "k11"
+      ],
+      [
+       ":36:",
+       "1,1173",
+       [],
+       "Rate 1.1173, as on the client confirmation",
+       "k12"
+      ],
+      [
+       ":32B:",
+       "USD11173000,",
+       [],
+       "Amount bought by the bank: USD 11,173,000",
+       "k13"
+      ],
+      [
+       ":57A:",
+       "{0}",
+       [
+        "party_details/6/bic"
+       ],
+       "Receiving agent: CLS Bank, where the USD settles across the CLS accounts",
+       "k14"
+      ],
+      [
+       ":33B:",
+       "EUR10000000,",
+       [],
+       "Amount sold by the bank: EUR 10,000,000",
+       "k15"
+      ],
+      [
+       ":57A:",
+       "{0}",
+       [
+        "party_details/6/bic"
+       ],
+       "Receiving agent: CLS Bank, for the EUR leg as well",
+       "k16"
+      ]
+     ],
+     "lines": [
+      [
+       "{{1:F01HRGVUS33AXXX0000000000}}{{2:I300CLSBUS33XXXXN}}{{4:",
+       []
+      ],
+      [
+       ":15A:",
+       []
+      ],
+      [
+       ":20:{0}",
+       [
+        "identifiers/5/value"
+       ]
+      ],
+      [
+       ":22A:NEWT",
+       []
+      ],
+      [
+       ":94A:BILA",
+       []
+      ],
+      [
+       ":22C:{0}",
+       [
+        "identifiers/2/value"
+       ]
+      ],
+      [
+       ":17I:Y",
+       []
+      ],
+      [
+       ":82A:{0}",
+       [
+        "party_details/2/bic"
+       ]
+      ],
+      [
+       ":87A:{0}",
+       [
+        "party_details/1/bic"
+       ]
+      ],
+      [
+       ":83J:/NAME/GRANBERRY GLOBAL FUND",
+       []
+      ],
+      [
+       "/LEIC/ZZGRANBERRUSFD000079",
+       []
+      ],
+      [
+       ":15B:",
+       []
+      ],
+      [
+       ":30T:20261028",
+       []
+      ],
+      [
+       ":30V:20261030",
+       []
+      ],
+      [
+       ":36:1,1173",
+       []
+      ],
+      [
+       ":32B:USD11173000,",
+       []
+      ],
+      [
+       ":57A:{0}",
+       [
+        "party_details/6/bic"
+       ]
+      ],
+      [
+       ":33B:EUR10000000,",
+       []
+      ],
+      [
+       ":57A:{0}",
+       [
+        "party_details/6/bic"
+       ]
+      ],
+      [
+       "-}}",
+       []
+      ]
+     ]
+    },
+    {
+     "meta": {
+      "std": "Swift MT (SR 2025)",
+      "fam": "mt",
+      "name": "MT300",
+      "code": "MT300",
+      "title": "The bank instructs CLS with its side of the hedge",
+      "frm": "Bank",
+      "to": "CLS",
+      "note": "Sent over Swift FIN to CLS Bank as the member\u2019s settlement instruction; CLS matches it with the counterparty\u2019s instruction and settles both legs payment versus payment on the value date, so both receiving agents are CLS Bank. Netted with the client trade, the bank\u2019s position for the day is EUR nil and USD +2,000.",
+      "check": "Checked against the MT300 field formats and mandatory fields (Swift Standards Release 2025, structures from Prowide Core)"
+     },
+     "rows": [
+      [
+       "Blocks 1 and 2",
+       "{0} to {1}",
+       [
+        "party_details/2/bic",
+        "party_details/6/bic"
+       ],
+       "Sender and receiver BICs; I for an input message, N for normal priority",
+       "hdr"
+      ],
+      [
+       ":15A:",
+       "",
+       [],
+       "Start of sequence A, general information",
+       "k0"
+      ],
+      [
+       ":20:",
+       "{0}",
+       [
+        "identifiers/6/value"
+       ],
+       "The bank\u2019s reference for the CLS instruction",
+       "k1"
+      ],
+      [
+       ":22A:",
+       "NEWT",
+       [],
+       "New confirmation (NEWT)",
+       "k2"
+      ],
+      [
+       ":94A:",
+       "BILA",
+       [],
+       "Bilateral trade between the two parties",
+       "k3"
+      ],
+      [
+       ":22C:",
+       "{0}",
+       [
+        "identifiers/4/value"
+       ],
+       "Common reference both sides rebuild: the two bank and location codes in alphabetical order around the four rightmost digits of the rate",
+       "k4"
+      ],
+      [
+       ":17I:",
+       "Y",
+       [],
+       "Payment versus payment: the trade settles in CLS",
+       "k5"
+      ],
+      [
+       ":82A:",
+       "{0}",
+       [
+        "party_details/2/bic"
+       ],
+       "Party A, the sender: the bank, a CLS settlement member",
+       "k6"
+      ],
+      [
+       ":87A:",
+       "{0}",
+       [
+        "party_details/5/bic"
+       ],
+       "Party B: Banque Vernoux, another settlement member",
+       "k7"
+      ],
+      [
+       ":15B:",
+       "",
+       [],
+       "Start of sequence B, transaction details",
+       "k8"
+      ],
+      [
+       ":30T:",
+       "20261028",
+       [],
+       "Trade date",
+       "k9"
+      ],
+      [
+       ":30V:",
+       "20261030",
+       [],
+       "Value date: the CLS settlement date",
+       "k10"
+      ],
+      [
+       ":36:",
+       "1,1171",
+       [],
+       "Rate 1.1171, the hedge",
+       "k11"
+      ],
+      [
+       ":32B:",
+       "EUR10000000,",
+       [],
+       "Amount bought by the bank: EUR 10,000,000",
+       "k12"
+      ],
+      [
+       ":57A:",
+       "{0}",
+       [
+        "party_details/6/bic"
+       ],
+       "Receiving agent: CLS Bank",
+       "k13"
+      ],
+      [
+       ":33B:",
+       "USD11171000,",
+       [],
+       "Amount sold by the bank: USD 11,171,000",
+       "k14"
+      ],
+      [
+       ":57A:",
+       "{0}",
+       [
+        "party_details/6/bic"
+       ],
+       "Receiving agent: CLS Bank",
+       "k15"
+      ]
+     ],
+     "lines": [
+      [
+       "{{1:F01HRGVUS33AXXX0000000000}}{{2:I300CLSBUS33XXXXN}}{{4:",
+       []
+      ],
+      [
+       ":15A:",
+       []
+      ],
+      [
+       ":20:{0}",
+       [
+        "identifiers/6/value"
+       ]
+      ],
+      [
+       ":22A:NEWT",
+       []
+      ],
+      [
+       ":94A:BILA",
+       []
+      ],
+      [
+       ":22C:{0}",
+       [
+        "identifiers/4/value"
+       ]
+      ],
+      [
+       ":17I:Y",
+       []
+      ],
+      [
+       ":82A:{0}",
+       [
+        "party_details/2/bic"
+       ]
+      ],
+      [
+       ":87A:{0}",
+       [
+        "party_details/5/bic"
+       ]
+      ],
+      [
+       ":15B:",
+       []
+      ],
+      [
+       ":30T:20261028",
+       []
+      ],
+      [
+       ":30V:20261030",
+       []
+      ],
+      [
+       ":36:1,1171",
+       []
+      ],
+      [
+       ":32B:EUR10000000,",
+       []
+      ],
+      [
+       ":57A:{0}",
+       [
+        "party_details/6/bic"
+       ]
+      ],
+      [
+       ":33B:USD11171000,",
+       []
+      ],
+      [
+       ":57A:{0}",
+       [
+        "party_details/6/bic"
+       ]
+      ],
+      [
+       "-}}",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  "issue": [
+   [
+    "Document",
+    "Spot deal summary",
+    "Spot FX has no term sheet: the terms are agreed by phone or on a platform and confirmed by MT300. The document that plays the role is the deal summary the bank\u2019s FX sales desk emails to the fund manager at execution, before the MT300 is matched."
+   ],
+   [
+    "Execution",
+    "By voice on the Bank\u2019s recorded line, request for quote",
+    "The voice route of the worked example; the Bank\u2019s electronic stream would have offered the same amount at 1.11715, 1 pip over the mid"
+   ],
+   [
+    "Currency Pair",
+    "EUR/USD, quoted in USD per EUR",
+    "EUR is the base currency and USD the terms currency: the rate is the number of USD for one EUR"
+   ],
+   [
+    "Counterparty Sells",
+    "USD 11,173,000.00",
+    "EUR 10,000,000 \u00d7 1.1173: what the fund pays on the value date"
+   ],
+   [
+    "Spot Rate",
+    "1.1173",
+    "The interdealer offer 1.1171 plus 2 pips of sales markup, USD 2,000 on this amount, included in the all-in rate"
+   ],
+   [
+    "Market at Execution",
+    "1.1170 / 1.1171",
+    "The interdealer bid and offer when the price was given; a buyer deals on the offer side"
+   ],
+   [
+    "Settlement Method",
+    "CLS, payment versus payment; gross payments if the trade is not settled in CLS",
+    "The fund settles in CLS as a third party of its custodian, so the EUR and the USD settle together; a trade not matched in time falls back to gross payments"
+   ],
+   [
+    "Counterparty Pays",
+    "USD 11,173,000.00 to Hargrove Bank, N.A., New York",
+    "Paid in to CLS through the custodian; on the gross route, by Fedwire Funds or CHIPS in New York hours"
+   ],
+   [
+    "Confirmation",
+    "MT300 to Granberry Asset Management on the Trade Date",
+    "The confirmation, with the master agreement, governs the trade; the manager matches it on its platform"
+   ],
+   [
+    "Capacity",
+    "Principal",
+    "The Bank deals for its own account, not as the fund\u2019s agent: the markup is in the rate"
+   ],
+   [
+    "Last Look",
+    "Not applicable to this voice transaction",
+    "Last look applies to clicks on the Bank\u2019s electronic prices, as described in its FX Global Code disclosure"
+   ],
+   [
+    "Hedging",
+    "The Bank may cover its position in the market after execution",
+    "In the worked example the trader bought the EUR back at 1.1171, keeping the 2 pips"
+   ],
+   [
+    "Agreement",
+    "ISDA 2002 Master Agreement dated as of March 2, 2026, with a Credit Support Annex",
+    "The master agreement covers the fund\u2019s FX trades with the Bank; a spot trade needs no collateral"
+   ],
+   [
+    "Governing Law",
+    "New York law",
+    "The law of the master agreement, elected in its schedule"
+   ],
+   [
+    "Regulatory Status",
+    "Spot transaction: not a swap under the Commodity Exchange Act; no swap data report",
+    "Settled within the spot period, the trade is outside the Dodd-Frank swap rules; the Bank keeps the records and the audit trail for its supervisors"
+   ]
+  ]
+ },
+ "amendable_fields": [
+  {
+   "field": "eur",
+   "label": "EUR bought",
+   "value": "EUR 10,000,000",
+   "format": "usd0"
+  }
+ ],
+ "trade_file_matches_spec": true,
+ "disclaimer": "Illustrative: all trades, firms, prices and figures in the Atlas are examples, not market data. Documentation by Ferr\u00e9ol de Naurois, atlas.naurois.net.",
+ "_snapshot": {
+  "fetched": "2026-12-12",
+  "tool": "atlas_trade_screen",
+  "institution": "BNK",
+  "jurisdiction": "us"
+ }
+}

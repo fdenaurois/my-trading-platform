@@ -1,0 +1,5610 @@
+{
+ "id": "rates-irs",
+ "name": "Interest Rate Swap",
+ "title": "SOFR Interest Rate Swap, 10-Year, Cleared",
+ "institution": "Banks",
+ "jurisdiction": "United States",
+ "page": "BNK_US",
+ "url": "https://atlas.naurois.net/Flows/BNK/FinMktsAtlas_Flows_BNK_US.html#rates-irs",
+ "source": "The screen is the one the site shows: the authored terms joined with the trade file (parties, identifiers, lifecycle) and the schedules computed from it. The trade file is returned with it; amendable_fields lists what atlas_trade_amend recomputes.",
+ "screen": {
+  "trades": [
+   {
+    "tpl": "swap",
+    "name": "USD SOFR OIS 10Y, cleared at LCH",
+    "status": "Live, cleared",
+    "persp": [
+     "Hargrove Bank",
+     "Granberry Global Fund"
+    ],
+    "side": [
+     "Pay fixed 4.598%",
+     "Receive fixed 4.598%"
+    ],
+    "head": [
+     [
+      "Notional",
+      "USD 100,000,000"
+     ],
+     [
+      "Traded",
+      "10/28/26 10:13 ET"
+     ],
+     [
+      "Venue",
+      "Tradeweb SEF, RFQ to 3"
+     ],
+     [
+      "CCP",
+      "LCH SwapClear"
+     ]
+    ],
+    "blocks": [
+     {
+      "h": [
+       "Fixed leg, pay",
+       "Fixed leg, receive"
+      ],
+      "rows": [
+       [
+        "Rate",
+        "4.598%",
+        "d",
+        "4.600% bid less 0.2 bp"
+       ],
+       [
+        "Frequency",
+        "Annual",
+        "s",
+        ""
+       ],
+       [
+        "Day count",
+        "ACT/360",
+        "s",
+        ""
+       ],
+       [
+        "Business days",
+        "Modified Following",
+        "s",
+        ""
+       ],
+       [
+        "Calendars",
+        "New York, US Gov Securities",
+        "s",
+        ""
+       ],
+       [
+        "First amount",
+        "USD 4,649,088.89",
+        "d",
+        "100,000,000 \u00d7 4.598% \u00d7 364/360"
+       ]
+      ]
+     },
+     {
+      "h": [
+       "Floating leg, receive",
+       "Floating leg, pay"
+      ],
+      "rows": [
+       [
+        "Index",
+        "USD-SOFR",
+        "s",
+        ""
+       ],
+       [
+        "Method",
+        "OIS, compounded in arrears",
+        "s",
+        ""
+       ],
+       [
+        "Day count",
+        "ACT/360",
+        "s",
+        ""
+       ],
+       [
+        "Payment delay",
+        "2 business days",
+        "s",
+        ""
+       ],
+       [
+        "Spread",
+        "none",
+        "s",
+        ""
+       ],
+       [
+        "Fixing source",
+        "New York Fed",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Terms and pricing",
+      "rows": [
+       [
+        "Trade date",
+        "10/28/26",
+        "s",
+        ""
+       ],
+       [
+        "Effective",
+        "10/30/26",
+        "d",
+        "trade date + 2 business days"
+       ],
+       [
+        "Termination",
+        "10/30/36",
+        "d",
+        "effective + 10 years, Modified Following"
+       ],
+       [
+        "Market bid / offer",
+        "4.600% / 4.605%",
+        "i",
+        "interdealer SEF order books"
+       ],
+       [
+        "Margin",
+        "0.2 bp, about USD 15,960",
+        "d",
+        "DV01 \u00d7 0.2"
+       ],
+       [
+        "Clearing",
+        [
+         "Self-clearing member",
+         "Through its FCM"
+        ],
+        "s",
+        ""
+       ]
+      ]
+     }
+    ],
+    "ids": [
+     [
+      "SEF trade ID",
+      "SEF-2610280551"
+     ],
+     [
+      "UTI, bilateral",
+      "5493003NKIZWOQGS5U67SEF2610280551"
+     ],
+     [
+      "UTI, cleared, bank",
+      "F226TOH6YD6XJB17KS62SCL2610280551B"
+     ],
+     [
+      "UTI, cleared, client",
+      "F226TOH6YD6XJB17KS62SCL2610280551G"
+     ],
+     [
+      "Term sheet ref",
+      "HRGV-IRS-US-2026-4471"
+     ],
+     [
+      "UPI",
+      "QZ2US7R4K8M1"
+     ]
+    ],
+    "flows": {
+     "cols": [
+      "Per",
+      "Accrual start",
+      "Accrual end",
+      "Pay date",
+      "Days",
+      "Fixed 4.598%",
+      "SOFR compounded"
+     ],
+     "dirs": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      "-",
+      "+"
+     ],
+     "rows": [
+      [
+       "1",
+       "10/30/26",
+       "10/29/27",
+       "11/02/27",
+       "364",
+       "4,649,088.89",
+       "4,297,222.22"
+      ],
+      [
+       "2",
+       "10/29/27",
+       "10/30/28",
+       "11/01/28",
+       "367",
+       "4,687,405.56",
+       "set in arrears"
+      ],
+      [
+       "3",
+       "10/30/28",
+       "10/30/29",
+       "11/01/29",
+       "365",
+       "4,661,861.11",
+       "set in arrears"
+      ],
+      [
+       "4",
+       "10/30/29",
+       "10/30/30",
+       "11/01/30",
+       "365",
+       "4,661,861.11",
+       "set in arrears"
+      ],
+      [
+       "5",
+       "10/30/30",
+       "10/30/31",
+       "11/03/31",
+       "365",
+       "4,661,861.11",
+       "set in arrears"
+      ],
+      [
+       "6",
+       "10/30/31",
+       "10/29/32",
+       "11/02/32",
+       "365",
+       "4,661,861.11",
+       "set in arrears"
+      ],
+      [
+       "7",
+       "10/29/32",
+       "10/31/33",
+       "11/02/33",
+       "367",
+       "4,687,405.56",
+       "set in arrears"
+      ],
+      [
+       "8",
+       "10/31/33",
+       "10/30/34",
+       "11/01/34",
+       "364",
+       "4,649,088.89",
+       "set in arrears"
+      ],
+      [
+       "9",
+       "10/30/34",
+       "10/30/35",
+       "11/01/35",
+       "365",
+       "4,661,861.11",
+       "set in arrears"
+      ],
+      [
+       "10",
+       "10/30/35",
+       "10/30/36",
+       "11/03/36",
+       "366",
+       "4,674,633.33",
+       "set in arrears"
+      ]
+     ],
+     "legs": 1
+    },
+    "flownote": "Fixed and floating net into one cleared payment per currency per day at LCH; year 1 nets to USD 351,866.67 paid by the bank. Later floating amounts are set in arrears from SOFR.",
+    "risk": [
+     [
+      "DV01",
+      [
+       "+ USD 79,802 per bp",
+       "\u2212 USD 79,802 per bp"
+      ],
+      "d",
+      "annuity 7.98 \u00d7 notional \u00d7 1 bp; paying fixed gains when rates rise"
+     ],
+     [
+      "Hedge",
+      [
+       "Buy about 1,250 TY futures",
+       "None, the trade is the hedge"
+      ],
+      "d",
+      "DV01 / TY futures DV01 of about USD 64"
+     ],
+     [
+      "Residual risk",
+      "Swap spread",
+      "s",
+      ""
+     ],
+     [
+      "Initial margin",
+      "1% to 3% of notional, netted",
+      "i",
+      "LCH portfolio IM"
+     ],
+     [
+      "Variation margin",
+      "Daily, cash by 09:00 ET next day",
+      "s",
+      ""
+     ],
+     [
+      "Price alignment",
+      "Interest on cumulative VM at SOFR",
+      "s",
+      ""
+     ]
+    ],
+    "settle": [],
+    "report": [
+     [
+      "DTCC SDR",
+      "Creation data, real time, by the SEF",
+      "10/28/26, within minutes",
+      "UTI 5493003NKIZWOQGS5U67SEF2610280551"
+     ],
+     [
+      "Public tape",
+      "Price and capped notional",
+      "real time",
+      "SDR dissemination"
+     ],
+     [
+      "DTCC SDR",
+      "Cleared swaps and lifecycle, by LCH",
+      "daily",
+      "cleared UTIs F226TOH6YD6XJB17KS62SCL2610280551B and G"
+     ],
+     [
+      "DTCC SDR",
+      "Termination, by LCH",
+      "11/03/36",
+      ""
+     ]
+    ],
+    "docs": [
+     [
+      "RFQ",
+      "Tradeweb SEF request to 3 dealers",
+      "1|Tradeweb"
+     ],
+     [
+      "Quote",
+      "4.598% on the SEF",
+      "4|Tradeweb"
+     ],
+     [
+      "Execution",
+      "SEF trade confirmation, CDM",
+      "5|CDM"
+     ],
+     [
+      "Clearing acceptance",
+      "LCH acceptance, novation",
+      "7|CCP API"
+     ],
+     [
+      "Term sheet",
+      "Swap terms",
+      "ts"
+     ],
+     [
+      "Master agreement",
+      "ISDA 2002 with the client, FCM agreement, LCH rulebook",
+      ""
+     ],
+     [
+      "Clearing submission",
+      "FpML requestClearing to SwapClear",
+      "6|CCP API"
+     ],
+     [
+      "Hedge",
+      "Globex order, buy 1,250 TY",
+      "8|Globex"
+     ],
+     [
+      "SDR report",
+      "Part 45 creation data",
+      "10|SDR"
+     ],
+     [
+      "Initial margin",
+      "LCH margin call",
+      "11|CCP API"
+     ],
+     [
+      "Partial unwind",
+      "Recorded line, USD 40,000,000",
+      "15|Voice"
+     ]
+    ],
+    "view": "dealer"
+   }
+  ],
+  "pay": [
+   [
+    "The bank posts initial margin on the new swap",
+    "Fedwire Funds, pacs.009",
+    "USD 2,000,000.00",
+    "10/29/26",
+    "UETR 71d78dec-5e66-4acb-9e5f-e5f2cfd18a2e; IMAD 20261029HRGVF001002210",
+    "Bank \u2192 LCH (CCP)",
+    [
+     "-",
+     ""
+    ],
+    "11|Fedwire"
+   ],
+   [
+    "LCH pays the bank the day\u2019s variation margin",
+    "Fedwire Funds, pacs.009",
+    "USD 160,000.00",
+    "10/30/26",
+    "UETR 7c6d395b-b126-4ef1-9e41-8d53e3862611; IMAD 20261030HRGVF001001144",
+    "LCH (CCP) \u2192 Bank",
+    [
+     "+",
+     ""
+    ],
+    "12|Fedwire"
+   ],
+   [
+    "The first annual coupons, netted: the bank pays the difference",
+    "Fedwire Funds, pacs.009",
+    "USD 351,866.67",
+    "11/02/27",
+    "UETR 0ec839d5-148b-4571-9e41-8e6f56bae909; IMAD 20271102HRGVF001003301",
+    "Bank \u2192 LCH (CCP)",
+    [
+     "-",
+     ""
+    ],
+    "13|Fedwire"
+   ],
+   [
+    "The last coupons, netted; initial margin is released",
+    "Fedwire Funds, pacs.009",
+    "USD 201,300.00",
+    "11/03/36",
+    "UETR a77657df-5a6b-41b2-8e9b-ab6e836363b7; IMAD 20361103HRGVF001003390",
+    "Bank \u2192 LCH (CCP)",
+    [
+     "-",
+     ""
+    ],
+    "16|Fedwire"
+   ]
+  ],
+  "life": [
+   [
+    "10/28/26 10:11",
+    "1",
+    "RFQ on the SEF",
+    "Client \u2192 Bank",
+    [
+     "1|SEF",
+     "1|Tradeweb",
+     "1|Bloomberg"
+    ]
+   ],
+   [
+    "10/28/26 10:11",
+    "2",
+    "Clearing certainty check",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26 10:11",
+    "3",
+    "Market prices",
+    "Bank \u2192 Market",
+    [
+     "3|Interdealer broker"
+    ]
+   ],
+   [
+    "10/28/26 10:12",
+    "4",
+    "Quote",
+    "Bank \u2192 Client",
+    [
+     "4|SEF",
+     "4|Tradeweb",
+     "4|Bloomberg"
+    ]
+   ],
+   [
+    "10/28/26 10:13",
+    "5",
+    "Done on the SEF",
+    "Client \u2192 Bank",
+    [
+     "5|SEF",
+     "5|Tradeweb",
+     "5|CDM"
+    ]
+   ],
+   [
+    "10/28/26 10:13",
+    "6",
+    "SEF submits for clearing",
+    "Market \u2192 CCP",
+    [
+     "6|OSTTRA Connect",
+     "6|CCP API"
+    ]
+   ],
+   [
+    "10/28/26 10:13",
+    "7",
+    "Accepted",
+    "CCP \u2192 Bank",
+    [
+     "7|CCP API",
+     "7|CDM"
+    ]
+   ],
+   [
+    "10/28/26",
+    "8",
+    "Hedge the DV01",
+    "Bank \u2192 Market",
+    [
+     "8|Dealerweb",
+     "8|Globex",
+     "8|Voice"
+    ]
+   ],
+   [
+    "ongoing",
+    "9",
+    "Cleared trade booked against the CCP",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26",
+    "10",
+    "SEF reports the trade",
+    "Market \u2192 Trade repository",
+    [
+     "10|SDR"
+    ]
+   ],
+   [
+    "10/29/26 09:00",
+    "11",
+    "Initial margin call",
+    "CCP \u2192 Bank",
+    [
+     "11|CCP API",
+     "11|Fedwire"
+    ]
+   ],
+   [
+    "daily, by 09:00 ET",
+    "12",
+    "Daily variation margin",
+    "CCP \u2192 Bank",
+    [
+     "12|CCP API",
+     "12|Fedwire"
+    ]
+   ],
+   [
+    "annually, from 11/02/27",
+    "13",
+    "Coupon netting",
+    "CCP \u2192 Bank",
+    [
+     "13|CCP API",
+     "13|Fedwire",
+     "13|CDM"
+    ]
+   ],
+   [
+    "daily",
+    "14",
+    "Daily revaluation",
+    "Bank",
+    []
+   ],
+   [
+    "on request",
+    "15",
+    "Unwind or novation request",
+    "Client \u2192 Bank",
+    [
+     "15|SEF",
+     "15|Voice",
+     "15|CDM"
+    ]
+   ],
+   [
+    "11/03/36",
+    "16",
+    "Final payments",
+    "CCP \u2192 Bank",
+    [
+     "16|CCP API",
+     "16|Fedwire",
+     "16|CDM"
+    ]
+   ],
+   [
+    "11/03/36",
+    "17",
+    "Trade matured",
+    "Bank",
+    []
+   ]
+  ],
+  "parties": [
+   [
+    "Client",
+    "Granberry Global Fund",
+    "ZZGRANBERRUSFD000079",
+    ""
+   ],
+   [
+    "Investment manager",
+    "Granberry Asset Management",
+    "ZZGRANBE03USX0000050",
+    "GRNBUS33"
+   ],
+   [
+    "Bank, fixed payer, clearing member",
+    "Hargrove Bank, N.A.",
+    "ZZHARGROVEUSBK000065",
+    "HRGVUS33"
+   ],
+   [
+    "Venue",
+    "Tradeweb SEF",
+    "",
+    ""
+   ],
+   [
+    "CCP",
+    "LCH SwapClear",
+    "",
+    ""
+   ],
+   [
+    "Swap data repository",
+    "DTCC Data Repository (US)",
+    "",
+    ""
+   ]
+  ],
+  "refs": [
+   [
+    "SEF trade ID",
+    "SEF-2610280551"
+   ],
+   [
+    "UTI, bilateral",
+    "5493003NKIZWOQGS5U67SEF2610280551"
+   ],
+   [
+    "UTI, cleared, bank",
+    "F226TOH6YD6XJB17KS62SCL2610280551B"
+   ],
+   [
+    "UTI, cleared, client",
+    "F226TOH6YD6XJB17KS62SCL2610280551G"
+   ]
+  ]
+ },
+ "trade_file": {
+  "id": "BNK_US/rates-irs",
+  "title": "SOFR Interest Rate Swap, 10-Year, Cleared",
+  "ref": "HRGV-IRS-US-2026-4471",
+  "parties": [
+   [
+    "Bank (Party A, fixed payer, clearing member)",
+    "Hargrove Bank, N.A.",
+    "BIC HRGVUS33, LEI ZZHARGROVEUSBK000065, LCH member"
+   ],
+   [
+    "Client (Party B, receives fixed)",
+    "Granberry Global Fund, through Granberry Asset Management",
+    "LEI ZZGRANBERRUSFD000079, clears through its FCM"
+   ],
+   [
+    "Venue",
+    "Tradeweb SEF",
+    "RFQ to 3 dealers (MAT swap minimum)"
+   ],
+   [
+    "CCP",
+    "LCH SwapClear",
+    "both sides face LCH after novation"
+   ],
+   [
+    "Trade repository",
+    "DTCC SDR",
+    "SEF is the reporting party for creation data"
+   ]
+  ],
+  "product": [
+   [
+    "Instrument",
+    "USD fixed vs SOFR OIS, 10-year",
+    [
+     "in"
+    ]
+   ],
+   [
+    "UPI",
+    "QZ2US7R4K8M1",
+    [
+     "in"
+    ]
+   ],
+   [
+    "Taxonomy",
+    "InterestRate:IRSwap:OIS, CFI SRHCSC",
+    [
+     "in"
+    ]
+   ],
+   [
+    "Fixed leg",
+    "annual, ACT/360, Modified Following",
+    [
+     "in"
+    ]
+   ],
+   [
+    "Floating leg",
+    "USD-SOFR, OIS compounding in arrears, ACT/360, 2-day payment delay",
+    [
+     "in"
+    ]
+   ],
+   [
+    "Calendars",
+    "New York, US Government Securities",
+    [
+     "in"
+    ]
+   ]
+  ],
+  "econ": [
+   [
+    "Notional",
+    "USD 100,000,000",
+    "in",
+    ""
+   ],
+   [
+    "Trade date",
+    "2026-10-28",
+    "in",
+    ""
+   ],
+   [
+    "Effective date",
+    "2026-10-30",
+    "der",
+    "trade date + 2 business days"
+   ],
+   [
+    "Termination date",
+    "2036-10-30",
+    "der",
+    "effective + 10 years, Modified Following"
+   ],
+   [
+    "Market mid",
+    "4.600 / 4.605",
+    "ill",
+    "interdealer SEF order books"
+   ],
+   [
+    "Margin",
+    "0.2 bp",
+    "in",
+    "on a receive-fixed trade"
+   ],
+   [
+    "Fixed rate",
+    "4.598%",
+    "der",
+    "bid 4.600% less 0.2 bp"
+   ],
+   [
+    "DV01",
+    "about USD 79,802",
+    "der",
+    "annuity 7.98 \u00d7 notional \u00d7 1 bp"
+   ],
+   [
+    "Margin, in dollars",
+    "about USD 15,960",
+    "der",
+    "DV01 \u00d7 0.2"
+   ],
+   [
+    "First fixed amount",
+    "USD 4,649,088.89",
+    "der",
+    "notional \u00d7 4.598% \u00d7 364/360"
+   ],
+   [
+    "Hedge",
+    "about 1,250 TY futures",
+    "der",
+    "DV01 / futures DV01 of about USD 64"
+   ],
+   [
+    "Initial margin",
+    "1% to 3% of notional",
+    "ill",
+    "LCH portfolio IM, netted"
+   ],
+   [
+    "DTCC SDR, report date",
+    "2036-11-03",
+    "in",
+    "stated on the screen: report to DTCC SDR"
+   ]
+  ],
+  "events": [
+   [
+    "2026-10-28 10:11",
+    "RFQ on the SEF",
+    "Client \u2192 Bank",
+    "SEF, Tradeweb, Bloomberg"
+   ],
+   [
+    "2026-10-28 10:12",
+    "Quote 4.598%",
+    "Bank \u2192 Client",
+    "SEF, Tradeweb, Bloomberg"
+   ],
+   [
+    "2026-10-28 10:13",
+    "Done on the SEF",
+    "Client \u2192 Bank",
+    "SEF, Tradeweb, CDM"
+   ],
+   [
+    "2026-10-28 10:13",
+    "Submitted for clearing",
+    "SEF \u2192 LCH",
+    "OSTTRA Connect, CCP API"
+   ],
+   [
+    "2026-10-28 10:13",
+    "Accepted, novated",
+    "LCH \u2192 Bank",
+    "CCP API, CDM"
+   ],
+   [
+    "2026-10-28",
+    "Hedge the DV01",
+    "Bank \u2192 Market",
+    "Dealerweb, Globex, Voice"
+   ],
+   [
+    "2026-10-28",
+    "SEF reports the trade",
+    "SEF \u2192 SDR",
+    "SDR"
+   ],
+   [
+    "2026-10-29 09:00",
+    "Initial margin call",
+    "LCH \u2192 Bank",
+    "CCP API, Fedwire"
+   ],
+   [
+    "daily 09:00",
+    "Variation margin",
+    "LCH \u2192 Bank",
+    "CCP API, Fedwire"
+   ],
+   [
+    "2027-11-02",
+    "First coupon netting",
+    "LCH \u2192 Bank",
+    "CCP API, Fedwire, CDM"
+   ],
+   [
+    "2036-11-03",
+    "Final payments, IM released",
+    "LCH \u2192 Bank",
+    "CCP API, Fedwire, CDM"
+   ]
+  ],
+  "levels": [
+   [
+    "10-year SOFR swap",
+    "4.600 / 4.605",
+    "ill"
+   ],
+   [
+    "SOFR fixing, Oct 28",
+    "3.90%",
+    "src: NY Fed"
+   ],
+   [
+    "20y / 25y par rates (chat example)",
+    "4.770 / 4.735",
+    "ill"
+   ]
+  ],
+  "refs": [
+   [
+    "Term sheet reference",
+    "HRGV-IRS-US-2026-4471"
+   ],
+   [
+    "SEF trade ID",
+    "SEF-2610280551"
+   ],
+   [
+    "UTI",
+    "5493003NKIZWOQGS5U67SEF2610280551"
+   ],
+   [
+    "ISDA",
+    "2021 Interest Rate Derivatives Definitions"
+   ]
+  ],
+  "feeds": [
+   "Indicative term sheet",
+   "FIX 35=R RFQ",
+   "FIX 35=8 execution",
+   "FpML requestClearing",
+   "CDM BusinessEvent",
+   "CDM TradeState",
+   "Bloomberg IB chat",
+   "CCP API acceptance",
+   "Fedwire margin payment",
+   "SDR Part 45 report",
+   "MT360 (if bilateral)"
+  ],
+  "checks": {
+   "bics": {
+    "HRGVUS33": true
+   },
+   "as_of": "2026-11-23",
+   "dates": "shared.calendars, shared.schedule, shared.futures"
+  },
+  "view": false,
+  "panel": "BNK_US/rates-irs",
+  "coverage": "full",
+  "party_details": [
+   {
+    "label": "Client",
+    "lei": "ZZGRANBERRUSFD000079",
+    "name": "Granberry Global Fund"
+   },
+   {
+    "bic": "GRNBUS33",
+    "label": "Investment manager",
+    "lei": "ZZGRANBE03USX0000050",
+    "name": "Granberry Asset Management"
+   },
+   {
+    "bic": "HRGVUS33",
+    "label": "Bank, fixed payer, clearing member",
+    "lei": "ZZHARGROVEUSBK000065",
+    "name": "Hargrove Bank, N.A."
+   },
+   {
+    "label": "Venue",
+    "name": "Tradeweb SEF"
+   },
+   {
+    "label": "CCP",
+    "name": "LCH SwapClear"
+   },
+   {
+    "label": "Swap data repository",
+    "name": "DTCC Data Repository (US)"
+   }
+  ],
+  "identifiers": [
+   {
+    "field": "correlationId",
+    "label": "SEF trade ID",
+    "messages": 3,
+    "pos": [
+     0
+    ],
+    "ref": 1,
+    "source": "screen+messages",
+    "steps": [
+     "6|CCP API",
+     "6|OSTTRA Connect",
+     "7|CCP API"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "SEF-2610280551"
+   },
+   {
+    "field": "partyTradeIdentifier (UTI)",
+    "label": "UTI, bilateral",
+    "messages": 5,
+    "pos": [
+     1
+    ],
+    "ref": 2,
+    "source": "screen+messages",
+    "steps": [
+     "10|SDR",
+     "5|CDM",
+     "6|CCP API",
+     "6|OSTTRA Connect",
+     "7|CCP API"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "5493003NKIZWOQGS5U67SEF2610280551"
+   },
+   {
+    "field": "cleared (beta)",
+    "label": "UTI, cleared, bank",
+    "messages": 2,
+    "pos": [
+     2
+    ],
+    "ref": 3,
+    "source": "screen+messages",
+    "steps": [
+     "7|CCP API",
+     "7|CDM"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "F226TOH6YD6XJB17KS62SCL2610280551B"
+   },
+   {
+    "field": "cleared (gamma)",
+    "label": "UTI, cleared, client",
+    "messages": 2,
+    "pos": [
+     3
+    ],
+    "ref": 4,
+    "source": "screen+messages",
+    "steps": [
+     "7|CCP API",
+     "7|CDM"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "F226TOH6YD6XJB17KS62SCL2610280551G"
+   },
+   {
+    "label": "Term sheet ref",
+    "pos": [
+     4
+    ],
+    "source": "screen",
+    "trades": [
+     0
+    ],
+    "value": "HRGV-IRS-US-2026-4471"
+   },
+   {
+    "label": "UPI",
+    "pos": [
+     5
+    ],
+    "source": "screen",
+    "trades": [
+     0
+    ],
+    "value": "QZ2US7R4K8M1"
+   },
+   {
+    "field": "dayCountFraction",
+    "label": "dayCountFraction",
+    "messages": 2,
+    "source": "messages",
+    "steps": [
+     "5|CDM",
+     "6|OSTTRA Connect"
+    ],
+    "value": "ACT/360"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "11|Fedwire"
+    ],
+    "value": "20261029HRGVF001002210"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "EndToEndId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "11|Fedwire"
+    ],
+    "value": "LCH-IM-261029-HRGV"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "12|Fedwire"
+    ],
+    "value": "20261030HRGVF001001144"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "EndToEndId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "12|Fedwire"
+    ],
+    "value": "LCH-VM-261029-HRGV"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13|Fedwire"
+    ],
+    "value": "20271102HRGVF001003301"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "EndToEndId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13|Fedwire"
+    ],
+    "value": "LCH-CPN-271102-HRGV"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "16|Fedwire"
+    ],
+    "value": "20361103HRGVF001003390"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "EndToEndId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "16|Fedwire"
+    ],
+    "value": "LCH-CPN-361103-HRGV"
+   },
+   {
+    "field": "clearedTradeId",
+    "label": "clearedTradeId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "7|CCP API"
+    ],
+    "value": "SC-77810451"
+   },
+   {
+    "field": "5392 SenderID",
+    "label": "5392 SenderID",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "8|Globex"
+    ],
+    "value": "HRGVTRD07"
+   },
+   {
+    "field": "11 ClOrdID",
+    "label": "11 ClOrdID",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "8|Globex"
+    ],
+    "value": "HRGV-ZN-2610280771"
+   },
+   {
+    "field": "Ticket",
+    "label": "Ticket",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "8|Dealerweb"
+    ],
+    "value": "DEAL261028981454"
+   },
+   {
+    "field": "Reference",
+    "label": "Reference",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13|CCP API"
+    ],
+    "value": "CA2026102897404051"
+   },
+   {
+    "field": "Reference",
+    "label": "Reference",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "16|CCP API"
+    ],
+    "value": "CA2036110371085921"
+   }
+  ],
+  "reporting": [
+   {
+    "trade": 0,
+    "regime": "DTCC SDR",
+    "who": "Creation data, real time, by the SEF",
+    "date": {
+     "text": "10/28/26, within minutes"
+    },
+    "reference": {
+     "text": "UTI 5493003NKIZWOQGS5U67SEF2610280551"
+    }
+   },
+   {
+    "trade": 0,
+    "regime": "Public tape",
+    "who": "Price and capped notional",
+    "date": {
+     "text": "real time"
+    },
+    "reference": {
+     "text": "SDR dissemination"
+    }
+   },
+   {
+    "trade": 0,
+    "regime": "DTCC SDR",
+    "who": "Cleared swaps and lifecycle, by LCH",
+    "date": {
+     "text": "daily"
+    },
+    "reference": {
+     "text": "cleared UTIs F226TOH6YD6XJB17KS62SCL2610280551B and G"
+    }
+   },
+   {
+    "trade": 0,
+    "regime": "DTCC SDR",
+    "who": "Termination, by LCH",
+    "date": {
+     "text": "11/03/36",
+     "iso": "2036-11-03",
+     "key": "rx1"
+    },
+    "reference": {
+     "text": ""
+    }
+   }
+  ],
+  "risk": [
+   {
+    "trade": 0,
+    "measure": "DV01",
+    "text": [
+     "+ USD 79,802 per bp",
+     "\u2212 USD 79,802 per bp"
+    ],
+    "tag": "d",
+    "note": "annuity 7.98 \u00d7 notional \u00d7 1 bp; paying fixed gains when rates rise"
+   },
+   {
+    "trade": 0,
+    "measure": "Hedge",
+    "text": [
+     "Buy about 1,250 TY futures",
+     "None, the trade is the hedge"
+    ],
+    "tag": "d",
+    "note": "DV01 / TY futures DV01 of about USD 64"
+   },
+   {
+    "trade": 0,
+    "measure": "Residual risk",
+    "text": "Swap spread",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 0,
+    "measure": "Initial margin",
+    "text": "1% to 3% of notional, netted",
+    "tag": "i",
+    "note": "LCH portfolio IM"
+   },
+   {
+    "trade": 0,
+    "measure": "Variation margin",
+    "text": "Daily, cash by 09:00 ET next day",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 0,
+    "measure": "Price alignment",
+    "text": "Interest on cumulative VM at SOFR",
+    "tag": "s",
+    "note": ""
+   }
+  ],
+  "settlement": [],
+  "dates": {
+   "rx1": "2036-11-03"
+  },
+  "messages": {
+   "Term sheet": [
+    {
+     "meta": {
+      "std": "Dealer indicative term sheet, 2021 ISDA Interest Rate Derivatives Definitions",
+      "fam": "doc",
+      "name": "Term sheet",
+      "code": "Indicative terms",
+      "title": "The dealer\u2019s indicative terms for the 10-year SOFR swap",
+      "frm": "Bank",
+      "to": "Client",
+      "note": "Illustrative: the Bank, the fund and the reference are fictional; the amounts use the card\u2019s illustrative curve. The SEF confirmation follows at execution, then LCH\u2019s acceptance.",
+      "check": "Schedule rebuilt from the card\u2019s curve, shifted so that the par rate is 4.600%: start October 30, 2026, maturity October 30, 2036; USD 100,000,000 \u00d7 4.598% \u00d7 364/360 = USD 4,649,088.89 for the first fixed period; first floating amount USD 4,367,455.30 at 4.3195% for 364 days; annuity 7.9802, DV01 USD 79,802; present value at the par rate \u2212USD 15,960 (0.2 bp \u00d7 DV01 = 15,960); mid 4.6025% \u2212 4.598% = 0.45 bp, \u00d7 DV01 = USD 35,911"
+     },
+     "rows": [
+      [
+       "Document",
+       "Indicative terms",
+       [],
+       "The dealer\u2019s indicative term sheet for the 10-year SOFR swap, sent to the client with its quote on the SEF (steps 1 to 4 of the flow). It mirrors the confirmation that the SEF issues at execution: the rate stays indicative until the client accepts the quote, and the cleared swap then follows LCH\u2019s rules. Many SEF clients see these terms only on the RFQ screen.",
+       "k0"
+      ],
+      [
+       "Party A",
+       "Hargrove Bank, N.A. (the Bank)",
+       [],
+       "The dealer quoting the swap; it clears for its own account as a member of LCH",
+       "k1"
+      ],
+      [
+       "Party B",
+       "Granberry Global Fund, acting through Granberry Asset Management (the Client)",
+       [],
+       "The fund adds duration by receiving the fixed rate; it clears through its clearing member",
+       "k2"
+      ],
+      [
+       "Fixed Rate Payer",
+       "Party A",
+       [],
+       "The Bank pays the fixed rate: the Client receives it and pays SOFR",
+       "k3"
+      ],
+      [
+       "Floating Rate Payer",
+       "Party B",
+       [],
+       "The Client pays the floating leg",
+       "k4"
+      ],
+      [
+       "Notional Amount",
+       "{0}",
+       [
+        "econ:Notional"
+       ],
+       "Never exchanged: it only scales the interest of each leg",
+       "k5"
+      ],
+      [
+       "Trade Date",
+       "{0:long}",
+       [
+        "econ:Trade date"
+       ],
+       "The day the rate is agreed",
+       "k6"
+      ],
+      [
+       "Effective Date",
+       "{0:long} (T+2)",
+       [
+        "econ:Effective date"
+       ],
+       "Spot start, two business days after the trade: interest accrues from this date",
+       "k7"
+      ],
+      [
+       "Termination Date",
+       "{0:long}, subject to adjustment",
+       [
+        "econ:Termination date"
+       ],
+       "Ten years after the Effective Date",
+       "k8"
+      ],
+      [
+       "Business Days",
+       "New York and U.S. Government Securities Business Days",
+       [],
+       "The calendars of the period dates, the payments and the SOFR fixings",
+       "k9"
+      ],
+      [
+       "Business Day Convention",
+       "Modified Following",
+       [],
+       "A date on a weekend or holiday moves to the next business day, or back if that is in the next month: October 30, 2027 becomes October 29, 2027",
+       "k10"
+      ],
+      [
+       "Fixed Rate",
+       "{0} per annum, indicative",
+       [
+        "econ:Fixed rate"
+       ],
+       "The 4.600% bid of the 4.600 / 4.605% market less 0.2 bp of dealer margin; set when the Client accepts the quote",
+       "k11"
+      ],
+      [
+       "Fixed Rate Day Count Fraction",
+       "{0}",
+       [
+        "issue/7"
+       ],
+       "Actual days over 360",
+       "k12"
+      ],
+      [
+       "Fixed Period End Dates",
+       "{0}",
+       [
+        "issue/8"
+       ],
+       "10 fixed periods over the ten years",
+       "k13"
+      ],
+      [
+       "First Fixed Amount",
+       "{0} ({1:long} to October 29, 2027, 364 days)",
+       [
+        "econ:First fixed amount",
+        "econ:Effective date"
+       ],
+       "Notional \u00d7 4.598% \u00d7 the day count fraction; the later amounts run from USD 4.65 million to 4.69 million a year by the days in each period",
+       "k14"
+      ],
+      [
+       "Floating Rate Option",
+       "USD-SOFR",
+       [],
+       "SOFR, the secured overnight financing rate, published by the Federal Reserve Bank of New York at about 08:00 New York time for the previous business day",
+       "k15"
+      ],
+      [
+       "Compounding",
+       "OIS Compounding, daily, in arrears",
+       [],
+       "The daily fixings of each period are compounded, so each floating amount is known only at the end of its period",
+       "k16"
+      ],
+      [
+       "Spread",
+       "None",
+       [],
+       "The floating leg pays compounded SOFR flat",
+       "k17"
+      ],
+      [
+       "Floating Rate Day Count Fraction",
+       "{0}",
+       [
+        "issue/7"
+       ],
+       "Actual days over 360",
+       "k18"
+      ],
+      [
+       "Floating Period End Dates",
+       "The same as the Fixed Period End Dates",
+       [],
+       "One floating period for each fixed period",
+       "k19"
+      ],
+      [
+       "Payment Dates",
+       "{0}",
+       [
+        "issue/14"
+       ],
+       "The delay leaves time for the last SOFR of the period to be published; both legs pay on the same date and are netted",
+       "k20"
+      ],
+      [
+       "First Net Amount",
+       "{0}",
+       [
+        "issue/15"
+       ],
+       "USD 4,649,088.89 received less USD 4,297,222.22 paid: the floating leg is projected, not known, until the period ends",
+       "k21"
+      ],
+      [
+       "Execution",
+       "Request for quote to three dealers on Tradeweb SEF",
+       [],
+       "The 10-year SOFR swap is made available to trade under the CFTC rules, so it is executed on a swap execution facility, with an RFQ to at least three dealers",
+       "k22"
+      ],
+      [
+       "Clearing House",
+       "LCH Ltd, SwapClear",
+       [],
+       "The SEF sends the trade to LCH within seconds; once accepted, each party faces LCH, and a trade LCH rejects is void from the start",
+       "k23"
+      ],
+      [
+       "Clearing Member of Party B",
+       "The Client\u2019s futures commission merchant (FCM)",
+       [],
+       "The SEF checks the Client\u2019s limit at its FCM before the quote can be accepted, so clearing is certain",
+       "k24"
+      ],
+      [
+       "Calculation Agent",
+       "LCH, under its rules, once the swap is cleared",
+       [],
+       "The clearing house computes the amounts, the variation margin and the price alignment interest",
+       "k25"
+      ],
+      [
+       "Documentation",
+       "{0}",
+       [
+        "issue/20"
+       ],
+       "A cleared SEF swap is confirmed by the SEF at execution: no bilateral confirmation follows",
+       "k26"
+      ],
+      [
+       "Counterparty Status",
+       "Eligible contract participant",
+       [],
+       "Only eligible contract participants may trade swaps away from a futures exchange; the Bank checked the status at onboarding",
+       "k27"
+      ],
+      [
+       "Market",
+       "{0}% for the 10-year SOFR swap",
+       [
+        "econ:Market mid"
+       ],
+       "The interdealer bid and offer of the par swap rate, from the venues\u2019 order books and the brokers",
+       "k28"
+      ],
+      [
+       "Pre-Trade Mid-Market Mark",
+       "4.6025%, the mid of the {0}% market",
+       [
+        "econ:Market mid"
+       ],
+       "Disclosed under the CFTC business conduct rules, for a cleared swap on request; the indicative rate is 0.45 bp below it, half the bid-offer plus the margin",
+       "k29"
+      ],
+      [
+       "Dealer Margin",
+       "{0}, about USD 16,000 of present value",
+       [
+        "econ:Margin"
+       ],
+       "0.2 bp \u00d7 the DV01: the value the Client gives up against the 4.600% bid",
+       "k30"
+      ],
+      [
+       "DV01",
+       "{0}",
+       [
+        "issue/22"
+       ],
+       "Notional \u00d7 annuity (7.9802) \u00d7 0.0001: the Client gains this much for each basis point fall in swap rates",
+       "k31"
+      ],
+      [
+       "Initial Margin",
+       "{0}",
+       [
+        "issue/23"
+       ],
+       "The cover for a five-day close-out; variation margin then moves in cash every day",
+       "k32"
+      ]
+     ],
+     "lines": [
+      [
+       "HARGROVE BANK, N.A., RATES SALES",
+       []
+      ],
+      [
+       "Indicative Term Sheet: Interest Rate Swap, Reference",
+       []
+      ],
+      [
+       "{0}",
+       [
+        "identifiers/4/value"
+       ]
+      ],
+      [
+       "{0} 10-Year SOFR Overnight Index Swap, Client",
+       [
+        "econ:Notional"
+       ]
+      ],
+      [
+       "Receives Fixed, Cleared",
+       []
+      ],
+      [
+       "Indicative as of {0:long}, 10:15 New York time",
+       [
+        "econ:Trade date"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Party A                 Hargrove Bank, N.A. (the Bank)",
+       []
+      ],
+      [
+       "Party B                 Granberry Global Fund, acting through",
+       []
+      ],
+      [
+       "                        Granberry Asset Management (the Client)",
+       []
+      ],
+      [
+       "Fixed Rate Payer        Party A",
+       []
+      ],
+      [
+       "Floating Rate Payer     Party B",
+       []
+      ],
+      [
+       "Notional Amount         {0}",
+       [
+        "econ:Notional"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Dates",
+       []
+      ],
+      [
+       "Trade Date              {0:long}",
+       [
+        "econ:Trade date"
+       ]
+      ],
+      [
+       "Effective Date          {0:long} (T+2)",
+       [
+        "econ:Effective date"
+       ]
+      ],
+      [
+       "Termination Date        {0:long}, subject to adjustment",
+       [
+        "econ:Termination date"
+       ]
+      ],
+      [
+       "Business Days           New York and U.S. Government Securities",
+       []
+      ],
+      [
+       "                        Business Days",
+       []
+      ],
+      [
+       "Business Day Convention",
+       []
+      ],
+      [
+       "                        Modified Following",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Fixed Amounts",
+       []
+      ],
+      [
+       "Fixed Rate              {0} per annum, indicative",
+       [
+        "econ:Fixed rate"
+       ]
+      ],
+      [
+       "Fixed Rate Day Count Fraction",
+       []
+      ],
+      [
+       "                        {0}",
+       [
+        "issue/7"
+       ]
+      ],
+      [
+       "Fixed Period End Dates  Annually on October 30, adjusted; the",
+       []
+      ],
+      [
+       "                        first on October 29, 2027",
+       []
+      ],
+      [
+       "First Fixed Amount      {0} ({1:long} to",
+       [
+        "econ:First fixed amount",
+        "econ:Effective date"
+       ]
+      ],
+      [
+       "                        October 29, 2027, 364 days)",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Floating Amounts",
+       []
+      ],
+      [
+       "Floating Rate Option    USD-SOFR",
+       []
+      ],
+      [
+       "Compounding             OIS Compounding, daily, in arrears",
+       []
+      ],
+      [
+       "Spread                  None",
+       []
+      ],
+      [
+       "Floating Rate Day Count Fraction",
+       []
+      ],
+      [
+       "                        {0}",
+       [
+        "issue/7"
+       ]
+      ],
+      [
+       "Floating Period End Dates",
+       []
+      ],
+      [
+       "                        The same as the Fixed Period End Dates",
+       []
+      ],
+      [
+       "Payment Dates           Two U.S. Government Securities Business",
+       []
+      ],
+      [
+       "                        Days after each Period End Date (Delayed",
+       []
+      ],
+      [
+       "                        Payment); first payment November 2, 2027",
+       []
+      ],
+      [
+       "First Net Amount        USD 351,866.67 received by the",
+       []
+      ],
+      [
+       "                        Client, at a compounded SOFR of 4.25%",
+       []
+      ],
+      [
+       "                        (USD 4,297,222.22), illustrative",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Execution, Clearing and Documentation",
+       []
+      ],
+      [
+       "Execution               Request for quote to three dealers on",
+       []
+      ],
+      [
+       "                        Tradeweb SEF",
+       []
+      ],
+      [
+       "Clearing House          LCH Ltd, SwapClear",
+       []
+      ],
+      [
+       "Clearing Member of Party B",
+       []
+      ],
+      [
+       "                        The Client\u2019s futures commission merchant",
+       []
+      ],
+      [
+       "                        (FCM)",
+       []
+      ],
+      [
+       "Calculation Agent       LCH, under its rules, once the swap is",
+       []
+      ],
+      [
+       "                        cleared",
+       []
+      ],
+      [
+       "Documentation           The SEF confirmation, incorporating the",
+       []
+      ],
+      [
+       "                        2021 ISDA Interest Rate Derivatives",
+       []
+      ],
+      [
+       "                        Definitions; once cleared, the LCH rules",
+       []
+      ],
+      [
+       "                        and the Client\u2019s clearing agreement with",
+       []
+      ],
+      [
+       "                        its FCM",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Pricing and Risk",
+       []
+      ],
+      [
+       "Counterparty Status     Eligible contract participant",
+       []
+      ],
+      [
+       "Market                  {0}% for the 10-year SOFR swap",
+       [
+        "econ:Market mid"
+       ]
+      ],
+      [
+       "Pre-Trade Mid-Market Mark",
+       []
+      ],
+      [
+       "                        4.6025%, the mid of the {0}%",
+       [
+        "econ:Market mid"
+       ]
+      ],
+      [
+       "                        market",
+       []
+      ],
+      [
+       "Dealer Margin           {0}, about USD 16,000 of present",
+       [
+        "econ:Margin"
+       ]
+      ],
+      [
+       "                        value",
+       []
+      ],
+      [
+       "DV01                    {0}",
+       [
+        "issue/22"
+       ]
+      ],
+      [
+       "Initial Margin          Set by LCH and called through the",
+       []
+      ],
+      [
+       "                        clearing member; about 1% to 3% of the",
+       []
+      ],
+      [
+       "                        notional for a 10-year swap,",
+       []
+      ],
+      [
+       "                        illustrative",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Indicative terms for discussion only. This term sheet is not an",
+       []
+      ],
+      [
+       "offer or a commitment to enter into a transaction; the terms are",
+       []
+      ],
+      [
+       "subject to market conditions, credit and internal approvals and",
+       []
+      ],
+      [
+       "to the confirmation, which governs.",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Hargrove Bank, N.A. is registered with the CFTC as a swap",
+       []
+      ],
+      [
+       "dealer and acts as principal, not as adviser or fiduciary. Swaps",
+       []
+      ],
+      [
+       "involve material risks, including market, liquidity and",
+       []
+      ],
+      [
+       "counterparty risk; the Bank\u2019s disclosure of the material risks",
+       []
+      ],
+      [
+       "and characteristics of this swap is provided separately. The",
+       []
+      ],
+      [
+       "mid-market mark above excludes any amount for profit, credit",
+       []
+      ],
+      [
+       "reserve, hedging, funding or other costs and is not a price at",
+       []
+      ],
+      [
+       "which the Bank would trade.",
+       []
+      ]
+     ]
+    }
+   ],
+   "Tradeweb RFQ": [
+    {
+     "meta": {
+      "std": "Tradeweb swap RFQ ticket, illustrative layout",
+      "fam": "doc",
+      "name": "Tradeweb RFQ",
+      "code": "RFQ",
+      "title": "A manager receives fixed on a USD 100,000,000 10-year swap by RFQ to three dealers on a SEF and clears it",
+      "frm": "Asset manager (Tradeweb)",
+      "to": "Dealers, then LCH SwapClear",
+      "note": "The cleared trade appears the same day on the clearing broker\u2019s statement with its initial margin; variation margin follows daily.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Venue",
+       "TW SEF LLC",
+       [],
+       "TW SEF LLC is Tradeweb\u2019s swap execution facility, registered with the CFTC",
+       "k0"
+      ],
+      [
+       "Client",
+       "Granberry Asset Management",
+       [],
+       "The manager trades for Granberry Global Fund, which adds duration: it receives fixed",
+       "k1"
+      ],
+      [
+       "Clearing",
+       "LCH SwapClear",
+       [],
+       "The swap is subject to the CFTC clearing requirement; the client clears through its futures commission merchant at LCH",
+       "k2"
+      ],
+      [
+       "Pre-trade credit check",
+       "passed",
+       [],
+       "Before the request goes out the venue checks the trade against the limit the clearing broker set for the client, so a cleared trade cannot be rejected for credit after execution (CFTC Rule 1.73 and the SEF straight-through processing rules)",
+       "k3"
+      ],
+      [
+       "Protocol",
+       "RFQ to 3",
+       [],
+       "A SOFR swap made available to trade must be executed on a SEF, by order book or by RFQ to at least three participants",
+       "k4"
+      ],
+      [
+       "Instrument",
+       "USD SOFR OIS 10Y",
+       [],
+       "Spot start, two US government securities business days after the trade; ten-year maturity",
+       "k5"
+      ],
+      [
+       "Legs",
+       "SOFR",
+       [],
+       "The fixed leg against SOFR compounded in arrears, both annual on ACT/360, the standard USD OIS",
+       "k6"
+      ],
+      [
+       "Side and notional",
+       "receive 100mm",
+       [],
+       "The client receives the fixed rate and pays the floating rate: the dealers bid for the fixed rate, the highest is best",
+       "k7"
+      ],
+      [
+       "DV01",
+       "USD 79,802",
+       [],
+       "Notional x annuity x 0.0001: 100,000,000 x 7.9802 x 0.0001, on a flat curve at the traded rate (illustrative); the value change of the swap for 1 bp",
+       "k8"
+      ],
+      [
+       "Sent",
+       "10:11:00",
+       [],
+       "The request goes to the three dealers, who answer within seconds",
+       "k9"
+      ],
+      [
+       "Best rate",
+       "{0}",
+       [
+        "econ:Fixed rate"
+       ],
+       "The highest fixed rate offered to a receiver: the dealer pays it",
+       "k10"
+      ],
+      [
+       "Cover",
+       "4.597%",
+       [],
+       "The second best rate: the dealers learn whether they won or covered",
+       "k11"
+      ],
+      [
+       "Done",
+       "{0}",
+       [
+        "econ:Fixed rate"
+       ],
+       "Executed at 10:13:09, the 4.600% bid less 0.2 bp: the dealer\u2019s margin on a receiver",
+       "k12"
+      ],
+      [
+       "Cover gap",
+       "USD 7,980",
+       [],
+       "0.1 bp x the DV01 of USD 79,802: what the client would have given up at the second best rate",
+       "k13"
+      ],
+      [
+       "Clearing acceptance",
+       "10:13:11",
+       [],
+       "The SEF routes the trade to LCH, which accepts it within seconds; the executed trade is replaced by two cleared trades, the dealer\u2019s and the client\u2019s FCM\u2019s, each facing LCH (a trade rejected for clearing would be void)",
+       "k14"
+      ],
+      [
+       "UTI",
+       "from the SEF",
+       [],
+       "The unique transaction identifier is created by the SEF, which is the reporting party for a swap executed on it",
+       "k15"
+      ],
+      [
+       "Swap data repository",
+       "CFTC Parts 43 and 45",
+       [],
+       "The SEF reports the swap to the SDR it uses (DTCC Data Repository (U.S.) LLC or ICE Trade Vault); the SDR publishes price and rounded, capped notional in real time unless the size qualifies as a block",
+       "k16"
+      ],
+      [
+       "Trade capture",
+       "FIX 35=AE",
+       [],
+       "The venue sends the trade with the cleared trade identifiers to the manager\u2019s order management system, which books it for the pension client",
+       "k17"
+      ]
+     ],
+     "lines": [
+      [
+       "TRADEWEB   RFQ TICKET   USD SWAPS (SEF)",
+       []
+      ],
+      [
+       "Venue      TW SEF LLC, CFTC-registered SEF",
+       []
+      ],
+      [
+       "Client     Granberry Asset Management for Granberry Global Fund, New York",
+       []
+      ],
+      [
+       "Clearing   LCH SwapClear via Racine Clearing LLC (FCM)",
+       []
+      ],
+      [
+       "Credit     limit check passed 10:10:58, pre-trade",
+       []
+      ],
+      [
+       "Protocol   RFQ to 3 dealers, disclosed (CFTC Rule 37.9 minimum)",
+       []
+      ],
+      [
+       "Swap       USD SOFR OIS 10Y, 30-Oct-2026 to 30-Oct-2036",
+       []
+      ],
+      [
+       "           fixed annual {0} vs SOFR compounded, annual {0}",
+       [
+        "identifiers/6/value"
+       ]
+      ],
+      [
+       "Side       Client RECEIVES fixed, {0}",
+       [
+        "econ:Notional"
+       ]
+      ],
+      [
+       "DV01       {0} per basis point",
+       [
+        "econ:DV01"
+       ]
+      ],
+      [
+       "Sent       Wed Oct 28, 2026 10:11:00 ET",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Dealer                   Rate      Received",
+       []
+      ],
+      [
+       "Hargrove Bank      {0}    10:12:03  DONE",
+       [
+        "econ:Fixed rate"
+       ]
+      ],
+      [
+       "Banque Vernoux       4.597%    10:12:04  COVER",
+       []
+      ],
+      [
+       "Pomeroy Securities       4.596%    10:12:05",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Done       10:13:09 ET, Hargrove Bank, client receives {0}",
+       [
+        "econ:Fixed rate"
+       ]
+      ],
+      [
+       "Cover gap  0.1 bp, about USD 7,980 of value",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "After the trade",
+       []
+      ],
+      [
+       "Cleared    LCH SwapClear accepted 10:13:11",
+       []
+      ],
+      [
+       "UTI        assigned by the SEF, prefixed with its LEI",
+       []
+      ],
+      [
+       "SDR        the SEF reports to its SDR, as fast as technology allows",
+       []
+      ],
+      [
+       "FIX to OMS 35=AE trade capture, UTI and clearing ID",
+       []
+      ]
+     ]
+    }
+   ],
+   "Bloomberg RFQ": [
+    {
+     "meta": {
+      "std": "Bloomberg swap RFQ ticket, illustrative layout",
+      "fam": "doc",
+      "name": "Bloomberg RFQ",
+      "code": "RFQ",
+      "title": "A manager receives fixed on a USD 100,000,000 10-year swap by RFQ to three dealers on a SEF and clears it",
+      "frm": "Asset manager (Bloomberg)",
+      "to": "Dealers, then LCH SwapClear",
+      "note": "The cleared trade appears the same day on the clearing broker\u2019s statement with its initial margin; variation margin follows daily.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Venue",
+       "Bloomberg SEF LLC",
+       [],
+       "Bloomberg SEF LLC is Bloomberg\u2019s swap execution facility, registered with the CFTC",
+       "k0"
+      ],
+      [
+       "Client",
+       "Granberry Asset Management",
+       [],
+       "The manager trades for Granberry Global Fund, which adds duration: it receives fixed",
+       "k1"
+      ],
+      [
+       "Clearing",
+       "LCH SwapClear",
+       [],
+       "The swap is subject to the CFTC clearing requirement; the client clears through its futures commission merchant at LCH",
+       "k2"
+      ],
+      [
+       "Pre-trade credit check",
+       "passed",
+       [],
+       "Before the request goes out the venue checks the trade against the limit the clearing broker set for the client, so a cleared trade cannot be rejected for credit after execution (CFTC Rule 1.73 and the SEF straight-through processing rules)",
+       "k3"
+      ],
+      [
+       "Protocol",
+       "RFQ to 3",
+       [],
+       "A SOFR swap made available to trade must be executed on a SEF, by order book or by RFQ to at least three participants",
+       "k4"
+      ],
+      [
+       "Instrument",
+       "USD SOFR OIS 10Y",
+       [],
+       "Spot start, two US government securities business days after the trade; ten-year maturity",
+       "k5"
+      ],
+      [
+       "Legs",
+       "SOFR",
+       [],
+       "The fixed leg against SOFR compounded in arrears, both annual on ACT/360, the standard USD OIS",
+       "k6"
+      ],
+      [
+       "Side and notional",
+       "receive 100mm",
+       [],
+       "The client receives the fixed rate and pays the floating rate: the dealers bid for the fixed rate, the highest is best",
+       "k7"
+      ],
+      [
+       "DV01",
+       "USD 79,802",
+       [],
+       "Notional x annuity x 0.0001: 100,000,000 x 7.9802 x 0.0001, on a flat curve at the traded rate (illustrative); the value change of the swap for 1 bp",
+       "k8"
+      ],
+      [
+       "Sent",
+       "10:11:00",
+       [],
+       "The request goes to the three dealers, who answer within seconds",
+       "k9"
+      ],
+      [
+       "Best rate",
+       "{0}",
+       [
+        "econ:Fixed rate"
+       ],
+       "The highest fixed rate offered to a receiver: the dealer pays it",
+       "k10"
+      ],
+      [
+       "Cover",
+       "4.597%",
+       [],
+       "The second best rate: the dealers learn whether they won or covered",
+       "k11"
+      ],
+      [
+       "Done",
+       "{0}",
+       [
+        "econ:Fixed rate"
+       ],
+       "Executed at 10:13:09, the 4.600% bid less 0.2 bp: the dealer\u2019s margin on a receiver",
+       "k12"
+      ],
+      [
+       "Cover gap",
+       "USD 7,980",
+       [],
+       "0.1 bp x the DV01 of USD 79,802: what the client would have given up at the second best rate",
+       "k13"
+      ],
+      [
+       "Clearing acceptance",
+       "10:13:11",
+       [],
+       "The SEF routes the trade to LCH, which accepts it within seconds; the executed trade is replaced by two cleared trades, the dealer\u2019s and the client\u2019s FCM\u2019s, each facing LCH (a trade rejected for clearing would be void)",
+       "k14"
+      ],
+      [
+       "UTI",
+       "from the SEF",
+       [],
+       "The unique transaction identifier is created by the SEF, which is the reporting party for a swap executed on it",
+       "k15"
+      ],
+      [
+       "Swap data repository",
+       "CFTC Parts 43 and 45",
+       [],
+       "The SEF reports the swap to the SDR it uses (DTCC Data Repository (U.S.) LLC or ICE Trade Vault); the SDR publishes price and rounded, capped notional in real time unless the size qualifies as a block",
+       "k16"
+      ],
+      [
+       "Trade capture",
+       "FIX 35=AE",
+       [],
+       "The venue sends the trade with the cleared trade identifiers to the manager\u2019s order management system, which books it for the pension client",
+       "k17"
+      ]
+     ],
+     "lines": [
+      [
+       "BLOOMBERG   RFQ TICKET   USD SWAPS (SEF)",
+       []
+      ],
+      [
+       "Venue      Bloomberg SEF LLC (BSEF), CFTC-registered",
+       []
+      ],
+      [
+       "Client     Granberry Asset Management for Granberry Global Fund, New York",
+       []
+      ],
+      [
+       "Clearing   LCH SwapClear via Racine Clearing LLC (FCM)",
+       []
+      ],
+      [
+       "Credit     limit check passed 10:10:58, pre-trade",
+       []
+      ],
+      [
+       "Protocol   RFQ to 3 dealers, disclosed (CFTC Rule 37.9 minimum)",
+       []
+      ],
+      [
+       "Swap       USD SOFR OIS 10Y, 30-Oct-2026 to 30-Oct-2036",
+       []
+      ],
+      [
+       "           fixed annual {0} vs SOFR compounded, annual {0}",
+       [
+        "identifiers/6/value"
+       ]
+      ],
+      [
+       "Side       Client RECEIVES fixed, {0}",
+       [
+        "econ:Notional"
+       ]
+      ],
+      [
+       "DV01       {0} per basis point",
+       [
+        "econ:DV01"
+       ]
+      ],
+      [
+       "Sent       Wed Oct 28, 2026 10:11:00 ET",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Dealer                   Rate      Received",
+       []
+      ],
+      [
+       "Hargrove Bank      {0}    10:12:03  DONE",
+       [
+        "econ:Fixed rate"
+       ]
+      ],
+      [
+       "Banque Vernoux       4.597%    10:12:04  COVER",
+       []
+      ],
+      [
+       "Pomeroy Securities       4.596%    10:12:05",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Done       10:13:09 ET, Hargrove Bank, client receives {0}",
+       [
+        "econ:Fixed rate"
+       ]
+      ],
+      [
+       "Cover gap  0.1 bp, about USD 7,980 of value",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "After the trade",
+       []
+      ],
+      [
+       "Cleared    LCH SwapClear accepted 10:13:11",
+       []
+      ],
+      [
+       "UTI        assigned by the SEF, prefixed with its LEI",
+       []
+      ],
+      [
+       "SDR        the SEF reports to its SDR, as fast as technology allows",
+       []
+      ],
+      [
+       "FIX to OMS 35=AE trade capture, UTI and clearing ID",
+       []
+      ]
+     ]
+    },
+    {
+     "meta": {
+      "std": "Bloomberg swap RFQ ticket, dealer view, illustrative layout",
+      "fam": "doc",
+      "name": "Bloomberg RFQ",
+      "code": "RFQ",
+      "title": "The bank answers the fund's RFQ on Bloomberg SEF: 4.598% for the client to receive fixed on USD 100,000,000 for 10 years",
+      "frm": "Bank",
+      "to": "Client",
+      "note": "The fund deals at 10:13:09 with Hargrove Bank, the best of the three answers; the trade goes to LCH within seconds.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Venue",
+       "Bloomberg SEF LLC",
+       [],
+       "Bloomberg's swap execution facility, registered with the CFTC: the client can send the same RFQ there as on Tradeweb",
+       "k0"
+      ],
+      [
+       "Dealer",
+       "Hargrove Bank",
+       [],
+       "One of the three dealers in the request",
+       "k1"
+      ],
+      [
+       "Client",
+       "Granberry Asset Management",
+       [],
+       "The manager trades for Granberry Global Fund, which receives fixed",
+       "k2"
+      ],
+      [
+       "Clearing",
+       "LCH SwapClear",
+       [],
+       "The bank clears for itself; the fund clears through its FCM, whose limit the SEF checked before sending the request",
+       "k3"
+      ],
+      [
+       "Request",
+       "RFQ to 3",
+       [],
+       "A SOFR swap made available to trade must be executed on a SEF, by order book or by RFQ to at least three dealers",
+       "k4"
+      ],
+      [
+       "Instrument",
+       "USD SOFR OIS 10Y",
+       [],
+       "Spot start October 30, 2026, ten-year maturity, the standard USD OIS conventions",
+       "k5"
+      ],
+      [
+       "Side",
+       "dealer pays fixed",
+       [],
+       "The client receives the fixed rate, so the dealers bid: the highest rate wins",
+       "k6"
+      ],
+      [
+       "Reference",
+       "{0}",
+       [
+        "econ:Market mid"
+       ],
+       "The interdealer order book at the time of the quote",
+       "k7"
+      ],
+      [
+       "Quote",
+       "{0}",
+       [
+        "econ:Fixed rate"
+       ],
+       "The 4.600% bid less 0.2 bp; firm for the response window the venue sets (illustrative)",
+       "k8"
+      ],
+      [
+       "Margin",
+       "USD 15,960",
+       [],
+       "0.2 bp \u00d7 the swap's DV01 of USD 79,802",
+       "k9"
+      ],
+      [
+       "Status",
+       "quoted",
+       [],
+       "The client compares the three answers and executes at 10:13:09",
+       "k10"
+      ]
+     ],
+     "lines": [
+      [
+       "BLOOMBERG   RFQ RESPONSE   USD SWAPS (SEF), DEALER VIEW",
+       []
+      ],
+      [
+       "Venue      Bloomberg SEF LLC (BSEF), CFTC-registered",
+       []
+      ],
+      [
+       "Dealer     Hargrove Bank, N.A., USD swaps",
+       []
+      ],
+      [
+       "Client     Granberry Asset Management for Granberry Global Fund",
+       []
+      ],
+      [
+       "Clearing   LCH SwapClear: bank self-clearing; client via Racine Clearing LLC",
+       []
+      ],
+      [
+       "Request    received Wed Oct 28, 2026 10:11:00 ET, RFQ to 3, disclosed",
+       []
+      ],
+      [
+       "Swap       USD SOFR OIS 10Y, 30-Oct-2026 to 30-Oct-2036",
+       []
+      ],
+      [
+       "           fixed annual {0} vs SOFR compounded, annual {0}",
+       [
+        "identifiers/6/value"
+       ]
+      ],
+      [
+       "Side       client RECEIVES fixed, {0}; dealer pays fixed",
+       [
+        "econ:Notional"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Reference  10Y order book {0}",
+       [
+        "econ:Market mid"
+       ]
+      ],
+      [
+       "Quote      {0}, sent 10:12:03 ET, firm for 60 seconds",
+       [
+        "econ:Fixed rate"
+       ]
+      ],
+      [
+       "Margin     {0}, {1}",
+       [
+        "econ:Margin",
+        "econ:Margin, in dollars"
+       ]
+      ],
+      [
+       "Status     QUOTED; client response pending",
+       []
+      ]
+     ]
+    }
+   ],
+   "iLink 3 order": [
+    {
+     "meta": {
+      "std": "CME iLink 3: Simple Binary Encoding on the wire, shown here as its FIX tag=value equivalent (the tags CME publishes for each field)",
+      "fam": "fix",
+      "name": "iLink 3 order",
+      "code": "514 NewOrderSingle514",
+      "title": "An order for 1,250 10-year US Treasury note futures on CME Globex",
+      "frm": "Clearing member (the firm\u2019s iLink 3 session)",
+      "to": "CME Globex",
+      "note": "iLink 3 sends this order in Simple Binary Encoding (template 514, NewOrderSingle514); the gateway acknowledges it with an ExecutionReportNew522, and the fill follows as an ExecutionReportTradeOutright525.",
+      "check": "Checked: the standard tags against the FIX Latest repository (data types and code values); the venue tags and codes against the venue\u2019s published message specification",
+      "generic": false
+     },
+     "rows": [
+      [
+       "SBE header",
+       "template 514 NewOrderSingle514",
+       [],
+       "The binary message header names the template, 514 NewOrderSingle514; the fields below follow in the template\u2019s fixed order and sizes",
+       "hdr"
+      ],
+      [
+       "9726 SeqNum",
+       "880412",
+       [],
+       "Sequence number of the message on the iLink 3 session",
+       "k0"
+      ],
+      [
+       "44 Price",
+       "106.71875",
+       [],
+       "Limit price: 106-23 (106 and 23/32)",
+       "k1"
+      ],
+      [
+       "38 OrderQty",
+       "1250",
+       [],
+       "1,250 contracts, USD 125,000,000 face",
+       "k2"
+      ],
+      [
+       "48 SecurityID",
+       "42004",
+       [],
+       "The instrument\u2019s identifier in the Globex security definition, here ZNZ6 (illustrative number); the order carries no symbol",
+       "k3"
+      ],
+      [
+       "54 Side",
+       "1 (Buy)",
+       [],
+       "Buy: the hedge of the paid fixed swap, about USD 79,802 of DV01 at about USD 64 a contract",
+       "k4"
+      ],
+      [
+       "5392 SenderID",
+       "{0}",
+       [
+        "identifiers/16/value"
+       ],
+       "Operator ID: the person or the automated system that entered the order, registered with CME (Rule 576)",
+       "k5"
+      ],
+      [
+       "11 ClOrdID",
+       "{0}",
+       [
+        "identifiers/17/value"
+       ],
+       "The firm\u2019s order reference, unique for the trading day",
+       "k6"
+      ],
+      [
+       "1505 PartyDetailsListReqID",
+       "7700131",
+       [],
+       "The party details the firm registered beforehand (Party Details Definition Request 518): the clearing firm, the customer account, the customer type indicator and the origin; the order points to them by this number",
+       "k7"
+      ],
+      [
+       "2422 OrderRequestID",
+       "2610281455",
+       [],
+       "Identifies this request; echoed on every execution report",
+       "k8"
+      ],
+      [
+       "5297 SendingTimeEpoch",
+       "1793194880300000000",
+       [],
+       "Time sent, nanoseconds since January 1, 1970 UTC: 09:14:00.300 Chicago",
+       "k9"
+      ],
+      [
+       "9537 Location",
+       "US",
+       [],
+       "Location of the head trader: the United States",
+       "k10"
+      ],
+      [
+       "40 OrdType",
+       "2 (Limit)",
+       [],
+       "Limit order",
+       "k11"
+      ],
+      [
+       "59 TimeInForce",
+       "0 (Day)",
+       [],
+       "Day order",
+       "k12"
+      ],
+      [
+       "1028 ManualOrderIndicator",
+       "0 (Automated)",
+       [],
+       "Automated: generated by the firm\u2019s system, not typed by a person (CME Rule 536.B.2)",
+       "k13"
+      ]
+     ],
+     "lines": [
+      [
+       "SBE template 514 NewOrderSingle514",
+       []
+      ],
+      [
+       "9726=880412",
+       []
+      ],
+      [
+       "44=106.71875",
+       []
+      ],
+      [
+       "38=1250",
+       []
+      ],
+      [
+       "48=42004",
+       []
+      ],
+      [
+       "54=1",
+       []
+      ],
+      [
+       "5392={0}",
+       [
+        "identifiers/16/value"
+       ]
+      ],
+      [
+       "11={0}",
+       [
+        "identifiers/17/value"
+       ]
+      ],
+      [
+       "1505=7700131",
+       []
+      ],
+      [
+       "2422=2610281455",
+       []
+      ],
+      [
+       "5297=1793196840300000000",
+       []
+      ],
+      [
+       "9537=US",
+       []
+      ],
+      [
+       "40=2",
+       []
+      ],
+      [
+       "59=0",
+       []
+      ],
+      [
+       "1028=0",
+       []
+      ]
+     ]
+    }
+   ],
+   "clearingConfirmed": [
+    {
+     "meta": {
+      "std": "FpML 5.7 (SwapClear ClearLink)",
+      "fam": "fpml",
+      "name": "clearingConfirmed",
+      "code": "FpML",
+      "title": "LCH SwapClear confirms the swap cleared: two trades facing the clearing house",
+      "frm": "LCH SwapClear",
+      "to": "Clearing members (and the trade source)",
+      "note": "The cleared trades enter the members\u2019 SwapClear portfolios that evening: initial margin on PAIRS and variation margin with price alignment interest from the next morning\u2019s call. Each side reports its cleared trade to the trade repository or SDR under the new UTIs.",
+      "check": "Element structure follows the FpML 5 confirmation view (clearingConfirmed: clearing, one submitted and two cleared trades); not validated against the FpML schema in this build",
+      "generic": false
+     },
+     "rows": [
+      [
+       "creationTimestamp",
+       "2026-10-28T14:13:12Z",
+       [],
+       "Eight seconds after the request: registered once both clearing members\u2019 limit checks passed (illustrative timing)",
+       "k0"
+      ],
+      [
+       "correlationId",
+       "{0}",
+       [
+        "identifiers/0/value"
+       ],
+       "The request this answers",
+       "k1"
+      ],
+      [
+       "sequenceNumber",
+       "3",
+       [],
+       "After the acknowledgement and the clearingStatus (pending), the third message on this trade",
+       "k2"
+      ],
+      [
+       "clearing / submitted",
+       "{0}",
+       [
+        "identifiers/1/value"
+       ],
+       "The trade as submitted (the alpha trade), which the novation extinguishes",
+       "k3"
+      ],
+      [
+       "cleared (beta)",
+       "{0}",
+       [
+        "identifiers/2/value"
+       ],
+       "Trade 1: the dealer against LCH, with the same economics; LCH issues its UTI",
+       "k4"
+      ],
+      [
+       "clearedTradeId",
+       "{0}",
+       [
+        "identifiers/15/value"
+       ],
+       "SwapClear\u2019s own reference for the cleared trade (fictional format)",
+       "k5"
+      ],
+      [
+       "payer / receiver (beta)",
+       "party1 / party4",
+       [],
+       "The dealer still pays the fixed leg, now to LCH",
+       "k6"
+      ],
+      [
+       "cleared (gamma)",
+       "{0}",
+       [
+        "identifiers/3/value"
+       ],
+       "Trade 2: LCH against the fund\u2019s clearing broker, booked in the client account for the fund",
+       "k7"
+      ],
+      [
+       "payer / receiver (gamma)",
+       "party4 / party3",
+       [],
+       "LCH pays the fixed leg to the clearing broker, which passes it on to the fund",
+       "k8"
+      ],
+      [
+       "party3",
+       "clearing broker, client account",
+       [],
+       "The clearing member holding the fund\u2019s position: an individual or omnibus client account (EMIR, UK EMIR) or the FCM\u2019s cleared swaps customer account (CFTC)",
+       "k9"
+      ],
+      [
+       "party4",
+       "LCH Limited",
+       [],
+       "The central counterparty, by LEI",
+       "k10"
+      ]
+     ],
+     "lines": [
+      [
+       "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+       []
+      ],
+      [
+       "<clearingConfirmed xmlns=\"http://www.fpml.org/FpML-5/confirmation\" fpmlVersion=\"5-7\">",
+       []
+      ],
+      [
+       "  <header>",
+       []
+      ],
+      [
+       "    <messageId messageIdScheme=\"http://www.example.com/messageId\">SCL-2610280551-3</messageId>",
+       []
+      ],
+      [
+       "    <sentBy messageAddressScheme=\"http://www.example.com/participant\">SWAPCLEAR</sentBy>",
+       []
+      ],
+      [
+       "    <creationTimestamp>2026-10-28T14:13:12Z</creationTimestamp>",
+       []
+      ],
+      [
+       "  </header>",
+       []
+      ],
+      [
+       "  <correlationId correlationIdScheme=\"http://www.example.com/correlationId\">{0}</correlationId>",
+       [
+        "identifiers/0/value"
+       ]
+      ],
+      [
+       "  <sequenceNumber>3</sequenceNumber>",
+       []
+      ],
+      [
+       "  <clearing>",
+       []
+      ],
+      [
+       "    <submitted>",
+       []
+      ],
+      [
+       "      <trade>",
+       []
+      ],
+      [
+       "        <tradeHeader>",
+       []
+      ],
+      [
+       "          <partyTradeIdentifier>",
+       []
+      ],
+      [
+       "            <issuer issuerIdScheme=\"http://www.fpml.org/coding-scheme/external/issuer-identifier\">5493003NKIZWOQGS5U67</issuer>",
+       []
+      ],
+      [
+       "            <tradeId tradeIdScheme=\"http://www.fpml.org/coding-scheme/external/unique-transaction-identifier\">{0}</tradeId>",
+       [
+        "identifiers/1/value"
+       ]
+      ],
+      [
+       "          </partyTradeIdentifier>",
+       []
+      ],
+      [
+       "          <tradeDate>{0}</tradeDate>",
+       [
+        "econ:Trade date"
+       ]
+      ],
+      [
+       "        </tradeHeader>",
+       []
+      ],
+      [
+       "        <swap>",
+       []
+      ],
+      [
+       "          <swapStream>",
+       []
+      ],
+      [
+       "            <receiverPartyReference href=\"party1\"/>",
+       []
+      ],
+      [
+       "            <payerPartyReference href=\"party2\"/>",
+       []
+      ],
+      [
+       "            <calculationPeriodDates id=\"floatingCalcPeriodDates\">",
+       []
+      ],
+      [
+       "              <effectiveDate>",
+       []
+      ],
+      [
+       "                <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Effective date"
+       ]
+      ],
+      [
+       "                <dateAdjustments>",
+       []
+      ],
+      [
+       "                  <businessDayConvention>NONE</businessDayConvention>",
+       []
+      ],
+      [
+       "                </dateAdjustments>",
+       []
+      ],
+      [
+       "              </effectiveDate>",
+       []
+      ],
+      [
+       "              <terminationDate>",
+       []
+      ],
+      [
+       "                <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Termination date"
+       ]
+      ],
+      [
+       "                <dateAdjustments>",
+       []
+      ],
+      [
+       "                  <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                  <businessCenters id=\"bc\">",
+       []
+      ],
+      [
+       "                    <businessCenter>USNY</businessCenter>",
+       []
+      ],
+      [
+       "                  </businessCenters>",
+       []
+      ],
+      [
+       "                </dateAdjustments>",
+       []
+      ],
+      [
+       "              </terminationDate>",
+       []
+      ],
+      [
+       "              <calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "                <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "              </calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "              <calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "                <periodMultiplier>1</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>Y</period>",
+       []
+      ],
+      [
+       "                <rollConvention>30</rollConvention>",
+       []
+      ],
+      [
+       "              </calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "            </calculationPeriodDates>",
+       []
+      ],
+      [
+       "            <paymentDates>",
+       []
+      ],
+      [
+       "              <calculationPeriodDatesReference href=\"floatingCalcPeriodDates\"/>",
+       []
+      ],
+      [
+       "              <paymentFrequency>",
+       []
+      ],
+      [
+       "                <periodMultiplier>1</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>Y</period>",
+       []
+      ],
+      [
+       "              </paymentFrequency>",
+       []
+      ],
+      [
+       "              <payRelativeTo>CalculationPeriodEndDate</payRelativeTo>",
+       []
+      ],
+      [
+       "              <paymentDaysOffset>",
+       []
+      ],
+      [
+       "                <periodMultiplier>2</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>D</period>",
+       []
+      ],
+      [
+       "                <dayType>Business</dayType>",
+       []
+      ],
+      [
+       "              </paymentDaysOffset>",
+       []
+      ],
+      [
+       "              <paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "                <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "              </paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "            </paymentDates>",
+       []
+      ],
+      [
+       "            <resetDates id=\"resetDates\">",
+       []
+      ],
+      [
+       "              <calculationPeriodDatesReference href=\"floatingCalcPeriodDates\"/>",
+       []
+      ],
+      [
+       "              <resetRelativeTo>CalculationPeriodEndDate</resetRelativeTo>",
+       []
+      ],
+      [
+       "              <fixingDates>",
+       []
+      ],
+      [
+       "                <periodMultiplier>0</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>D</period>",
+       []
+      ],
+      [
+       "                <businessDayConvention>PRECEDING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "                <dateRelativeTo href=\"resetDates\"/>",
+       []
+      ],
+      [
+       "              </fixingDates>",
+       []
+      ],
+      [
+       "              <resetFrequency>",
+       []
+      ],
+      [
+       "                <periodMultiplier>1</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>Y</period>",
+       []
+      ],
+      [
+       "              </resetFrequency>",
+       []
+      ],
+      [
+       "              <resetDatesAdjustments>",
+       []
+      ],
+      [
+       "                <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "              </resetDatesAdjustments>",
+       []
+      ],
+      [
+       "            </resetDates>",
+       []
+      ],
+      [
+       "            <calculationPeriodAmount>",
+       []
+      ],
+      [
+       "              <calculation>",
+       []
+      ],
+      [
+       "                <notionalSchedule>",
+       []
+      ],
+      [
+       "                  <notionalStepSchedule>",
+       []
+      ],
+      [
+       "                    <initialValue>100000000.00</initialValue>",
+       []
+      ],
+      [
+       "                    <currency>USD</currency>",
+       []
+      ],
+      [
+       "                  </notionalStepSchedule>",
+       []
+      ],
+      [
+       "                </notionalSchedule>",
+       []
+      ],
+      [
+       "                <floatingRateCalculation>",
+       []
+      ],
+      [
+       "                  <floatingRateIndex>USD-SOFR-OIS Compound</floatingRateIndex>",
+       []
+      ],
+      [
+       "                </floatingRateCalculation>",
+       []
+      ],
+      [
+       "                <dayCountFraction>{0}</dayCountFraction>",
+       [
+        "identifiers/6/value"
+       ]
+      ],
+      [
+       "              </calculation>",
+       []
+      ],
+      [
+       "            </calculationPeriodAmount>",
+       []
+      ],
+      [
+       "          </swapStream>",
+       []
+      ],
+      [
+       "          <swapStream>",
+       []
+      ],
+      [
+       "            <receiverPartyReference href=\"party2\"/>",
+       []
+      ],
+      [
+       "            <payerPartyReference href=\"party1\"/>",
+       []
+      ],
+      [
+       "            <calculationPeriodDates id=\"fixedCalcPeriodDates\">",
+       []
+      ],
+      [
+       "              <effectiveDate>",
+       []
+      ],
+      [
+       "                <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Effective date"
+       ]
+      ],
+      [
+       "                <dateAdjustments>",
+       []
+      ],
+      [
+       "                  <businessDayConvention>NONE</businessDayConvention>",
+       []
+      ],
+      [
+       "                </dateAdjustments>",
+       []
+      ],
+      [
+       "              </effectiveDate>",
+       []
+      ],
+      [
+       "              <terminationDate>",
+       []
+      ],
+      [
+       "                <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Termination date"
+       ]
+      ],
+      [
+       "                <dateAdjustments>",
+       []
+      ],
+      [
+       "                  <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                  <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "                </dateAdjustments>",
+       []
+      ],
+      [
+       "              </terminationDate>",
+       []
+      ],
+      [
+       "              <calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "                <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "              </calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "              <calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "                <periodMultiplier>1</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>Y</period>",
+       []
+      ],
+      [
+       "                <rollConvention>30</rollConvention>",
+       []
+      ],
+      [
+       "              </calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "            </calculationPeriodDates>",
+       []
+      ],
+      [
+       "            <paymentDates>",
+       []
+      ],
+      [
+       "              <calculationPeriodDatesReference href=\"fixedCalcPeriodDates\"/>",
+       []
+      ],
+      [
+       "              <paymentFrequency>",
+       []
+      ],
+      [
+       "                <periodMultiplier>1</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>Y</period>",
+       []
+      ],
+      [
+       "              </paymentFrequency>",
+       []
+      ],
+      [
+       "              <payRelativeTo>CalculationPeriodEndDate</payRelativeTo>",
+       []
+      ],
+      [
+       "              <paymentDaysOffset>",
+       []
+      ],
+      [
+       "                <periodMultiplier>2</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>D</period>",
+       []
+      ],
+      [
+       "                <dayType>Business</dayType>",
+       []
+      ],
+      [
+       "              </paymentDaysOffset>",
+       []
+      ],
+      [
+       "              <paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "                <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "              </paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "            </paymentDates>",
+       []
+      ],
+      [
+       "            <calculationPeriodAmount>",
+       []
+      ],
+      [
+       "              <calculation>",
+       []
+      ],
+      [
+       "                <notionalSchedule>",
+       []
+      ],
+      [
+       "                  <notionalStepSchedule>",
+       []
+      ],
+      [
+       "                    <initialValue>100000000.00</initialValue>",
+       []
+      ],
+      [
+       "                    <currency>USD</currency>",
+       []
+      ],
+      [
+       "                  </notionalStepSchedule>",
+       []
+      ],
+      [
+       "                </notionalSchedule>",
+       []
+      ],
+      [
+       "                <fixedRateSchedule>",
+       []
+      ],
+      [
+       "                  <initialValue>0.04598</initialValue>",
+       []
+      ],
+      [
+       "                </fixedRateSchedule>",
+       []
+      ],
+      [
+       "                <dayCountFraction>{0}</dayCountFraction>",
+       [
+        "identifiers/6/value"
+       ]
+      ],
+      [
+       "              </calculation>",
+       []
+      ],
+      [
+       "            </calculationPeriodAmount>",
+       []
+      ],
+      [
+       "          </swapStream>",
+       []
+      ],
+      [
+       "        </swap>",
+       []
+      ],
+      [
+       "      </trade>",
+       []
+      ],
+      [
+       "    </submitted>",
+       []
+      ],
+      [
+       "    <cleared>",
+       []
+      ],
+      [
+       "      <trade>",
+       []
+      ],
+      [
+       "        <tradeHeader>",
+       []
+      ],
+      [
+       "          <partyTradeIdentifier>",
+       []
+      ],
+      [
+       "            <issuer issuerIdScheme=\"http://www.fpml.org/coding-scheme/external/issuer-identifier\">F226TOH6YD6XJB17KS62</issuer>",
+       []
+      ],
+      [
+       "            <tradeId tradeIdScheme=\"http://www.fpml.org/coding-scheme/external/unique-transaction-identifier\">{0}</tradeId>",
+       [
+        "identifiers/2/value"
+       ]
+      ],
+      [
+       "          </partyTradeIdentifier>",
+       []
+      ],
+      [
+       "          <partyTradeIdentifier>",
+       []
+      ],
+      [
+       "            <partyReference href=\"party4\"/>",
+       []
+      ],
+      [
+       "            <tradeId tradeIdScheme=\"http://www.example.com/clearedTradeId\">{0}</tradeId>",
+       [
+        "identifiers/15/value"
+       ]
+      ],
+      [
+       "          </partyTradeIdentifier>",
+       []
+      ],
+      [
+       "          <tradeDate>{0}</tradeDate>",
+       [
+        "econ:Trade date"
+       ]
+      ],
+      [
+       "        </tradeHeader>",
+       []
+      ],
+      [
+       "        <swap>",
+       []
+      ],
+      [
+       "          <swapStream>",
+       []
+      ],
+      [
+       "            <receiverPartyReference href=\"party1\"/>",
+       []
+      ],
+      [
+       "            <payerPartyReference href=\"party4\"/>",
+       []
+      ],
+      [
+       "            <calculationPeriodDates id=\"floatingCalcPeriodDates\">",
+       []
+      ],
+      [
+       "              <effectiveDate>",
+       []
+      ],
+      [
+       "                <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Effective date"
+       ]
+      ],
+      [
+       "                <dateAdjustments>",
+       []
+      ],
+      [
+       "                  <businessDayConvention>NONE</businessDayConvention>",
+       []
+      ],
+      [
+       "                </dateAdjustments>",
+       []
+      ],
+      [
+       "              </effectiveDate>",
+       []
+      ],
+      [
+       "              <terminationDate>",
+       []
+      ],
+      [
+       "                <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Termination date"
+       ]
+      ],
+      [
+       "                <dateAdjustments>",
+       []
+      ],
+      [
+       "                  <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                  <businessCenters id=\"bc\">",
+       []
+      ],
+      [
+       "                    <businessCenter>USNY</businessCenter>",
+       []
+      ],
+      [
+       "                  </businessCenters>",
+       []
+      ],
+      [
+       "                </dateAdjustments>",
+       []
+      ],
+      [
+       "              </terminationDate>",
+       []
+      ],
+      [
+       "              <calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "                <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "              </calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "              <calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "                <periodMultiplier>1</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>Y</period>",
+       []
+      ],
+      [
+       "                <rollConvention>30</rollConvention>",
+       []
+      ],
+      [
+       "              </calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "            </calculationPeriodDates>",
+       []
+      ],
+      [
+       "            <paymentDates>",
+       []
+      ],
+      [
+       "              <calculationPeriodDatesReference href=\"floatingCalcPeriodDates\"/>",
+       []
+      ],
+      [
+       "              <paymentFrequency>",
+       []
+      ],
+      [
+       "                <periodMultiplier>1</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>Y</period>",
+       []
+      ],
+      [
+       "              </paymentFrequency>",
+       []
+      ],
+      [
+       "              <payRelativeTo>CalculationPeriodEndDate</payRelativeTo>",
+       []
+      ],
+      [
+       "              <paymentDaysOffset>",
+       []
+      ],
+      [
+       "                <periodMultiplier>2</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>D</period>",
+       []
+      ],
+      [
+       "                <dayType>Business</dayType>",
+       []
+      ],
+      [
+       "              </paymentDaysOffset>",
+       []
+      ],
+      [
+       "              <paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "                <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "              </paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "            </paymentDates>",
+       []
+      ],
+      [
+       "            <resetDates id=\"resetDates\">",
+       []
+      ],
+      [
+       "              <calculationPeriodDatesReference href=\"floatingCalcPeriodDates\"/>",
+       []
+      ],
+      [
+       "              <resetRelativeTo>CalculationPeriodEndDate</resetRelativeTo>",
+       []
+      ],
+      [
+       "              <fixingDates>",
+       []
+      ],
+      [
+       "                <periodMultiplier>0</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>D</period>",
+       []
+      ],
+      [
+       "                <businessDayConvention>PRECEDING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "                <dateRelativeTo href=\"resetDates\"/>",
+       []
+      ],
+      [
+       "              </fixingDates>",
+       []
+      ],
+      [
+       "              <resetFrequency>",
+       []
+      ],
+      [
+       "                <periodMultiplier>1</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>Y</period>",
+       []
+      ],
+      [
+       "              </resetFrequency>",
+       []
+      ],
+      [
+       "              <resetDatesAdjustments>",
+       []
+      ],
+      [
+       "                <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "              </resetDatesAdjustments>",
+       []
+      ],
+      [
+       "            </resetDates>",
+       []
+      ],
+      [
+       "            <calculationPeriodAmount>",
+       []
+      ],
+      [
+       "              <calculation>",
+       []
+      ],
+      [
+       "                <notionalSchedule>",
+       []
+      ],
+      [
+       "                  <notionalStepSchedule>",
+       []
+      ],
+      [
+       "                    <initialValue>100000000.00</initialValue>",
+       []
+      ],
+      [
+       "                    <currency>USD</currency>",
+       []
+      ],
+      [
+       "                  </notionalStepSchedule>",
+       []
+      ],
+      [
+       "                </notionalSchedule>",
+       []
+      ],
+      [
+       "                <floatingRateCalculation>",
+       []
+      ],
+      [
+       "                  <floatingRateIndex>USD-SOFR-OIS Compound</floatingRateIndex>",
+       []
+      ],
+      [
+       "                </floatingRateCalculation>",
+       []
+      ],
+      [
+       "                <dayCountFraction>{0}</dayCountFraction>",
+       [
+        "identifiers/6/value"
+       ]
+      ],
+      [
+       "              </calculation>",
+       []
+      ],
+      [
+       "            </calculationPeriodAmount>",
+       []
+      ],
+      [
+       "          </swapStream>",
+       []
+      ],
+      [
+       "          <swapStream>",
+       []
+      ],
+      [
+       "            <receiverPartyReference href=\"party4\"/>",
+       []
+      ],
+      [
+       "            <payerPartyReference href=\"party1\"/>",
+       []
+      ],
+      [
+       "            <calculationPeriodDates id=\"fixedCalcPeriodDates\">",
+       []
+      ],
+      [
+       "              <effectiveDate>",
+       []
+      ],
+      [
+       "                <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Effective date"
+       ]
+      ],
+      [
+       "                <dateAdjustments>",
+       []
+      ],
+      [
+       "                  <businessDayConvention>NONE</businessDayConvention>",
+       []
+      ],
+      [
+       "                </dateAdjustments>",
+       []
+      ],
+      [
+       "              </effectiveDate>",
+       []
+      ],
+      [
+       "              <terminationDate>",
+       []
+      ],
+      [
+       "                <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Termination date"
+       ]
+      ],
+      [
+       "                <dateAdjustments>",
+       []
+      ],
+      [
+       "                  <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                  <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "                </dateAdjustments>",
+       []
+      ],
+      [
+       "              </terminationDate>",
+       []
+      ],
+      [
+       "              <calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "                <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "              </calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "              <calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "                <periodMultiplier>1</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>Y</period>",
+       []
+      ],
+      [
+       "                <rollConvention>30</rollConvention>",
+       []
+      ],
+      [
+       "              </calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "            </calculationPeriodDates>",
+       []
+      ],
+      [
+       "            <paymentDates>",
+       []
+      ],
+      [
+       "              <calculationPeriodDatesReference href=\"fixedCalcPeriodDates\"/>",
+       []
+      ],
+      [
+       "              <paymentFrequency>",
+       []
+      ],
+      [
+       "                <periodMultiplier>1</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>Y</period>",
+       []
+      ],
+      [
+       "              </paymentFrequency>",
+       []
+      ],
+      [
+       "              <payRelativeTo>CalculationPeriodEndDate</payRelativeTo>",
+       []
+      ],
+      [
+       "              <paymentDaysOffset>",
+       []
+      ],
+      [
+       "                <periodMultiplier>2</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>D</period>",
+       []
+      ],
+      [
+       "                <dayType>Business</dayType>",
+       []
+      ],
+      [
+       "              </paymentDaysOffset>",
+       []
+      ],
+      [
+       "              <paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "                <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "              </paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "            </paymentDates>",
+       []
+      ],
+      [
+       "            <calculationPeriodAmount>",
+       []
+      ],
+      [
+       "              <calculation>",
+       []
+      ],
+      [
+       "                <notionalSchedule>",
+       []
+      ],
+      [
+       "                  <notionalStepSchedule>",
+       []
+      ],
+      [
+       "                    <initialValue>100000000.00</initialValue>",
+       []
+      ],
+      [
+       "                    <currency>USD</currency>",
+       []
+      ],
+      [
+       "                  </notionalStepSchedule>",
+       []
+      ],
+      [
+       "                </notionalSchedule>",
+       []
+      ],
+      [
+       "                <fixedRateSchedule>",
+       []
+      ],
+      [
+       "                  <initialValue>0.04598</initialValue>",
+       []
+      ],
+      [
+       "                </fixedRateSchedule>",
+       []
+      ],
+      [
+       "                <dayCountFraction>{0}</dayCountFraction>",
+       [
+        "identifiers/6/value"
+       ]
+      ],
+      [
+       "              </calculation>",
+       []
+      ],
+      [
+       "            </calculationPeriodAmount>",
+       []
+      ],
+      [
+       "          </swapStream>",
+       []
+      ],
+      [
+       "        </swap>",
+       []
+      ],
+      [
+       "      </trade>",
+       []
+      ],
+      [
+       "    </cleared>",
+       []
+      ],
+      [
+       "    <cleared>",
+       []
+      ],
+      [
+       "      <trade>",
+       []
+      ],
+      [
+       "        <tradeHeader>",
+       []
+      ],
+      [
+       "          <partyTradeIdentifier>",
+       []
+      ],
+      [
+       "            <issuer issuerIdScheme=\"http://www.fpml.org/coding-scheme/external/issuer-identifier\">F226TOH6YD6XJB17KS62</issuer>",
+       []
+      ],
+      [
+       "            <tradeId tradeIdScheme=\"http://www.fpml.org/coding-scheme/external/unique-transaction-identifier\">{0}</tradeId>",
+       [
+        "identifiers/3/value"
+       ]
+      ],
+      [
+       "          </partyTradeIdentifier>",
+       []
+      ],
+      [
+       "          <partyTradeIdentifier>",
+       []
+      ],
+      [
+       "            <partyReference href=\"party4\"/>",
+       []
+      ],
+      [
+       "            <tradeId tradeIdScheme=\"http://www.example.com/clearedTradeId\">SC-77810452</tradeId>",
+       []
+      ],
+      [
+       "          </partyTradeIdentifier>",
+       []
+      ],
+      [
+       "          <tradeDate>{0}</tradeDate>",
+       [
+        "econ:Trade date"
+       ]
+      ],
+      [
+       "        </tradeHeader>",
+       []
+      ],
+      [
+       "        <swap>",
+       []
+      ],
+      [
+       "          <swapStream>",
+       []
+      ],
+      [
+       "            <receiverPartyReference href=\"party4\"/>",
+       []
+      ],
+      [
+       "            <payerPartyReference href=\"party3\"/>",
+       []
+      ],
+      [
+       "            <calculationPeriodDates id=\"floatingCalcPeriodDates\">",
+       []
+      ],
+      [
+       "              <effectiveDate>",
+       []
+      ],
+      [
+       "                <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Effective date"
+       ]
+      ],
+      [
+       "                <dateAdjustments>",
+       []
+      ],
+      [
+       "                  <businessDayConvention>NONE</businessDayConvention>",
+       []
+      ],
+      [
+       "                </dateAdjustments>",
+       []
+      ],
+      [
+       "              </effectiveDate>",
+       []
+      ],
+      [
+       "              <terminationDate>",
+       []
+      ],
+      [
+       "                <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Termination date"
+       ]
+      ],
+      [
+       "                <dateAdjustments>",
+       []
+      ],
+      [
+       "                  <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                  <businessCenters id=\"bc\">",
+       []
+      ],
+      [
+       "                    <businessCenter>USNY</businessCenter>",
+       []
+      ],
+      [
+       "                  </businessCenters>",
+       []
+      ],
+      [
+       "                </dateAdjustments>",
+       []
+      ],
+      [
+       "              </terminationDate>",
+       []
+      ],
+      [
+       "              <calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "                <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "              </calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "              <calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "                <periodMultiplier>1</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>Y</period>",
+       []
+      ],
+      [
+       "                <rollConvention>30</rollConvention>",
+       []
+      ],
+      [
+       "              </calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "            </calculationPeriodDates>",
+       []
+      ],
+      [
+       "            <paymentDates>",
+       []
+      ],
+      [
+       "              <calculationPeriodDatesReference href=\"floatingCalcPeriodDates\"/>",
+       []
+      ],
+      [
+       "              <paymentFrequency>",
+       []
+      ],
+      [
+       "                <periodMultiplier>1</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>Y</period>",
+       []
+      ],
+      [
+       "              </paymentFrequency>",
+       []
+      ],
+      [
+       "              <payRelativeTo>CalculationPeriodEndDate</payRelativeTo>",
+       []
+      ],
+      [
+       "              <paymentDaysOffset>",
+       []
+      ],
+      [
+       "                <periodMultiplier>2</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>D</period>",
+       []
+      ],
+      [
+       "                <dayType>Business</dayType>",
+       []
+      ],
+      [
+       "              </paymentDaysOffset>",
+       []
+      ],
+      [
+       "              <paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "                <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "              </paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "            </paymentDates>",
+       []
+      ],
+      [
+       "            <resetDates id=\"resetDates\">",
+       []
+      ],
+      [
+       "              <calculationPeriodDatesReference href=\"floatingCalcPeriodDates\"/>",
+       []
+      ],
+      [
+       "              <resetRelativeTo>CalculationPeriodEndDate</resetRelativeTo>",
+       []
+      ],
+      [
+       "              <fixingDates>",
+       []
+      ],
+      [
+       "                <periodMultiplier>0</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>D</period>",
+       []
+      ],
+      [
+       "                <businessDayConvention>PRECEDING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "                <dateRelativeTo href=\"resetDates\"/>",
+       []
+      ],
+      [
+       "              </fixingDates>",
+       []
+      ],
+      [
+       "              <resetFrequency>",
+       []
+      ],
+      [
+       "                <periodMultiplier>1</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>Y</period>",
+       []
+      ],
+      [
+       "              </resetFrequency>",
+       []
+      ],
+      [
+       "              <resetDatesAdjustments>",
+       []
+      ],
+      [
+       "                <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "              </resetDatesAdjustments>",
+       []
+      ],
+      [
+       "            </resetDates>",
+       []
+      ],
+      [
+       "            <calculationPeriodAmount>",
+       []
+      ],
+      [
+       "              <calculation>",
+       []
+      ],
+      [
+       "                <notionalSchedule>",
+       []
+      ],
+      [
+       "                  <notionalStepSchedule>",
+       []
+      ],
+      [
+       "                    <initialValue>100000000.00</initialValue>",
+       []
+      ],
+      [
+       "                    <currency>USD</currency>",
+       []
+      ],
+      [
+       "                  </notionalStepSchedule>",
+       []
+      ],
+      [
+       "                </notionalSchedule>",
+       []
+      ],
+      [
+       "                <floatingRateCalculation>",
+       []
+      ],
+      [
+       "                  <floatingRateIndex>USD-SOFR-OIS Compound</floatingRateIndex>",
+       []
+      ],
+      [
+       "                </floatingRateCalculation>",
+       []
+      ],
+      [
+       "                <dayCountFraction>{0}</dayCountFraction>",
+       [
+        "identifiers/6/value"
+       ]
+      ],
+      [
+       "              </calculation>",
+       []
+      ],
+      [
+       "            </calculationPeriodAmount>",
+       []
+      ],
+      [
+       "          </swapStream>",
+       []
+      ],
+      [
+       "          <swapStream>",
+       []
+      ],
+      [
+       "            <receiverPartyReference href=\"party3\"/>",
+       []
+      ],
+      [
+       "            <payerPartyReference href=\"party4\"/>",
+       []
+      ],
+      [
+       "            <calculationPeriodDates id=\"fixedCalcPeriodDates\">",
+       []
+      ],
+      [
+       "              <effectiveDate>",
+       []
+      ],
+      [
+       "                <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Effective date"
+       ]
+      ],
+      [
+       "                <dateAdjustments>",
+       []
+      ],
+      [
+       "                  <businessDayConvention>NONE</businessDayConvention>",
+       []
+      ],
+      [
+       "                </dateAdjustments>",
+       []
+      ],
+      [
+       "              </effectiveDate>",
+       []
+      ],
+      [
+       "              <terminationDate>",
+       []
+      ],
+      [
+       "                <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Termination date"
+       ]
+      ],
+      [
+       "                <dateAdjustments>",
+       []
+      ],
+      [
+       "                  <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                  <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "                </dateAdjustments>",
+       []
+      ],
+      [
+       "              </terminationDate>",
+       []
+      ],
+      [
+       "              <calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "                <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "              </calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "              <calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "                <periodMultiplier>1</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>Y</period>",
+       []
+      ],
+      [
+       "                <rollConvention>30</rollConvention>",
+       []
+      ],
+      [
+       "              </calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "            </calculationPeriodDates>",
+       []
+      ],
+      [
+       "            <paymentDates>",
+       []
+      ],
+      [
+       "              <calculationPeriodDatesReference href=\"fixedCalcPeriodDates\"/>",
+       []
+      ],
+      [
+       "              <paymentFrequency>",
+       []
+      ],
+      [
+       "                <periodMultiplier>1</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>Y</period>",
+       []
+      ],
+      [
+       "              </paymentFrequency>",
+       []
+      ],
+      [
+       "              <payRelativeTo>CalculationPeriodEndDate</payRelativeTo>",
+       []
+      ],
+      [
+       "              <paymentDaysOffset>",
+       []
+      ],
+      [
+       "                <periodMultiplier>2</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>D</period>",
+       []
+      ],
+      [
+       "                <dayType>Business</dayType>",
+       []
+      ],
+      [
+       "              </paymentDaysOffset>",
+       []
+      ],
+      [
+       "              <paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "                <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"bc\"/>",
+       []
+      ],
+      [
+       "              </paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "            </paymentDates>",
+       []
+      ],
+      [
+       "            <calculationPeriodAmount>",
+       []
+      ],
+      [
+       "              <calculation>",
+       []
+      ],
+      [
+       "                <notionalSchedule>",
+       []
+      ],
+      [
+       "                  <notionalStepSchedule>",
+       []
+      ],
+      [
+       "                    <initialValue>100000000.00</initialValue>",
+       []
+      ],
+      [
+       "                    <currency>USD</currency>",
+       []
+      ],
+      [
+       "                  </notionalStepSchedule>",
+       []
+      ],
+      [
+       "                </notionalSchedule>",
+       []
+      ],
+      [
+       "                <fixedRateSchedule>",
+       []
+      ],
+      [
+       "                  <initialValue>0.04598</initialValue>",
+       []
+      ],
+      [
+       "                </fixedRateSchedule>",
+       []
+      ],
+      [
+       "                <dayCountFraction>{0}</dayCountFraction>",
+       [
+        "identifiers/6/value"
+       ]
+      ],
+      [
+       "              </calculation>",
+       []
+      ],
+      [
+       "            </calculationPeriodAmount>",
+       []
+      ],
+      [
+       "          </swapStream>",
+       []
+      ],
+      [
+       "        </swap>",
+       []
+      ],
+      [
+       "      </trade>",
+       []
+      ],
+      [
+       "    </cleared>",
+       []
+      ],
+      [
+       "  </clearing>",
+       []
+      ],
+      [
+       "  <party id=\"party1\">",
+       []
+      ],
+      [
+       "    <partyId partyIdScheme=\"http://www.fpml.org/coding-scheme/external/iso17442\">{0}</partyId>",
+       [
+        "party_details/2/lei"
+       ]
+      ],
+      [
+       "    <partyName>Hargrove Bank</partyName>",
+       []
+      ],
+      [
+       "  </party>",
+       []
+      ],
+      [
+       "  <party id=\"party2\">",
+       []
+      ],
+      [
+       "    <partyId partyIdScheme=\"http://www.fpml.org/coding-scheme/external/iso17442\">{0}</partyId>",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       "    <partyName>Granberry Global Fund</partyName>",
+       []
+      ],
+      [
+       "  </party>",
+       []
+      ],
+      [
+       "  <party id=\"party3\">",
+       []
+      ],
+      [
+       "    <partyId partyIdScheme=\"http://www.fpml.org/coding-scheme/external/iso17442\">ZZRACINE00USX0000084</partyId>",
+       []
+      ],
+      [
+       "    <partyName>Racine Clearing LLC (client account of Granberry Global Fund)</partyName>",
+       []
+      ],
+      [
+       "  </party>",
+       []
+      ],
+      [
+       "  <party id=\"party4\">",
+       []
+      ],
+      [
+       "    <partyId partyIdScheme=\"http://www.fpml.org/coding-scheme/external/iso17442\">F226TOH6YD6XJB17KS62</partyId>",
+       []
+      ],
+      [
+       "    <partyName>LCH Limited</partyName>",
+       []
+      ],
+      [
+       "  </party>",
+       []
+      ],
+      [
+       "</clearingConfirmed>",
+       []
+      ]
+     ]
+    }
+   ],
+   "Part 45 SDR report": [
+    {
+     "meta": {
+      "std": "CFTC Parts 43 and 45 data elements (technical specification v3.3); SDR layout illustrative",
+      "fam": "doc",
+      "name": "Part 45 SDR report",
+      "code": "Part 45",
+      "title": "The swap data report to the SDR: USD 100,000,000 10Y SOFR swap at 4.598%, executed on a SEF",
+      "frm": "The SEF",
+      "to": "The swap data repository (the CFTC reads it)",
+      "note": "Creation data by the end of the next business day for a swap dealer (T+2 for other reporting counterparties); then the continuation data on each event and, for a swap dealer, the valuation each day. The DCO\u2019s acceptance makes the original swap terminate: the DCO reports the two cleared swaps (beta and gamma) with their own UTIs.",
+      "check": "Data element names from the CFTC Parts 43 and 45 technical specification; values computed from the illustrative levels; the SDR\u2019s file layout is not reproduced",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Submitter",
+       "the SEF",
+       [],
+       "For a swap executed on a SEF the SEF reports the creation data (Rule 45.3(a)); off facility, the reporting counterparty does, here the swap dealer",
+       "k0"
+      ],
+      [
+       "Action type",
+       "NEWT",
+       [],
+       "A new swap",
+       "k1"
+      ],
+      [
+       "Event type",
+       "TRAD",
+       [],
+       "Event: a trade",
+       "k2"
+      ],
+      [
+       "UTI",
+       "{0}",
+       [
+        "identifiers/1/value"
+       ],
+       "The unique transaction identifier: created by the SEF on the platform, by the swap dealer off facility (its LEI then its reference)",
+       "k3"
+      ],
+      [
+       "Counterparty 1",
+       "{0}",
+       [
+        "party_details/2/lei"
+       ],
+       "The reporting counterparty: HARGROVE BANK, a swap dealer registered with the CFTC",
+       "k4"
+      ],
+      [
+       "Counterparty 2",
+       "{0}",
+       [
+        "party_details/0/lei"
+       ],
+       "The other side: GRANBERRY GLOBAL FUND, a fund, a financial entity",
+       "k5"
+      ],
+      [
+       "Counterparty 2 financial entity",
+       "TRUE",
+       [],
+       "Financial entity indicator of counterparty 2 (CEA section 2(h)(7)(C))",
+       "k6"
+      ],
+      [
+       "Payer (fixed leg)",
+       "{0}",
+       [
+        "party_details/0/lei"
+       ],
+       "The dealer pays fixed",
+       "k7"
+      ],
+      [
+       "Unique product identifier",
+       "{0} (fictional)",
+       [
+        "identifiers/5/value"
+       ],
+       "The UPI of a USD SOFR OIS, fixed against floating, from the ANNA DSB",
+       "k8"
+      ],
+      [
+       "Platform identifier",
+       "the SEF\u2019s MIC",
+       [],
+       "Executed on the SEF",
+       "k9"
+      ],
+      [
+       "Execution timestamp",
+       "2026-10-28T14:13:09Z",
+       [],
+       "Execution time in UTC (10:13:09 ET)",
+       "k10"
+      ],
+      [
+       "Effective date",
+       "{0}",
+       [
+        "econ:Effective date"
+       ],
+       "Spot start, two business days after the trade",
+       "k11"
+      ],
+      [
+       "Expiration date",
+       "{0}",
+       [
+        "econ:Termination date"
+       ],
+       "10Y maturity",
+       "k12"
+      ],
+      [
+       "Notional amount",
+       "100,000,000",
+       [],
+       "Notional of each leg, in the notional currency",
+       "k13"
+      ],
+      [
+       "Notional currency",
+       "USD",
+       [],
+       "Currency of the notional",
+       "k14"
+      ],
+      [
+       "Fixed rate",
+       "0.04598",
+       [],
+       "4.598% a year as a decimal, ACT/360, paid annually",
+       "k15"
+      ],
+      [
+       "Floating rate index",
+       "USD-SOFR-OIS Compound",
+       [],
+       "SOFR compounded in arrears, paid annually",
+       "k16"
+      ],
+      [
+       "Cleared",
+       "I",
+       [],
+       "I: intended to be cleared; the DCO reports the cleared swaps and terminates this one when it accepts the trade",
+       "k17"
+      ],
+      [
+       "Central counterparty",
+       "LCH Limited, LEI F226TOH6YD6XJB17KS62",
+       [],
+       "The DCO the swap is submitted to: LCH SwapClear, through the fund\u2019s FCM",
+       "k18"
+      ],
+      [
+       "Clearing exceptions and exemptions",
+       "(blank)",
+       [],
+       "No exception: the swap is subject to the clearing mandate",
+       "k19"
+      ],
+      [
+       "Block trade election indicator",
+       "N",
+       [],
+       "Not a block: the size is below the block threshold of its category",
+       "k20"
+      ],
+      [
+       "Collateral portfolio indicator",
+       "N",
+       [],
+       "Margined at the DCO",
+       "k21"
+      ],
+      [
+       "Dissemination ID",
+       "(assigned by the SDR)",
+       [],
+       "The SDR\u2019s identifier of the public record; no counterparty is named",
+       "k22"
+      ],
+      [
+       "Action / Event",
+       "NEWT / TRAD",
+       [],
+       "A new trade",
+       "k23"
+      ],
+      [
+       "Execution timestamp",
+       "2026-10-28T14:13:09Z",
+       [],
+       "Published as soon as technologically practicable after the SDR receives the data",
+       "k24"
+      ],
+      [
+       "Cleared / Platform",
+       "Y / SEF",
+       [],
+       "The public record shows a cleared, on-facility swap",
+       "k25"
+      ],
+      [
+       "Block / Large notional off-facility",
+       "N / N",
+       [],
+       "No delay applies",
+       "k26"
+      ],
+      [
+       "UPI underlier and tenor",
+       "USD-SOFR-OIS Compound, 10Y",
+       [],
+       "The product, the effective and expiration dates",
+       "k27"
+      ],
+      [
+       "Notional leg 1",
+       "{0}",
+       [
+        "econ:Notional"
+       ],
+       "The notional rounded under Rule 43.4(g); a notional above the cap size of its category shows the cap followed by +",
+       "k28"
+      ],
+      [
+       "Fixed rate leg 1",
+       "0.04598",
+       [],
+       "The price: the fixed rate",
+       "k29"
+      ]
+     ],
+     "lines": [
+      [
+       "PART 45 SWAP CREATION DATA (SDR SUBMISSION)",
+       []
+      ],
+      [
+       "Submitted by                      the SEF (TW SEF LLC)",
+       []
+      ],
+      [
+       "Action type                       NEWT",
+       []
+      ],
+      [
+       "Event type                        TRAD",
+       []
+      ],
+      [
+       "UTI                               {0}",
+       [
+        "identifiers/1/value"
+       ]
+      ],
+      [
+       "Counterparty 1                    {0}",
+       [
+        "party_details/2/lei"
+       ]
+      ],
+      [
+       "Counterparty 2                    {0}",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       "Counterparty 2 financial entity   TRUE",
+       []
+      ],
+      [
+       "Payer (fixed leg)                 {0}",
+       [
+        "party_details/2/lei"
+       ]
+      ],
+      [
+       "Unique product identifier         {0} (fictional)",
+       [
+        "identifiers/5/value"
+       ]
+      ],
+      [
+       "Platform identifier               the SEF\u2019s MIC",
+       []
+      ],
+      [
+       "Execution timestamp               2026-10-28T14:13:09Z",
+       []
+      ],
+      [
+       "Effective date                    {0}",
+       [
+        "econ:Effective date"
+       ]
+      ],
+      [
+       "Expiration date                   {0}",
+       [
+        "econ:Termination date"
+       ]
+      ],
+      [
+       "Notional amount                   100,000,000",
+       []
+      ],
+      [
+       "Notional currency                 USD",
+       []
+      ],
+      [
+       "Fixed rate                        0.04598",
+       []
+      ],
+      [
+       "Floating rate index               USD-SOFR-OIS Compound",
+       []
+      ],
+      [
+       "Cleared                           I",
+       []
+      ],
+      [
+       "Central counterparty              LCH Limited, LEI F226TOH6YD6XJB17KS62",
+       []
+      ],
+      [
+       "Clearing exceptions and exemptions (blank)",
+       []
+      ],
+      [
+       "Block trade election indicator    N",
+       []
+      ],
+      [
+       "Collateral portfolio indicator    N",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "PART 43 PUBLIC RECORD (AS DISSEMINATED BY THE SDR)",
+       []
+      ],
+      [
+       "Dissemination ID                  (assigned by the SDR)",
+       []
+      ],
+      [
+       "Action / Event                    NEWT / TRAD",
+       []
+      ],
+      [
+       "Execution timestamp               2026-10-28T14:13:09Z",
+       []
+      ],
+      [
+       "Cleared / Platform                Y / SEF",
+       []
+      ],
+      [
+       "Block / Large notional off-facility N / N",
+       []
+      ],
+      [
+       "UPI underlier and tenor           USD-SOFR-OIS Compound, 10Y",
+       []
+      ],
+      [
+       "Notional leg 1                    {0}",
+       [
+        "econ:Notional"
+       ]
+      ],
+      [
+       "Fixed rate leg 1                  0.04598",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "The CFTC data elements; each SDR (DTCC Data Repository,",
+       []
+      ],
+      [
+       "ICE Trade Vault) sets its own submission layout",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  "issue": [
+   [
+    "Document",
+    "Indicative terms",
+    "The dealer\u2019s indicative term sheet for the 10-year SOFR swap, sent to the client with its quote on the SEF (steps 1 to 4 of the flow). It mirrors the confirmation that the SEF issues at execution: the rate stays indicative until the client accepts the quote, and the cleared swap then follows LCH\u2019s rules. Many SEF clients see these terms only on the RFQ screen."
+   ],
+   [
+    "Party A",
+    "Hargrove Bank, N.A. (the Bank)",
+    "The dealer quoting the swap; it clears for its own account as a member of LCH"
+   ],
+   [
+    "Party B",
+    "Granberry Global Fund, acting through Granberry Asset Management (the Client)",
+    "The fund adds duration by receiving the fixed rate; it clears through its clearing member"
+   ],
+   [
+    "Fixed Rate Payer",
+    "Party A",
+    "The Bank pays the fixed rate: the Client receives it and pays SOFR"
+   ],
+   [
+    "Floating Rate Payer",
+    "Party B",
+    "The Client pays the floating leg"
+   ],
+   [
+    "Business Days",
+    "New York and U.S. Government Securities Business Days",
+    "The calendars of the period dates, the payments and the SOFR fixings"
+   ],
+   [
+    "Business Day Convention",
+    "Modified Following",
+    "A date on a weekend or holiday moves to the next business day, or back if that is in the next month: October 30, 2027 becomes October 29, 2027"
+   ],
+   [
+    "Fixed Rate Day Count Fraction",
+    "Actual/360",
+    "Actual days over 360"
+   ],
+   [
+    "Fixed Period End Dates",
+    "Annually on October 30, adjusted; the first on October 29, 2027",
+    "10 fixed periods over the ten years"
+   ],
+   [
+    "Floating Rate Option",
+    "USD-SOFR",
+    "SOFR, the secured overnight financing rate, published by the Federal Reserve Bank of New York at about 08:00 New York time for the previous business day"
+   ],
+   [
+    "Compounding",
+    "OIS Compounding, daily, in arrears",
+    "The daily fixings of each period are compounded, so each floating amount is known only at the end of its period"
+   ],
+   [
+    "Spread",
+    "None",
+    "The floating leg pays compounded SOFR flat"
+   ],
+   [
+    "Floating Rate Day Count Fraction",
+    "Actual/360",
+    "Actual days over 360"
+   ],
+   [
+    "Floating Period End Dates",
+    "The same as the Fixed Period End Dates",
+    "One floating period for each fixed period"
+   ],
+   [
+    "Payment Dates",
+    "Two U.S. Government Securities Business Days after each Period End Date (Delayed Payment); first payment November 2, 2027",
+    "The delay leaves time for the last SOFR of the period to be published; both legs pay on the same date and are netted"
+   ],
+   [
+    "First Net Amount",
+    "USD 351,866.67 received by the Client, at a compounded SOFR of 4.25% (USD 4,297,222.22), illustrative",
+    "USD 4,649,088.89 received less USD 4,297,222.22 paid: the floating leg is projected, not known, until the period ends"
+   ],
+   [
+    "Execution",
+    "Request for quote to three dealers on Tradeweb SEF",
+    "The 10-year SOFR swap is made available to trade under the CFTC rules, so it is executed on a swap execution facility, with an RFQ to at least three dealers"
+   ],
+   [
+    "Clearing House",
+    "LCH Ltd, SwapClear",
+    "The SEF sends the trade to LCH within seconds; once accepted, each party faces LCH, and a trade LCH rejects is void from the start"
+   ],
+   [
+    "Clearing Member of Party B",
+    "The Client\u2019s futures commission merchant (FCM)",
+    "The SEF checks the Client\u2019s limit at its FCM before the quote can be accepted, so clearing is certain"
+   ],
+   [
+    "Calculation Agent",
+    "LCH, under its rules, once the swap is cleared",
+    "The clearing house computes the amounts, the variation margin and the price alignment interest"
+   ],
+   [
+    "Documentation",
+    "The SEF confirmation, incorporating the 2021 ISDA Interest Rate Derivatives Definitions; once cleared, the LCH rules and the Client\u2019s clearing agreement with its FCM",
+    "A cleared SEF swap is confirmed by the SEF at execution: no bilateral confirmation follows"
+   ],
+   [
+    "Counterparty Status",
+    "Eligible contract participant",
+    "Only eligible contract participants may trade swaps away from a futures exchange; the Bank checked the status at onboarding"
+   ],
+   [
+    "DV01",
+    "About USD 79,802 per basis point",
+    "Notional \u00d7 annuity (7.9802) \u00d7 0.0001: the Client gains this much for each basis point fall in swap rates"
+   ],
+   [
+    "Initial Margin",
+    "Set by LCH and called through the clearing member; about 1% to 3% of the notional for a 10-year swap, illustrative",
+    "The cover for a five-day close-out; variation margin then moves in cash every day"
+   ]
+  ]
+ },
+ "amendable_fields": [],
+ "trade_file_matches_spec": false,
+ "disclaimer": "Illustrative: all trades, firms, prices and figures in the Atlas are examples, not market data. Documentation by Ferr\u00e9ol de Naurois, atlas.naurois.net.",
+ "_snapshot": {
+  "fetched": "2026-12-12",
+  "tool": "atlas_trade_screen",
+  "institution": "BNK",
+  "jurisdiction": "us"
+ }
+}

@@ -1,0 +1,4782 @@
+{
+ "id": "rates-xccy",
+ "name": "Cross-Currency Swap",
+ "title": "EUR/USD Cross-Currency Basis Swap, 5 Years",
+ "institution": "Banks",
+ "jurisdiction": "United States",
+ "page": "BNK_US",
+ "url": "https://atlas.naurois.net/Flows/BNK/FinMktsAtlas_Flows_BNK_US.html#rates-xccy",
+ "source": "The screen is the one the site shows: the authored terms joined with the trade file (parties, identifiers, lifecycle) and the schedules computed from it. The trade file is returned with it; amendable_fields lists what atlas_trade_amend recomputes.",
+ "screen": {
+  "trades": [
+   {
+    "tpl": "swap",
+    "name": "EUR/USD cross-currency basis swap 5Y, \u20acSTR - 21 bp vs SOFR, principal exchanged",
+    "status": "Live, bilateral under the CSA",
+    "persp": [
+     "Hargrove Bank",
+     "Mattox Industries"
+    ],
+    "side": [
+     "Pay \u20acSTR - 21 bp on EUR, receive SOFR on USD",
+     "Receive \u20acSTR - 21 bp on EUR, pay SOFR on USD"
+    ],
+    "head": [
+     [
+      "Notionals",
+      "EUR 500,000,000 / USD 558,500,000"
+     ],
+     [
+      "Traded",
+      "10/28/26"
+     ],
+     [
+      "Term",
+      "10/30/26 to 10/30/31"
+     ],
+     [
+      "Clearing",
+      "Bilateral, not mandated"
+     ]
+    ],
+    "blocks": [
+     {
+      "h": [
+       "EUR leg, pay",
+       "EUR leg, receive"
+      ],
+      "rows": [
+       [
+        "Notional",
+        "EUR 500,000,000",
+        "s",
+        ""
+       ],
+       [
+        "Index",
+        "EUR-EuroSTR, OIS compounding",
+        "s",
+        ""
+       ],
+       [
+        "Spread",
+        "-0.21%",
+        "s",
+        ""
+       ],
+       [
+        "Day count",
+        "ACT/360, quarterly",
+        "s",
+        ""
+       ],
+       [
+        "First amount",
+        "EUR 2,894,305.56",
+        "s",
+        "500,000,000 \u00d7 (2.50% - 0.21%) \u00d7 91/360, \u20acSTR illustrative"
+       ]
+      ]
+     },
+     {
+      "h": [
+       "USD leg, receive",
+       "USD leg, pay"
+      ],
+      "rows": [
+       [
+        "Notional",
+        "USD 558,500,000",
+        "s",
+        "EUR 500,000,000 \u00d7 1.1170"
+       ],
+       [
+        "Index",
+        "USD-SOFR, OIS compounding, flat",
+        "s",
+        ""
+       ],
+       [
+        "Day count",
+        "ACT/360, quarterly",
+        "s",
+        ""
+       ],
+       [
+        "Paid",
+        "2 business days after each period end",
+        "s",
+        ""
+       ],
+       [
+        "First amount",
+        "USD 5,647,055.56",
+        "s",
+        "558,500,000 \u00d7 4.00% \u00d7 91/360, SOFR illustrative"
+       ]
+      ]
+     },
+     {
+      "h": "Principal and pricing",
+      "rows": [
+       [
+        "Initial exchange 10/30/26",
+        [
+         "Receive EUR 500,000,000, pay USD 558,500,000",
+         "Pay EUR 500,000,000, receive USD 558,500,000"
+        ],
+        "s",
+        ""
+       ],
+       [
+        "Final exchange 10/30/31",
+        "Reversed at 1.1170",
+        "s",
+        ""
+       ],
+       [
+        "Spot",
+        "1.1170",
+        "s",
+        ""
+       ],
+       [
+        "Market 5Y basis",
+        "-20 / -16 bp, mid -18 bp",
+        "s",
+        ""
+       ],
+       [
+        "Quote",
+        "-21 bp, 1 bp through the bid",
+        "s",
+        ""
+       ],
+       [
+        "Margin",
+        "about USD 260,000",
+        "s",
+        ""
+       ]
+      ]
+     }
+    ],
+    "ids": [
+     [
+      "Trade ID",
+      "HRGV-CCS-2610280509"
+     ],
+     [
+      "UTI",
+      "ZZHARGROVEUSBK000065CCS2610280509"
+     ],
+     [
+      "Confirmation ref",
+      "HRGV-RATESXCCY-2610280001"
+     ],
+     [
+      "Confirmation message",
+      "CNF-HRGV-CCS-2610280509-1"
+     ],
+     [
+      "Hedge trade",
+      "HRGV-CCS-2610280514"
+     ]
+    ],
+    "flows": {
+     "cols": [
+      "Per",
+      "Accrual start",
+      "Accrual end",
+      "Pay date",
+      "Days",
+      "EUR \u20acSTR - 21 bp",
+      "USD SOFR"
+     ],
+     "dirs": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      "-",
+      "+"
+     ],
+     "rows": [
+      [
+       "1",
+       "10/30/26",
+       "01/29/27",
+       "02/02/27",
+       "91",
+       "EUR 2,894,305.56",
+       "USD 5,647,055.56"
+      ],
+      [
+       "2",
+       "01/29/27",
+       "04/30/27",
+       "05/04/27",
+       "91",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "3",
+       "04/30/27",
+       "07/30/27",
+       "08/03/27",
+       "91",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "4",
+       "07/30/27",
+       "10/29/27",
+       "11/02/27",
+       "91",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "5",
+       "10/29/27",
+       "01/31/28",
+       "02/02/28",
+       "94",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "6",
+       "01/31/28",
+       "04/28/28",
+       "05/03/28",
+       "88",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "7",
+       "04/28/28",
+       "07/31/28",
+       "08/02/28",
+       "94",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "8",
+       "07/31/28",
+       "10/30/28",
+       "11/01/28",
+       "91",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "9",
+       "10/30/28",
+       "01/30/29",
+       "02/01/29",
+       "92",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "10",
+       "01/30/29",
+       "04/30/29",
+       "05/03/29",
+       "90",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "11",
+       "04/30/29",
+       "07/30/29",
+       "08/01/29",
+       "91",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "12",
+       "07/30/29",
+       "10/30/29",
+       "11/01/29",
+       "92",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "13",
+       "10/30/29",
+       "01/30/30",
+       "02/01/30",
+       "92",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "14",
+       "01/30/30",
+       "04/30/30",
+       "05/03/30",
+       "90",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "15",
+       "04/30/30",
+       "07/30/30",
+       "08/01/30",
+       "91",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "16",
+       "07/30/30",
+       "10/30/30",
+       "11/01/30",
+       "92",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "17",
+       "10/30/30",
+       "01/30/31",
+       "02/03/31",
+       "92",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "18",
+       "01/30/31",
+       "04/30/31",
+       "05/05/31",
+       "90",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "19",
+       "04/30/31",
+       "07/30/31",
+       "08/01/31",
+       "91",
+       "set in arrears",
+       "set in arrears"
+      ],
+      [
+       "20",
+       "07/30/31",
+       "10/30/31",
+       "11/03/31",
+       "92",
+       "set in arrears",
+       "set in arrears"
+      ]
+     ],
+     "legs": 1
+    },
+    "flownote": "Each leg is paid gross in its own currency, two business days after the period end. The principal exchanges are in the Settlement tab: EUR 500,000,000 in and USD 558,500,000 out on 10/30/26, reversed at 1.1170 on 10/30/31 whatever spot is then.",
+    "risk": [
+     [
+      "Basis",
+      [
+       "+ about USD 262,500 per bp",
+       "- about USD 262,500 per bp"
+      ],
+      "s",
+      "the bank pays the EUR leg"
+     ],
+     [
+      "FX",
+      [
+       "about USD 5,585,000 per 1% of EUR/USD",
+       "about USD 5,585,000 per 1%"
+      ],
+      "s",
+      "on the full principal, no notional reset"
+     ],
+     [
+      "Hedge",
+      "Opposite MTM-resetting swap at -20 bp with Banque Vernoux; first reset 1.1320, USD 566,000,000",
+      "s",
+      ""
+     ],
+     [
+      "Variation margin",
+      "Daily under the CSA on the full mark to market",
+      "s",
+      ""
+     ],
+     [
+      "VM delivered",
+      "USD 20,000,000 face UST 4.50% 10/31/28 on 06/17/27",
+      "s",
+      ""
+     ],
+     [
+      "Final example",
+      "At 1.2000 the client is owed USD 41.5m, already received as VM",
+      "s",
+      ""
+     ]
+    ],
+    "settle": [
+     [
+      "VM in Treasuries",
+      "Fedwire Securities, MT542",
+      "USD 20,000,000 face UST 4.50% 10/31/28",
+      "06/17/27",
+      "HRGVVM2706160061"
+     ]
+    ],
+    "report": [
+     [
+      "DTCC SDR",
+      "Creation data, by the bank",
+      "10/28/26",
+      "UTI ZZHARGROVEUSBK000065CCS2610280509"
+     ],
+     [
+      "DTCC SDR",
+      "Termination",
+      "10/30/31",
+      ""
+     ]
+    ],
+    "docs": [
+     [
+      "Term sheet",
+      "Indicative terms, EUR/USD basis swap",
+      "ts"
+     ],
+     [
+      "Execution",
+      "CDM, \u20acSTR - 21 bp vs SOFR",
+      "5|CDM"
+     ],
+     [
+      "Confirmation",
+      "FpML via OSTTRA Connect",
+      "9|OSTTRA Connect"
+     ],
+     [
+      "Confirmation e-mail",
+      "Terms and margin",
+      "9|Email"
+     ],
+     [
+      "Initial exchange",
+      "CDM principal exchange",
+      "12|CDM"
+     ],
+     [
+      "First quarter",
+      "CDM, the two rates recorded",
+      "17|CDM"
+     ],
+     [
+      "Hedge",
+      "FpML, MTM cross-currency swap at -20 bp",
+      "10|OSTTRA Connect"
+     ],
+     [
+      "Final exchange",
+      "CDM principal exchange and maturity",
+      "19|CDM"
+     ],
+     [
+      "Nostro statement",
+      "Frankfurt branch MT950",
+      "22|MT950"
+     ],
+     [
+      "Hedge execution",
+      "SEF confirmation, resetting swap at -20 bp",
+      "7|SEF"
+     ],
+     [
+      "Variation margin",
+      "Acadia call, Treasuries delivered",
+      "16|Collateral platform"
+     ],
+     [
+      "Master agreement",
+      "ISDA with CSA, 2021 definitions",
+      ""
+     ]
+    ],
+    "view": "dealer"
+   }
+  ],
+  "pay": [
+   [
+    "The bank pays USD 558,500,000 to the corporate",
+    "Fedwire Funds, pacs.008",
+    "USD 558,500,000.00",
+    "10/30/26",
+    "UETR 2d0bafbe-b1c8-4f4d-bc76-a3f34c3ed14a; IMAD 20261030HRGVF001005425",
+    "Bank \u2192 Client\u2019s bank",
+    [
+     "-",
+     "+"
+    ],
+    "13|Fedwire"
+   ],
+   [
+    "The corporate pays EUR 500,000,000 to the bank: the initial exchange",
+    "T2 (TARGET), pacs.008",
+    "EUR 500,000,000.00",
+    "10/30/26",
+    "UETR 74f9bdb3-aa8d-407e-9f24-b3f1bc3287c1; Msg ID KMBRF20261030T20044",
+    "Client\u2019s bank \u2192 Bank\u2019s EUR correspondent (Frankfurt branch)",
+    [
+     "+",
+     "-"
+    ],
+    "12|pacs.008"
+   ],
+   [
+    "Hedge initial exchange: the other dealer pays the bank USD 558,500,000",
+    "Fedwire Funds, pacs.009",
+    "USD 558,500,000.00",
+    "10/30/26",
+    "UETR e996f710-9659-497e-9210-6e23f86f1a46; IMAD 20261030VRNXF001007120",
+    "Dealer counterparty \u2192 Bank",
+    [
+     "-",
+     ""
+    ],
+    "14|Fedwire"
+   ],
+   [
+    "Hedge initial exchange: the bank pays EUR 500,000,000 to the other dealer",
+    "T2 (TARGET), pacs.009",
+    "EUR 500,000,000.00",
+    "10/30/26",
+    "UETR f718f9ec-8132-4ca6-9e2b-d96e3dcc6e09; Msg ID HRGVF20261030T20051",
+    "Bank\u2019s Frankfurt branch \u2192 Dealer counterparty\u2019s Frankfurt branch",
+    [
+     "-",
+     ""
+    ],
+    "14|pacs.009"
+   ],
+   [
+    "The hedge\u2019s first notional reset: the other dealer pays the FX difference",
+    "Fedwire Funds, pacs.009",
+    "USD 7,500,000.00",
+    "01/29/27",
+    "UETR 41df3a88-4a3d-49c3-a603-aae94efb4c25; IMAD 20270129VRNXF001002290",
+    "Dealer counterparty \u2192 Bank",
+    [
+     "-",
+     ""
+    ],
+    "18|Fedwire"
+   ],
+   [
+    "The hedge\u2019s EUR interest for the first quarter, received by the bank",
+    "T2 (TARGET), pacs.009",
+    "EUR 2,906,944.44",
+    "02/02/27",
+    "UETR 611a073b-7ec6-4ec0-aeab-f0dc3dcf960d; Msg ID VRNXF20270202T20031",
+    "Dealer counterparty\u2019s Frankfurt branch \u2192 Bank\u2019s Frankfurt branch",
+    [
+     "-",
+     ""
+    ],
+    "18|T2"
+   ],
+   [
+    "The bank pays the first quarter\u2019s EUR interest",
+    "T2 (TARGET), pacs.008",
+    "EUR 2,894,305.56",
+    "02/02/27",
+    "UETR b0e92b97-7761-4ca3-9714-559cca773cd7; Msg ID HRGVF20270202T20007",
+    "Bank\u2019s Frankfurt branch \u2192 Client\u2019s bank",
+    [
+     "-",
+     "+"
+    ],
+    "17|T2"
+   ],
+   [
+    "The corporate pays the first quarter\u2019s SOFR interest",
+    "Fedwire Funds, pacs.008",
+    "USD 5,647,055.56",
+    "02/02/27",
+    "UETR e8aa8230-eef5-4190-b604-bad634e6f1fa; IMAD 20270202KMBRF001002016",
+    "Client\u2019s bank \u2192 Bank",
+    [
+     "+",
+     "-"
+    ],
+    "17|Fedwire"
+   ],
+   [
+    "The final exchange: the bank pays back EUR 500,000,000",
+    "T2 (TARGET), pacs.008",
+    "EUR 500,000,000.00",
+    "10/30/31",
+    "UETR 2d252ec6-5ad1-43d2-aa83-130edafc7119; Msg ID HRGVF20311030T20019",
+    "Bank\u2019s Frankfurt branch \u2192 Client\u2019s bank",
+    [
+     "-",
+     "+"
+    ],
+    "19|pacs.008"
+   ],
+   [
+    "The corporate pays back USD 558,500,000",
+    "Fedwire Funds, pacs.008",
+    "USD 558,500,000.00",
+    "10/30/31",
+    "UETR 7268e4d6-82a4-4d4b-b637-5dfc541303af; IMAD 20311030KMBRF001005430",
+    "Client\u2019s bank \u2192 Bank",
+    [
+     "+",
+     "-"
+    ],
+    "20|Fedwire"
+   ],
+   [
+    "Hedge final exchange: the other dealer returns EUR 500,000,000",
+    "T2 (TARGET), pacs.009",
+    "EUR 500,000,000.00",
+    "10/30/31",
+    "UETR a1370bcd-d39d-4042-be1d-c8d588212019; Msg ID VRNXF20311030T20044",
+    "Dealer counterparty\u2019s Frankfurt branch \u2192 Bank\u2019s Frankfurt branch",
+    [
+     "-",
+     ""
+    ],
+    "21|pacs.009"
+   ],
+   [
+    "Hedge final exchange: the bank pays the reset USD notional",
+    "Fedwire Funds, pacs.009",
+    "USD 597,500,000.00",
+    "10/30/31",
+    "UETR bfb7631f-3e3f-4d88-9b55-788feea2b8f3; IMAD 20311030HRGVF001005977",
+    "Bank \u2192 Dealer counterparty",
+    [
+     "-",
+     ""
+    ],
+    "21|Fedwire"
+   ]
+  ],
+  "life": [
+   [
+    "10/28/26",
+    "1",
+    "Request for quote",
+    "Client \u2192 Bank",
+    [
+     "1|Voice",
+     "1|Bloomberg",
+     "1|Chat"
+    ]
+   ],
+   [
+    "10/28/26",
+    "2",
+    "Credit check",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26 08:40",
+    "3",
+    "Market prices",
+    "Bank \u2192 Market",
+    [
+     "3|Interdealer broker"
+    ]
+   ],
+   [
+    "10/28/26",
+    "4",
+    "Quote",
+    "Bank \u2192 Client",
+    [
+     "4|Voice",
+     "4|Bloomberg",
+     "4|Chat"
+    ]
+   ],
+   [
+    "10/28/26",
+    "5",
+    "Deal done",
+    "Client \u2192 Bank",
+    [
+     "5|Voice",
+     "5|Bloomberg",
+     "5|Chat",
+     "5|CDM"
+    ]
+   ],
+   [
+    "10/28/26",
+    "6",
+    "Trade captured in the front-office system",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26 14:10",
+    "7",
+    "Hedge the basis",
+    "Bank \u2192 Market",
+    [
+     "7|Interdealer broker",
+     "7|Voice",
+     "7|SEF"
+    ]
+   ],
+   [
+    "10/28/26",
+    "8",
+    "Trade and hedge booked",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26 13:44",
+    "9",
+    "Confirmation",
+    "Bank \u2192 Client",
+    [
+     "9|OSTTRA Connect",
+     "9|Email",
+     "9|CDM"
+    ]
+   ],
+   [
+    "10/28/26 14:10",
+    "10",
+    "Confirmation",
+    "Bank \u2192 Market",
+    [
+     "10|OSTTRA Connect"
+    ]
+   ],
+   [
+    "10/28/26",
+    "11",
+    "Swap data report",
+    "Bank \u2192 Trade repository",
+    [
+     "11|SDR"
+    ]
+   ],
+   [
+    "10/30/26, 09:10 CET",
+    "12",
+    "Client pays EUR 500,000,000",
+    "Client \u2192 Payment rails",
+    [
+     "12|pacs.008",
+     "12|T2",
+     "12|CDM"
+    ]
+   ],
+   [
+    "10/30/26 09:30",
+    "13",
+    "Pay USD 558,500,000 to the client",
+    "Bank \u2192 Payment rails",
+    [
+     "13|Fedwire",
+     "13|CHIPS"
+    ]
+   ],
+   [
+    "10/30/26",
+    "14",
+    "Settle the hedge, initial exchange",
+    "Bank \u2192 Payment rails",
+    [
+     "14|pacs.009",
+     "14|T2",
+     "14|Fedwire"
+    ]
+   ],
+   [
+    "daily",
+    "15",
+    "Daily mark to market on the basis curve, the two OIS curves and spot",
+    "Bank",
+    []
+   ],
+   [
+    "daily; Treasuries delivered 06/17/27",
+    "16",
+    "Variation margin",
+    "Bank \u2192 Client",
+    [
+     "16|Collateral platform",
+     "16|MT540-543"
+    ]
+   ],
+   [
+    "quarterly, first 02/02/27",
+    "17",
+    "Quarterly interest exchange",
+    "Bank \u2192 Client",
+    [
+     "17|Fedwire",
+     "17|T2",
+     "17|pacs.008",
+     "17|CDM"
+    ]
+   ],
+   [
+    "quarterly; first hedge reset 01/29/27",
+    "18",
+    "Hedge resets and MTM payments",
+    "Bank \u2192 Market",
+    [
+     "18|Fedwire",
+     "18|T2"
+    ]
+   ],
+   [
+    "10/30/31",
+    "19",
+    "Pay EUR 500,000,000 to the client",
+    "Bank \u2192 Payment rails",
+    [
+     "19|pacs.008",
+     "19|T2",
+     "19|CDM"
+    ]
+   ],
+   [
+    "10/30/31 09:20",
+    "20",
+    "Client pays USD 558,500,000",
+    "Client \u2192 Payment rails",
+    [
+     "20|Fedwire",
+     "20|CHIPS"
+    ]
+   ],
+   [
+    "10/30/31",
+    "21",
+    "Settle the hedge, final exchange",
+    "Bank \u2192 Payment rails",
+    [
+     "21|pacs.009",
+     "21|T2",
+     "21|Fedwire"
+    ]
+   ],
+   [
+    "10/30/31",
+    "22",
+    "Nostro statements",
+    "Payment rails \u2192 Bank",
+    [
+     "22|MT950",
+     "22|camt.053"
+    ]
+   ]
+  ],
+  "parties": [
+   [
+    "Party A, EUR floating payer, calculation agent",
+    "Hargrove Bank, N.A. (EUR via Frankfurt branch HRGVDEFF)",
+    "ZZHARGROVEUSBK000065",
+    "HRGVUS33"
+   ],
+   [
+    "Party B, USD floating payer",
+    "Mattox Industries Inc.",
+    "ZZMATTOX05USX0000066",
+    ""
+   ],
+   [
+    "Client's bank",
+    "Kimbrough Bank",
+    "ZZKIMBROUGUSBK000091",
+    "KMBRUS33"
+   ],
+   [
+    "Hedge counterparty",
+    "Banque Vernoux",
+    "ZZVERNOUX0USX0000033",
+    "VRNXUS33"
+   ],
+   [
+    "Confirmation platform",
+    "OSTTRA Connect",
+    "",
+    ""
+   ],
+   [
+    "Swap data repository",
+    "DTCC Data Repository (US)",
+    "",
+    ""
+   ]
+  ],
+  "refs": [
+   [
+    "Bank trade reference",
+    "HRGV-RATESXCCY-2610280001"
+   ],
+   [
+    "Trade ID",
+    "HRGV-CCS-2610280509"
+   ],
+   [
+    "UTI",
+    "ZZHARGROVEUSBK000065CCS2610280509"
+   ],
+   [
+    "Confirmation message",
+    "CNF-HRGV-CCS-2610280509-1"
+   ],
+   [
+    "Hedge trade",
+    "HRGV-CCS-2610280514"
+   ]
+  ]
+ },
+ "trade_file": {
+  "id": "BNK_US/rates-xccy",
+  "title": "EUR/USD Cross-Currency Basis Swap, 5 Years",
+  "cls": "Rates",
+  "trade_date": "2026-10-28",
+  "parties": [
+   {
+    "role": "Client",
+    "registry": "exind",
+    "steps": 8,
+    "entity": "exind",
+    "institution_type": "corporate",
+    "basis": "stated"
+   },
+   {
+    "role": "Bank",
+    "registry": "party:exdb",
+    "steps": 20
+   },
+   {
+    "role": "Market",
+    "registry": "sys:tradeweb",
+    "steps": 4,
+    "institution_type": "market",
+    "basis": "assumed"
+   },
+   {
+    "role": "Trade repository",
+    "registry": "sys:dtcc-sdr",
+    "steps": 1
+   },
+   {
+    "role": "Payment rails",
+    "registry": "sys:fedwire-funds",
+    "steps": 7
+   }
+  ],
+  "references": [
+   {
+    "name": "Bank trade reference",
+    "value": "HRGV-RATESXCCY-2610280001",
+    "rule": "valid_iso_ref35"
+   },
+   {
+    "name": "UTI",
+    "value": "ZZHARGROVEUSBK000065HRGVUSRATESXCCY2610280001",
+    "rule": "valid_uti"
+   },
+   {
+    "name": "UETR (cash leg)",
+    "value": "9f8607b8-d0f5-4668-8db2-174b7bcc5b6a",
+    "rule": "valid_uetr"
+   },
+   {
+    "name": "IMAD (cash leg)",
+    "value": "20261028HRGVF001000001",
+    "rule": "valid_imad"
+   }
+  ],
+  "econ": [
+   [
+    "EUR principal",
+    "EUR 500,000,000",
+    "in",
+    ""
+   ],
+   [
+    "Effective date",
+    "2026-10-30",
+    "der",
+    "T+2, New York and TARGET"
+   ],
+   [
+    "Maturity, 5 years",
+    "2031-10-30",
+    "der",
+    "effective + 5 years"
+   ],
+   [
+    "VM in Treasuries, settlement date",
+    "2027-06-17",
+    "in",
+    "stated on the screen: settlement of VM in Treasuries"
+   ],
+   [
+    "DTCC SDR, report date",
+    "2026-10-28",
+    "in",
+    "stated on the screen: report to DTCC SDR"
+   ]
+  ],
+  "dates": {
+   "eff": "2026-10-30",
+   "mat": "2031-10-30",
+   "sx1": "2027-06-17",
+   "rx1": "2026-10-28"
+  },
+  "coverage": "inputs and dates",
+  "as_of": "2026-11-23",
+  "party_details": [
+   {
+    "bic": "HRGVUS33",
+    "label": "Party A, EUR floating payer, calculation agent",
+    "lei": "ZZHARGROVEUSBK000065",
+    "name": "Hargrove Bank, N.A. (EUR via Frankfurt branch HRGVDEFF)"
+   },
+   {
+    "label": "Party B, USD floating payer",
+    "lei": "ZZMATTOX05USX0000066",
+    "name": "Mattox Industries Inc."
+   },
+   {
+    "bic": "KMBRUS33",
+    "label": "Client's bank",
+    "lei": "ZZKIMBROUGUSBK000091",
+    "name": "Kimbrough Bank"
+   },
+   {
+    "bic": "VRNXUS33",
+    "label": "Hedge counterparty",
+    "lei": "ZZVERNOUX0USX0000033",
+    "name": "Banque Vernoux"
+   },
+   {
+    "label": "Confirmation platform",
+    "name": "OSTTRA Connect"
+   },
+   {
+    "label": "Swap data repository",
+    "name": "DTCC Data Repository (US)"
+   }
+  ],
+  "identifiers": [
+   {
+    "field": "EndToEndId",
+    "label": "Trade ID",
+    "messages": 10,
+    "pos": [
+     0
+    ],
+    "ref": 2,
+    "source": "screen+messages",
+    "steps": [
+     "12|T2",
+     "12|pacs.008",
+     "13|CHIPS",
+     "13|Fedwire",
+     "19|T2",
+     "19|pacs.008",
+     "20|CHIPS",
+     "20|Fedwire",
+     "5|Bloomberg",
+     "5|Chat",
+     "5|Voice",
+     "9|OSTTRA Connect"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "HRGV-CCS-2610280509"
+   },
+   {
+    "field": "UTI",
+    "label": "UTI",
+    "messages": 2,
+    "pos": [
+     1
+    ],
+    "ref": 3,
+    "source": "screen+messages",
+    "steps": [
+     "5|CDM",
+     "9|OSTTRA Connect"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "ZZHARGROVEUSBK000065CCS2610280509"
+   },
+   {
+    "label": "Confirmation ref",
+    "pos": [
+     2
+    ],
+    "ref": 1,
+    "ref_label": "Bank trade reference",
+    "source": "screen",
+    "trades": [
+     0
+    ],
+    "value": "HRGV-RATESXCCY-2610280001"
+   },
+   {
+    "label": "Confirmation message",
+    "pos": [
+     3
+    ],
+    "ref": 4,
+    "source": "screen",
+    "trades": [
+     0
+    ],
+    "value": "CNF-HRGV-CCS-2610280509-1"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "Hedge trade",
+    "messages": 8,
+    "pos": [
+     4
+    ],
+    "ref": 5,
+    "source": "screen+messages",
+    "steps": [
+     "10|OSTTRA Connect",
+     "14|Fedwire",
+     "14|T2",
+     "14|pacs.009",
+     "18|Fedwire",
+     "18|T2",
+     "21|Fedwire",
+     "21|T2",
+     "21|pacs.009",
+     "7|Interdealer broker"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "HRGV-CCS-2610280514"
+   },
+   {
+    "field": "Call ID",
+    "label": "VM in Treasuries",
+    "messages": 1,
+    "section": "settlement",
+    "source": "screen+messages",
+    "steps": [
+     "16|Collateral platform"
+    ],
+    "value": "HRGVVM2706160061"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "12|T2",
+     "12|pacs.008"
+    ],
+    "value": "KMBRF20261030T20044"
+   },
+   {
+    "field": "CdtrAcct",
+    "label": "CdtrAcct",
+    "messages": 3,
+    "source": "messages",
+    "steps": [
+     "12|T2",
+     "12|pacs.008",
+     "17|T2",
+     "17|pacs.008",
+     "19|T2",
+     "19|pacs.008"
+    ],
+    "value": "MTTX-EUR-0001"
+   },
+   {
+    "field": "CdtrAcct",
+    "label": "CdtrAcct",
+    "messages": 7,
+    "source": "messages",
+    "steps": [
+     "12|T2",
+     "12|pacs.008",
+     "14|T2",
+     "14|pacs.009",
+     "17|T2",
+     "17|pacs.008",
+     "18|T2",
+     "19|T2",
+     "19|pacs.008",
+     "21|T2",
+     "21|pacs.009",
+     "22|MT950"
+    ],
+    "value": "HRGVNY-EUR-0001"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13|Fedwire"
+    ],
+    "value": "20261030HRGVF001005425"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13|CHIPS"
+    ],
+    "value": "HRGV20261030CH005425"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|T2",
+     "14|pacs.009"
+    ],
+    "value": "HRGVF20261030T20051"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|Fedwire"
+    ],
+    "value": "20261030VRNXF001007120"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "17|Fedwire"
+    ],
+    "value": "20270202KMBRF001002016"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "EndToEndId",
+    "messages": 2,
+    "source": "messages",
+    "steps": [
+     "17|Fedwire",
+     "17|T2",
+     "17|pacs.008"
+    ],
+    "value": "HRGV-CCS-2610280509-I01"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "17|T2",
+     "17|pacs.008"
+    ],
+    "value": "HRGVF20270202T20007"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "18|Fedwire"
+    ],
+    "value": "20270129VRNXF001002290"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "18|T2"
+    ],
+    "value": "VRNXF20270202T20031"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "19|T2",
+     "19|pacs.008"
+    ],
+    "value": "HRGVF20311030T20019"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "20|Fedwire"
+    ],
+    "value": "20311030KMBRF001005430"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "20|CHIPS"
+    ],
+    "value": "KMBR20311030CH005430"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "21|T2",
+     "21|pacs.009"
+    ],
+    "value": "VRNXF20311030T20044"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "21|Fedwire"
+    ],
+    "value": "20311030HRGVF001005977"
+   },
+   {
+    "field": "dayCountFraction 1",
+    "label": "dayCountFraction 1",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "5|CDM"
+    ],
+    "value": "ACT/360"
+   },
+   {
+    "field": "UTI",
+    "label": "UTI",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "7|SEF"
+    ],
+    "value": "ZZVERNOUX0USX0000033CCS2610280514"
+   },
+   {
+    "field": "Confirmation",
+    "label": "Confirmation",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "9|CDM"
+    ],
+    "value": "ISDA2021InterestRateDerivatives"
+   }
+  ],
+  "reporting": [
+   {
+    "trade": 0,
+    "regime": "DTCC SDR",
+    "who": "Creation data, by the bank",
+    "date": {
+     "text": "10/28/26",
+     "iso": "2026-10-28",
+     "key": "rx1"
+    },
+    "reference": {
+     "text": "UTI ZZHARGROVEUSBK000065CCS2610280509"
+    }
+   },
+   {
+    "trade": 0,
+    "regime": "DTCC SDR",
+    "who": "Termination",
+    "date": {
+     "text": "10/30/31",
+     "iso": "2031-10-30",
+     "key": "mat"
+    },
+    "reference": {
+     "text": ""
+    }
+   }
+  ],
+  "risk": [
+   {
+    "trade": 0,
+    "measure": "Basis",
+    "text": [
+     "+ about USD 262,500 per bp",
+     "- about USD 262,500 per bp"
+    ],
+    "tag": "s",
+    "note": "the bank pays the EUR leg"
+   },
+   {
+    "trade": 0,
+    "measure": "FX",
+    "text": [
+     "about USD 5,585,000 per 1% of EUR/USD",
+     "about USD 5,585,000 per 1%"
+    ],
+    "tag": "s",
+    "note": "on the full principal, no notional reset"
+   },
+   {
+    "trade": 0,
+    "measure": "Hedge",
+    "text": "Opposite MTM-resetting swap at -20 bp with Banque Vernoux; first reset 1.1320, USD 566,000,000",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 0,
+    "measure": "Variation margin",
+    "text": "Daily under the CSA on the full mark to market",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 0,
+    "measure": "VM delivered",
+    "text": "USD 20,000,000 face UST 4.50% 10/31/28 on 06/17/27",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 0,
+    "measure": "Final example",
+    "text": "At 1.2000 the client is owed USD 41.5m, already received as VM",
+    "tag": "s",
+    "note": ""
+   }
+  ],
+  "settlement": [
+   {
+    "trade": 0,
+    "what": "VM in Treasuries",
+    "rail": "Fedwire Securities, MT542",
+    "amount": {
+     "text": "USD 20,000,000 face UST 4.50% 10/31/28",
+     "currency": "USD",
+     "value": 20000000
+    },
+    "date": {
+     "text": "06/17/27",
+     "iso": "2027-06-17",
+     "key": "sx1"
+    },
+    "reference": {
+     "text": "HRGVVM2706160061",
+     "id": true
+    }
+   }
+  ],
+  "messages": {
+   "Term sheet": [
+    {
+     "meta": {
+      "std": "Dealer indicative term sheet, 2021 ISDA Interest Rate Derivatives Definitions",
+      "fam": "doc",
+      "name": "Term sheet",
+      "code": "Indicative terms",
+      "title": "The dealer's indicative terms for the EUR/USD cross-currency basis swap with Mattox Industries, sent with the quote",
+      "frm": "Bank",
+      "to": "Client",
+      "note": "Illustrative: the parties are fictional; \u20acSTR and SOFR are held flat at 2.50% and 4.00% as on the trade screen.",
+      "check": "EUR 500,000,000 \u00d7 1.1170 = USD 558,500,000.00; first period 91 days: EUR 500,000,000 \u00d7 (3.10% \u2212 0.21%) \u00d7 91/360 = EUR 3,652,638.89; USD 558,500,000 \u00d7 4.50% \u00d7 91/360 = USD 6,352,937.50; EUR annuity 4.701; basis sensitivity 1.1170 \u00d7 500,000,000 \u00d7 4.701 \u00d7 0.0001 = USD 262,539; 3 bp \u00d7 262,539 = USD 787,616; 1% of 1.1170 on EUR 500,000,000 = USD 5,585,000",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Document",
+       "Indicative terms",
+       [],
+       "The dealer's indicative term sheet for the EUR/USD cross-currency swap, sent to the company with the quote at 13:03 (step 4). The confirmation follows on OSTTRA Connect (step 9); the swap stays bilateral for its life.",
+       "k0"
+      ],
+      [
+       "Party A",
+       "Hargrove Bank, N.A. (the Bank), LEI {0}",
+       [
+        "party_details/0/lei"
+       ],
+       "The dealer; it hedges with a resetting interdealer swap at -20 bp with Banque Vernoux",
+       "k1"
+      ],
+      [
+       "Party B",
+       "Mattox Industries Inc. (the Client), LEI {0}",
+       [
+        "party_details/1/lei"
+       ],
+       "A US company that issued a 5-year euro bond and swaps the proceeds into dollars",
+       "k2"
+      ],
+      [
+       "EUR Notional Amount",
+       "{0}",
+       [
+        "econ:EUR principal"
+       ],
+       "The principal the Client gives at the start and gets back at maturity",
+       "k3"
+      ],
+      [
+       "USD Notional Amount",
+       "{0}",
+       [
+        "issue/1"
+       ],
+       "EUR 500,000,000 \u00d7 1.1170",
+       "k4"
+      ],
+      [
+       "FX Rate",
+       "{0}",
+       [
+        "issue/2"
+       ],
+       "The rate of both exchanges of principal, whatever spot is at maturity",
+       "k5"
+      ],
+      [
+       "Notional Reset",
+       "Not applicable: constant notional",
+       [],
+       "Interdealer swaps reset the USD notional each quarter; this client swap does not, so the Bank's exposure is on the full principal",
+       "k6"
+      ],
+      [
+       "Trade Date",
+       "{0:long}",
+       [
+        "econ:DTCC SDR, report date"
+       ],
+       "The day the basis and the FX rate are agreed",
+       "k7"
+      ],
+      [
+       "Effective Date",
+       "{0:long} (T+2)",
+       [
+        "econ:Effective date"
+       ],
+       "The spot date: the initial exchange",
+       "k8"
+      ],
+      [
+       "Termination Date",
+       "{0:long}",
+       [
+        "econ:Maturity, 5 years"
+       ],
+       "Five years after the Effective Date: the final exchange",
+       "k9"
+      ],
+      [
+       "Period End Dates",
+       "{0}",
+       [
+        "issue/4"
+       ],
+       "20 interest periods on each leg; January 30, 2027 is a Saturday, so the first period ends on Friday January 29",
+       "k10"
+      ],
+      [
+       "Business Days",
+       "New York, U.S. Government Securities and TARGET",
+       [],
+       "The calendars of both currencies",
+       "k11"
+      ],
+      [
+       "Initial Exchange",
+       "{0:long}: the Client pays {1}; the Bank pays {2}",
+       [
+        "econ:Effective date",
+        "econ:EUR principal",
+        "issue/1"
+       ],
+       "The bond proceeds turned into dollars at spot",
+       "k12"
+      ],
+      [
+       "Final Exchange",
+       "{0:long}: the Bank pays {1}; the Client pays {2}",
+       [
+        "econ:Maturity, 5 years",
+        "econ:EUR principal",
+        "issue/1"
+       ],
+       "The euros repay the bond; the rate is the same 1.1170",
+       "k13"
+      ],
+      [
+       "Settlement",
+       "Each amount gross in its currency, or payment versus payment in CLS where both parties are members",
+       [],
+       "Nothing nets across the two currencies",
+       "k14"
+      ],
+      [
+       "EUR Floating Rate Payer",
+       "Party A, on the EUR Notional Amount",
+       [],
+       "The Bank pays the euro rate to the Client",
+       "k15"
+      ],
+      [
+       "EUR Floating Rate Option",
+       "EUR-EuroSTR, compounded daily in arrears (OIS compounding)",
+       [],
+       "The daily \u20acSTR fixings compounded over the period, known at its end",
+       "k16"
+      ],
+      [
+       "EUR Spread",
+       "{0}",
+       [
+        "issue/9"
+       ],
+       "The -20 bp bid less 1 bp of margin: the price of the swap",
+       "k17"
+      ],
+      [
+       "USD Floating Rate Payer",
+       "Party B, on the USD Notional Amount",
+       [],
+       "The Client pays the dollar rate on the dollars it received",
+       "k18"
+      ],
+      [
+       "USD Floating Rate Option",
+       "USD-SOFR, compounded daily in arrears (OIS compounding), flat",
+       [],
+       "SOFR with no spread: the basis sits on the EUR leg",
+       "k19"
+      ],
+      [
+       "Day Count Fraction",
+       "{0}",
+       [
+        "issue/12"
+       ],
+       "Actual days over 360",
+       "k20"
+      ],
+      [
+       "Payment Dates",
+       "{0}",
+       [
+        "issue/13"
+       ],
+       "The two-day payment delay leaves time to compute the compounded amounts after the period ends",
+       "k21"
+      ],
+      [
+       "First Period, Illustrative",
+       "{0:long} to January 29, 2027, 91 days: EUR 2,894,305.56 to the Client at \u20acSTR 2.50% - 0.21%; USD 5,647,055.56 to the Bank at SOFR 4.00%",
+       [
+        "econ:Effective date"
+       ],
+       "The rates are held flat at the levels of the trade screen, illustrative; the realized amounts follow the daily fixings",
+       "k22"
+      ],
+      [
+       "Clearing",
+       "None: bilateral for the life of the swap",
+       [],
+       "Cross-currency swaps are outside the CFTC clearing requirement",
+       "k23"
+      ],
+      [
+       "Credit Support",
+       "The Credit Support Annex between the parties: daily variation margin in USD cash or US Treasuries on the full mark to market",
+       [],
+       "The value moves mostly with EUR/USD on the whole principal; the Bank delivered Treasuries in June 2027",
+       "k24"
+      ],
+      [
+       "Calculation Agent",
+       "Party A",
+       [],
+       "The Bank computes the compounded rates and the amounts",
+       "k25"
+      ],
+      [
+       "Documentation",
+       "{0}",
+       [
+        "issue/17"
+       ],
+       "The master agreement already in place; the swap adds one confirmation",
+       "k26"
+      ],
+      [
+       "Governing Law",
+       "New York",
+       [],
+       "The law of the master agreement between the parties",
+       "k27"
+      ],
+      [
+       "Counterparty Status",
+       "Eligible contract participant",
+       [],
+       "Only eligible contract participants may trade swaps away from a futures exchange; the Bank checked the status at onboarding",
+       "k28"
+      ],
+      [
+       "Market",
+       "{0}",
+       [
+        "issue/20"
+       ],
+       "The cross-currency basis from the interdealer brokers at 08:40: negative when dollars are dear to borrow through the swap",
+       "k29"
+      ],
+      [
+       "Pre-Trade Mid-Market Mark",
+       "{0}",
+       [
+        "issue/21"
+       ],
+       "Required before an uncleared swap under the CFTC business conduct rules: 3 bp from the -21 bp times USD 262,500 per bp",
+       "k30"
+      ],
+      [
+       "Dealer Margin",
+       "{0}",
+       [
+        "issue/22"
+       ],
+       "1 bp through the -20 bp bid, times the basis sensitivity",
+       "k31"
+      ],
+      [
+       "Basis Sensitivity",
+       "{0}",
+       [
+        "issue/23"
+       ],
+       "Spot \u00d7 EUR notional \u00d7 EUR annuity (about 4.70) \u00d7 0.0001",
+       "k32"
+      ],
+      [
+       "FX Sensitivity",
+       "{0}",
+       [
+        "issue/24"
+       ],
+       "After the initial exchange the swap carries the FX risk of the whole principal: the Client gains when the euro rises",
+       "k33"
+      ]
+     ],
+     "lines": [
+      [
+       "HARGROVE BANK, N.A., RATES AND FX SALES",
+       []
+      ],
+      [
+       "Indicative Term Sheet: Cross-Currency Basis Swap",
+       []
+      ],
+      [
+       "{0} Against {1}, 5-Year \u20acSTR Versus SOFR",
+       [
+        "econ:EUR principal",
+        "issue/1"
+       ]
+      ],
+      [
+       "Indicative as of {0:long}, 13:00 New York time",
+       [
+        "econ:DTCC SDR, report date"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Party A                 Hargrove Bank, N.A. (the Bank), LEI",
+       []
+      ],
+      [
+       "                        {0}",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       "Party B                 Mattox Industries Inc. (the Client), LEI",
+       []
+      ],
+      [
+       "                        {0}",
+       [
+        "party_details/1/lei"
+       ]
+      ],
+      [
+       "EUR Notional Amount     {0}",
+       [
+        "econ:EUR principal"
+       ]
+      ],
+      [
+       "USD Notional Amount     {0}",
+       [
+        "issue/1"
+       ]
+      ],
+      [
+       "FX Rate                 {0}",
+       [
+        "issue/2"
+       ]
+      ],
+      [
+       "Notional Reset          Not applicable: constant notional",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Dates",
+       []
+      ],
+      [
+       "Trade Date              {0:long}",
+       [
+        "econ:DTCC SDR, report date"
+       ]
+      ],
+      [
+       "Effective Date          {0:long} (T+2)",
+       [
+        "econ:Effective date"
+       ]
+      ],
+      [
+       "Termination Date        {0:long}",
+       [
+        "econ:Maturity, 5 years"
+       ]
+      ],
+      [
+       "Period End Dates        Both legs, quarterly on January 30, April 30, July 30 and",
+       []
+      ],
+      [
+       "                        October 30, Modified Following; the first on January 29,",
+       []
+      ],
+      [
+       "                        2027",
+       []
+      ],
+      [
+       "Business Days           New York, U.S. Government Securities and TARGET",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Exchanges of Principal",
+       []
+      ],
+      [
+       "Initial Exchange        {0:long}: the Client pays {1}; the Bank",
+       [
+        "econ:Effective date",
+        "econ:EUR principal"
+       ]
+      ],
+      [
+       "                        pays {0}",
+       [
+        "issue/1"
+       ]
+      ],
+      [
+       "Final Exchange          {0:long}: the Bank pays {1}; the Client",
+       [
+        "econ:Maturity, 5 years",
+        "econ:EUR principal"
+       ]
+      ],
+      [
+       "                        pays {0}",
+       [
+        "issue/1"
+       ]
+      ],
+      [
+       "Settlement              Each amount gross in its currency, or payment versus payment",
+       []
+      ],
+      [
+       "                        in CLS where both parties are members",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Interest",
+       []
+      ],
+      [
+       "EUR Floating Rate Payer Party A, on the EUR Notional Amount",
+       []
+      ],
+      [
+       "EUR Floating Rate Option",
+       []
+      ],
+      [
+       "                        EUR-EuroSTR, compounded daily in arrears (OIS compounding)",
+       []
+      ],
+      [
+       "EUR Spread              {0}",
+       [
+        "issue/9"
+       ]
+      ],
+      [
+       "USD Floating Rate Payer Party B, on the USD Notional Amount",
+       []
+      ],
+      [
+       "USD Floating Rate Option",
+       []
+      ],
+      [
+       "                        USD-SOFR, compounded daily in arrears (OIS compounding),",
+       []
+      ],
+      [
+       "                        flat",
+       []
+      ],
+      [
+       "Day Count Fraction      {0}",
+       [
+        "issue/12"
+       ]
+      ],
+      [
+       "Payment Dates           Two Business Days after each Period End Date; each leg paid",
+       []
+      ],
+      [
+       "                        gross in its currency; the first on February 2, 2027",
+       []
+      ],
+      [
+       "First Period, Illustrative",
+       []
+      ],
+      [
+       "                        {0:long} to January 29, 2027, 91 days: EUR",
+       [
+        "econ:Effective date"
+       ]
+      ],
+      [
+       "                        2,894,305.56 to the Client at \u20acSTR 2.50% - 0.21%; USD",
+       []
+      ],
+      [
+       "                        5,647,055.56 to the Bank at SOFR 4.00%",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Credit and Documentation",
+       []
+      ],
+      [
+       "Clearing                None: bilateral for the life of the swap",
+       []
+      ],
+      [
+       "Credit Support          The Credit Support Annex between the parties: daily",
+       []
+      ],
+      [
+       "                        variation margin in USD cash or US Treasuries on the full",
+       []
+      ],
+      [
+       "                        mark to market",
+       []
+      ],
+      [
+       "Calculation Agent       Party A",
+       []
+      ],
+      [
+       "Documentation           2002 ISDA Master Agreement and the 2021 ISDA Interest Rate",
+       []
+      ],
+      [
+       "                        Derivatives Definitions; confirmed on OSTTRA Connect or by",
+       []
+      ],
+      [
+       "                        long-form confirmation",
+       []
+      ],
+      [
+       "Governing Law           New York",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Pricing and Risk",
+       []
+      ],
+      [
+       "Counterparty Status     Eligible contract participant",
+       []
+      ],
+      [
+       "Market                  -20 / -16 bp for 5 years, on the EUR leg against SOFR flat;",
+       []
+      ],
+      [
+       "                        spot 1.1170",
+       []
+      ],
+      [
+       "Pre-Trade Mid-Market Mark",
+       []
+      ],
+      [
+       "                        -18 bp: at mid the swap is worth about -USD 788,000 to the",
+       []
+      ],
+      [
+       "                        Client",
+       []
+      ],
+      [
+       "Dealer Margin           {0}",
+       [
+        "issue/22"
+       ]
+      ],
+      [
+       "Basis Sensitivity       {0}",
+       [
+        "issue/23"
+       ]
+      ],
+      [
+       "FX Sensitivity          {0}",
+       [
+        "issue/24"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Indicative terms for discussion only. This term sheet is not an offer or",
+       []
+      ],
+      [
+       "a commitment to enter into a transaction; the terms are subject to",
+       []
+      ],
+      [
+       "market conditions, credit and internal approvals and to the",
+       []
+      ],
+      [
+       "confirmation, which governs.",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Hargrove Bank, N.A. is registered with the CFTC as a swap dealer",
+       []
+      ],
+      [
+       "and acts as principal, not as adviser or fiduciary. Swaps involve",
+       []
+      ],
+      [
+       "material risks, including market, liquidity and counterparty risk; the",
+       []
+      ],
+      [
+       "Bank's disclosure of the material risks and characteristics of this swap",
+       []
+      ],
+      [
+       "is provided separately. The mid-market mark above excludes any amount",
+       []
+      ],
+      [
+       "for profit, credit reserve, hedging, funding or other costs and is not a",
+       []
+      ],
+      [
+       "price at which the Bank would trade.",
+       []
+      ]
+     ]
+    }
+   ],
+   "requestConfirmation": [
+    {
+     "meta": {
+      "std": "FpML 5.12",
+      "fam": "fpml",
+      "name": "requestConfirmation",
+      "code": "FpML",
+      "title": "The bank submits the cross-currency swap confirmation to OSTTRA Connect",
+      "frm": "Bank",
+      "to": "Client, through OSTTRA Connect",
+      "note": "Each stream\u2019s payer receives its principal at the start and repays it at maturity, so the two principal exchanges follow from the two interest legs. OSTTRA Connect\u2019s interfaces are FpML-based; the platform adds its own envelope and identifiers.",
+      "check": "Element structure follows the FpML 5.12 confirmation view examples (fpml.org); not validated against the FpML schema in this build"
+     },
+     "rows": [
+      [
+       "tradeId",
+       "{0}",
+       [
+        "identifiers/0/value"
+       ],
+       "The bank\u2019s trade reference",
+       "k0"
+      ],
+      [
+       "UTI",
+       "{0}",
+       [
+        "identifiers/1/value"
+       ],
+       "The UTI generated by the bank as reporting party",
+       "k1"
+      ],
+      [
+       "tradeDate",
+       "{0}",
+       [
+        "econ:DTCC SDR, report date"
+       ],
+       "Trade date",
+       "k2"
+      ],
+      [
+       "EUR stream payer / receiver",
+       "party1 to party2",
+       [],
+       "EUR leg: the bank pays ESTR minus 21 bp to the corporate",
+       "k3"
+      ],
+      [
+       "effectiveDate / terminationDate",
+       "{0} to {1}",
+       [
+        "econ:Effective date",
+        "econ:Maturity, 5 years"
+       ],
+       "Five years from T+2",
+       "k4"
+      ],
+      [
+       "businessCenters",
+       "EUTA, USGS, USNY",
+       [],
+       "TARGET2 and New York business days for every date",
+       "k5"
+      ],
+      [
+       "calculationPeriodFrequency",
+       "3M, roll 30",
+       [],
+       "Quarterly periods",
+       "k6"
+      ],
+      [
+       "paymentDaysOffset",
+       "2 business days",
+       [],
+       "Interest paid two business days after each period end",
+       "k7"
+      ],
+      [
+       "EUR notional",
+       "{0}.00",
+       [
+        "econ:EUR principal"
+       ],
+       "EUR principal",
+       "k8"
+      ],
+      [
+       "floatingRateIndex",
+       "EUR-EuroSTR-OIS Compound",
+       [],
+       "ESTR compounded in arrears",
+       "k9"
+      ],
+      [
+       "spreadSchedule",
+       "-0.0021",
+       [],
+       "Minus 21 bp: 1 bp through the \u221220 bid, about USD 260,000 of present value",
+       "k10"
+      ],
+      [
+       "principalExchanges (EUR)",
+       "initial, final",
+       [],
+       "EUR exchanged at the start (corporate to bank) and back at maturity (bank to corporate); no resets",
+       "k11"
+      ],
+      [
+       "USD stream payer / receiver",
+       "party2 to party1",
+       [],
+       "USD leg: the corporate pays SOFR flat",
+       "k12"
+      ],
+      [
+       "USD notional",
+       "{0}.00",
+       [
+        "issue/1"
+       ],
+       "EUR 500,000,000 \u00d7 1.1170",
+       "k13"
+      ],
+      [
+       "floatingRateIndex",
+       "USD-SOFR-OIS Compound",
+       [],
+       "SOFR compounded in arrears",
+       "k14"
+      ],
+      [
+       "principalExchanges (USD)",
+       "initial, final",
+       [],
+       "USD paid to the corporate at the start, repaid at maturity at the same 1.1170",
+       "k15"
+      ]
+     ],
+     "lines": [
+      [
+       "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+       []
+      ],
+      [
+       "<requestConfirmation xmlns=\"http://www.fpml.org/FpML-5/confirmation\" fpmlVersion=\"5-12\">",
+       []
+      ],
+      [
+       "  <header>",
+       []
+      ],
+      [
+       "    <messageId messageIdScheme=\"http://www.example.com/coding-scheme/message-id\">{0}</messageId>",
+       [
+        "identifiers/3/value"
+       ]
+      ],
+      [
+       "    <sentBy messageAddressScheme=\"http://www.fpml.org/coding-scheme/external/iso17442\">{0}</sentBy>",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       "    <creationTimestamp>2026-10-28T17:44:00Z</creationTimestamp>",
+       []
+      ],
+      [
+       "  </header>",
+       []
+      ],
+      [
+       "  <isCorrection>false</isCorrection>",
+       []
+      ],
+      [
+       "  <correlationId correlationIdScheme=\"http://www.example.com/coding-scheme/correlation-id\">{0}</correlationId>",
+       [
+        "identifiers/0/value"
+       ]
+      ],
+      [
+       "  <sequenceNumber>1</sequenceNumber>",
+       []
+      ],
+      [
+       "  <trade>",
+       []
+      ],
+      [
+       "    <tradeHeader>",
+       []
+      ],
+      [
+       "      <partyTradeIdentifier>",
+       []
+      ],
+      [
+       "        <partyReference href=\"party1\"/>",
+       []
+      ],
+      [
+       "        <tradeId tradeIdScheme=\"http://www.example.com/coding-scheme/trade-id\">{0}</tradeId>",
+       [
+        "identifiers/0/value"
+       ]
+      ],
+      [
+       "      </partyTradeIdentifier>",
+       []
+      ],
+      [
+       "      <partyTradeIdentifier>",
+       []
+      ],
+      [
+       "        <issuer issuerIdScheme=\"http://www.fpml.org/coding-scheme/external/iso17442\">{0}</issuer>",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       "        <tradeId tradeIdScheme=\"http://www.fpml.org/coding-scheme/external/unique-transaction-identifier\">{0}</tradeId>",
+       [
+        "identifiers/1/value"
+       ]
+      ],
+      [
+       "      </partyTradeIdentifier>",
+       []
+      ],
+      [
+       "      <tradeDate>{0}</tradeDate>",
+       [
+        "econ:DTCC SDR, report date"
+       ]
+      ],
+      [
+       "    </tradeHeader>",
+       []
+      ],
+      [
+       "    <swap>",
+       []
+      ],
+      [
+       "      <swapStream>",
+       []
+      ],
+      [
+       "        <payerPartyReference href=\"party1\"/>",
+       []
+      ],
+      [
+       "        <receiverPartyReference href=\"party2\"/>",
+       []
+      ],
+      [
+       "        <calculationPeriodDates id=\"eurCalcDates\">",
+       []
+      ],
+      [
+       "          <effectiveDate>",
+       []
+      ],
+      [
+       "            <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Effective date"
+       ]
+      ],
+      [
+       "            <dateAdjustments>",
+       []
+      ],
+      [
+       "              <businessDayConvention>NONE</businessDayConvention>",
+       []
+      ],
+      [
+       "            </dateAdjustments>",
+       []
+      ],
+      [
+       "          </effectiveDate>",
+       []
+      ],
+      [
+       "          <terminationDate>",
+       []
+      ],
+      [
+       "            <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Maturity, 5 years"
+       ]
+      ],
+      [
+       "            <dateAdjustments>",
+       []
+      ],
+      [
+       "              <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "              <businessCenters id=\"primaryBusinessCenters\">",
+       []
+      ],
+      [
+       "                <businessCenter>EUTA</businessCenter>",
+       []
+      ],
+      [
+       "                <businessCenter>USGS</businessCenter>",
+       []
+      ],
+      [
+       "                <businessCenter>USNY</businessCenter>",
+       []
+      ],
+      [
+       "              </businessCenters>",
+       []
+      ],
+      [
+       "            </dateAdjustments>",
+       []
+      ],
+      [
+       "          </terminationDate>",
+       []
+      ],
+      [
+       "          <calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "            <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "            <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "          </calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "          <calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "            <periodMultiplier>3</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>M</period>",
+       []
+      ],
+      [
+       "            <rollConvention>30</rollConvention>",
+       []
+      ],
+      [
+       "          </calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "        </calculationPeriodDates>",
+       []
+      ],
+      [
+       "        <paymentDates id=\"eurPayDates\">",
+       []
+      ],
+      [
+       "          <calculationPeriodDatesReference href=\"eurCalcDates\"/>",
+       []
+      ],
+      [
+       "          <paymentFrequency>",
+       []
+      ],
+      [
+       "            <periodMultiplier>3</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>M</period>",
+       []
+      ],
+      [
+       "          </paymentFrequency>",
+       []
+      ],
+      [
+       "          <payRelativeTo>CalculationPeriodEndDate</payRelativeTo>",
+       []
+      ],
+      [
+       "          <paymentDaysOffset>",
+       []
+      ],
+      [
+       "            <periodMultiplier>2</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>D</period>",
+       []
+      ],
+      [
+       "            <dayType>Business</dayType>",
+       []
+      ],
+      [
+       "          </paymentDaysOffset>",
+       []
+      ],
+      [
+       "          <paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "            <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "            <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "          </paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "        </paymentDates>",
+       []
+      ],
+      [
+       "        <resetDates id=\"eurResetDates\">",
+       []
+      ],
+      [
+       "          <calculationPeriodDatesReference href=\"eurCalcDates\"/>",
+       []
+      ],
+      [
+       "          <resetRelativeTo>CalculationPeriodEndDate</resetRelativeTo>",
+       []
+      ],
+      [
+       "          <fixingDates>",
+       []
+      ],
+      [
+       "            <periodMultiplier>0</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>D</period>",
+       []
+      ],
+      [
+       "            <businessDayConvention>PRECEDING</businessDayConvention>",
+       []
+      ],
+      [
+       "            <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "            <dateRelativeTo href=\"eurResetDates\"/>",
+       []
+      ],
+      [
+       "          </fixingDates>",
+       []
+      ],
+      [
+       "          <resetFrequency>",
+       []
+      ],
+      [
+       "            <periodMultiplier>3</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>M</period>",
+       []
+      ],
+      [
+       "          </resetFrequency>",
+       []
+      ],
+      [
+       "          <resetDatesAdjustments>",
+       []
+      ],
+      [
+       "            <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "            <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "          </resetDatesAdjustments>",
+       []
+      ],
+      [
+       "        </resetDates>",
+       []
+      ],
+      [
+       "        <calculationPeriodAmount>",
+       []
+      ],
+      [
+       "          <calculation>",
+       []
+      ],
+      [
+       "            <notionalSchedule>",
+       []
+      ],
+      [
+       "              <notionalStepSchedule>",
+       []
+      ],
+      [
+       "                <initialValue>500000000.00</initialValue>",
+       []
+      ],
+      [
+       "                <currency>EUR</currency>",
+       []
+      ],
+      [
+       "              </notionalStepSchedule>",
+       []
+      ],
+      [
+       "            </notionalSchedule>",
+       []
+      ],
+      [
+       "            <floatingRateCalculation>",
+       []
+      ],
+      [
+       "              <floatingRateIndex>EUR-EuroSTR-OIS Compound</floatingRateIndex>",
+       []
+      ],
+      [
+       "              <spreadSchedule>",
+       []
+      ],
+      [
+       "                <initialValue>-0.0021</initialValue>",
+       []
+      ],
+      [
+       "              </spreadSchedule>",
+       []
+      ],
+      [
+       "            </floatingRateCalculation>",
+       []
+      ],
+      [
+       "            <dayCountFraction>{0}</dayCountFraction>",
+       [
+        "identifiers/23/value"
+       ]
+      ],
+      [
+       "          </calculation>",
+       []
+      ],
+      [
+       "        </calculationPeriodAmount>",
+       []
+      ],
+      [
+       "        <principalExchanges>",
+       []
+      ],
+      [
+       "          <initialExchange>true</initialExchange>",
+       []
+      ],
+      [
+       "          <finalExchange>true</finalExchange>",
+       []
+      ],
+      [
+       "          <intermediateExchange>false</intermediateExchange>",
+       []
+      ],
+      [
+       "        </principalExchanges>",
+       []
+      ],
+      [
+       "      </swapStream>",
+       []
+      ],
+      [
+       "      <swapStream>",
+       []
+      ],
+      [
+       "        <payerPartyReference href=\"party2\"/>",
+       []
+      ],
+      [
+       "        <receiverPartyReference href=\"party1\"/>",
+       []
+      ],
+      [
+       "        <calculationPeriodDates id=\"usdCalcDates\">",
+       []
+      ],
+      [
+       "          <effectiveDate>",
+       []
+      ],
+      [
+       "            <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Effective date"
+       ]
+      ],
+      [
+       "            <dateAdjustments>",
+       []
+      ],
+      [
+       "              <businessDayConvention>NONE</businessDayConvention>",
+       []
+      ],
+      [
+       "            </dateAdjustments>",
+       []
+      ],
+      [
+       "          </effectiveDate>",
+       []
+      ],
+      [
+       "          <terminationDate>",
+       []
+      ],
+      [
+       "            <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Maturity, 5 years"
+       ]
+      ],
+      [
+       "            <dateAdjustments>",
+       []
+      ],
+      [
+       "              <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "              <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "            </dateAdjustments>",
+       []
+      ],
+      [
+       "          </terminationDate>",
+       []
+      ],
+      [
+       "          <calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "            <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "            <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "          </calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "          <calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "            <periodMultiplier>3</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>M</period>",
+       []
+      ],
+      [
+       "            <rollConvention>30</rollConvention>",
+       []
+      ],
+      [
+       "          </calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "        </calculationPeriodDates>",
+       []
+      ],
+      [
+       "        <paymentDates id=\"usdPayDates\">",
+       []
+      ],
+      [
+       "          <calculationPeriodDatesReference href=\"usdCalcDates\"/>",
+       []
+      ],
+      [
+       "          <paymentFrequency>",
+       []
+      ],
+      [
+       "            <periodMultiplier>3</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>M</period>",
+       []
+      ],
+      [
+       "          </paymentFrequency>",
+       []
+      ],
+      [
+       "          <payRelativeTo>CalculationPeriodEndDate</payRelativeTo>",
+       []
+      ],
+      [
+       "          <paymentDaysOffset>",
+       []
+      ],
+      [
+       "            <periodMultiplier>2</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>D</period>",
+       []
+      ],
+      [
+       "            <dayType>Business</dayType>",
+       []
+      ],
+      [
+       "          </paymentDaysOffset>",
+       []
+      ],
+      [
+       "          <paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "            <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "            <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "          </paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "        </paymentDates>",
+       []
+      ],
+      [
+       "        <resetDates id=\"usdResetDates\">",
+       []
+      ],
+      [
+       "          <calculationPeriodDatesReference href=\"usdCalcDates\"/>",
+       []
+      ],
+      [
+       "          <resetRelativeTo>CalculationPeriodEndDate</resetRelativeTo>",
+       []
+      ],
+      [
+       "          <fixingDates>",
+       []
+      ],
+      [
+       "            <periodMultiplier>0</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>D</period>",
+       []
+      ],
+      [
+       "            <businessDayConvention>PRECEDING</businessDayConvention>",
+       []
+      ],
+      [
+       "            <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "            <dateRelativeTo href=\"usdResetDates\"/>",
+       []
+      ],
+      [
+       "          </fixingDates>",
+       []
+      ],
+      [
+       "          <resetFrequency>",
+       []
+      ],
+      [
+       "            <periodMultiplier>3</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>M</period>",
+       []
+      ],
+      [
+       "          </resetFrequency>",
+       []
+      ],
+      [
+       "          <resetDatesAdjustments>",
+       []
+      ],
+      [
+       "            <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "            <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "          </resetDatesAdjustments>",
+       []
+      ],
+      [
+       "        </resetDates>",
+       []
+      ],
+      [
+       "        <calculationPeriodAmount>",
+       []
+      ],
+      [
+       "          <calculation>",
+       []
+      ],
+      [
+       "            <notionalSchedule>",
+       []
+      ],
+      [
+       "              <notionalStepSchedule>",
+       []
+      ],
+      [
+       "                <initialValue>558500000.00</initialValue>",
+       []
+      ],
+      [
+       "                <currency>USD</currency>",
+       []
+      ],
+      [
+       "              </notionalStepSchedule>",
+       []
+      ],
+      [
+       "            </notionalSchedule>",
+       []
+      ],
+      [
+       "            <floatingRateCalculation>",
+       []
+      ],
+      [
+       "              <floatingRateIndex>USD-SOFR-OIS Compound</floatingRateIndex>",
+       []
+      ],
+      [
+       "            </floatingRateCalculation>",
+       []
+      ],
+      [
+       "            <dayCountFraction>{0}</dayCountFraction>",
+       [
+        "identifiers/23/value"
+       ]
+      ],
+      [
+       "          </calculation>",
+       []
+      ],
+      [
+       "        </calculationPeriodAmount>",
+       []
+      ],
+      [
+       "        <principalExchanges>",
+       []
+      ],
+      [
+       "          <initialExchange>true</initialExchange>",
+       []
+      ],
+      [
+       "          <finalExchange>true</finalExchange>",
+       []
+      ],
+      [
+       "          <intermediateExchange>false</intermediateExchange>",
+       []
+      ],
+      [
+       "        </principalExchanges>",
+       []
+      ],
+      [
+       "      </swapStream>",
+       []
+      ],
+      [
+       "    </swap>",
+       []
+      ],
+      [
+       "    <calculationAgent>",
+       []
+      ],
+      [
+       "      <calculationAgentPartyReference href=\"party1\"/>",
+       []
+      ],
+      [
+       "    </calculationAgent>",
+       []
+      ],
+      [
+       "    <documentation>",
+       []
+      ],
+      [
+       "      <masterAgreement>",
+       []
+      ],
+      [
+       "        <masterAgreementType>ISDA</masterAgreementType>",
+       []
+      ],
+      [
+       "      </masterAgreement>",
+       []
+      ],
+      [
+       "      <contractualDefinitions>ISDA2021</contractualDefinitions>",
+       []
+      ],
+      [
+       "    </documentation>",
+       []
+      ],
+      [
+       "  </trade>",
+       []
+      ],
+      [
+       "  <party id=\"party1\">",
+       []
+      ],
+      [
+       "    <partyId partyIdScheme=\"http://www.fpml.org/coding-scheme/external/iso17442\">{0}</partyId>",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       "    <partyName>Hargrove Bank</partyName>",
+       []
+      ],
+      [
+       "  </party>",
+       []
+      ],
+      [
+       "  <party id=\"party2\">",
+       []
+      ],
+      [
+       "    <partyId partyIdScheme=\"http://www.fpml.org/coding-scheme/external/iso17442\">{0}</partyId>",
+       [
+        "party_details/1/lei"
+       ]
+      ],
+      [
+       "    <partyName>Mattox Industries</partyName>",
+       []
+      ],
+      [
+       "  </party>",
+       []
+      ],
+      [
+       "</requestConfirmation>",
+       []
+      ]
+     ]
+    },
+    {
+     "meta": {
+      "std": "FpML 5.12",
+      "fam": "fpml",
+      "name": "requestConfirmation",
+      "code": "FpML",
+      "title": "The interdealer hedge: a mark-to-market cross-currency swap at \u221220 bp",
+      "frm": "Bank",
+      "to": "Dealer counterparty, through OSTTRA Connect",
+      "note": "Interdealer cross-currency swaps reset the USD notional every quarter; the client trade does not, so the bank\u2019s credit exposure to the client runs on the full principal. OSTTRA Connect\u2019s interfaces are FpML-based; the platform adds its own envelope and identifiers.",
+      "check": "Element structure follows the FpML 5.12 confirmation view examples (fpml.org); not validated against the FpML schema in this build"
+     },
+     "rows": [
+      [
+       "tradeId",
+       "{0}",
+       [
+        "identifiers/4/value"
+       ],
+       "The bank\u2019s reference for the hedge",
+       "k0"
+      ],
+      [
+       "EUR stream payer / receiver",
+       "party2 to party1",
+       [],
+       "EUR leg: the other dealer pays ESTR minus 20 bp to the bank",
+       "k1"
+      ],
+      [
+       "notionalSchedule id",
+       "notionalEUR",
+       [],
+       "The constant EUR notional, referenced by the USD leg",
+       "k2"
+      ],
+      [
+       "spreadSchedule",
+       "-0.002",
+       [],
+       "Minus 20 bp, the market bid through the broker",
+       "k3"
+      ],
+      [
+       "USD stream payer / receiver",
+       "party1 to party2",
+       [],
+       "USD leg: the bank pays SOFR flat",
+       "k4"
+      ],
+      [
+       "fxLinkedNotionalSchedule",
+       "USD per {0}",
+       [
+        "econ:EUR principal"
+       ],
+       "The USD notional resets every quarter to EUR 500,000,000 at the fixing; it starts at USD 558,500,000",
+       "k5"
+      ],
+      [
+       "varyingNotionalFixingDates",
+       "2 business days before",
+       [],
+       "The FX fixing two business days before each period",
+       "k6"
+      ],
+      [
+       "fxSpotRateSource",
+       "ECB37, 14:15 Frankfurt",
+       [],
+       "The ECB reference rate (illustrative choice of fixing)",
+       "k7"
+      ],
+      [
+       "varyingNotionalInterimExchangePaymentDates",
+       "period start",
+       [],
+       "The USD notional change is paid on the start of each new period",
+       "k8"
+      ],
+      [
+       "principalExchanges (USD)",
+       "initial, final, intermediate",
+       [],
+       "Intermediate exchanges: the quarterly resets that keep the FX exposure small",
+       "k9"
+      ]
+     ],
+     "lines": [
+      [
+       "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+       []
+      ],
+      [
+       "<requestConfirmation xmlns=\"http://www.fpml.org/FpML-5/confirmation\" fpmlVersion=\"5-12\">",
+       []
+      ],
+      [
+       "  <header>",
+       []
+      ],
+      [
+       "    <messageId messageIdScheme=\"http://www.example.com/coding-scheme/message-id\">CNF-HRGV-CCS-2610280514-1</messageId>",
+       []
+      ],
+      [
+       "    <sentBy messageAddressScheme=\"http://www.fpml.org/coding-scheme/external/iso17442\">{0}</sentBy>",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       "    <creationTimestamp>2026-10-28T18:10:00Z</creationTimestamp>",
+       []
+      ],
+      [
+       "  </header>",
+       []
+      ],
+      [
+       "  <isCorrection>false</isCorrection>",
+       []
+      ],
+      [
+       "  <correlationId correlationIdScheme=\"http://www.example.com/coding-scheme/correlation-id\">{0}</correlationId>",
+       [
+        "identifiers/4/value"
+       ]
+      ],
+      [
+       "  <sequenceNumber>1</sequenceNumber>",
+       []
+      ],
+      [
+       "  <trade>",
+       []
+      ],
+      [
+       "    <tradeHeader>",
+       []
+      ],
+      [
+       "      <partyTradeIdentifier>",
+       []
+      ],
+      [
+       "        <partyReference href=\"party1\"/>",
+       []
+      ],
+      [
+       "        <tradeId tradeIdScheme=\"http://www.example.com/coding-scheme/trade-id\">{0}</tradeId>",
+       [
+        "identifiers/4/value"
+       ]
+      ],
+      [
+       "      </partyTradeIdentifier>",
+       []
+      ],
+      [
+       "      <partyTradeIdentifier>",
+       []
+      ],
+      [
+       "        <issuer issuerIdScheme=\"http://www.fpml.org/coding-scheme/external/iso17442\">{0}</issuer>",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       "        <tradeId tradeIdScheme=\"http://www.fpml.org/coding-scheme/external/unique-transaction-identifier\">{0}</tradeId>",
+       [
+        "identifiers/24/value"
+       ]
+      ],
+      [
+       "      </partyTradeIdentifier>",
+       []
+      ],
+      [
+       "      <tradeDate>{0}</tradeDate>",
+       [
+        "econ:DTCC SDR, report date"
+       ]
+      ],
+      [
+       "    </tradeHeader>",
+       []
+      ],
+      [
+       "    <swap>",
+       []
+      ],
+      [
+       "      <swapStream>",
+       []
+      ],
+      [
+       "        <payerPartyReference href=\"party2\"/>",
+       []
+      ],
+      [
+       "        <receiverPartyReference href=\"party1\"/>",
+       []
+      ],
+      [
+       "        <calculationPeriodDates id=\"eurCalcDates\">",
+       []
+      ],
+      [
+       "          <effectiveDate>",
+       []
+      ],
+      [
+       "            <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Effective date"
+       ]
+      ],
+      [
+       "            <dateAdjustments>",
+       []
+      ],
+      [
+       "              <businessDayConvention>NONE</businessDayConvention>",
+       []
+      ],
+      [
+       "            </dateAdjustments>",
+       []
+      ],
+      [
+       "          </effectiveDate>",
+       []
+      ],
+      [
+       "          <terminationDate>",
+       []
+      ],
+      [
+       "            <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Maturity, 5 years"
+       ]
+      ],
+      [
+       "            <dateAdjustments>",
+       []
+      ],
+      [
+       "              <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "              <businessCenters id=\"primaryBusinessCenters\">",
+       []
+      ],
+      [
+       "                <businessCenter>EUTA</businessCenter>",
+       []
+      ],
+      [
+       "                <businessCenter>USGS</businessCenter>",
+       []
+      ],
+      [
+       "                <businessCenter>USNY</businessCenter>",
+       []
+      ],
+      [
+       "              </businessCenters>",
+       []
+      ],
+      [
+       "            </dateAdjustments>",
+       []
+      ],
+      [
+       "          </terminationDate>",
+       []
+      ],
+      [
+       "          <calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "            <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "            <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "          </calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "          <calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "            <periodMultiplier>3</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>M</period>",
+       []
+      ],
+      [
+       "            <rollConvention>30</rollConvention>",
+       []
+      ],
+      [
+       "          </calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "        </calculationPeriodDates>",
+       []
+      ],
+      [
+       "        <paymentDates id=\"eurPayDates\">",
+       []
+      ],
+      [
+       "          <calculationPeriodDatesReference href=\"eurCalcDates\"/>",
+       []
+      ],
+      [
+       "          <paymentFrequency>",
+       []
+      ],
+      [
+       "            <periodMultiplier>3</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>M</period>",
+       []
+      ],
+      [
+       "          </paymentFrequency>",
+       []
+      ],
+      [
+       "          <payRelativeTo>CalculationPeriodEndDate</payRelativeTo>",
+       []
+      ],
+      [
+       "          <paymentDaysOffset>",
+       []
+      ],
+      [
+       "            <periodMultiplier>2</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>D</period>",
+       []
+      ],
+      [
+       "            <dayType>Business</dayType>",
+       []
+      ],
+      [
+       "          </paymentDaysOffset>",
+       []
+      ],
+      [
+       "          <paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "            <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "            <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "          </paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "        </paymentDates>",
+       []
+      ],
+      [
+       "        <resetDates id=\"eurResetDates\">",
+       []
+      ],
+      [
+       "          <calculationPeriodDatesReference href=\"eurCalcDates\"/>",
+       []
+      ],
+      [
+       "          <resetRelativeTo>CalculationPeriodEndDate</resetRelativeTo>",
+       []
+      ],
+      [
+       "          <fixingDates>",
+       []
+      ],
+      [
+       "            <periodMultiplier>0</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>D</period>",
+       []
+      ],
+      [
+       "            <businessDayConvention>PRECEDING</businessDayConvention>",
+       []
+      ],
+      [
+       "            <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "            <dateRelativeTo href=\"eurResetDates\"/>",
+       []
+      ],
+      [
+       "          </fixingDates>",
+       []
+      ],
+      [
+       "          <resetFrequency>",
+       []
+      ],
+      [
+       "            <periodMultiplier>3</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>M</period>",
+       []
+      ],
+      [
+       "          </resetFrequency>",
+       []
+      ],
+      [
+       "          <resetDatesAdjustments>",
+       []
+      ],
+      [
+       "            <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "            <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "          </resetDatesAdjustments>",
+       []
+      ],
+      [
+       "        </resetDates>",
+       []
+      ],
+      [
+       "        <calculationPeriodAmount>",
+       []
+      ],
+      [
+       "          <calculation>",
+       []
+      ],
+      [
+       "            <notionalSchedule id=\"notionalEUR\">",
+       []
+      ],
+      [
+       "              <notionalStepSchedule>",
+       []
+      ],
+      [
+       "                <initialValue>500000000.00</initialValue>",
+       []
+      ],
+      [
+       "                <currency>EUR</currency>",
+       []
+      ],
+      [
+       "              </notionalStepSchedule>",
+       []
+      ],
+      [
+       "            </notionalSchedule>",
+       []
+      ],
+      [
+       "            <floatingRateCalculation>",
+       []
+      ],
+      [
+       "              <floatingRateIndex>EUR-EuroSTR-OIS Compound</floatingRateIndex>",
+       []
+      ],
+      [
+       "              <spreadSchedule>",
+       []
+      ],
+      [
+       "                <initialValue>-0.002</initialValue>",
+       []
+      ],
+      [
+       "              </spreadSchedule>",
+       []
+      ],
+      [
+       "            </floatingRateCalculation>",
+       []
+      ],
+      [
+       "            <dayCountFraction>{0}</dayCountFraction>",
+       [
+        "identifiers/23/value"
+       ]
+      ],
+      [
+       "          </calculation>",
+       []
+      ],
+      [
+       "        </calculationPeriodAmount>",
+       []
+      ],
+      [
+       "        <principalExchanges>",
+       []
+      ],
+      [
+       "          <initialExchange>true</initialExchange>",
+       []
+      ],
+      [
+       "          <finalExchange>true</finalExchange>",
+       []
+      ],
+      [
+       "          <intermediateExchange>false</intermediateExchange>",
+       []
+      ],
+      [
+       "        </principalExchanges>",
+       []
+      ],
+      [
+       "      </swapStream>",
+       []
+      ],
+      [
+       "      <swapStream>",
+       []
+      ],
+      [
+       "        <payerPartyReference href=\"party1\"/>",
+       []
+      ],
+      [
+       "        <receiverPartyReference href=\"party2\"/>",
+       []
+      ],
+      [
+       "        <calculationPeriodDates id=\"usdCalcDates\">",
+       []
+      ],
+      [
+       "          <effectiveDate>",
+       []
+      ],
+      [
+       "            <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Effective date"
+       ]
+      ],
+      [
+       "            <dateAdjustments>",
+       []
+      ],
+      [
+       "              <businessDayConvention>NONE</businessDayConvention>",
+       []
+      ],
+      [
+       "            </dateAdjustments>",
+       []
+      ],
+      [
+       "          </effectiveDate>",
+       []
+      ],
+      [
+       "          <terminationDate>",
+       []
+      ],
+      [
+       "            <unadjustedDate>{0}</unadjustedDate>",
+       [
+        "econ:Maturity, 5 years"
+       ]
+      ],
+      [
+       "            <dateAdjustments>",
+       []
+      ],
+      [
+       "              <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "              <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "            </dateAdjustments>",
+       []
+      ],
+      [
+       "          </terminationDate>",
+       []
+      ],
+      [
+       "          <calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "            <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "            <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "          </calculationPeriodDatesAdjustments>",
+       []
+      ],
+      [
+       "          <calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "            <periodMultiplier>3</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>M</period>",
+       []
+      ],
+      [
+       "            <rollConvention>30</rollConvention>",
+       []
+      ],
+      [
+       "          </calculationPeriodFrequency>",
+       []
+      ],
+      [
+       "        </calculationPeriodDates>",
+       []
+      ],
+      [
+       "        <paymentDates id=\"usdPayDates\">",
+       []
+      ],
+      [
+       "          <calculationPeriodDatesReference href=\"usdCalcDates\"/>",
+       []
+      ],
+      [
+       "          <paymentFrequency>",
+       []
+      ],
+      [
+       "            <periodMultiplier>3</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>M</period>",
+       []
+      ],
+      [
+       "          </paymentFrequency>",
+       []
+      ],
+      [
+       "          <payRelativeTo>CalculationPeriodEndDate</payRelativeTo>",
+       []
+      ],
+      [
+       "          <paymentDaysOffset>",
+       []
+      ],
+      [
+       "            <periodMultiplier>2</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>D</period>",
+       []
+      ],
+      [
+       "            <dayType>Business</dayType>",
+       []
+      ],
+      [
+       "          </paymentDaysOffset>",
+       []
+      ],
+      [
+       "          <paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "            <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "            <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "          </paymentDatesAdjustments>",
+       []
+      ],
+      [
+       "        </paymentDates>",
+       []
+      ],
+      [
+       "        <resetDates id=\"usdResetDates\">",
+       []
+      ],
+      [
+       "          <calculationPeriodDatesReference href=\"usdCalcDates\"/>",
+       []
+      ],
+      [
+       "          <resetRelativeTo>CalculationPeriodEndDate</resetRelativeTo>",
+       []
+      ],
+      [
+       "          <fixingDates>",
+       []
+      ],
+      [
+       "            <periodMultiplier>0</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>D</period>",
+       []
+      ],
+      [
+       "            <businessDayConvention>PRECEDING</businessDayConvention>",
+       []
+      ],
+      [
+       "            <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "            <dateRelativeTo href=\"usdResetDates\"/>",
+       []
+      ],
+      [
+       "          </fixingDates>",
+       []
+      ],
+      [
+       "          <resetFrequency>",
+       []
+      ],
+      [
+       "            <periodMultiplier>3</periodMultiplier>",
+       []
+      ],
+      [
+       "            <period>M</period>",
+       []
+      ],
+      [
+       "          </resetFrequency>",
+       []
+      ],
+      [
+       "          <resetDatesAdjustments>",
+       []
+      ],
+      [
+       "            <businessDayConvention>MODFOLLOWING</businessDayConvention>",
+       []
+      ],
+      [
+       "            <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "          </resetDatesAdjustments>",
+       []
+      ],
+      [
+       "        </resetDates>",
+       []
+      ],
+      [
+       "        <calculationPeriodAmount>",
+       []
+      ],
+      [
+       "          <calculation>",
+       []
+      ],
+      [
+       "            <fxLinkedNotionalSchedule>",
+       []
+      ],
+      [
+       "              <constantNotionalScheduleReference href=\"notionalEUR\"/>",
+       []
+      ],
+      [
+       "              <initialValue>558500000.00</initialValue>",
+       []
+      ],
+      [
+       "              <varyingNotionalCurrency>USD</varyingNotionalCurrency>",
+       []
+      ],
+      [
+       "              <varyingNotionalFixingDates>",
+       []
+      ],
+      [
+       "                <periodMultiplier>-2</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>D</period>",
+       []
+      ],
+      [
+       "                <dayType>Business</dayType>",
+       []
+      ],
+      [
+       "                <businessDayConvention>NONE</businessDayConvention>",
+       []
+      ],
+      [
+       "                <businessCentersReference href=\"primaryBusinessCenters\"/>",
+       []
+      ],
+      [
+       "                <dateRelativeTo href=\"usdCalcDates\"/>",
+       []
+      ],
+      [
+       "              </varyingNotionalFixingDates>",
+       []
+      ],
+      [
+       "              <fxSpotRateSource>",
+       []
+      ],
+      [
+       "                <primaryRateSource>",
+       []
+      ],
+      [
+       "                  <rateSource>Reuters</rateSource>",
+       []
+      ],
+      [
+       "                  <rateSourcePage>ECB37</rateSourcePage>",
+       []
+      ],
+      [
+       "                </primaryRateSource>",
+       []
+      ],
+      [
+       "                <fixingTime>",
+       []
+      ],
+      [
+       "                  <hourMinuteTime>14:15:00</hourMinuteTime>",
+       []
+      ],
+      [
+       "                  <businessCenter>DEFR</businessCenter>",
+       []
+      ],
+      [
+       "                </fixingTime>",
+       []
+      ],
+      [
+       "              </fxSpotRateSource>",
+       []
+      ],
+      [
+       "              <varyingNotionalInterimExchangePaymentDates>",
+       []
+      ],
+      [
+       "                <periodMultiplier>0</periodMultiplier>",
+       []
+      ],
+      [
+       "                <period>D</period>",
+       []
+      ],
+      [
+       "                <businessDayConvention>NONE</businessDayConvention>",
+       []
+      ],
+      [
+       "                <dateRelativeTo href=\"usdCalcDates\"/>",
+       []
+      ],
+      [
+       "              </varyingNotionalInterimExchangePaymentDates>",
+       []
+      ],
+      [
+       "            </fxLinkedNotionalSchedule>",
+       []
+      ],
+      [
+       "            <floatingRateCalculation>",
+       []
+      ],
+      [
+       "              <floatingRateIndex>USD-SOFR-OIS Compound</floatingRateIndex>",
+       []
+      ],
+      [
+       "            </floatingRateCalculation>",
+       []
+      ],
+      [
+       "            <dayCountFraction>{0}</dayCountFraction>",
+       [
+        "identifiers/23/value"
+       ]
+      ],
+      [
+       "          </calculation>",
+       []
+      ],
+      [
+       "        </calculationPeriodAmount>",
+       []
+      ],
+      [
+       "        <principalExchanges>",
+       []
+      ],
+      [
+       "          <initialExchange>true</initialExchange>",
+       []
+      ],
+      [
+       "          <finalExchange>true</finalExchange>",
+       []
+      ],
+      [
+       "          <intermediateExchange>true</intermediateExchange>",
+       []
+      ],
+      [
+       "        </principalExchanges>",
+       []
+      ],
+      [
+       "      </swapStream>",
+       []
+      ],
+      [
+       "    </swap>",
+       []
+      ],
+      [
+       "    <calculationAgent>",
+       []
+      ],
+      [
+       "      <calculationAgentPartyReference href=\"party2\"/>",
+       []
+      ],
+      [
+       "    </calculationAgent>",
+       []
+      ],
+      [
+       "    <documentation>",
+       []
+      ],
+      [
+       "      <masterAgreement>",
+       []
+      ],
+      [
+       "        <masterAgreementType>ISDA</masterAgreementType>",
+       []
+      ],
+      [
+       "      </masterAgreement>",
+       []
+      ],
+      [
+       "      <contractualDefinitions>ISDA2021</contractualDefinitions>",
+       []
+      ],
+      [
+       "    </documentation>",
+       []
+      ],
+      [
+       "  </trade>",
+       []
+      ],
+      [
+       "  <party id=\"party1\">",
+       []
+      ],
+      [
+       "    <partyId partyIdScheme=\"http://www.fpml.org/coding-scheme/external/iso17442\">{0}</partyId>",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       "    <partyName>Hargrove Bank</partyName>",
+       []
+      ],
+      [
+       "  </party>",
+       []
+      ],
+      [
+       "  <party id=\"party2\">",
+       []
+      ],
+      [
+       "    <partyId partyIdScheme=\"http://www.fpml.org/coding-scheme/external/iso17442\">{0}</partyId>",
+       [
+        "party_details/3/lei"
+       ]
+      ],
+      [
+       "    <partyName>Banque Vernoux</partyName>",
+       []
+      ],
+      [
+       "  </party>",
+       []
+      ],
+      [
+       "</requestConfirmation>",
+       []
+      ]
+     ]
+    }
+   ],
+   "SEF confirmation": [
+    {
+     "meta": {
+      "std": "SEF trade confirmation, illustrative layout",
+      "fam": "doc",
+      "name": "SEF confirmation",
+      "code": "SEF confirmation",
+      "title": "The SEF's confirmation of the bank's hedge: a 5-year resetting EUR/USD basis swap at \u20acSTR - 20 bp with Banque Vernoux",
+      "frm": "Bank",
+      "to": "Market",
+      "note": "The two dealers also confirm the hedge in FpML on OSTTRA Connect; the first notional reset is on January 29, 2027.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "SEF",
+       "TW SEF LLC",
+       [],
+       "A fictional swap execution facility run by the broker; the hedge is executed on it by voice",
+       "k0"
+      ],
+      [
+       "Execution method",
+       "permitted transaction",
+       [],
+       "Cross-currency swaps are not made available to trade, so any method the SEF offers can be used, voice included",
+       "k1"
+      ],
+      [
+       "Product",
+       "uncleared",
+       [],
+       "No CCP clears cross-currency swaps for these dealers: the trade is bilateral and the names are disclosed (the anonymity rule applies to swaps intended to be cleared)",
+       "k2"
+      ],
+      [
+       "Dates",
+       "{0} to {1}",
+       [
+        "econ:Effective date",
+        "econ:Maturity, 5 years"
+       ],
+       "The same term as the client swap",
+       "k3"
+      ],
+      [
+       "Party A",
+       "Hargrove Bank",
+       [],
+       "Receives the euro leg at \u20acSTR - 20 bp, the hedge of the -21 bp it pays the company",
+       "k4"
+      ],
+      [
+       "Party B",
+       "Banque Vernoux",
+       [],
+       "Pays the euro leg; the USD notional resets each quarter, the first on January 29, 2027",
+       "k5"
+      ],
+      [
+       "Spot",
+       "1.1170",
+       [],
+       "Sets the first USD notional, USD 558,500,000",
+       "k6"
+      ],
+      [
+       "Execution time",
+       "18:09:20 UTC",
+       [],
+       "The time reported, 14:09:20 in New York",
+       "k7"
+      ],
+      [
+       "UTI",
+       "{0}",
+       [
+        "identifiers/24/value"
+       ],
+       "The hedge's UTI, as the two dealers carry it in the FpML confirmation",
+       "k8"
+      ],
+      [
+       "Terms",
+       "ISDA",
+       [],
+       "The SEF confirmation incorporates the master agreement between the dealers by reference (CFTC Rule 37.6); the FpML on OSTTRA Connect follows",
+       "k9"
+      ],
+      [
+       "Reporting",
+       "SEF to SDR",
+       [],
+       "The SEF is the reporting party for the creation data of a swap executed on it (CFTC Part 45)",
+       "k10"
+      ]
+     ],
+     "lines": [
+      [
+       "TERN HOLLOW SEF LLC   TRADE CONFIRMATION   {0:us}",
+       [
+        "econ:DTCC SDR, report date"
+       ]
+      ],
+      [
+       "SEF        TW SEF LLC, operated by Renfro Brokers LLC",
+       []
+      ],
+      [
+       "Execution  voice-assisted request for quote, permitted transaction",
+       []
+      ],
+      [
+       "Product    EUR/USD cross-currency basis swap, MTM resetting, uncleared",
+       []
+      ],
+      [
+       "Dates      effective {0}, termination {1}, quarterly {2}",
+       [
+        "econ:Effective date",
+        "econ:Maturity, 5 years",
+        "identifiers/23/value"
+       ]
+      ],
+      [
+       "Party A    Hargrove Bank, N.A.     LEI {0}",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       "           receives \u20acSTR - 0.20% on {0}",
+       [
+        "econ:EUR principal"
+       ]
+      ],
+      [
+       "Party B    Banque Vernoux            LEI {0}",
+       [
+        "party_details/3/lei"
+       ]
+      ],
+      [
+       "           receives SOFR flat on {0} (reset quarterly)",
+       [
+        "issue/1"
+       ]
+      ],
+      [
+       "Spot       1.1170",
+       []
+      ],
+      [
+       "Executed   {0} 14:09:20 ET (18:09:20 UTC)",
+       [
+        "econ:DTCC SDR, report date"
+       ]
+      ],
+      [
+       "UTI        {0}",
+       [
+        "identifiers/24/value"
+       ]
+      ],
+      [
+       "Clearing   none; terms incorporated from the ISDA between the parties",
+       []
+      ],
+      [
+       "Reporting  by the SEF to DTCC Data Repository (US)",
+       []
+      ]
+     ]
+    }
+   ],
+   "SDR": [
+    {
+     "meta": {
+      "std": "SDR confirmation screen, illustrative layout",
+      "fam": "doc",
+      "name": "SDR",
+      "code": "SDR",
+      "title": "Swap data report: SDR",
+      "frm": "Hargrove Bank",
+      "to": "Trade repository",
+      "note": "Names are fictional; the layout is illustrative.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "gen": "pill",
+      "tpl": "infra"
+     },
+     "rows": [
+      [
+       "SDR",
+       "SDR",
+       [],
+       "The infrastructure this step runs through",
+       "k0"
+      ],
+      [
+       "Reference",
+       "SDR2026102899511418",
+       [],
+       "The system\u2019s own identifier (illustrative)",
+       "k1"
+      ],
+      [
+       "Date",
+       "Wednesday, {0:long}",
+       [
+        "econ:DTCC SDR, report date"
+       ],
+       "The step\u2019s date in the worked example",
+       "k2"
+      ],
+      [
+       "From",
+       "Hargrove Bank, N.A. (EUR via Frankfurt branch HRGVDEFF)",
+       [],
+       "The instructing or delivering side",
+       "k3"
+      ],
+      [
+       "Via",
+       "Trade repository",
+       [],
+       "The infrastructure or agent in this step",
+       "k4"
+      ],
+      [
+       "Purpose",
+       "the step",
+       [],
+       "What moves or is recorded, as the panel describes it",
+       "k5"
+      ],
+      [
+       "Status",
+       "confirmed",
+       [],
+       "The infrastructure confirms to both sides",
+       "k6"
+      ]
+     ],
+     "lines": [
+      [
+       "SDR: CONFIRMATION",
+       []
+      ],
+      [
+       "System reference        SDR2026102899511418",
+       []
+      ],
+      [
+       "Date                    Wednesday, {0:long}",
+       [
+        "econ:DTCC SDR, report date"
+       ]
+      ],
+      [
+       "From                    Hargrove Bank, N.A. (EUR via Frankfurt",
+       []
+      ],
+      [
+       "                        branch HRGVDEFF)",
+       []
+      ],
+      [
+       "Via                     Trade repository",
+       []
+      ],
+      [
+       "Instrument              EUR/USD cross-currency basis swap 5Y, \u20acSTR",
+       []
+      ],
+      [
+       "                        - 21 bp vs SOFR, principal exchanged",
+       []
+      ],
+      [
+       "Bank trade reference    {0}",
+       [
+        "references/0/value"
+       ]
+      ],
+      [
+       "Trade ID                {0}",
+       [
+        "identifiers/0/value"
+       ]
+      ],
+      [
+       "UTI                     {0}",
+       [
+        "identifiers/1/value"
+       ]
+      ],
+      [
+       "------------------------------------------------------------------",
+       []
+      ],
+      [
+       "Swap data report: a cross-currency swap is a swap: reported to the",
+       []
+      ],
+      [
+       "SDR by the bank; not subject to the clearing mandate, so it stays",
+       []
+      ],
+      [
+       "bilateral; the principal exchanges are not exempt FX.",
+       []
+      ],
+      [
+       "------------------------------------------------------------------",
+       []
+      ],
+      [
+       "Status: settled / confirmed 15:27:58",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  "issue": [
+   [
+    "Document",
+    "Indicative terms",
+    "The dealer's indicative term sheet for the EUR/USD cross-currency swap, sent to the company with the quote at 13:03 (step 4). The confirmation follows on OSTTRA Connect (step 9); the swap stays bilateral for its life."
+   ],
+   [
+    "USD Notional Amount",
+    "USD 558,500,000",
+    "EUR 500,000,000 \u00d7 1.1170"
+   ],
+   [
+    "FX Rate",
+    "1.1170 USD per EUR, the spot rate of the Trade Date",
+    "The rate of both exchanges of principal, whatever spot is at maturity"
+   ],
+   [
+    "Notional Reset",
+    "Not applicable: constant notional",
+    "Interdealer swaps reset the USD notional each quarter; this client swap does not, so the Bank's exposure is on the full principal"
+   ],
+   [
+    "Period End Dates",
+    "Both legs, quarterly on January 30, April 30, July 30 and October 30, Modified Following; the first on January 29, 2027",
+    "20 interest periods on each leg; January 30, 2027 is a Saturday, so the first period ends on Friday January 29"
+   ],
+   [
+    "Business Days",
+    "New York, U.S. Government Securities and TARGET",
+    "The calendars of both currencies"
+   ],
+   [
+    "Settlement",
+    "Each amount gross in its currency, or payment versus payment in CLS where both parties are members",
+    "Nothing nets across the two currencies"
+   ],
+   [
+    "EUR Floating Rate Payer",
+    "Party A, on the EUR Notional Amount",
+    "The Bank pays the euro rate to the Client"
+   ],
+   [
+    "EUR Floating Rate Option",
+    "EUR-EuroSTR, compounded daily in arrears (OIS compounding)",
+    "The daily \u20acSTR fixings compounded over the period, known at its end"
+   ],
+   [
+    "EUR Spread",
+    "Minus 0.21% (-21 basis points), indicative",
+    "The -20 bp bid less 1 bp of margin: the price of the swap"
+   ],
+   [
+    "USD Floating Rate Payer",
+    "Party B, on the USD Notional Amount",
+    "The Client pays the dollar rate on the dollars it received"
+   ],
+   [
+    "USD Floating Rate Option",
+    "USD-SOFR, compounded daily in arrears (OIS compounding), flat",
+    "SOFR with no spread: the basis sits on the EUR leg"
+   ],
+   [
+    "Day Count Fraction",
+    "Actual/360 on both legs",
+    "Actual days over 360"
+   ],
+   [
+    "Payment Dates",
+    "Two Business Days after each Period End Date; each leg paid gross in its currency; the first on February 2, 2027",
+    "The two-day payment delay leaves time to compute the compounded amounts after the period ends"
+   ],
+   [
+    "Clearing",
+    "None: bilateral for the life of the swap",
+    "Cross-currency swaps are outside the CFTC clearing requirement"
+   ],
+   [
+    "Credit Support",
+    "The Credit Support Annex between the parties: daily variation margin in USD cash or US Treasuries on the full mark to market",
+    "The value moves mostly with EUR/USD on the whole principal; the Bank delivered Treasuries in June 2027"
+   ],
+   [
+    "Calculation Agent",
+    "Party A",
+    "The Bank computes the compounded rates and the amounts"
+   ],
+   [
+    "Documentation",
+    "2002 ISDA Master Agreement and the 2021 ISDA Interest Rate Derivatives Definitions; confirmed on OSTTRA Connect or by long-form confirmation",
+    "The master agreement already in place; the swap adds one confirmation"
+   ],
+   [
+    "Governing Law",
+    "New York",
+    "The law of the master agreement between the parties"
+   ],
+   [
+    "Counterparty Status",
+    "Eligible contract participant",
+    "Only eligible contract participants may trade swaps away from a futures exchange; the Bank checked the status at onboarding"
+   ],
+   [
+    "Market",
+    "-20 / -16 bp for 5 years, on the EUR leg against SOFR flat; spot 1.1170",
+    "The cross-currency basis from the interdealer brokers at 08:40: negative when dollars are dear to borrow through the swap"
+   ],
+   [
+    "Pre-Trade Mid-Market Mark",
+    "-18 bp: at mid the swap is worth about -USD 788,000 to the Client",
+    "Required before an uncleared swap under the CFTC business conduct rules: 3 bp from the -21 bp times USD 262,500 per bp"
+   ],
+   [
+    "Dealer Margin",
+    "1 bp through the bid, about USD 260,000 of present value",
+    "1 bp through the -20 bp bid, times the basis sensitivity"
+   ],
+   [
+    "Basis Sensitivity",
+    "About USD 262,500 per basis point",
+    "Spot \u00d7 EUR notional \u00d7 EUR annuity (about 4.70) \u00d7 0.0001"
+   ],
+   [
+    "FX Sensitivity",
+    "About USD 5,585,000 for a 1% move in EUR/USD",
+    "After the initial exchange the swap carries the FX risk of the whole principal: the Client gains when the euro rises"
+   ]
+  ]
+ },
+ "amendable_fields": [
+  {
+   "field": "eur",
+   "label": "EUR principal",
+   "value": "EUR 500,000,000",
+   "format": "usd0"
+  }
+ ],
+ "trade_file_matches_spec": true,
+ "disclaimer": "Illustrative: all trades, firms, prices and figures in the Atlas are examples, not market data. Documentation by Ferr\u00e9ol de Naurois, atlas.naurois.net.",
+ "_snapshot": {
+  "fetched": "2026-12-12",
+  "tool": "atlas_trade_screen",
+  "institution": "BNK",
+  "jurisdiction": "us"
+ }
+}

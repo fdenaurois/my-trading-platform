@@ -1,0 +1,118 @@
+/* Client onboarding: cases for the existing counterparties (complete) and the prospects in progress, with their seven steps. */
+(function(){
+  if (!window.HG || !window.HGD) return;
+  var esc = HG.esc, D = HGD;
+  var st = {status: 'open', q: '', sel: null, fresh: {}, rows: []}, R = null, EL = null;
+  var DOC_STATES = ['not received', 'sent to client', 'in negotiation', 'agreed, awaiting signature', 'signed'];
+
+  function load(){
+    if (!R) return;
+    HG.api('/api/onboarding/summary').then(function(s){
+      HG.kpis(R.kpi, [
+        {label: 'Prospects in progress', value: s.prospects - s.prospects_complete, tone: 'info', sub: s.prospects + ' prospects in total'},
+        {label: 'Blocked cases', value: s.blocked, tone: s.blocked ? 'bad' : 'ok'},
+        {label: 'Awaiting final approval', value: s.awaiting_approval, tone: s.awaiting_approval ? 'warn' : 'ok'},
+        {label: 'Active counterparties', value: s.active, tone: 'ok', sub: 'onboarding complete'},
+        {label: 'Steps recorded today', value: s.steps_today}]);
+    }).catch(function(){});
+    HG.api('/api/onboarding/cases', {status: st.status, q: st.q}).then(function(rows){
+      st.rows = rows;
+      var host = R.list; host.innerHTML = D.panel('Cases (' + rows.length + ')', '<div class="tb"></div>');
+      HG.table(host.querySelector('.tb'), {rows: rows, key: 'case_id', selected: st.sel, fresh: st.fresh, empty: 'No case matches the filter.',
+        onRow: function(r){ st.sel = r.case_id; st.force = true; load(); },
+        cols: [{k: 'case_id', label: 'Case'}, {k: 'name', label: 'Counterparty'}, {k: 'type', label: 'Type'}, {k: 'country', label: 'Ctry'},
+               {k: 'status', label: 'Status', fmt: function(r){ return HG.badge(r.status); }},
+               {k: 'steps_done', label: 'Steps', fmt: function(r){ return D.dots(r.step_states) + ' ' + r.steps_done + '/7'; }},
+               {k: 'current_step', label: 'Current step'}, {k: 'owner', label: 'Owner'},
+               {k: 'updated_at', label: 'Updated', fmt: function(r){ return esc(HG.dt(r.updated_at)); }}]});
+      st.fresh = {};
+      if (!st.sel && rows.length) st.sel = rows[0].case_id;
+      detail();
+    }).catch(function(e){ R.list.innerHTML = '<div class="hgerr">' + esc(e.message) + '</div>'; });
+  }
+
+  function detail(){
+    var force = st.force; st.force = false;
+    if (!D.canRender(R.detail, force)) return;
+    if (!st.sel) { R.detail.innerHTML = D.panel('Case', '<span class="mut">Select a case.</span>'); return; }
+    HG.api('/api/onboarding/case', {id: st.sel}).then(function(c){
+      if (!D.canRender(R.detail, force)) return;
+      R.detail._dirty = false;
+      var lc = c.lei_check || {};
+      var head = HG.kv([
+        ['Case', esc(c.case_id) + ' ' + HG.badge(c.d_status)], ['Counterparty', esc(c.name) + ' <span class="mut">' + esc(c.cpty_id) + '</span>'],
+        ['Type, country', esc(c.type + ', ' + c.country)], ['Products', esc(c.products)], ['Owner (maker)', esc(c.owner)],
+        ['Opened', esc(HG.dt(c.opened_at))], ['Target date', esc(c.target_date)],
+        ['Final approval', c.d_approved_by ? D.who(c.d_approved_by, c.d_completed_at) : '<span class="mut">not yet</span>']]);
+      var steps = '<table class="hgt"><thead><tr><th class="l">#</th><th class="l">Step</th><th class="l">Team</th><th class="l">State</th><th class="l">Since</th><th class="l">By</th><th class="l">Note</th></tr></thead><tbody>' +
+        c.steps.map(function(s){
+          return '<tr><td class="l">' + s.step_no + '</td><td class="l">' + esc(s.step) + '</td><td class="l">' + esc(s.team) + '</td><td class="l">' + HG.badge(s.state) +
+            '</td><td class="l">' + esc(HG.dt(s.since)) + '</td><td class="l">' + esc(s.actor || '') + '</td><td class="l wrap">' + esc(s.blocked_reason || s.note || '') + '</td></tr>'; }).join('') + '</tbody></table>';
+      var open = c.d_status !== 'complete';
+      var stepOpts = c.steps.filter(function(s){ return s.step_no < 7; }).map(function(s){ return [s.step_no, s.step_no + ' ' + s.step + ' (' + s.state + ')']; });
+      var nextStep = (c.steps.find(function(s){ return s.state !== 'complete'; }) || {}).step_no || 1;
+      var actForm = open ? '<div class="hgd-sub">Record a step action</div><div class="hgform">' +
+        '<label>Step</label><select data-f="step">' + D.opts(stepOpts, nextStep > 6 ? 6 : nextStep) + '</select>' +
+        '<label>Action</label><select data-f="action">' + D.opts([['start', 'Start'], ['complete', 'Complete'], ['block', 'Block with a reason'], ['unblock', 'Unblock (resolution)'], ['note', 'Add a note']]) + '</select>' +
+        '<label>Note or reason</label><textarea data-f="note" placeholder="Reason for a block, resolution, or comment"></textarea>' +
+        '<span></span><span><button class="btn pri" data-a="act">Record</button></span></div>' : '';
+      var docs = '<table class="hgt"><thead><tr><th class="l">Document</th><th class="l">Status</th>' + (open ? '<th class="l">Update</th>' : '') + '</tr></thead><tbody>' +
+        (c.docs || []).map(function(d, i){
+          return '<tr><td class="l">' + esc(d.doc) + '</td><td class="l">' + HG.badge(d.status) + '</td>' + (open ? '<td class="l"><select data-doc="' + i + '">' +
+            D.opts(DOC_STATES, d.status) + '</select> <button class="btn" data-a="doc" data-i="' + i + '">Save</button></td>' : '') + '</tr>'; }).join('') + '</tbody></table>';
+      var lei = HG.kv([['LEI', esc(lc.lei)], ['Format (18 characters and 2 check digits)', lc.format_ok ? '<span class="ok">valid</span>' : '<span class="bad">fails</span>'],
+        ['Check digits (ISO 7064 mod 97)', lc.check_digits_ok == null ? '' : lc.check_digits_ok ? '<span class="ok">valid</span>' : '<span class="mut">not valid (fictional identifier)</span>'],
+        ['Registry status', c.lei_registry_status ? '<span class="hgb ' + (c.lei_registry_status === 'Issued' ? 'ok' : 'bad') + '">' + esc(c.lei_registry_status) + '</span>' : '<span class="mut">not checked</span>']]
+        .concat(c.reference_data && c.reference_data.lei !== c.lei ? [['LEI in reference data', '<span class="diff">' + esc(c.reference_data.lei) + '</span>']] : []));
+      var cs = c.steps[4], cr = cs.request;
+      var credit = cr ? HG.kv([['Request', esc(cr.req_id) + ' ' + HG.badge(cr.status)], ['Limit (USD)', D.money(cr.new_limit)], ['Maximum tenor', (cr.new_tenor || '') + ' years'],
+                              ['Requested by', D.who(cr.requested_by, cr.requested_at)], ['Decided by', D.who(cr.decided_by, cr.decided_at)]]) +
+                        '<div class="mut">Credit risk approves it on the ' + HG.link('screen', 'limitscfg', 'Limit Changes') + ' screen.</div>'
+        : c.credit_line ? HG.kv([['Credit line', D.money(c.credit_line.limit_usd) + ' USD, ' + c.credit_line.tenor_max_years + ' years'], ['Status', HG.badge(c.credit_line.status)]])
+        : (open ? '<div class="hgform"><label>Limit (USD)</label><input data-f="limit" type="number" step="1000000" value="25000000">' +
+                  '<label>Maximum tenor (years)</label><input data-f="tenor" type="number" value="5"><label>Reason</label><input data-f="creason" value="Onboarding case ' + esc(c.case_id) + '">' +
+                  '<span></span><span><button class="btn pri" data-a="credit">Request credit line</button></span></div>' : '<span class="mut">none</span>');
+      var approve = open ? '<div class="hgd-acts"><button class="btn pri" data-a="approve">Approve case</button><span class="mut">Four eyes: not the case owner (' + esc(c.owner) +
+        ') nor the person who set the product permissions. Needs steps 1 to 6 complete.</span></div>' : '';
+      var hist = '<table class="hgt"><thead><tr><th class="l">Time</th><th class="l">Step</th><th class="l">Action</th><th class="l">By</th><th class="l">Note</th></tr></thead><tbody>' +
+        (c.history || []).slice().reverse().map(function(a){
+          return '<tr><td class="l">' + esc(HG.dt(a.ts)) + '</td><td class="l">' + a.step_no + '</td><td class="l">' + esc(a.action + (a.detail ? ': ' + a.detail : '')) +
+            '</td><td class="l">' + esc(a.actor) + '</td><td class="l wrap">' + esc(a.note || '') + '</td></tr>'; }).join('') + '</tbody></table>';
+      R.detail.innerHTML = D.panel(c.name, head + approve) + D.panel('Steps', steps + actForm) + D.panel('Legal documents', docs) +
+        D.panel('LEI check', lei) + D.panel('Credit line request', credit) +
+        D.panel('Settlement instructions on file', c.ssi && c.ssi.length ? '<div class="tb"></div>' : '<span class="mut">none loaded yet</span>') + D.panel('History', hist);
+      var tb = R.detail.querySelector('.tb');
+      if (tb) HG.table(tb, {rows: c.ssi, cols: [{k: 'ccy', label: 'Ccy'}, {k: 'agent_bic', label: 'Agent BIC'}, {k: 'agent_name', label: 'Agent'}, {k: 'account', label: 'Account'}, {k: 'rail', label: 'Rail'}]});
+      wire(c);
+    }).catch(function(e){ R.detail.innerHTML = '<div class="hgerr">' + esc(e.message) + '</div>'; });
+  }
+
+  function wire(c){
+    R.detail.querySelectorAll('button[data-a]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var a = b.dataset.a, p;
+        if (a === 'act') p = D.act('/api/onboarding/act', {case_id: c.case_id, step_no: +D.val(R.detail, '[data-f=step]'), action: D.val(R.detail, '[data-f=action]'), note: D.val(R.detail, '[data-f=note]')}, 'Step updated');
+        else if (a === 'doc') p = D.act('/api/onboarding/act', {case_id: c.case_id, step_no: 3, action: 'doc', doc: c.docs[+b.dataset.i].doc, doc_status: R.detail.querySelector('[data-doc="' + b.dataset.i + '"]').value}, 'Document updated');
+        else if (a === 'credit') p = D.act('/api/onboarding/credit', {case_id: c.case_id, limit: +D.val(R.detail, '[data-f=limit]'), tenor: +D.val(R.detail, '[data-f=tenor]'), reason: D.val(R.detail, '[data-f=creason]')}, 'Credit line request sent to credit risk');
+        else if (a === 'approve') p = D.act('/api/onboarding/act', {case_id: c.case_id, action: 'approve', note: ''}, 'Case approved');
+        if (p) p.then(function(){ st.force = true; load(); }).catch(function(){});
+      });
+    });
+  }
+
+  var soon = HGD.debounce(load, 300);
+  HG.register({id: 'onboarding', title: 'Client onboarding', group: 'Reference data', order: 10,
+    mount: function(el){
+      EL = el;
+      R = D.frame(el, '<label>Show</label><select data-f="status">' + D.opts([['open', 'Open cases'], ['', 'All cases'], ['blocked', 'Blocked'], ['in progress', 'In progress'], ['complete', 'Complete']], st.status) + '</select>' +
+        '<input type="search" data-f="q" placeholder="Search name, LEI, case">');
+      R.bar.querySelector('[data-f=status]').addEventListener('change', function(){ st.status = this.value; st.sel = null; st.force = true; load(); });
+      D.guard(R.detail);
+      R.bar.querySelector('[data-f=q]').addEventListener('input', HGD.debounce(function(){ st.q = R.bar.querySelector('[data-f=q]').value; load(); }, 300));
+      this.onClock = HGD.clockWatch(el, load);
+      load();
+    },
+    show: function(){ load(); },
+    onEvent: function(ev){ if (ev.source === 'onboarding' || ev.source === 'limitscfg') { if (ev.ref_id) st.fresh[ev.ref_id] = true; if (EL && !EL.hidden) soon(); } }
+  });
+})();

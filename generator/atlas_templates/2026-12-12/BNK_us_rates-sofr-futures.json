@@ -1,0 +1,2520 @@
+{
+ "id": "rates-sofr-futures",
+ "name": "SOFR Futures",
+ "title": "SOFR Futures, the Bank as Futures Commission Merchant",
+ "institution": "Banks",
+ "jurisdiction": "United States",
+ "page": "BNK_US",
+ "url": "https://atlas.naurois.net/Flows/BNK/FinMktsAtlas_Flows_BNK_US.html#rates-sofr-futures",
+ "source": "The screen is the one the site shows: the authored terms joined with the trade file (parties, identifiers, lifecycle) and the schedules computed from it. The trade file is returned with it; amendable_fields lists what atlas_trade_amend recomputes.",
+ "screen": {
+  "trades": [
+   {
+    "tpl": "future",
+    "name": "2,000 three-month SOFR futures, March 2027 (SR3H7), bought through the bank as FCM",
+    "status": "Live, long 2,000 SR3H7",
+    "persp": [
+     "Hargrove Bank",
+     "Cottrell Macro Fund"
+    ],
+    "side": [
+     "Execute and clear as FCM",
+     "Long 2,000 SR3H7 at 95.6475"
+    ],
+    "head": [
+     [
+      "Contracts",
+      "2,000, USD 50,000 per bp"
+     ],
+     [
+      "Traded",
+      "10/28/26 10:02 ET"
+     ],
+     [
+      "Venue",
+      "CME Globex, central limit order book"
+     ],
+     [
+      "Clearing",
+      "CME Clearing, customer segregated"
+     ]
+    ],
+    "blocks": [
+     {
+      "h": "Contract",
+      "rows": [
+       [
+        "Contract",
+        "Three-month SOFR, March 2027, SR3H7",
+        "s",
+        ""
+       ],
+       [
+        "Reference quarter",
+        "03/17/27 to 06/16/27",
+        "s",
+        ""
+       ],
+       [
+        "Price",
+        "100 - compounded SOFR of the quarter",
+        "s",
+        ""
+       ],
+       [
+        "Contract size",
+        "USD 25 per bp",
+        "s",
+        ""
+       ],
+       [
+        "Last trading day",
+        "06/15/27",
+        "s",
+        ""
+       ],
+       [
+        "Settlement",
+        "Cash, no delivery",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Execution",
+      "rows": [
+       [
+        "Limit",
+        "95.650",
+        "s",
+        ""
+       ],
+       [
+        "Fills",
+        "95.645 and 95.650",
+        "s",
+        ""
+       ],
+       [
+        "Average",
+        "95.6475, a rate of 4.3525%",
+        "s",
+        ""
+       ],
+       [
+        "Value of a bp",
+        "USD 50,000",
+        "s",
+        "2,000 \u00d7 25"
+       ],
+       [
+        "Commission",
+        "USD 0.50 a contract, USD 1,000, plus exchange and NFA fees",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Margin and P&L",
+      "rows": [
+       [
+        "Initial margin",
+        "About USD 500 a contract, USD 1,000,000",
+        "s",
+        ""
+       ],
+       [
+        "Day one",
+        "Strip 6 bp below the fill, USD -300,000 open trade equity",
+        "s",
+        ""
+       ],
+       [
+        "At 95.715 on 11/03/26",
+        "+USD 337,500 of variation margin, net",
+        "s",
+        ""
+       ],
+       [
+        "If held to expiry",
+        "R = 4.1081%, final 95.8919, +USD 1,222,000",
+        "s",
+        ""
+       ]
+      ]
+     }
+    ],
+    "ids": [
+     [
+      "Client order",
+      "CTRL-SR3-2610280017"
+     ],
+     [
+      "FCM order",
+      "HRGV-F-2610280551"
+     ],
+     [
+      "Execution",
+      "HRGV-F-2610280551-2"
+     ],
+     [
+      "Futures account",
+      "CTRL-F-7701"
+     ],
+     [
+      "Contract",
+      "SR3H7"
+     ]
+    ],
+    "flows": {
+     "cols": [
+      "Date",
+      "Event",
+      "Amount"
+     ],
+     "dirs": [
+      null,
+      null,
+      "*"
+     ],
+     "rows": [
+      [
+       "10/29/26",
+       "Initial margin to CME Clearing, customer origin",
+       "USD 1,000,000.00"
+      ],
+      [
+       "10/30/26",
+       "Variation margin from CME for 10/29",
+       "USD 50,000.00"
+      ],
+      [
+       "11/03/26",
+       "Variation margin to date at 95.715, net",
+       "USD 337,500.00"
+      ],
+      [
+       "06/17/27",
+       "Last variation margin: SR3H7 settles to compounded SOFR",
+       "USD 9,500.00"
+      ]
+     ],
+     "rdirs": [
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    "flownote": "The bank is not the counterparty: variation margin passes from CME Clearing through the FCM's customer segregated account to the fund. Held to expiry the position makes USD 1,222,000 on the illustrative SOFR path.",
+    "risk": [
+     [
+      "Position",
+      [
+       "None, agent and FCM",
+       "+ USD 50,000 per bp fall in rates"
+      ],
+      "s",
+      ""
+     ],
+     [
+      "Customer funds",
+      "Segregated under CFTC 1.25",
+      "s",
+      ""
+     ],
+     [
+      "Margin model",
+      "SPAN 2, offsets across the SOFR strip",
+      "s",
+      ""
+     ],
+     [
+      "Limits",
+      "CME position accountability; large trader reporting (Form 102, Part 17)",
+      "s",
+      ""
+     ]
+    ],
+    "settle": [],
+    "report": [
+     [
+      "CFTC",
+      "Large trader reporting, Part 17",
+      "daily",
+      "account CTRL-F-7701"
+     ],
+     [
+      "CFTC and CME",
+      "Daily segregation calculation",
+      "daily",
+      ""
+     ]
+    ],
+    "docs": [
+     [
+      "Contract specifications",
+      "SR3 with the worked example",
+      "ts"
+     ],
+     [
+      "Order",
+      "FIX 35=D, 2,000 SR3H7 at 95.650",
+      "1|FIX API"
+     ],
+     [
+      "Fill",
+      "FIX 35=8, average 95.6475",
+      "6|FIX API"
+     ],
+     [
+      "Margin call",
+      "Call on the fund's account",
+      "9|Email"
+     ],
+     [
+      "Margin report",
+      "CME Clearing house report",
+      "8|CME Clearing"
+     ],
+     [
+      "Order to Globex",
+      "iLink 3 NewOrderSingle, 2,000 SR3H7",
+      "3|Globex"
+     ],
+     [
+      "Trade register",
+      "CME Clearing FIXML, both fills",
+      "5|CME Clearing"
+     ],
+     [
+      "Agreement",
+      "FCM customer agreement, CME rules",
+      ""
+     ]
+    ],
+    "view": "dealer"
+   }
+  ],
+  "pay": [
+   [
+    "The bank posts initial margin for the new SR3 position",
+    "Fedwire Funds, pacs.009",
+    "USD 1,000,000.00",
+    "10/29/26",
+    "UETR 5b6332da-4c8c-411d-96b0-e77c80d266da; IMAD 20261029HRGVF001002201",
+    "Bank (FCM) \u2192 CME Clearing",
+    [
+     "-",
+     ""
+    ],
+    "8|Fedwire"
+   ],
+   [
+    "CME pays the day\u2019s variation margin on the SR3 position",
+    "Fedwire Funds, pacs.009",
+    "USD 50,000.00",
+    "10/30/26",
+    "UETR 77cbfade-e0fd-4f56-9ddf-d7d27f5ce91d; IMAD 20261030HRGVF001003107",
+    "CME Clearing \u2192 Bank (FCM)",
+    [
+     "-",
+     ""
+    ],
+    "10|Fedwire"
+   ],
+   [
+    "The last variation margin: the contract settles to compounded SOFR",
+    "Fedwire Funds, pacs.009",
+    "USD 9,500.00",
+    "06/17/27",
+    "UETR ad5dc34d-494e-424a-9092-534cc9b5c3cc; IMAD 20270617HRGVF001001906",
+    "CME Clearing \u2192 Bank (FCM)",
+    [
+     "-",
+     ""
+    ],
+    "14|Fedwire"
+   ]
+  ],
+  "life": [
+   [
+    "10/28/26 10:02",
+    "1",
+    "Order",
+    "Client \u2192 Bank",
+    [
+     "1|FIX API",
+     "1|Voice"
+    ]
+   ],
+   [
+    "10/28/26 10:02",
+    "2",
+    "Pre-trade risk check by the FCM",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26 10:02",
+    "3",
+    "Order to CME Globex",
+    "Bank \u2192 Market",
+    [
+     "3|Globex"
+    ]
+   ],
+   [
+    "10/28/26",
+    "4",
+    "Matched trades to clearing",
+    "Market \u2192 CME Clearing",
+    [
+     "4|Globex"
+    ]
+   ],
+   [
+    "10/28/26",
+    "5",
+    "Cleared trade record",
+    "CME Clearing \u2192 Bank",
+    [
+     "5|CME Clearing"
+    ]
+   ],
+   [
+    "10/28/26 10:02",
+    "6",
+    "Fill report",
+    "Bank \u2192 Client",
+    [
+     "6|FIX API",
+     "6|Platform"
+    ]
+   ],
+   [
+    "10/28/26",
+    "7",
+    "Trades booked in the futures back office",
+    "Bank",
+    []
+   ],
+   [
+    "10/29/26 08:10",
+    "8",
+    "Initial margin call",
+    "CME Clearing \u2192 Bank",
+    [
+     "8|CME Clearing",
+     "8|Fedwire"
+    ]
+   ],
+   [
+    "10/29/26 07:52",
+    "9",
+    "Margin call to the client",
+    "Bank \u2192 Client",
+    [
+     "9|Platform",
+     "9|Email"
+    ]
+   ],
+   [
+    "twice daily; USD 50,000 received 10/30/26",
+    "10",
+    "Daily variation margin",
+    "CME Clearing \u2192 Bank",
+    [
+     "10|CME Clearing",
+     "10|Fedwire"
+    ]
+   ],
+   [
+    "daily, shortfalls called by 09:00",
+    "11",
+    "Daily statement and VM",
+    "Bank \u2192 Client",
+    [
+     "11|Platform",
+     "11|Email"
+    ]
+   ],
+   [
+    "daily",
+    "12",
+    "Daily segregation calculation and reporting to the CFTC and the exchange",
+    "Bank",
+    []
+   ],
+   [
+    "06/15/27",
+    "13",
+    "Last trading day",
+    "Bank",
+    []
+   ],
+   [
+    "06/17/27",
+    "14",
+    "Final cash settlement",
+    "CME Clearing \u2192 Bank",
+    [
+     "14|CME Clearing",
+     "14|Fedwire"
+    ]
+   ],
+   [
+    "06/17/27, or rolled before expiry",
+    "15",
+    "Position closed",
+    "Bank \u2192 Client",
+    [
+     "15|Platform",
+     "15|Email"
+    ]
+   ]
+  ],
+  "parties": [
+   [
+    "FCM, executing and clearing broker, CME member 991",
+    "Hargrove Bank, N.A.",
+    "ZZHARGROVEUSBK000065",
+    "HRGVUS33"
+   ],
+   [
+    "Customer, account CTRL-F-7701",
+    "Cottrell Macro Fund LP",
+    "ZZCOTTRE01USFD000007",
+    ""
+   ],
+   [
+    "Investment manager",
+    "Cottrell Capital Partners",
+    "ZZBUTTONBUUSX0000045",
+    "CTRLUS33"
+   ],
+   [
+    "Exchange",
+    "CME Globex",
+    "",
+    ""
+   ],
+   [
+    "Clearing house",
+    "CME Clearing",
+    "",
+    ""
+   ]
+  ],
+  "refs": [
+   [
+    "Client order",
+    "CTRL-SR3-2610280017"
+   ],
+   [
+    "FCM order",
+    "HRGV-F-2610280551"
+   ],
+   [
+    "Execution",
+    "HRGV-F-2610280551-2"
+   ],
+   [
+    "Futures account",
+    "CTRL-F-7701"
+   ]
+  ]
+ },
+ "trade_file": {
+  "id": "BNK_US/rates-sofr-futures",
+  "title": "SOFR Futures, the Bank as Futures Commission Merchant",
+  "cls": "Rates",
+  "trade_date": "2026-10-28",
+  "parties": [
+   {
+    "role": "Client",
+    "registry": "exmf",
+    "steps": 5,
+    "entity": "exmf",
+    "institution_type": "hedge-fund",
+    "basis": "stated"
+   },
+   {
+    "role": "Bank",
+    "registry": "party:exdb",
+    "steps": 14
+   },
+   {
+    "role": "Market",
+    "registry": "sys:tradeweb",
+    "steps": 2,
+    "institution_type": "market",
+    "basis": "assumed"
+   },
+   {
+    "role": "CME Clearing",
+    "registry": "sys:cme-clearing",
+    "steps": 5
+   }
+  ],
+  "references": [
+   {
+    "name": "Bank trade reference",
+    "value": "HRGV-RATESSOFRFUTUR-2610280001",
+    "rule": "valid_iso_ref35"
+   },
+   {
+    "name": "UTI",
+    "value": "ZZHARGROVEUSBK000065HRGVUSRATESSOFRFUTURES2610280001",
+    "rule": "valid_uti"
+   },
+   {
+    "name": "UETR (cash leg)",
+    "value": "984515d5-78fd-4dad-8d77-22029ab7c0d9",
+    "rule": "valid_uetr"
+   },
+   {
+    "name": "IMAD (cash leg)",
+    "value": "20261028HRGVF001000001",
+    "rule": "valid_imad"
+   }
+  ],
+  "econ": [
+   [
+    "Contracts",
+    "2,000",
+    "in",
+    ""
+   ],
+   [
+    "Limit price",
+    "95.65",
+    "in",
+    ""
+   ],
+   [
+    "USD per bp per contract",
+    "USD 25",
+    "in",
+    ""
+   ],
+   [
+    "Implied rate, %",
+    "4.350%",
+    "der",
+    "100 \u2212 95.650"
+   ],
+   [
+    "USD per bp, all contracts",
+    "USD 50,000",
+    "der",
+    "2,000 \u00d7 25"
+   ],
+   [
+    "March 2027 contract, last trading day",
+    "2027-06-15",
+    "der",
+    "business day before the third Wednesday of June, the end of the 03/17/27 to 06/16/27 reference quarter"
+   ]
+  ],
+  "dates": {
+   "last": "2027-06-15"
+  },
+  "coverage": "full",
+  "as_of": "2026-11-23",
+  "party_details": [
+   {
+    "bic": "HRGVUS33",
+    "label": "FCM, executing and clearing broker, CME member 991",
+    "lei": "ZZHARGROVEUSBK000065",
+    "name": "Hargrove Bank, N.A."
+   },
+   {
+    "label": "Customer, account CTRL-F-7701",
+    "lei": "ZZCOTTRE01USFD000007",
+    "name": "Cottrell Macro Fund LP"
+   },
+   {
+    "bic": "CTRLUS33",
+    "label": "Investment manager",
+    "lei": "ZZBUTTONBUUSX0000045",
+    "name": "Cottrell Capital Partners"
+   },
+   {
+    "label": "Exchange",
+    "name": "CME Globex"
+   },
+   {
+    "label": "Clearing house",
+    "name": "CME Clearing"
+   }
+  ],
+  "identifiers": [
+   {
+    "field": "Client order",
+    "label": "Client order",
+    "messages": 7,
+    "pos": [
+     0
+    ],
+    "ref": 1,
+    "source": "screen+messages",
+    "steps": [
+     "11|Platform",
+     "15|Email",
+     "15|Platform",
+     "1|FIX API",
+     "6|FIX API",
+     "6|Platform",
+     "9|Platform"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "CTRL-SR3-2610280017"
+   },
+   {
+    "field": "FCM order",
+    "label": "FCM order",
+    "messages": 8,
+    "pos": [
+     1
+    ],
+    "ref": 2,
+    "source": "screen+messages",
+    "steps": [
+     "11|Platform",
+     "15|Email",
+     "15|Platform",
+     "3|Globex",
+     "4|Globex",
+     "6|FIX API",
+     "6|Platform",
+     "9|Platform"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "HRGV-F-2610280551"
+   },
+   {
+    "field": "Execution",
+    "label": "Execution",
+    "messages": 6,
+    "pos": [
+     2
+    ],
+    "ref": 3,
+    "source": "screen+messages",
+    "steps": [
+     "11|Platform",
+     "15|Email",
+     "15|Platform",
+     "6|FIX API",
+     "6|Platform",
+     "9|Platform"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "HRGV-F-2610280551-2"
+   },
+   {
+    "field": "Account",
+    "label": "Futures account",
+    "messages": 5,
+    "pos": [
+     3
+    ],
+    "ref": 4,
+    "source": "screen+messages",
+    "steps": [
+     "10|CME Clearing",
+     "1|FIX API",
+     "1|Voice",
+     "6|FIX API",
+     "8|CME Clearing"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "CTRL-F-7701"
+   },
+   {
+    "label": "Contract",
+    "pos": [
+     4
+    ],
+    "source": "screen",
+    "trades": [
+     0
+    ],
+    "value": "SR3H7"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "8|Fedwire"
+    ],
+    "value": "20261029HRGVF001002201"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "EndToEndId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "8|Fedwire"
+    ],
+    "value": "CME-IM-261028-HRGV"
+   },
+   {
+    "field": "CdtrAcct",
+    "label": "CdtrAcct",
+    "messages": 3,
+    "source": "messages",
+    "steps": [
+     "10|Fedwire",
+     "14|Fedwire",
+     "8|Fedwire"
+    ],
+    "value": "HRGV-FCM-CUSTSEG-01"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "10|Fedwire"
+    ],
+    "value": "20261030HRGVF001003107"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "EndToEndId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "10|Fedwire"
+    ],
+    "value": "CME-VM-261029-HRGV"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|Fedwire"
+    ],
+    "value": "20270617HRGVF001001906"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "EndToEndId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|Fedwire"
+    ],
+    "value": "CME-VM-270616-HRGV"
+   },
+   {
+    "field": "5392 SenderID",
+    "label": "5392 SenderID",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "3|Globex"
+    ],
+    "value": "HRGVTRD07"
+   },
+   {
+    "field": "17 ExecID",
+    "label": "17 ExecID",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "4|Globex"
+    ],
+    "value": "CME-SR3-62552214"
+   },
+   {
+    "field": "Reference",
+    "label": "Reference",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|CME Clearing"
+    ],
+    "value": "CC2027061744512924"
+   }
+  ],
+  "reporting": [
+   {
+    "date": {
+     "text": "daily"
+    },
+    "reference": {
+     "text": "account CTRL-F-7701"
+    },
+    "regime": "CFTC",
+    "trade": 0,
+    "who": "Large trader reporting, Part 17"
+   },
+   {
+    "date": {
+     "text": "daily"
+    },
+    "reference": {
+     "text": ""
+    },
+    "regime": "CFTC and CME",
+    "trade": 0,
+    "who": "Daily segregation calculation"
+   }
+  ],
+  "risk": [
+   {
+    "measure": "Position",
+    "note": "",
+    "tag": "s",
+    "text": [
+     "None, agent and FCM",
+     "+ USD 50,000 per bp fall in rates"
+    ],
+    "trade": 0
+   },
+   {
+    "measure": "Customer funds",
+    "note": "",
+    "tag": "s",
+    "text": "Segregated under CFTC 1.25",
+    "trade": 0
+   },
+   {
+    "measure": "Margin model",
+    "note": "",
+    "tag": "s",
+    "text": "SPAN 2, offsets across the SOFR strip",
+    "trade": 0
+   },
+   {
+    "measure": "Limits",
+    "note": "",
+    "tag": "s",
+    "text": "CME position accountability; large trader reporting (Form 102, Part 17)",
+    "trade": 0
+   }
+  ],
+  "settlement": [],
+  "messages": {
+   "Term sheet": [
+    {
+     "meta": {
+      "std": "Contract specifications, CME Group",
+      "fam": "doc",
+      "name": "Term sheet",
+      "code": "Contract specifications",
+      "title": "The exchange\u2019s contract specifications for the SOFR future, with the client\u2019s order",
+      "frm": "Exchange (CME)",
+      "to": "Market participants",
+      "note": "Illustrative: the client and the broker are fictional; the specifications are summarized from the exchange\u2019s published terms. The fills and the daily margin come on the broker\u2019s statements (steps 6 and 11).",
+      "check": "Terms checked against the worked example: 2,000 \u00d7 USD 25 = USD 50,000 per bp; (95.645 + 95.650) / 2 = 95.6475, 100 \u2212 95.6475 = 4.3525%; 2,000 \u00d7 USD 500 = USD 1,000,000; (95.715 \u2212 95.6475) \u00d7 100 = 6.75 bp \u00d7 USD 50,000 = USD 337,500; (95.8919 \u2212 95.6475) \u00d7 100 \u00d7 25 \u00d7 2,000 = USD 1,222,000; the third Wednesday of June 2027 is Jun 16, 2027, the business day before is Jun 15, 2027"
+     },
+     "rows": [
+      [
+       "Document",
+       "Contract specifications",
+       [],
+       "There is no term sheet for a listed future: the exchange\u2019s contract specifications set the terms of every contract, and the client\u2019s broker confirms the fills and the margin on its daily statement. The specifications here are those of the CME contract; the last section adds the client\u2019s order from the flow.",
+       "k0"
+      ],
+      [
+       "Contract Size",
+       "{0} per basis point (USD 2,500 \u00d7 the contract-grade IMM Index)",
+       [
+        "econ:USD per bp per contract"
+       ],
+       "Fixed by the contract: one basis point on 1,000,000 for a quarter of a year, 1,000,000 \u00d7 0.0001 \u00d7 0.25 = 25",
+       "k1"
+      ],
+      [
+       "Price Quotation",
+       "{0}",
+       [
+        "issue/1"
+       ],
+       "A buyer gains when rates fall; the price is not a bond price",
+       "k2"
+      ],
+      [
+       "Minimum Price Fluctuation",
+       "{0}",
+       [
+        "issue/2"
+       ],
+       "A half or a quarter of a basis point",
+       "k3"
+      ],
+      [
+       "Contract Months",
+       "March, June, September and December, listed several years ahead",
+       [],
+       "Consecutive quarters form the strip that hedges a longer period",
+       "k4"
+      ],
+      [
+       "Reference Quarter",
+       "From and including one IMM date (the third Wednesday of March, June, September or December) to but excluding the next",
+       [],
+       "IMM date to IMM date: Mar 17, 2027 to Jun 16, 2027, 91 days",
+       "k5"
+      ],
+      [
+       "Trading Hours",
+       "{0}",
+       [
+        "issue/5"
+       ],
+       "Nearly around the clock, with a daily one-hour break",
+       "k6"
+      ],
+      [
+       "Last Trading Day",
+       "The business day before the third Wednesday that ends the Reference Quarter: {0:long}",
+       [
+        "econ:March 2027 contract, last trading day"
+       ],
+       "Trading stops once nearly all the fixings of the quarter are known",
+       "k7"
+      ],
+      [
+       "Final Settlement Price",
+       "{0}",
+       [
+        "issue/6"
+       ],
+       "The last fixing of the quarter sets the final price",
+       "k8"
+      ],
+      [
+       "SOFR Source",
+       "{0}",
+       [
+        "issue/7"
+       ],
+       "The benchmark\u2019s official publication; no dealer poll",
+       "k9"
+      ],
+      [
+       "Settlement Method",
+       "Cash settled; no delivery",
+       [],
+       "The last variation margin is the final payment",
+       "k10"
+      ],
+      [
+       "Clearing House",
+       "CME Clearing",
+       [],
+       "A derivatives clearing organization registered with the CFTC; it becomes the buyer to every seller",
+       "k11"
+      ],
+      [
+       "Variation Margin",
+       "In cash, each day against the settlement price",
+       [],
+       "Gains and losses settle daily, so the exposure is one day\u2019s move",
+       "k12"
+      ],
+      [
+       "Initial Margin",
+       "Set by CME Clearing per contract, with offsets across the SOFR strip; the FCM may call more",
+       [],
+       "Collateral against the next day\u2019s move, returned when the position closes",
+       "k13"
+      ],
+      [
+       "Block Trades",
+       "Permitted above the exchange\u2019s minimum size, reported to the exchange",
+       [],
+       "Large trades agreed off the order book",
+       "k14"
+      ],
+      [
+       "Position Limits",
+       "{0}",
+       [
+        "issue/13"
+       ],
+       "Above the levels the exchange can ask about a position or cap it",
+       "k15"
+      ],
+      [
+       "Rules",
+       "CME Rulebook, chapter of the Three-Month SOFR futures; CFTC core principles for designated contract markets",
+       [],
+       "The specifications are exchange rules, filed with the CFTC",
+       "k16"
+      ],
+      [
+       "Order",
+       "Buy {0} March 2027 SR3 at 95.650 or better, October 28, 2026, Cottrell Macro Fund LP through Hargrove Bank as FCM",
+       [
+        "econ:Contracts"
+       ],
+       "A hedge fund positioned for fewer rate rises than the curve prices",
+       "k17"
+      ],
+      [
+       "Fill",
+       "{0}",
+       [
+        "issue/15"
+       ],
+       "Matched on the order book against anonymous counterparties",
+       "k18"
+      ],
+      [
+       "Value of a Basis Point",
+       "{0} on {1} contracts",
+       [
+        "econ:USD per bp, all contracts",
+        "econ:Contracts"
+       ],
+       "2,000 \u00d7 25",
+       "k19"
+      ],
+      [
+       "Initial Margin",
+       "{0}",
+       [
+        "issue/16"
+       ],
+       "Illustrative level",
+       "k20"
+      ],
+      [
+       "Commission",
+       "{0}",
+       [
+        "issue/17"
+       ],
+       "The broker\u2019s charge, debited with the first variation margin",
+       "k21"
+      ],
+      [
+       "First Five Days",
+       "{0}",
+       [
+        "issue/18"
+       ],
+       "6.75 bp above the fill, received day by day in cash",
+       "k22"
+      ],
+      [
+       "If Held to Expiry",
+       "{0}",
+       [
+        "issue/19"
+       ],
+       "The sum of the daily margin from the fill to the final settlement price",
+       "k23"
+      ]
+     ],
+     "lines": [
+      [
+       "CME GROUP, CHICAGO MERCANTILE EXCHANGE (CME)",
+       []
+      ],
+      [
+       "Contract Specifications, Three-Month SOFR Futures (CME Globex:",
+       []
+      ],
+      [
+       "SR3)",
+       []
+      ],
+      [
+       "March 2027 Contract ({0}): Reference Quarter March 17, 2027 to",
+       [
+        "identifiers/4/value"
+       ]
+      ],
+      [
+       "June 16, 2027",
+       []
+      ],
+      [
+       "Contract terms in force on October 28, 2026; worked example",
+       []
+      ],
+      [
+       "illustrative",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Contract Terms",
+       []
+      ],
+      [
+       "Contract Size           {0} per basis point (USD 2,500 \u00d7 the",
+       [
+        "econ:USD per bp per contract"
+       ]
+      ],
+      [
+       "                        contract-grade IMM Index)",
+       []
+      ],
+      [
+       "Price Quotation         100 minus R, where R is the compounded",
+       []
+      ],
+      [
+       "                        SOFR of the Reference Quarter, in",
+       []
+      ],
+      [
+       "                        percent",
+       []
+      ],
+      [
+       "Minimum Price Fluctuation",
+       []
+      ],
+      [
+       "                        0.005 (USD 12.50); 0.0025 (USD 6.25) for",
+       []
+      ],
+      [
+       "                        the nearest expiring contract month",
+       []
+      ],
+      [
+       "Contract Months         March, June, September and December,",
+       []
+      ],
+      [
+       "                        listed several years ahead",
+       []
+      ],
+      [
+       "Reference Quarter       From and including one IMM date (the",
+       []
+      ],
+      [
+       "                        third Wednesday of March, June,",
+       []
+      ],
+      [
+       "                        September or December) to but excluding",
+       []
+      ],
+      [
+       "                        the next",
+       []
+      ],
+      [
+       "Trading Hours           CME Globex: Sunday to Friday, 5:00 p.m.",
+       []
+      ],
+      [
+       "                        to 4:00 p.m. Chicago time",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Termination and Settlement",
+       []
+      ],
+      [
+       "Last Trading Day        The business day before the third",
+       []
+      ],
+      [
+       "                        Wednesday that ends the Reference",
+       []
+      ],
+      [
+       "                        Quarter: {0:long}",
+       [
+        "econ:March 2027 contract, last trading day"
+       ]
+      ],
+      [
+       "Final Settlement Price  100 minus SOFR compounded daily over the",
+       []
+      ],
+      [
+       "                        Reference Quarter, Actual/360",
+       []
+      ],
+      [
+       "SOFR Source             Published by the Federal Reserve Bank of",
+       []
+      ],
+      [
+       "                        New York at about 8:00 a.m. New York",
+       []
+      ],
+      [
+       "                        time for the previous business day",
+       []
+      ],
+      [
+       "Settlement Method       Cash settled; no delivery",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Clearing and Margin",
+       []
+      ],
+      [
+       "Clearing House          CME Clearing",
+       []
+      ],
+      [
+       "Variation Margin        In cash, each day against the settlement",
+       []
+      ],
+      [
+       "                        price",
+       []
+      ],
+      [
+       "Initial Margin          Set by CME Clearing per contract, with",
+       []
+      ],
+      [
+       "                        offsets across the SOFR strip; the FCM",
+       []
+      ],
+      [
+       "                        may call more",
+       []
+      ],
+      [
+       "Block Trades            Permitted above the exchange\u2019s minimum",
+       []
+      ],
+      [
+       "                        size, reported to the exchange",
+       []
+      ],
+      [
+       "Position Limits         Position accountability levels set by",
+       []
+      ],
+      [
+       "                        CME; large trader reporting to the CFTC",
+       []
+      ],
+      [
+       "                        (Part 17)",
+       []
+      ],
+      [
+       "Rules                   CME Rulebook, chapter of the Three-Month",
+       []
+      ],
+      [
+       "                        SOFR futures; CFTC core principles for",
+       []
+      ],
+      [
+       "                        designated contract markets",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "The Worked Example",
+       []
+      ],
+      [
+       "Order                   Buy {0} March 2027 SR3 at 95.650 or",
+       [
+        "econ:Contracts"
+       ]
+      ],
+      [
+       "                        better, October 28, 2026, Bittern Fork Macro",
+       []
+      ],
+      [
+       "                        Fund LP through Hargrove Bank as",
+       []
+      ],
+      [
+       "                        FCM",
+       []
+      ],
+      [
+       "Fill                    95.645 and 95.650, average 95.6475, a",
+       []
+      ],
+      [
+       "                        rate of 4.3525%",
+       []
+      ],
+      [
+       "Value of a Basis Point  {0} on {1} contracts",
+       [
+        "econ:USD per bp, all contracts",
+        "econ:Contracts"
+       ]
+      ],
+      [
+       "Initial Margin          About USD 500 per contract, USD",
+       []
+      ],
+      [
+       "                        1,000,000, posted October 29, 2026",
+       []
+      ],
+      [
+       "Commission              USD 0.50 per contract, USD 1,000, plus",
+       []
+      ],
+      [
+       "                        exchange and NFA fees",
+       []
+      ],
+      [
+       "First Five Days         Settlement price 95.715 on November 3,",
+       []
+      ],
+      [
+       "                        2026: +USD 337,500 of variation margin,",
+       []
+      ],
+      [
+       "                        net",
+       []
+      ],
+      [
+       "If Held to Expiry       SOFR at 4.20% to May 5 and 3.95% after",
+       []
+      ],
+      [
+       "                        (illustrative): R = 4.1081%, final price",
+       []
+      ],
+      [
+       "                        95.8919, +USD 1,222,000",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Summary of the contract terms for information; the exchange\u2019s",
+       []
+      ],
+      [
+       "rules and the clearing house\u2019s rules prevail, and the exchange",
+       []
+      ],
+      [
+       "may amend them.",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Futures involve the risk of loss beyond the initial margin. The",
+       []
+      ],
+      [
+       "worked example is illustrative and is not a recommendation.",
+       []
+      ]
+     ]
+    }
+   ],
+   "NewOrderSingle": [
+    {
+     "meta": {
+      "std": "FIX Latest",
+      "fam": "fix",
+      "name": "NewOrderSingle",
+      "code": "35=D",
+      "title": "The hedge fund sends its order for 2,000 SR3 March",
+      "frm": "Client (hedge fund manager)",
+      "to": "Bank (FCM)",
+      "note": "The FCM runs its pre-trade risk check on the account before routing the order to Globex. On the wire the fields run on one line separated by the SOH character (shown as | in the wire form); here one field per line.",
+      "check": "Checked against the FIX Latest repository (FIX Trading Community Orchestra): tags allowed in the message, code values, required fields, data types, BodyLength and CheckSum",
+      "wire": "8=FIXT.1.1|9=215|35=D|1128=10|49=CTRL|56=HRGVFUT|34=3318|52=20261028-14:02:11.000|11=CTRL-SR3-2610280017|1=CTRL-F-7701|55=SR3|48=SR3H7|22=8|167=FUT|200=202703|207=XCME|54=1|60=20261028-14:02:11.000|38=2000|854=1|40=2|44=95.650|59=0|10=150|"
+     },
+     "rows": [
+      [
+       "8 BeginString",
+       "FIXT.1.1",
+       [],
+       "Session protocol version: FIXT 1.1 carries the application messages",
+       "k0"
+      ],
+      [
+       "9 BodyLength",
+       "215",
+       [],
+       "Number of characters from the next field to the checksum",
+       "k1"
+      ],
+      [
+       "35 MsgType",
+       "D",
+       [],
+       "New order single",
+       "k2"
+      ],
+      [
+       "1128 ApplVerID",
+       "10",
+       [],
+       "Application version: FIX Latest",
+       "k3"
+      ],
+      [
+       "49 SenderCompID",
+       "CTRL",
+       [],
+       "Sender: the hedge fund manager\u2019s order session",
+       "k4"
+      ],
+      [
+       "56 TargetCompID",
+       "HRGVFUT",
+       [],
+       "Target: the bank\u2019s futures order gateway",
+       "k5"
+      ],
+      [
+       "34 MsgSeqNum",
+       "3318",
+       [],
+       "Message sequence number on the session, checked for gaps",
+       "k6"
+      ],
+      [
+       "52 SendingTime",
+       "20261028-14:02:11.000",
+       [],
+       "Sending time, UTC",
+       "k7"
+      ],
+      [
+       "11 ClOrdID",
+       "{0}",
+       [
+        "identifiers/0/value"
+       ],
+       "The client\u2019s order reference",
+       "k8"
+      ],
+      [
+       "1 Account",
+       "{0}",
+       [
+        "identifiers/3/value"
+       ],
+       "The fund\u2019s futures account at the FCM",
+       "k9"
+      ],
+      [
+       "55 Symbol",
+       "SR3",
+       [],
+       "Contract: three-month SOFR futures",
+       "k10"
+      ],
+      [
+       "48 SecurityID",
+       "{0}",
+       [
+        "identifiers/4/value"
+       ],
+       "Exchange symbol of the March 2027 contract",
+       "k11"
+      ],
+      [
+       "22 SecurityIDSource",
+       "8 (Exchange Symbol)",
+       [],
+       "Identifier source: the exchange symbol",
+       "k12"
+      ],
+      [
+       "167 SecurityType",
+       "FUT (Future)",
+       [],
+       "A future",
+       "k13"
+      ],
+      [
+       "200 MaturityMonthYear",
+       "202703",
+       [],
+       "Contract month: March 2027, the quarter from March 17 to June 16, 2027",
+       "k14"
+      ],
+      [
+       "207 SecurityExchange",
+       "XCME",
+       [],
+       "Exchange: CME (MIC XCME)",
+       "k15"
+      ],
+      [
+       "54 Side",
+       "1 (Buy)",
+       [],
+       "Buy",
+       "k16"
+      ],
+      [
+       "60 TransactTime",
+       "20261028-14:02:11.000",
+       [],
+       "Time the order was created, 10:02 New York",
+       "k17"
+      ],
+      [
+       "38 OrderQty",
+       "2000",
+       [],
+       "2,000 contracts: USD 50,000 per basis point (USD 25 each)",
+       "k18"
+      ],
+      [
+       "854 QtyType",
+       "1 (Contracts)",
+       [],
+       "Quantity in contracts",
+       "k19"
+      ],
+      [
+       "40 OrdType",
+       "2 (Limit)",
+       [],
+       "Limit order",
+       "k20"
+      ],
+      [
+       "44 Price",
+       "95.650",
+       [],
+       "Limit 95.650 or better, an implied rate of 4.350%: the strip prices more hikes in 2027",
+       "k21"
+      ],
+      [
+       "59 TimeInForce",
+       "0 (Day)",
+       [],
+       "Good for the day",
+       "k22"
+      ],
+      [
+       "10 CheckSum",
+       "150",
+       [],
+       "Sum of the bytes modulo 256: the receiver rejects the message if it does not match",
+       "k23"
+      ]
+     ],
+     "lines": [
+      [
+       "8=FIXT.1.1",
+       []
+      ],
+      [
+       "9=215",
+       []
+      ],
+      [
+       "35=D",
+       []
+      ],
+      [
+       "1128=10",
+       []
+      ],
+      [
+       "49=CTRL",
+       []
+      ],
+      [
+       "56=HRGVFUT",
+       []
+      ],
+      [
+       "34=3318",
+       []
+      ],
+      [
+       "52=20261028-14:02:11.000",
+       []
+      ],
+      [
+       "11={0}",
+       [
+        "identifiers/0/value"
+       ]
+      ],
+      [
+       "1={0}",
+       [
+        "identifiers/3/value"
+       ]
+      ],
+      [
+       "55=SR3",
+       []
+      ],
+      [
+       "48={0}",
+       [
+        "identifiers/4/value"
+       ]
+      ],
+      [
+       "22=8",
+       []
+      ],
+      [
+       "167=FUT",
+       []
+      ],
+      [
+       "200=202703",
+       []
+      ],
+      [
+       "207=XCME",
+       []
+      ],
+      [
+       "54=1",
+       []
+      ],
+      [
+       "60=20261028-14:02:11.000",
+       []
+      ],
+      [
+       "38=2000",
+       []
+      ],
+      [
+       "854=1",
+       []
+      ],
+      [
+       "40=2",
+       []
+      ],
+      [
+       "44=95.650",
+       []
+      ],
+      [
+       "59=0",
+       []
+      ],
+      [
+       "10=150",
+       []
+      ]
+     ]
+    }
+   ],
+   "ExecutionReport": [
+    {
+     "meta": {
+      "std": "FIX Latest",
+      "fam": "fix",
+      "name": "ExecutionReport",
+      "code": "35=8",
+      "title": "The order is filled: 2,000 SR3 at an average of 95.6475",
+      "frm": "Bank (FCM)",
+      "to": "Client (hedge fund manager)",
+      "note": "The trades clear at CME Clearing in the bank\u2019s customer account, allocated to the fund\u2019s sub-account; the bank is the executing and clearing broker, never the counterparty. On the wire the fields run on one line separated by the SOH character (shown as | in the wire form); here one field per line.",
+      "check": "Checked against the FIX Latest repository (FIX Trading Community Orchestra): tags allowed in the message, code values, required fields, data types, BodyLength and CheckSum",
+      "wire": "8=FIXT.1.1|9=340|35=8|1128=10|49=HRGVFUT|56=CTRL|34=7740|52=20261028-14:02:13.420|37=HRGV-F-2610280551|11=CTRL-SR3-2610280017|17=HRGV-F-2610280551-2|150=F|39=2|1=CTRL-F-7701|55=SR3|48=SR3H7|22=8|167=FUT|200=202703|207=XCME|54=1|38=2000|854=1|40=2|44=95.650|32=1000|31=95.650|30=XCME|151=0|14=2000|6=95.6475|75=20261028|60=20261028-14:02:13.401|12=0.50|13=1|10=221|"
+     },
+     "rows": [
+      [
+       "8 BeginString",
+       "FIXT.1.1",
+       [],
+       "Session protocol version: FIXT 1.1 carries the application messages",
+       "k0"
+      ],
+      [
+       "9 BodyLength",
+       "340",
+       [],
+       "Number of characters from the next field to the checksum",
+       "k1"
+      ],
+      [
+       "35 MsgType",
+       "8",
+       [],
+       "Execution report",
+       "k2"
+      ],
+      [
+       "1128 ApplVerID",
+       "10",
+       [],
+       "Application version: FIX Latest",
+       "k3"
+      ],
+      [
+       "49 SenderCompID",
+       "HRGVFUT",
+       [],
+       "Sender: the bank\u2019s futures gateway",
+       "k4"
+      ],
+      [
+       "56 TargetCompID",
+       "CTRL",
+       [],
+       "Target: the client",
+       "k5"
+      ],
+      [
+       "34 MsgSeqNum",
+       "7740",
+       [],
+       "Message sequence number on the session, checked for gaps",
+       "k6"
+      ],
+      [
+       "52 SendingTime",
+       "20261028-14:02:13.420",
+       [],
+       "Sending time, UTC",
+       "k7"
+      ],
+      [
+       "37 OrderID",
+       "{0}",
+       [
+        "identifiers/1/value"
+       ],
+       "The bank\u2019s order reference",
+       "k8"
+      ],
+      [
+       "11 ClOrdID",
+       "{0}",
+       [
+        "identifiers/0/value"
+       ],
+       "The client\u2019s order it fills",
+       "k9"
+      ],
+      [
+       "17 ExecID",
+       "{0}",
+       [
+        "identifiers/2/value"
+       ],
+       "Execution reference of this, the second fill",
+       "k10"
+      ],
+      [
+       "150 ExecType",
+       "F (Trade)",
+       [],
+       "Trade",
+       "k11"
+      ],
+      [
+       "39 OrdStatus",
+       "2 (Filled)",
+       [],
+       "Filled",
+       "k12"
+      ],
+      [
+       "1 Account",
+       "{0}",
+       [
+        "identifiers/3/value"
+       ],
+       "The fund\u2019s futures account",
+       "k13"
+      ],
+      [
+       "55 Symbol",
+       "SR3",
+       [],
+       "Contract: three-month SOFR futures",
+       "k14"
+      ],
+      [
+       "48 SecurityID",
+       "{0}",
+       [
+        "identifiers/4/value"
+       ],
+       "Exchange symbol of the March 2027 contract",
+       "k15"
+      ],
+      [
+       "22 SecurityIDSource",
+       "8 (Exchange Symbol)",
+       [],
+       "Identifier source: the exchange symbol",
+       "k16"
+      ],
+      [
+       "167 SecurityType",
+       "FUT (Future)",
+       [],
+       "A future",
+       "k17"
+      ],
+      [
+       "200 MaturityMonthYear",
+       "202703",
+       [],
+       "Contract month: March 2027, the quarter from March 17 to June 16, 2027",
+       "k18"
+      ],
+      [
+       "207 SecurityExchange",
+       "XCME",
+       [],
+       "Exchange: CME (MIC XCME)",
+       "k19"
+      ],
+      [
+       "54 Side",
+       "1 (Buy)",
+       [],
+       "Buy",
+       "k20"
+      ],
+      [
+       "38 OrderQty",
+       "2000",
+       [],
+       "Order quantity",
+       "k21"
+      ],
+      [
+       "854 QtyType",
+       "1 (Contracts)",
+       [],
+       "In contracts",
+       "k22"
+      ],
+      [
+       "40 OrdType",
+       "2 (Limit)",
+       [],
+       "Limit order",
+       "k23"
+      ],
+      [
+       "44 Price",
+       "95.650",
+       [],
+       "The limit, 95.650",
+       "k24"
+      ],
+      [
+       "32 LastQty",
+       "1000",
+       [],
+       "This fill: 1,000 contracts",
+       "k25"
+      ],
+      [
+       "31 LastPx",
+       "95.650",
+       [],
+       "At 95.650; the first 1,000 filled at 95.645",
+       "k26"
+      ],
+      [
+       "30 LastMkt",
+       "XCME",
+       [],
+       "Market of execution: CME Globex",
+       "k27"
+      ],
+      [
+       "151 LeavesQty",
+       "0",
+       [],
+       "Nothing left open",
+       "k28"
+      ],
+      [
+       "14 CumQty",
+       "2000",
+       [],
+       "Total filled: 2,000",
+       "k29"
+      ],
+      [
+       "6 AvgPx",
+       "95.6475",
+       [],
+       "Average price 95.6475: half at 95.645, half at 95.650",
+       "k30"
+      ],
+      [
+       "75 TradeDate",
+       "20261028",
+       [],
+       "Trade date",
+       "k31"
+      ],
+      [
+       "60 TransactTime",
+       "20261028-14:02:13.401",
+       [],
+       "Time of the fill",
+       "k32"
+      ],
+      [
+       "12 Commission",
+       "0.50",
+       [],
+       "Commission USD 0.50",
+       "k33"
+      ],
+      [
+       "13 CommType",
+       "1 (Per Unit)",
+       [],
+       "Per contract: USD 1,000 on 2,000 lots, before exchange and NFA fees",
+       "k34"
+      ],
+      [
+       "10 CheckSum",
+       "221",
+       [],
+       "Sum of the bytes modulo 256: the receiver rejects the message if it does not match",
+       "k35"
+      ]
+     ],
+     "lines": [
+      [
+       "8=FIXT.1.1",
+       []
+      ],
+      [
+       "9=340",
+       []
+      ],
+      [
+       "35=8",
+       []
+      ],
+      [
+       "1128=10",
+       []
+      ],
+      [
+       "49=HRGVFUT",
+       []
+      ],
+      [
+       "56=CTRL",
+       []
+      ],
+      [
+       "34=7740",
+       []
+      ],
+      [
+       "52=20261028-14:02:13.420",
+       []
+      ],
+      [
+       "37={0}",
+       [
+        "identifiers/1/value"
+       ]
+      ],
+      [
+       "11={0}",
+       [
+        "identifiers/0/value"
+       ]
+      ],
+      [
+       "17={0}",
+       [
+        "identifiers/2/value"
+       ]
+      ],
+      [
+       "150=F",
+       []
+      ],
+      [
+       "39=2",
+       []
+      ],
+      [
+       "1={0}",
+       [
+        "identifiers/3/value"
+       ]
+      ],
+      [
+       "55=SR3",
+       []
+      ],
+      [
+       "48={0}",
+       [
+        "identifiers/4/value"
+       ]
+      ],
+      [
+       "22=8",
+       []
+      ],
+      [
+       "167=FUT",
+       []
+      ],
+      [
+       "200=202703",
+       []
+      ],
+      [
+       "207=XCME",
+       []
+      ],
+      [
+       "54=1",
+       []
+      ],
+      [
+       "38=2000",
+       []
+      ],
+      [
+       "854=1",
+       []
+      ],
+      [
+       "40=2",
+       []
+      ],
+      [
+       "44=95.650",
+       []
+      ],
+      [
+       "32=1000",
+       []
+      ],
+      [
+       "31=95.650",
+       []
+      ],
+      [
+       "30=XCME",
+       []
+      ],
+      [
+       "151=0",
+       []
+      ],
+      [
+       "14=2000",
+       []
+      ],
+      [
+       "6=95.6475",
+       []
+      ],
+      [
+       "75=20261028",
+       []
+      ],
+      [
+       "60=20261028-14:02:13.401",
+       []
+      ],
+      [
+       "12=0.50",
+       []
+      ],
+      [
+       "13=1",
+       []
+      ],
+      [
+       "10=221",
+       []
+      ]
+     ]
+    }
+   ],
+   "iLink 3 order": [
+    {
+     "meta": {
+      "std": "CME iLink 3: Simple Binary Encoding on the wire, shown here as its FIX tag=value equivalent (the tags CME publishes for each field)",
+      "fam": "fix",
+      "name": "iLink 3 order",
+      "code": "514 NewOrderSingle514",
+      "title": "The bank routes the fund\u2019s order to CME Globex: buy 2,000 SR3H7 at 95.65",
+      "frm": "Bank (FCM iLink 3 session)",
+      "to": "CME Globex",
+      "note": "iLink 3 sends this order in Simple Binary Encoding (template 514, NewOrderSingle514); the gateway acknowledges it with an ExecutionReportNew522, and the fill follows as an ExecutionReportTradeOutright525.",
+      "check": "Checked: the standard tags against the FIX Latest repository (data types and code values); the venue tags and codes against the venue\u2019s published message specification",
+      "generic": false
+     },
+     "rows": [
+      [
+       "SBE header",
+       "template 514 NewOrderSingle514",
+       [],
+       "The binary header names the template; the fields follow in its fixed order",
+       "hdr"
+      ],
+      [
+       "9726 SeqNum",
+       "880512",
+       [],
+       "Sequence number on the FCM\u2019s iLink 3 session",
+       "k0"
+      ],
+      [
+       "44 Price",
+       "{0}",
+       [
+        "econ:Limit price"
+       ],
+       "The client\u2019s limit, 95.650: 100 minus a 4.35% compounded SOFR for the quarter",
+       "k1"
+      ],
+      [
+       "38 OrderQty",
+       "2000",
+       [],
+       "2,000 contracts, USD 25 per bp each",
+       "k2"
+      ],
+      [
+       "48 SecurityID",
+       "31187",
+       [],
+       "The Globex identifier of SR3H7 (illustrative number); the order carries no symbol",
+       "k3"
+      ],
+      [
+       "54 Side",
+       "1 (Buy)",
+       [],
+       "Buy for the fund",
+       "k4"
+      ],
+      [
+       "5392 SenderID",
+       "{0}",
+       [
+        "identifiers/12/value"
+       ],
+       "Operator ID registered with CME (Rule 576)",
+       "k5"
+      ],
+      [
+       "11 ClOrdID",
+       "{0}",
+       [
+        "identifiers/1/value"
+       ],
+       "The FCM\u2019s order reference for the client order CTRL-SR3-2610280017",
+       "k6"
+      ],
+      [
+       "1505 PartyDetailsListReqID",
+       "7700142",
+       [],
+       "The registered party details: clearing firm 991, customer account CTRL-F-7701, customer origin (illustrative number)",
+       "k7"
+      ],
+      [
+       "2422 OrderRequestID",
+       "2610280551",
+       [],
+       "Identifies this request",
+       "k8"
+      ],
+      [
+       "5297 SendingTimeEpoch",
+       "1793196131250000000",
+       [],
+       "14:02:11.250 UTC, 09:02:11.250 Chicago, after the pre-trade check",
+       "k9"
+      ],
+      [
+       "9537 Location",
+       "US",
+       [],
+       "Location of the head trader",
+       "k10"
+      ],
+      [
+       "40 OrdType",
+       "2 (Limit)",
+       [],
+       "Limit order",
+       "k11"
+      ],
+      [
+       "59 TimeInForce",
+       "0 (Day)",
+       [],
+       "Day order, as the client sent it",
+       "k12"
+      ],
+      [
+       "1028 ManualOrderIndicator",
+       "0 (Automated)",
+       [],
+       "Routed by the FCM\u2019s system",
+       "k13"
+      ]
+     ],
+     "lines": [
+      [
+       "SBE template 514 NewOrderSingle514",
+       []
+      ],
+      [
+       "9726=880512",
+       []
+      ],
+      [
+       "44={0}",
+       [
+        "econ:Limit price"
+       ]
+      ],
+      [
+       "38=2000",
+       []
+      ],
+      [
+       "48=31187",
+       []
+      ],
+      [
+       "54=1",
+       []
+      ],
+      [
+       "5392={0}",
+       [
+        "identifiers/12/value"
+       ]
+      ],
+      [
+       "11={0}",
+       [
+        "identifiers/1/value"
+       ]
+      ],
+      [
+       "1505=7700142",
+       []
+      ],
+      [
+       "2422=2610280551",
+       []
+      ],
+      [
+       "5297=1793196131250000000",
+       []
+      ],
+      [
+       "9537=US",
+       []
+      ],
+      [
+       "40=2",
+       []
+      ],
+      [
+       "59=0",
+       []
+      ],
+      [
+       "1028=0",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  "issue": [
+   [
+    "Document",
+    "Contract specifications",
+    "There is no term sheet for a listed future: the exchange\u2019s contract specifications set the terms of every contract, and the client\u2019s broker confirms the fills and the margin on its daily statement. The specifications here are those of the CME contract; the last section adds the client\u2019s order from the flow."
+   ],
+   [
+    "Price Quotation",
+    "100 minus R, where R is the compounded SOFR of the Reference Quarter, in percent",
+    "A buyer gains when rates fall; the price is not a bond price"
+   ],
+   [
+    "Minimum Price Fluctuation",
+    "0.005 (USD 12.50); 0.0025 (USD 6.25) for the nearest expiring contract month",
+    "A half or a quarter of a basis point"
+   ],
+   [
+    "Contract Months",
+    "March, June, September and December, listed several years ahead",
+    "Consecutive quarters form the strip that hedges a longer period"
+   ],
+   [
+    "Reference Quarter",
+    "From and including one IMM date (the third Wednesday of March, June, September or December) to but excluding the next",
+    "IMM date to IMM date: Mar 17, 2027 to Jun 16, 2027, 91 days"
+   ],
+   [
+    "Trading Hours",
+    "CME Globex: Sunday to Friday, 5:00 p.m. to 4:00 p.m. Chicago time",
+    "Nearly around the clock, with a daily one-hour break"
+   ],
+   [
+    "Final Settlement Price",
+    "100 minus SOFR compounded daily over the Reference Quarter, Actual/360",
+    "The last fixing of the quarter sets the final price"
+   ],
+   [
+    "SOFR Source",
+    "Published by the Federal Reserve Bank of New York at about 8:00 a.m. New York time for the previous business day",
+    "The benchmark\u2019s official publication; no dealer poll"
+   ],
+   [
+    "Settlement Method",
+    "Cash settled; no delivery",
+    "The last variation margin is the final payment"
+   ],
+   [
+    "Clearing House",
+    "CME Clearing",
+    "A derivatives clearing organization registered with the CFTC; it becomes the buyer to every seller"
+   ],
+   [
+    "Variation Margin",
+    "In cash, each day against the settlement price",
+    "Gains and losses settle daily, so the exposure is one day\u2019s move"
+   ],
+   [
+    "Initial Margin",
+    "Set by CME Clearing per contract, with offsets across the SOFR strip; the FCM may call more",
+    "Collateral against the next day\u2019s move, returned when the position closes"
+   ],
+   [
+    "Block Trades",
+    "Permitted above the exchange\u2019s minimum size, reported to the exchange",
+    "Large trades agreed off the order book"
+   ],
+   [
+    "Position Limits",
+    "Position accountability levels set by CME; large trader reporting to the CFTC (Part 17)",
+    "Above the levels the exchange can ask about a position or cap it"
+   ],
+   [
+    "Rules",
+    "CME Rulebook, chapter of the Three-Month SOFR futures; CFTC core principles for designated contract markets",
+    "The specifications are exchange rules, filed with the CFTC"
+   ],
+   [
+    "Fill",
+    "95.645 and 95.650, average 95.6475, a rate of 4.3525%",
+    "Matched on the order book against anonymous counterparties"
+   ],
+   [
+    "Initial Margin",
+    "About USD 500 per contract, USD 1,000,000, posted October 29, 2026",
+    "Illustrative level"
+   ],
+   [
+    "Commission",
+    "USD 0.50 per contract, USD 1,000, plus exchange and NFA fees",
+    "The broker\u2019s charge, debited with the first variation margin"
+   ],
+   [
+    "First Five Days",
+    "Settlement price 95.715 on November 3, 2026: +USD 337,500 of variation margin, net",
+    "6.75 bp above the fill, received day by day in cash"
+   ],
+   [
+    "If Held to Expiry",
+    "SOFR at 4.20% to May 5 and 3.95% after (illustrative): R = 4.1081%, final price 95.8919, +USD 1,222,000",
+    "The sum of the daily margin from the fill to the final settlement price"
+   ]
+  ]
+ },
+ "amendable_fields": [
+  {
+   "field": "n",
+   "label": "Contracts",
+   "value": "2,000",
+   "format": "num0"
+  },
+  {
+   "field": "px",
+   "label": "Limit price",
+   "value": "95.65",
+   "format": "num2"
+  },
+  {
+   "field": "bp",
+   "label": "USD per bp per contract",
+   "value": "USD 25",
+   "format": "usd0"
+  }
+ ],
+ "trade_file_matches_spec": false,
+ "disclaimer": "Illustrative: all trades, firms, prices and figures in the Atlas are examples, not market data. Documentation by Ferr\u00e9ol de Naurois, atlas.naurois.net.",
+ "_snapshot": {
+  "fetched": "2026-12-12",
+  "tool": "atlas_trade_screen",
+  "institution": "BNK",
+  "jurisdiction": "us"
+ }
+}

@@ -1,0 +1,164 @@
+/* Shell layout and the shared screen components (HG.table, HG.kpis, HG.kv, HG.badge, panels, toolbars). */
+.app{display:flex;flex-direction:column;height:min(100vh,1200px);width:min(100vw,1920px);margin:0 auto;border-left:1px solid var(--bd);border-right:1px solid var(--bd)}
+html,body{overflow:hidden}
+.body{flex:1;display:flex;min-height:0;position:relative}
+/* the menu is a drawer over the screen: hidden until the menu button opens it, closed again after a choice */
+body.navoff .nav{display:none}
+.body .nav{position:absolute;left:0;top:0;bottom:0;z-index:40;box-shadow:6px 0 18px var(--shadow)}
+#navT{font:inherit;font-size:15px;line-height:1;background:none;border:1px solid var(--cardbd);color:inherit;border-radius:3px;padding:2px 7px;cursor:pointer;margin-right:4px}
+body.home #navT{visibility:hidden}
+/* in-page drop-down list (replaces the native pop-up, which Chrome can draw on the wrong display) */
+.hgpick{position:fixed;z-index:1000;background:var(--card);color:var(--fg);border:1px solid var(--cardbd);border-radius:4px;box-shadow:0 8px 24px var(--shadow);
+  max-height:340px;overflow:auto;padding:3px 0;font:inherit}
+.hgpick div{padding:3px 10px;white-space:nowrap;cursor:pointer}
+.hgpick div.og{color:var(--mut);font-size:11px;cursor:default;padding-top:6px}
+.hgpick div.on{background:var(--cardhd);font-weight:700}
+.hgpick div.hi{background:var(--acc);color:#000}
+.hgpick div.dis{color:var(--mut);cursor:default}
+.nav{width:196px;flex:none;overflow:auto;background:var(--bg2);border-right:1px solid var(--bd);padding:6px 0 12px}
+.nav .ng{color:var(--lab);font-size:11.5px;font-weight:700;padding:10px 12px 4px}
+.nav a{display:flex;text-decoration:none;width:100%;align-items:center;justify-content:space-between;gap:6px;font:inherit;text-align:left;background:none;border:none;border-left:3px solid transparent;color:var(--fg);padding:4px 10px 4px 12px;cursor:pointer}
+.nav a:hover{background:var(--sel)}
+.nav a[aria-current=true]{border-left-color:var(--acc);background:var(--cardhd);font-weight:700}
+.nav .nb{font-size:11px;min-width:18px;text-align:center;border-radius:9px;padding:0 5px;font-weight:700}
+.nav .nb:empty{display:none}
+.nav .nb{background:var(--cardbd);color:var(--fg)}.nav .nb.bad{background:#8B2A22;color:#fff}.nav .nb.warn{background:#7A5A12;color:#fff}.nav .nb.ok{background:#1F5A35;color:#fff}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.main>.scr{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.main>.scr[hidden]{display:none}
+.top .clk{display:flex;align-items:center;gap:6px;background:#000;color:var(--acc);border-radius:4px;padding:2px 6px}
+.top .clk b{font-weight:700;letter-spacing:.04em}
+.top .clk .clkd{font-weight:400;opacity:.85}
+.top .clk button,.top .clk select{background:#222733;color:var(--acc);border:1px solid var(--cardbd)}
+.evs{display:flex;gap:10px;align-items:center;padding:3px 12px;background:var(--strip);border-top:1px solid var(--bd);font-size:12px;min-height:24px}
+.evs .evl{background:var(--acc);color:#000;font-weight:700;padding:0 6px;border-radius:2px;font-size:11px}
+.evs .evt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a.hgl{color:var(--link)}
+
+/* screen frame */
+.scr .hgbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 12px;background:var(--bg2);border-bottom:1px solid var(--bd)}
+.scr .hgbar label{color:var(--lab)}
+.scr .hgbar input,.scr .hgbar select,.scr .hgform input,.scr .hgform select,.scr .hgform textarea{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:3px;padding:3px 6px;color-scheme:dark}
+.scr .hgbar .sp{flex:1}
+.scr .hgbody{flex:1;min-height:0;overflow:auto;padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px}
+.hgsplit{display:grid;grid-template-columns:minmax(0,3fr) minmax(400px,1fr);gap:10px;min-height:0;flex:1}
+.hgsplit>*{min-height:0;overflow:auto}
+.panel{background:var(--card);border:1px solid var(--cardbd);border-radius:6px;box-shadow:0 2px 8px var(--shadow);display:flex;flex-direction:column;min-height:0}
+.panel>.ph{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--cardhd);border-bottom:1px solid var(--cardbd);border-radius:6px 6px 0 0;color:var(--link);font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.03em}
+.panel>.ph .sp{flex:1}
+.panel>.pb{padding:8px 10px;overflow:auto;min-height:0}
+.hgk{display:flex;flex-wrap:wrap;gap:10px}
+.hgk .kpi{background:var(--card);border:1px solid var(--cardbd);border-radius:6px;padding:6px 12px;min-width:150px;box-shadow:0 2px 8px var(--shadow)}
+.hgk .kl{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.hgk .kv{font-size:18px;font-weight:700}
+.hgk .ks{color:var(--mut);font-size:11px}
+.hgk .kpi.ok .kv{color:var(--pos)}.hgk .kpi.bad .kv{color:var(--neg)}.hgk .kpi.warn .kv{color:var(--lab)}.hgk .kpi.info .kv{color:var(--link)}
+.hgtw{overflow:auto}
+table.hgt{width:100%;border-collapse:collapse}
+table.hgt th{position:sticky;top:0;background:var(--cardhd);color:var(--mut);font-weight:400;padding:4px 5px;border-bottom:1px solid var(--cardbd);white-space:nowrap;z-index:1}
+table.hgt td{padding:3px 5px;border-bottom:1px solid var(--bd2);white-space:nowrap}
+table.hgt th.r,table.hgt td.r{text-align:right}table.hgt th.l,table.hgt td.l{text-align:left}
+table.hgt td.wrap{white-space:normal}
+table.hgt tr.lk{cursor:pointer}
+table.hgt tr.lk:hover{background:var(--sel)}
+table.hgt tr.sel{background:var(--sel)}
+table.hgt tr.fresh td{animation:hgfresh 4s ease-out}
+@keyframes hgfresh{0%{background:rgba(242,140,40,.45)}100%{background:transparent}}
+.hgb{display:inline-block;padding:0 7px;border-radius:2px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.hgb.ok{background:#1F3A2A;color:var(--pos)}.hgb.bad{background:#4A1C1A;color:var(--neg)}.hgb.warn{background:#4A3A12;color:var(--lab)}.hgb.info{background:#1E3448;color:var(--link)}.hgb.mut{background:var(--cardhd);color:var(--mut)}
+.hgkv .r{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dotted var(--bd2)}
+.hgkv .r>span:first-child{color:var(--lab)}
+.hgkv .r>span:last-child{font-weight:700;text-align:right}
+.btn,.scr button.btn{font:inherit;background:var(--bg);color:var(--btnfg);border:1px solid var(--btnbd);border-radius:3px;padding:3px 10px;cursor:pointer}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.btn.danger{border-color:var(--neg);color:var(--neg)}
+.btn[disabled]{opacity:.45;cursor:default}
+.hgform{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}
+.hgform label{color:var(--lab)}
+.hgdiff td.diff{color:var(--neg);font-weight:700}
+.hgerr{margin:12px;padding:8px 12px;border:1px solid var(--neg);border-radius:6px;color:var(--neg)}
+.mut{color:var(--mut)}
+.hgtoast{position:fixed;right:16px;bottom:56px;z-index:50;background:var(--cardhd);border:1px solid var(--cardbd);border-left:4px solid var(--acc);border-radius:6px;padding:8px 12px;box-shadow:0 8px 24px var(--shadow);transition:opacity .5s}
+.hgtoast.ok{border-left-color:var(--pos)}.hgtoast.bad{border-left-color:var(--neg)}.hgtoast.out{opacity:0}
+
+/* tighter character spacing everywhere (10% of the character width), controls included */
+button,input,select,textarea,dialog{letter-spacing:-0.06em}
+
+/* the main screen (splash): no menu, buttons by layer */
+body.home .nav{display:none}
+.splash .sp-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:22px 0 18px;text-align:left}
+.splash .ly{display:flex;flex-direction:column;gap:6px;min-width:0}
+.splash .lyh{font-weight:700;color:var(--lab);border-bottom:2px solid var(--acc);padding-bottom:3px}
+.splash .lyn{color:var(--mut);font-size:11px;min-height:44px}
+.splash .tile{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--fg);background:var(--bg);border:1px solid var(--cardbd);
+  border-radius:6px;padding:7px 10px;box-shadow:0 1px 3px var(--shadow)}
+.splash .tile:hover{border-color:var(--acc);background:var(--cardhd)}
+.splash .tile .ico{width:20px;height:20px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.splash .tile .tt{flex:1;min-width:0}
+.splash .tile .nb{border-radius:8px;padding:0 6px;font-size:11px;background:var(--cardbd);color:var(--fg)}
+.splash .tile .nb:empty{display:none}
+.splash .tile .nb.bad{background:#8B2A22;color:#fff}.splash .tile .nb.warn{background:#7A5A12;color:#fff}.splash .tile .nb.ok{background:#1F5A35;color:#fff}
+.splash{flex:1;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 30% 20%,var(--cardhd),var(--bg) 70%)}
+.splash .sp-in{text-align:center;padding:32px 40px;width:min(1480px,94%);background:var(--card);border:1px solid var(--cardbd);border-radius:10px;box-shadow:0 12px 40px var(--shadow)}
+.splash .sp-k{display:inline-block;background:var(--acc);color:#000;font-weight:700;padding:2px 10px;border-radius:3px;letter-spacing:.02em}
+.splash .sp-t{font-size:30px;line-height:1.2;font-weight:700;margin:18px 0 10px}
+.splash .sp-d{color:var(--lab)}
+.splash .sp-c{font-size:18px;font-weight:700;margin:14px 0}
+.splash .sp-h{color:var(--fg)}
+.splash .sp-f{color:var(--mut);font-size:11px;margin-top:18px}
+
+/* fit 1920 x 1200: detail panels wrap their text; list cells truncate long text (full text on hover where the screen sets it) */
+.hgsplit>:last-child table.hgt td,.hgsplit>:last-child table.hgt th{white-space:normal;overflow-wrap:anywhere}
+.hgsplit>:first-child table.hgt td.l{max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.hgsplit>:last-child .hgd-grid2{grid-template-columns:minmax(0,1fr)}
+.hgsplit>:last-child pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.hgsplit>:last-child select,.hgsplit>:last-child input,.hgsplit>:last-child textarea{max-width:100%;min-width:0;box-sizing:border-box}
+.hgsplit>:last-child .hgform{grid-template-columns:auto minmax(0,1fr)}
+
+/* links to the Atlas site in the footers */
+a.ext{color:inherit;text-decoration:underline;text-underline-offset:2px}
+a.ext:hover{color:#fff}
+
+/* resizable splits (split.js) */
+.hgsplit{gap:0 !important}
+.hggut{cursor:col-resize;position:relative}
+.hggut::after{content:'';position:absolute;left:3px;top:0;bottom:0;width:2px;border-radius:1px;background:var(--cardbd)}
+.hggut:hover::after,.hghgut:hover::after{background:var(--acc)}
+.hghgut{flex:none;height:8px;cursor:row-resize;position:relative;margin:-4px 0}
+.hghgut::after{content:'';position:absolute;left:0;right:0;top:3px;height:2px;border-radius:1px;background:var(--cardbd)}
+body.hgdragging{user-select:none;cursor:grabbing}
+
+/* notice when the service stops */
+.hgdown{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+.hgdown .box{background:var(--card);color:var(--fg);border:1px solid var(--cardbd);border-left:4px solid var(--acc);border-radius:8px;padding:20px 26px;
+  box-shadow:0 12px 40px var(--shadow);max-width:520px}
+.hgdown .t{font-size:16px;font-weight:700;margin-bottom:8px}
+.hgdown .a{margin-top:14px}
+.hgdown .n{margin-top:8px;font-size:11px}
+
+/* menu entries with their icon; the splash header: bank name right (the EPAM logo is removed for now) */
+.nav a .ico{width:16px;height:16px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-right:7px}
+.nav a .nt{flex:1;min-width:0}
+.splash .sp-top{display:flex;align-items:center;justify-content:flex-end;margin:-8px 0 6px}
+.splash .sp-logo{height:38px;width:auto}
+
+/* GL T-accounts view */
+.glv{display:inline-flex;gap:4px;margin-right:8px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:12px}
+.tcard{background:var(--bg);border:1px solid var(--cardbd);border-radius:6px;display:flex;flex-direction:column;overflow:hidden}
+.tcard .thead{text-align:center;padding:6px 10px;background:var(--cardhd);border-bottom:2px solid var(--acc);font-weight:700}
+.tcard .tacc{color:var(--acc);margin-right:6px}
+.tcard .tname{color:var(--fg)}
+.tcard .tob{text-align:center;font-size:11px;color:var(--mut);padding:3px 8px;border-bottom:1px solid var(--bd2);background:var(--bg2)}
+.tcard .tcols{display:grid;grid-template-columns:1fr 1fr;flex:1}
+.tcard .tside{padding:4px 8px 6px;min-height:48px}
+.tcard .tdr{border-right:2px solid var(--acc)}
+.tcard .tsh{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-bottom:4px;padding-bottom:2px;border-bottom:1px solid var(--bd2)}
+.tcard .tline{display:flex;justify-content:space-between;gap:8px;padding:1.5px 0;font-size:11.5px}
+.tcard .tmeta{color:var(--lab);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tcard .tamt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tcard .tfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 10px;background:var(--cardhd);border-top:1px solid var(--cardbd);font-size:11.5px;font-weight:700}
+.tcard .tbal{color:var(--link)}
+.tcard .tclick{cursor:pointer;border-radius:3px}
+.tcard .tclick:hover{background:rgba(128,128,128,.12)}

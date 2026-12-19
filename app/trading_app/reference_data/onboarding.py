@@ -1,0 +1,536 @@
+"""Client onboarding (stream D, screen `onboarding`).
+
+Tables
+  onboarding_cases    one case per counterparty: the existing counterparties (complete) and three prospects in progress on the
+                      live day. Columns case_id, cpty_id, name, status (complete, in progress, blocked) and the case details;
+                      status, current_step, blocked_reason and completed_at are derived from the steps visible at the clock.
+  onboarding_actions  every step action, past or scheduled: start, complete, block, unblock, doc (a legal document status),
+                      lei_status (registry status returned by the LEI check), approve (final approval, four eyes).
+
+Steps: 1 KYC and sanctions screening, 2 LEI check, 3 legal documents, 4 settlement instructions, 5 credit line request
+(a request in limitscfg, complete when approved there), 6 product permissions, 7 final approval.
+
+Also serves GET /api/cfgd/badges: the nav badge counts of the six stream D screens."""
+import re, json
+from datetime import datetime, date, timedelta
+from .. import live
+
+D = live.LIVE_DAY
+SLA_MIN = 60
+STEPS = [(1, 'KYC and sanctions screening', 'Financial crime'), (2, 'LEI check', 'Static data'), (3, 'Legal documents', 'Legal'),
+         (4, 'Settlement instructions', 'Static data'), (5, 'Credit line request', 'Credit risk'), (6, 'Product permissions', 'Client onboarding'),
+         (7, 'Final approval', 'Client onboarding')]
+STEP = {n: (name, team) for n, name, team in STEPS}
+_SIG = {}
+
+PROSPECTS = [
+    dict(case_id='OB-P001', cpty_id='P001', name='Halden Ridge Capital LP', type='hedge fund', country='US', lei='ZZHALDENRIUSHF000052',
+         products='FX forwards, FX swaps, USD interest rate swaps (cleared), USD repo',
+         documents=['ISDA 2002 with CSA (VM)', 'GMRA 2011', 'Client clearing agreement'], owner='Dana Whitfield',
+         opened_at=datetime(2026, 12, 7, 10, 0), target_date=date(2026, 12, 17)),
+    dict(case_id='OB-P002', cpty_id='P002', name='Brightwater Orchards Inc', type='corporate', country='US', lei='ZZBRIGHTWUSCO0000072',
+         products='FX forwards', documents=['ISDA 2002 without CSA'], owner='Marcus Ilori',
+         opened_at=datetime(2026, 12, 10, 11, 30), target_date=date(2026, 12, 22)),
+    dict(case_id='OB-P003', cpty_id='P003', name='Kestrel Valley Pension Trust', type='pension', country='GB', lei='ZZKESTRELVGBPF000017',
+         products='GBP and EUR interest rate swaps (cleared), cross-currency swaps, EUR repo',
+         documents=['ISDA 2002 with CSA (VM)', 'GMRA 2011', 'Client clearing agreement'], owner='Dana Whitfield',
+         opened_at=datetime(2026, 12, 11, 9, 15), target_date=date(2026, 12, 21)),
+]
+
+
+def T(h, m=0, d=15):
+    return datetime(2026, 12, d, h, m)
+
+
+def _has(store, t):
+    return store.q('select count(*) n from information_schema.tables where table_name = ?', [t])[0]['n'] > 0
+
+
+def _ready(store):
+    if not _has(store, 'onboarding_actions') or not _has(store, 'onboarding_cases'):
+        init(store, False)
+
+
+def lei_check(lei):
+    """ISO 17442 structure: 20 characters, 18 alphanumeric then 2 numeric check digits; the check digits are verified with
+    ISO 7064 mod 97-10 and reported separately."""
+    s = (lei or '').strip().upper()
+    fmt = bool(re.fullmatch(r'[A-Z0-9]{18}[0-9]{2}', s))
+    cd = None
+    if fmt:
+        cd = int(''.join(str(int(c, 36)) for c in s)) % 97 == 1
+    return {'lei': s, 'format_ok': fmt, 'check_digits_ok': cd, 'length': len(s)}
+
+
+# ---------------------------------------------------------------- init
+def init(store, reset=False):
+    if reset:
+        store.x('drop table if exists onboarding_cases')
+        store.x('drop table if exists onboarding_actions')
+    store.x("""create table if not exists onboarding_cases (case_id varchar, cpty_id varchar, name varchar, type varchar, country varchar,
+               lei varchar, products varchar, documents varchar, owner varchar, opened_at timestamp, target_date date, prospect boolean,
+               status varchar, current_step varchar, blocked_reason varchar, steps_done integer, completed_at timestamp, approved_by varchar,
+               updated_at timestamp)""")
+    store.x("""create table if not exists onboarding_actions (action_id integer, case_id varchar, step_no integer, action varchar, actor varchar,
+               ts timestamp, note varchar, detail varchar, origin varchar)""")
+    if not store.q('select count(*) n from onboarding_cases')[0]['n']:
+        seed(store)
+    rebuild(store, force=True)
+
+
+def seed(store):
+    cases, acts = [], []
+
+    def act(cid, step, action, actor, ts, note='', detail=None, origin='history'):
+        acts.append([len(acts) + 1, cid, step, action, actor, ts, note, detail, origin])
+
+    prods = {r['cpty_id']: r['p'] for r in store.q("""select cpty_id, string_agg(distinct product, ', ' order by product) p from trades
+                                                      where trade_date < DATE '2026-12-15' group by 1""")}
+    repo = {r['cpty_id'] for r in store.q("select distinct cpty_id from trades where family = 'Repo'")}
+    for i, c in enumerate(store.q('select * from ref_counterparties order by cpty_id')):
+        cid = f"OB-{c['cpty_id']}"
+        t0 = datetime(2024, 1, 15, 9, 0) + timedelta(days=37 * i)
+        if c['type'] == 'CCP':
+            docs = ['Clearing membership agreement and rulebook']
+        else:
+            docs = ['ISDA 2002 with CSA (VM)' if c['csa'] == 'Yes' else 'ISDA 2002 without CSA']
+            if c['cpty_id'] in repo:
+                docs.append('GMRA 2011')
+        cases.append([cid, c['cpty_id'], c['name'], c['type'], c['country'], c['lei'], prods.get(c['cpty_id']) or 'Clearing',
+                      json.dumps(docs), 'Dana Whitfield', t0, (t0 + timedelta(days=21)).date(), False])
+        act(cid, 1, 'complete', 'Dana Whitfield', t0 + timedelta(days=3), 'Screening clear: entity, directors and beneficial owners')
+        act(cid, 2, 'lei_status', 'Priya Raman', t0 + timedelta(days=1), 'Registry status Issued', 'Issued')
+        act(cid, 2, 'complete', 'Priya Raman', t0 + timedelta(days=1), 'Format valid; registry status Issued')
+        for d in docs:
+            act(cid, 3, 'doc', 'Dana Whitfield', t0 + timedelta(days=12), d, 'signed')
+        act(cid, 3, 'complete', 'Dana Whitfield', t0 + timedelta(days=12), 'All documents signed')
+        act(cid, 4, 'complete', 'Priya Raman', t0 + timedelta(days=14), 'Standing settlement instructions loaded for USD, EUR, GBP and CAD; call-back done')
+        if c['type'] == 'CCP':
+            act(cid, 5, 'complete', 'Elena Brandt', t0 + timedelta(days=15), 'Not applicable: central counterparty, margined daily')
+        else:
+            act(cid, 5, 'complete', 'Elena Brandt', t0 + timedelta(days=15), 'Credit line approved by Rafael Ortiz')
+        act(cid, 6, 'complete', 'Dana Whitfield', t0 + timedelta(days=16), 'Product permissions set in the booking system')
+        act(cid, 7, 'approve', 'Marcus Ilori', t0 + timedelta(days=17), 'Case approved; counterparty active')
+    for p in PROSPECTS:
+        cases.append([p['case_id'], p['cpty_id'], p['name'], p['type'], p['country'], p['lei'], p['products'], json.dumps(p['documents']),
+                      p['owner'], p['opened_at'], p['target_date'], True])
+    # OB-P001: documents and SSI come in on the live day, then the credit line request goes to credit risk (LR-0006 in limitscfg)
+    c = 'OB-P001'
+    act(c, 1, 'start', 'Dana Whitfield', datetime(2026, 12, 7, 10, 0), 'Screening run')
+    act(c, 1, 'complete', 'Dana Whitfield', datetime(2026, 12, 8, 15, 20), 'Screening clear: entity, directors and beneficial owners; no matches')
+    act(c, 2, 'lei_status', 'Priya Raman', datetime(2026, 12, 7, 10, 5), 'Registry status Issued, next renewal 30 Jun 2027', 'Issued')
+    act(c, 2, 'complete', 'Priya Raman', datetime(2026, 12, 8, 9, 30), 'Format valid; registry status Issued')
+    act(c, 3, 'start', 'Dana Whitfield', datetime(2026, 12, 7, 11, 0), 'Drafts sent to the client')
+    act(c, 3, 'doc', 'Dana Whitfield', datetime(2026, 12, 11, 16, 0), 'ISDA 2002 with CSA (VM)', 'signed')
+    act(c, 3, 'doc', 'Dana Whitfield', datetime(2026, 12, 11, 16, 0), 'Client clearing agreement', 'signed')
+    act(c, 3, 'doc', 'Dana Whitfield', datetime(2026, 12, 9, 12, 0), 'GMRA 2011', 'sent to client')
+    act(c, 3, 'doc', 'Dana Whitfield', T(10, 15), 'GMRA 2011', 'signed', 'scheduled')
+    act(c, 3, 'complete', 'Dana Whitfield', T(10, 15), 'Signed GMRA received from the client; all documents signed', origin='scheduled')
+    act(c, 4, 'start', 'Priya Raman', datetime(2026, 12, 9, 14, 0), 'SSI requested from the client')
+    act(c, 4, 'complete', 'Priya Raman', T(11, 30), 'USD instructions received on letterhead; call-back to the treasurer on file done', origin='scheduled')
+    act(c, 5, 'start', 'Dana Whitfield', T(12, 0), 'Credit line request LR-0006 sent to credit risk', origin='scheduled')
+    # OB-P002: a potential sanctions name match blocks KYC
+    c = 'OB-P002'
+    act(c, 1, 'start', 'Marcus Ilori', datetime(2026, 12, 10, 11, 30), 'Screening run')
+    act(c, 1, 'block', 'Marcus Ilori', T(9, 20), 'Screening returned a potential name match for a director against a sanctions list; '
+        'referred to Financial Crime for second-level review', origin='scheduled')
+    act(c, 2, 'lei_status', 'Priya Raman', datetime(2026, 12, 10, 12, 0), 'Registry status Issued', 'Issued')
+    act(c, 2, 'complete', 'Priya Raman', datetime(2026, 12, 10, 14, 0), 'Format valid; registry status Issued')
+    act(c, 3, 'start', 'Marcus Ilori', datetime(2026, 12, 11, 10, 0), 'ISDA draft sent to the client')
+    act(c, 3, 'doc', 'Marcus Ilori', datetime(2026, 12, 11, 10, 0), 'ISDA 2002 without CSA', 'in negotiation')
+    # OB-P003: the LEI check finds a lapsed LEI, the client renews it during the day
+    c = 'OB-P003'
+    act(c, 1, 'start', 'Dana Whitfield', datetime(2026, 12, 11, 9, 15), 'Screening run')
+    act(c, 1, 'complete', 'Dana Whitfield', datetime(2026, 12, 14, 11, 0), 'Screening clear: trust, trustees and sponsor; no matches')
+    act(c, 2, 'start', 'Priya Raman', datetime(2026, 12, 14, 15, 0), 'LEI lookup requested')
+    act(c, 2, 'lei_status', 'Priya Raman', T(8, 0), 'Registry status Lapsed: renewal was due on 30 Sep 2026', 'Lapsed', 'scheduled')
+    act(c, 2, 'block', 'Priya Raman', T(8, 0), 'LEI lapsed: the client must renew it with its LEI issuer before trading', origin='scheduled')
+    act(c, 2, 'lei_status', 'Priya Raman', T(14, 30), 'Registry status Issued after renewal, next renewal 15 Dec 2027', 'Issued', 'scheduled')
+    act(c, 2, 'unblock', 'Priya Raman', T(14, 30), 'Client confirms the LEI was renewed', origin='scheduled')
+    act(c, 2, 'complete', 'Priya Raman', T(14, 35), 'Format valid; registry status Issued', origin='scheduled')
+    act(c, 3, 'start', 'Dana Whitfield', datetime(2026, 12, 14, 9, 0), 'Drafts sent to the client')
+    act(c, 3, 'doc', 'Dana Whitfield', datetime(2026, 12, 14, 9, 0), 'ISDA 2002 with CSA (VM)', 'in negotiation')
+    act(c, 3, 'doc', 'Dana Whitfield', datetime(2026, 12, 14, 9, 0), 'GMRA 2011', 'in negotiation')
+    act(c, 3, 'doc', 'Dana Whitfield', datetime(2026, 12, 14, 9, 0), 'Client clearing agreement', 'sent to client')
+    act(c, 3, 'doc', 'Dana Whitfield', T(15, 0), 'ISDA 2002 with CSA (VM)', 'agreed, awaiting signature', 'scheduled')
+    store.xmany('insert into onboarding_cases (case_id, cpty_id, name, type, country, lei, products, documents, owner, opened_at, target_date, prospect) '
+                'values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', cases)
+    store.xmany('insert into onboarding_actions values (?, ?, ?, ?, ?, ?, ?, ?, ?)', acts)
+    names = {c[0]: c[2] for c in cases}
+    for a in acts:
+        if a[5] > live.DAY_START:
+            _emit(store, a[1], names[a[1]], a[2], a[3], a[4], a[6], a[7], a[5])
+
+
+def _emit(store, case_id, name, step_no, action, actor, note, detail, ts):
+    sname = STEP[step_no][0]
+    if action == 'doc':
+        title = f"Onboarding {name}: {note} {detail}"
+    elif action == 'lei_status':
+        title = f"Onboarding {name}: LEI registry status {detail}"
+    else:
+        verb = {'start': 'started', 'complete': 'complete', 'block': 'blocked', 'unblock': 'unblocked', 'approve': 'approved', 'note': 'note added'}.get(action, action)
+        title = f"Onboarding {name}: {sname} {verb}" + (f" by {actor}" if action in ('approve', 'complete') else '')
+    live.emit(store, 'onboarding', title, sim_ts=ts, source='onboarding', ref_type='onboarding_case', ref_id=case_id,
+              detail={'step': step_no, 'action': action, 'note': note})
+
+
+# ---------------------------------------------------------------- derived state
+def _credit_reqs(store, now):
+    try:
+        lm = __import__('trading_app.reference_data.limitscfg', fromlist=['requests'])
+        return {r['key']: r for r in lm.requests(store, now) if r['kind'] == 'credit' and r['change'] == 'new'}
+    except Exception:
+        return {}
+
+
+def derive(store, now, case_ids=None):
+    """Steps of each case at the clock: state, last action, documents, LEI status."""
+    cases = store.q('select * from onboarding_cases order by case_id')
+    if case_ids:
+        cases = [c for c in cases if c['case_id'] in case_ids]
+    acts = store.q(f"select * from onboarding_actions where {live.vis_ts('ts')} order by ts, action_id", [now])
+    by = {}
+    for a in acts:
+        by.setdefault(a['case_id'], []).append(a)
+    credit = _credit_reqs(store, now)
+    out = []
+    for c in cases:
+        c = dict(c)
+        c['documents'] = json.loads(c['documents'] or '[]')
+        steps = {n: dict(step_no=n, step=name, team=team, state='not started', since=None, actor=None, note='', blocked_reason=None, actions=[])
+                 for n, name, team in STEPS}
+        docs = {d: 'not received' for d in c['documents']}
+        lei_status = None
+        for a in by.get(c['case_id'], []):
+            s = steps[a['step_no']]
+            s['actions'].append(a)
+            if a['action'] == 'doc':
+                docs[a['note']] = a['detail']
+                continue
+            if a['action'] == 'lei_status':
+                lei_status = a['detail']
+                continue
+            if a['action'] == 'note':
+                continue
+            st = {'start': 'in progress', 'unblock': 'in progress', 'complete': 'complete', 'block': 'blocked', 'approve': 'complete'}[a['action']]
+            s.update(state=st, since=a['ts'], actor=a['actor'], note=a['note'], blocked_reason=a['note'] if st == 'blocked' else None)
+        cr = credit.get(c['cpty_id'])
+        if cr and steps[5]['state'] != 'complete':
+            s = steps[5]
+            s['request'] = {k: cr[k] for k in ('req_id', 'status', 'new_limit', 'new_tenor', 'requested_by', 'requested_at', 'decided_by', 'decided_at')}
+            if cr['status'] in ('approved', 'approved, in force'):
+                s.update(state='complete', since=cr['decided_at'], actor=cr['decided_by'], note=f"Credit line {cr['req_id']} approved by {cr['decided_by']}")
+            elif cr['status'] == 'rejected':
+                s.update(state='blocked', since=cr['decided_at'], actor=cr['decided_by'], note=f"Credit line {cr['req_id']} rejected",
+                         blocked_reason=f"Credit line {cr['req_id']} rejected by {cr['decided_by']}: {cr.get('decision_note') or ''}")
+            else:
+                s.update(state='in progress', since=cr['requested_at'], actor=cr['requested_by'], note=f"Credit line {cr['req_id']} awaiting approval")
+        elif cr:
+            steps[5]['request'] = {k: cr[k] for k in ('req_id', 'status', 'new_limit', 'new_tenor', 'requested_by', 'requested_at', 'decided_by', 'decided_at')}
+        c['docs'] = [{'doc': k, 'status': v} for k, v in docs.items()]
+        c['lei_registry_status'] = lei_status
+        c['lei_check'] = lei_check(c['lei'])
+        c['steps'] = list(steps.values())
+        done = sum(1 for s in c['steps'] if s['state'] == 'complete')
+        blocked = [s for s in c['steps'] if s['state'] == 'blocked']
+        if steps[7]['state'] == 'complete':
+            c['d_status'] = 'complete'
+        elif blocked:
+            c['d_status'] = 'blocked'
+        else:
+            c['d_status'] = 'in progress'
+        nxt = next((s for s in c['steps'] if s['state'] != 'complete'), None)
+        c['d_current'] = nxt['step'] if nxt else 'Done'
+        c['d_blocked'] = '; '.join(f"{s['step']}: {s['blocked_reason']}" for s in blocked) or None
+        c['d_done'] = done
+        c['d_completed_at'] = steps[7]['since'] if steps[7]['state'] == 'complete' else None
+        c['d_approved_by'] = steps[7]['actor'] if steps[7]['state'] == 'complete' else None
+        allts = [a['ts'] for a in by.get(c['case_id'], [])]
+        c['d_updated'] = max(allts) if allts else c['opened_at']
+        # ready for final approval since
+        if all(steps[n]['state'] == 'complete' for n in range(1, 7)) and steps[7]['state'] != 'complete':
+            c['awaiting_approval_since'] = max(steps[n]['since'] for n in range(1, 7) if steps[n]['since'])
+        else:
+            c['awaiting_approval_since'] = None
+        out.append(c)
+    return out
+
+
+def rebuild(store, force=False, now=None):
+    with live._lock:
+        now = now or live.now(store)
+        sig = store.q(f"select count(*) n from onboarding_actions where {live.vis_ts('ts')}", [now])[0]['n']
+        extra = ''
+        if _has(store, 'limitscfg_steps'):
+            extra = store.q(f"select count(*) n from limitscfg_steps where {live.vis_ts('ts')}", [now])[0]['n']
+            extra = (extra, store.q(f"select count(*) n from limitscfg_requests where {live.vis_ts('requested_at')}", [now])[0]['n'])
+        sig = (sig, extra)
+        if not force and _SIG.get('s') == sig:
+            return
+        _SIG['s'] = sig
+        before = {r['case_id']: r['status'] for r in store.q('select case_id, status from onboarding_cases')}
+        for c in derive(store, now):
+            store.x("""update onboarding_cases set status = ?, current_step = ?, blocked_reason = ?, steps_done = ?, completed_at = ?,
+                       approved_by = ?, updated_at = ? where case_id = ?""",
+                    [c['d_status'], c['d_current'], c['d_blocked'], c['d_done'], c['d_completed_at'], c['d_approved_by'], c['d_updated'], c['case_id']])
+            if before.get(c['case_id']) not in (None, c['d_status']) and (c['d_status'] == 'complete' or before.get(c['case_id']) == 'complete'):
+                try:
+                    __import__('trading_app.reference_data.limitscfg', fromlist=['rebuild']).rebuild(store, force=True)
+                except Exception:
+                    pass
+
+
+# ---------------------------------------------------------------- live
+def on_tick(store, now):
+    _ready(store)
+    rebuild(store, now=now)
+
+
+def badge(store, now):
+    _ready(store)
+    cs = [c for c in derive(store, now) if c['prospect'] or c['d_status'] != 'complete']
+    blocked = sum(1 for c in cs if c['d_status'] == 'blocked')
+    open_ = sum(1 for c in cs if c['d_status'] != 'complete')
+    return open_, 'bad' if blocked else ('warn' if open_ else 'ok')
+
+
+def exceptions(store, now):
+    _ready(store)
+    out = []
+    ref = {r['cpty_id']: r for r in store.q('select cpty_id, name, lei from ref_counterparties')}
+    for c in derive(store, now):
+        for s in c['steps']:
+            if s['state'] == 'blocked':
+                out.append(dict(source='onboarding', kind='onboarding step blocked', ref_type='onboarding_case', ref_id=c['case_id'], trade_id=None,
+                                severity='high' if s['step_no'] == 1 else 'medium', opened_at=s['since'], due_at=datetime.combine(c['target_date'], datetime.min.time()),
+                                owner=s['team'], title=f"{c['name']}: {s['step']} blocked", detail=s['blocked_reason'], amount_usd=None, ccy=None))
+        if c['awaiting_approval_since'] and now > c['awaiting_approval_since'] + timedelta(minutes=SLA_MIN):
+            out.append(dict(source='onboarding', kind='approval past SLA', ref_type='onboarding_case', ref_id=c['case_id'], trade_id=None, severity='medium',
+                            opened_at=c['awaiting_approval_since'], due_at=c['awaiting_approval_since'] + timedelta(minutes=SLA_MIN), owner='Client onboarding',
+                            title=f"{c['name']}: final approval pending for more than {SLA_MIN} minutes",
+                            detail='All steps are complete; a second person must approve the case', amount_usd=None, ccy=None))
+        if c['d_status'] != 'complete' and c['target_date'] and now.date() > c['target_date']:
+            out.append(dict(source='onboarding', kind='onboarding overdue', ref_type='onboarding_case', ref_id=c['case_id'], trade_id=None, severity='low',
+                            opened_at=datetime.combine(c['target_date'], datetime.min.time()), due_at=None, owner='Client onboarding',
+                            title=f"{c['name']}: onboarding past its target date", detail=f"Current step: {c['d_current']}", amount_usd=None, ccy=None))
+        r = ref.get(c['cpty_id'])
+        if r and c['d_status'] == 'complete':
+            if (r['lei'] or '') != (c['lei'] or ''):
+                chk = lei_check(r['lei'])
+                out.append(dict(source='onboarding', kind='LEI changed', ref_type='counterparty', ref_id=c['cpty_id'], trade_id=None,
+                                severity='medium' if chk['format_ok'] else 'high', opened_at=live.DAY_START, due_at=None, owner='Static data',
+                                title=f"{r['name']}: LEI in reference data differs from the onboarding record",
+                                detail=f"Onboarding verified {c['lei']}; reference data now holds {r['lei']}"
+                                       + ('' if chk['format_ok'] else ', which fails the format check (18 alphanumeric characters and 2 check digits)')
+                                       + '. No LEI change was approved.', amount_usd=None, ccy=None))
+            if r['name'] != c['name']:
+                out.append(dict(source='onboarding', kind='name changed', ref_type='counterparty', ref_id=c['cpty_id'], trade_id=None, severity='medium',
+                                opened_at=live.DAY_START, due_at=None, owner='Static data', title=f"{c['name']}: legal name in reference data changed",
+                                detail=f"Reference data now holds '{r['name']}'; no change went through onboarding", amount_usd=None, ccy=None))
+    return out
+
+
+# ---------------------------------------------------------------- routes
+def _brief(c):
+    return {k: c[k] for k in ('case_id', 'cpty_id', 'name', 'type', 'country', 'lei', 'products', 'owner', 'opened_at', 'target_date', 'prospect')} | {
+        'status': c['d_status'], 'current_step': c['d_current'], 'blocked_reason': c['d_blocked'], 'steps_done': c['d_done'],
+        'completed_at': c['d_completed_at'], 'approved_by': c['d_approved_by'], 'updated_at': c['d_updated'],
+        'step_states': [s['state'] for s in c['steps']]}
+
+
+def r_cases(app, a):
+    s = app.store
+    _ready(s)
+    now = live.now(s)
+    rows = [_brief(c) for c in derive(s, now)]
+    st = a.get('status')
+    if st == 'open':
+        rows = [r for r in rows if r['status'] != 'complete']
+    elif st:
+        rows = [r for r in rows if r['status'] == st]
+    if a.get('q'):
+        q = a['q'].lower()
+        rows = [r for r in rows if q in (r['name'] + ' ' + r['cpty_id'] + ' ' + r['case_id'] + ' ' + (r['lei'] or '')).lower()]
+    rows.sort(key=lambda r: (not r['prospect'], r['case_id']))
+    return rows
+
+
+def r_case(app, a):
+    s = app.store
+    _ready(s)
+    now = live.now(s)
+    c = derive(s, now, [a['id']])
+    if not c:
+        raise KeyError(a['id'])
+    c = c[0]
+    ref = s.q('select * from ref_counterparties where cpty_id = ?', [c['cpty_id']])
+    c['reference_data'] = ref[0] if ref else None
+    if ref:
+        c['ref_lei_check'] = lei_check(ref[0]['lei'])
+    c['ssi'] = s.q('select ccy, agent_bic, agent_name, account, rail from ref_ssi where party_id = ? order by ccy', [c['cpty_id']])
+    try:
+        c['credit_line'] = (s.q('select * from cfg_credit_limits where cpty_id = ?', [c['cpty_id']]) or [None])[0]
+    except Exception:
+        c['credit_line'] = None
+    c['history'] = [a2 for st in c['steps'] for a2 in st['actions']]
+    c['history'].sort(key=lambda x: (x['ts'], x['action_id']))
+    for st in c['steps']:
+        st.pop('actions', None)
+    return c
+
+
+def r_summary(app, a):
+    s = app.store
+    _ready(s)
+    now = live.now(s)
+    cs = derive(s, now)
+    pros = [c for c in cs if c['prospect']]
+    return dict(total=len(cs), active=sum(1 for c in cs if c['d_status'] == 'complete' and not c['prospect']),
+                in_progress=sum(1 for c in cs if c['d_status'] == 'in progress'), blocked=sum(1 for c in cs if c['d_status'] == 'blocked'),
+                prospects=len(pros), prospects_complete=sum(1 for c in pros if c['d_status'] == 'complete'),
+                awaiting_approval=sum(1 for c in cs if c['awaiting_approval_since']),
+                steps_today=s.q(f"select count(*) n from onboarding_actions where ts >= ? and {live.vis_ts('ts')}", [live.DAY_START, now])[0]['n'])
+
+
+DOC_STATES = ['not received', 'sent to client', 'in negotiation', 'agreed, awaiting signature', 'signed']
+
+
+def r_act(app, b):
+    s = app.store
+    with live._lock:
+        _ready(s)
+        now = live.now(s)
+        cid, action, actor = b.get('case_id'), b.get('action'), (b.get('actor') or '').strip()
+        step_no = 7 if action == 'approve' else int(b.get('step_no') or 0)
+        note = (b.get('note') or '').strip()
+        if not actor:
+            raise ValueError('choose who is acting')
+        cs = derive(s, now, [cid])
+        if not cs:
+            raise ValueError(f'case {cid} not found')
+        c = cs[0]
+        if c['d_status'] == 'complete':
+            raise ValueError('the case is complete')
+        if step_no not in STEP:
+            raise ValueError('step_no is 1 to 7')
+        st = c['steps'][step_no - 1]
+        detail = None
+        if action == 'start':
+            if st['state'] != 'not started':
+                raise ValueError(f"{st['step']} is {st['state']}")
+        elif action == 'block':
+            if not note:
+                raise ValueError('give the reason for the block')
+            if st['state'] == 'complete':
+                raise ValueError(f"{st['step']} is complete")
+        elif action == 'unblock':
+            if st['state'] != 'blocked':
+                raise ValueError(f"{st['step']} is not blocked")
+            if not note:
+                raise ValueError('say how the block was resolved')
+        elif action == 'note':
+            if not note:
+                raise ValueError('the note is empty')
+        elif action == 'doc':
+            if step_no != 3:
+                raise ValueError('documents belong to step 3')
+            doc, detail = b.get('doc'), b.get('doc_status')
+            if doc not in c['documents']:
+                raise ValueError(f'{doc} is not a document of this case')
+            if detail not in DOC_STATES:
+                raise ValueError('document status is one of ' + ', '.join(DOC_STATES))
+            note = doc
+        elif action == 'complete':
+            if st['state'] == 'complete':
+                raise ValueError(f"{st['step']} is already complete")
+            if st['state'] == 'blocked':
+                raise ValueError(f"{st['step']} is blocked: unblock it first with the resolution")
+            if step_no == 2:
+                chk = lei_check(c['lei'])
+                if not chk['format_ok']:
+                    raise ValueError('the LEI fails the format check')
+                if c['lei_registry_status'] != 'Issued':
+                    raise ValueError(f"the LEI registry status is {c['lei_registry_status'] or 'unknown'}, not Issued")
+            if step_no == 3:
+                missing = [d['doc'] for d in c['docs'] if d['status'] != 'signed']
+                if missing:
+                    raise ValueError('not signed yet: ' + ', '.join(missing))
+            if step_no == 5:
+                raise ValueError('the credit line step completes when credit risk approves the request; use Request credit line')
+            if step_no == 6:
+                need = [c['steps'][i - 1]['step'] for i in (1, 3, 5) if c['steps'][i - 1]['state'] != 'complete']
+                if need:
+                    raise ValueError('complete first: ' + ', '.join(need))
+            if step_no == 7:
+                raise ValueError('use Approve case for the final approval')
+            note = note or 'Done'
+        elif action == 'approve':
+            step_no = 7
+            need = [x['step'] for x in c['steps'][:6] if x['state'] != 'complete']
+            if need:
+                raise ValueError('not complete yet: ' + ', '.join(need))
+            if actor == c['owner']:
+                raise ValueError(f"four-eyes rule: {actor} owns the case and cannot approve it")
+            if actor == c['steps'][5]['actor']:
+                raise ValueError(f"four-eyes rule: {actor} set the product permissions and cannot approve the case")
+            note = note or 'Case approved; counterparty active'
+        else:
+            raise ValueError('action is start, complete, block, unblock, doc, note or approve')
+        aid = s.q('select coalesce(max(action_id), 0) + 1 n from onboarding_actions')[0]['n']
+        s.x('insert into onboarding_actions values (?, ?, ?, ?, ?, ?, ?, ?, ?)', [aid, cid, step_no, action, actor, now, note, detail, 'user'])
+        _emit(s, cid, c['name'], step_no, action, actor, note, detail, now)
+        rebuild(s, force=True)
+    return {'ok': True}
+
+
+def r_credit(app, b):
+    """Send the credit line request of a prospect to credit risk (a request in limitscfg)."""
+    s = app.store
+    with live._lock:
+        _ready(s)
+        now = live.now(s)
+        c = derive(s, now, [b.get('case_id')])
+        if not c:
+            raise ValueError('case not found')
+        c = c[0]
+        if c['steps'][0]['state'] != 'complete':
+            raise ValueError('KYC and sanctions screening must be complete before a credit line is requested')
+        if c['steps'][4].get('request') and c['steps'][4]['request']['status'] not in ('rejected', 'withdrawn'):
+            raise ValueError(f"credit line request {c['steps'][4]['request']['req_id']} already exists")
+        lm = __import__('trading_app.reference_data.limitscfg', fromlist=['create_request'])
+        r = lm.create_request(s, 'credit', c['cpty_id'], 'new', b.get('actor'), b.get('reason') or f"Onboarding case {c['case_id']}",
+                              new_limit=b.get('limit'), new_tenor=b.get('tenor'), name=c['name'], case_id=c['case_id'])
+        aid = s.q('select coalesce(max(action_id), 0) + 1 n from onboarding_actions')[0]['n']
+        s.x('insert into onboarding_actions values (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+            [aid, c['case_id'], 5, 'start', b.get('actor'), now, f"Credit line request {r['req_id']} sent to credit risk", None, 'user'])
+        _emit(s, c['case_id'], c['name'], 5, 'start', b.get('actor'), '', None, now)
+        rebuild(s, force=True)
+    return {'ok': True, 'request': r}
+
+
+MODS = ['reference_data.onboarding', 'reference_data.ssichange', 'reference_data.limitscfg',
+        'reference_data.secsetup', 'reference_data.glmap', 'reference_data.mdo']
+
+
+def r_badges(app, a):
+    now = live.now(app.store)
+    out = {}
+    for m in MODS:
+        key = m.split('.')[-1]
+        try:
+            n, tone = app.mod(m).badge(app.store, now)
+            out[key] = {'n': n, 'tone': tone}
+        except Exception as e:
+            out[key] = {'n': 0, 'tone': '', 'error': str(e)}
+    return out
+
+
+ROUTES = {
+    'GET /api/onboarding/cases': r_cases,
+    'GET /api/onboarding/case': r_case,
+    'GET /api/onboarding/summary': r_summary,
+    'POST /api/onboarding/act': r_act,
+    'POST /api/onboarding/credit': r_credit,
+    'GET /api/cfgd/badges': r_badges,
+}

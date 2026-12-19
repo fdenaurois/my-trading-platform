@@ -1,0 +1,28 @@
+/* Stream D: Configuration screens (onboarding, ssichange, limitscfg, secsetup, glmap, mdo). Shell tokens only. */
+.hgd .hgsplit{flex:none;height:64vh;min-height:420px}
+.hgd .hgd-list,.hgd .hgd-detail{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
+.hgd .hgd-list>.panel{flex:1}
+.hgd .hgd-top:empty,.hgd .hgd-bottom:empty{display:none}
+.hgd .hgd-top,.hgd .hgd-bottom{display:flex;flex-direction:column;gap:10px}
+.hgd .hgd-dots{display:inline-flex;gap:2px;vertical-align:middle}
+.hgd .hgd-dots i{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--cardbd)}
+.hgd .hgd-dots i.c{background:var(--pos)}.hgd .hgd-dots i.b{background:var(--neg)}.hgd .hgd-dots i.p{background:var(--lab)}
+.hgd .hgd-note{border:1px solid var(--cardbd);border-left:4px solid var(--link);border-radius:4px;padding:6px 10px;background:var(--card)}
+.hgd .hgd-note.warn{border-left-color:var(--lab)}.hgd .hgd-note.bad{border-left-color:var(--neg)}
+.hgd .hgd-flags{margin:0;padding-left:18px}.hgd .hgd-flags li{color:var(--neg);padding:1px 0}
+.hgd .hgd-msg{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:6px 8px;margin:0;font:inherit}
+.hgd .hgd-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.hgd .hgd-acts input,.hgd .hgd-acts select,.hgd .hgd-acts textarea{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:3px;padding:3px 6px;color-scheme:dark}
+.hgd .hgform{margin-top:6px}
+.hgd .hgform textarea{min-height:44px;resize:vertical}
+.hgd .hgform .full{grid-column:1 / -1}
+.hgd .hgd-sub{color:var(--lab);margin:8px 0 4px;font-weight:700}
+.hgd td.diff,.hgd span.diff{color:var(--neg);font-weight:700}
+.hgd td.ok,.hgd span.ok{color:var(--pos)}
+.hgd td.bad,.hgd span.bad{color:var(--neg)}
+.hgd .hgd-ov{color:var(--lab);font-weight:700}
+.hgd .hgd-tabs{display:inline-flex;gap:4px}
+.hgd .hgd-tabs button{font:inherit;background:var(--bg);color:var(--mut);border:1px solid var(--bd);border-radius:3px;padding:3px 10px;cursor:pointer}
+.hgd .hgd-tabs button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.hgd .hgd-grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media (max-width:1300px){.hgd .hgd-grid2{grid-template-columns:minmax(0,1fr)}}

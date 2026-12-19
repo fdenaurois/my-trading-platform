@@ -1,0 +1,3903 @@
+{
+ "id": "fx-swap",
+ "name": "FX Swap",
+ "title": "FX Swap, Sell-and-Buy EUR, 3 Months",
+ "institution": "Banks",
+ "jurisdiction": "United States",
+ "page": "BNK_US",
+ "url": "https://atlas.naurois.net/Flows/BNK/FinMktsAtlas_Flows_BNK_US.html#fx-swap",
+ "source": "The screen is the one the site shows: the authored terms joined with the trade file (parties, identifiers, lifecycle) and the schedules computed from it. The trade file is returned with it; amendable_fields lists what atlas_trade_amend recomputes.",
+ "screen": {
+  "trades": [
+   {
+    "tpl": "fxcash",
+    "name": "EUR/USD 3-month sell/buy FX swap, EUR 10,000,000",
+    "status": "Near leg settled 10/30/26; far leg live, value 01/29/27",
+    "persp": [
+     "Hargrove Bank",
+     "Granberry Global Fund"
+    ],
+    "side": [
+     "Buy EUR 10,000,000 spot, sell 3M at +42",
+     "Sell EUR 10,000,000 spot, buy 3M at +42"
+    ],
+    "head": [
+     [
+      "Amount",
+      "EUR 10,000,000"
+     ],
+     [
+      "Points",
+      "+42"
+     ],
+     [
+      "Traded",
+      "10/28/26"
+     ],
+     [
+      "Near / far",
+      "10/30/26 / 01/29/27"
+     ],
+     [
+      "Settlement",
+      "Gross, T2 and Fedwire"
+     ]
+    ],
+    "blocks": [
+     {
+      "h": "Near leg, 10/30/26",
+      "rows": [
+       [
+        "Rate",
+        "1.11705, spot mid",
+        "s",
+        ""
+       ],
+       [
+        "Client sells",
+        "EUR 10,000,000.00",
+        "s",
+        ""
+       ],
+       [
+        "Client buys",
+        "USD 11,170,500.00",
+        "d",
+        "10,000,000 \u00d7 1.11705"
+       ],
+       [
+        "EUR to",
+        "Hargrove Bank, Frankfurt (HRGVDEFF)",
+        "s",
+        ""
+       ],
+       [
+        "USD to",
+        "Bascom Bank and Trust, account 0042USDFUND",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Far leg, 01/29/27",
+      "rows": [
+       [
+        "Rate",
+        "1.12125",
+        "d",
+        "1.11705 + 42 points"
+       ],
+       [
+        "Client buys",
+        "EUR 10,000,000.00",
+        "s",
+        ""
+       ],
+       [
+        "Client sells",
+        "USD 11,212,500.00",
+        "d",
+        "10,000,000 \u00d7 1.12125"
+       ],
+       [
+        "EUR to",
+        "Bascom Bank and Trust, Frankfurt, 0042EURFUND",
+        "s",
+        ""
+       ],
+       [
+        "Term",
+        "91 days",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Pricing",
+      "rows": [
+       [
+        "Market points",
+        "+38 / +40",
+        "s",
+        ""
+       ],
+       [
+        "Client points",
+        "+42, market plus 2 pips",
+        "s",
+        ""
+       ],
+       [
+        "Cost of the swap",
+        "USD 42,000.00",
+        "d",
+        "11,212,500 \u2212 11,170,500"
+       ],
+       [
+        "Implied USD rate",
+        "4.15% ACT/360, EUR at 2.65%",
+        "i",
+        "term sheet, illustrative"
+       ],
+       [
+        "Hedge",
+        "Opposite swap with Banque Vernoux at +40, far 1.12105",
+        "s",
+        ""
+       ],
+       [
+        "Margin",
+        "2 pips, USD 2,000",
+        "s",
+        ""
+       ],
+       [
+        "Mid-market mark",
+        "\u2212USD 2,968.94 for the fund",
+        "s",
+        ""
+       ]
+      ]
+     }
+    ],
+    "ids": [
+     [
+      "UTI suffix (MT300 22N)",
+      "FXSW261028001"
+     ],
+     [
+      "Near leg ref",
+      "FXSW261028001N"
+     ],
+     [
+      "Far leg ref",
+      "FXSW261028001F"
+     ],
+     [
+      "Common ref, near",
+      "GRNB301705HRGV30"
+     ],
+     [
+      "Common ref, far",
+      "GRNB302125HRGV30"
+     ],
+     [
+      "Hedge refs",
+      "FXSW261028002N / FXSW261028002F"
+     ]
+    ],
+    "flows": {
+     "cols": [
+      "Date",
+      "Event",
+      "Amount"
+     ],
+     "dirs": [
+      null,
+      null,
+      "*"
+     ],
+     "rows": [
+      [
+       "10/30/26",
+       "Near: EUR from the fund, T2",
+       "EUR 10,000,000.00"
+      ],
+      [
+       "10/30/26",
+       "Near: USD to the fund, Fedwire",
+       "USD 11,170,500.00"
+      ],
+      [
+       "10/30/26",
+       "Hedge near: EUR to Banque Vernoux",
+       "EUR 10,000,000.00"
+      ],
+      [
+       "10/30/26",
+       "Hedge near: USD from Banque Vernoux",
+       "USD 11,170,500.00"
+      ],
+      [
+       "01/29/27",
+       "Far: EUR back to the fund, T2",
+       "EUR 10,000,000.00"
+      ],
+      [
+       "01/29/27",
+       "Far: USD from the fund, Fedwire",
+       "USD 11,212,500.00"
+      ],
+      [
+       "01/29/27",
+       "Hedge far: EUR from Banque Vernoux",
+       "EUR 10,000,000.00"
+      ],
+      [
+       "01/29/27",
+       "Hedge far: USD to Banque Vernoux",
+       "USD 11,210,500.00"
+      ]
+     ],
+     "rdirs": [
+      "+",
+      "-",
+      "-",
+      "+",
+      "-",
+      "+",
+      "+",
+      "-"
+     ]
+    },
+    "flownote": "The fund borrows USD 11,170,500 against EUR for 91 days and repays USD 11,212,500; the 42 points are its funding cost. The bank keeps 2 pips against its hedge at +40.",
+    "risk": [
+     [
+      "Spot risk",
+      "None, both legs at the same amount",
+      "s",
+      ""
+     ],
+     [
+      "Rate risk",
+      "USD and EUR rate differential on the far leg, run by the swaps desk",
+      "s",
+      ""
+     ],
+     [
+      "Credit",
+      "Far leg forward exposure on the fund's line",
+      "s",
+      ""
+     ],
+     [
+      "Collateral",
+      "Daily VM in USD cash on the far leg mark, zero threshold",
+      "s",
+      ""
+     ],
+     [
+      "Settlement risk",
+      "EUR 10,000,000 gross on each value date",
+      "s",
+      ""
+     ]
+    ],
+    "settle": [
+     [
+      "Nostro statement, EUR, far date",
+      "MT950 and camt.053, HRGVNY-EUR-0001",
+      "EUR 10,000,000.00 in and out, nets to nil",
+      "01/29/27",
+      "STM2701290022, T2-0129-20455, T2-0129-20471"
+     ]
+    ],
+    "report": [
+     [
+      "SDR",
+      "One swap with two legs, CFTC Parts 43 and 45, by the bank",
+      "10/28/26",
+      "FXSW261028001"
+     ],
+     [
+      "Clearing and SEF",
+      "Exempt under the 2012 Treasury determination",
+      "",
+      ""
+     ]
+    ],
+    "docs": [
+     [
+      "Term sheet",
+      "Indicative terms, sell/buy swap",
+      "ts"
+     ],
+     [
+      "Execution",
+      "CDM, two settlement payouts",
+      "5|CDM"
+     ],
+     [
+      "Confirmations",
+      "MT300 near and far legs",
+      "9|MT300"
+     ],
+     [
+      "Hedge confirmations",
+      "MT300 to Banque Vernoux",
+      "10|MT300"
+     ],
+     [
+      "Near EUR receipt",
+      "pacs.009 over T2",
+      "12|T2"
+     ],
+     [
+      "Near USD payment",
+      "pacs.009 over Fedwire",
+      "13|Fedwire"
+     ],
+     [
+      "Far EUR payment",
+      "pacs.009 over T2",
+      "17|T2"
+     ],
+     [
+      "Far USD receipt",
+      "pacs.009 over Fedwire",
+      "18|Fedwire"
+     ],
+     [
+      "Maturity",
+      "CDM, far leg settled",
+      "17|CDM"
+     ],
+     [
+      "Nostro statement",
+      "MT950, far value date",
+      "20|MT950"
+     ],
+     [
+      "RFQ deal",
+      "FXall swap RFQ, done at +42",
+      "5|RFQ platform"
+     ],
+     [
+      "Recorded line",
+      "Voice deal at +42",
+      "5|Voice"
+     ],
+     [
+      "Variation margin",
+      "Acadia VM call, USD 440,000",
+      "16|Collateral platform"
+     ],
+     [
+      "Master agreement",
+      "ISDA 2002 dated March 2, 2026, with a CSA",
+      ""
+     ],
+     [
+      "Hedge",
+      "Interdealer FX swap with Banque Vernoux",
+      "7|Interdealer broker"
+     ],
+     [
+      "Swap data report",
+      "Part 45, UTI ZZHARGROVEUSBK000065FXSW261028001",
+      "11|SDR"
+     ],
+     [
+      "Margin call",
+      "E-mail, USD 290,000 under the CSA",
+      "16|Email"
+     ]
+    ],
+    "view": "dealer"
+   }
+  ],
+  "pay": [
+   [
+    "The bank pays USD 11,170,500 to the fund over Fedwire",
+    "Fedwire Funds, pacs.009",
+    "USD 11,170,500.00",
+    "10/30/26",
+    "UETR 0c3883d8-2a98-47b8-9839-bd6bcb2c09d1; IMAD HRGV20261030FW00918",
+    "Bank \u2192 Custodian, for the fund",
+    [
+     "-",
+     "+"
+    ],
+    "13|Fedwire"
+   ],
+   [
+    "Banque Vernoux pays USD 11,170,500 to the bank over Fedwire",
+    "Fedwire Funds, pacs.009",
+    "USD 11,170,500.00",
+    "10/30/26",
+    "UETR 392778d8-d859-4cf9-95e5-f33f7a11764f; IMAD VRNX20261030FW04471",
+    "Hedge counterparty\u2019s New York branch \u2192 Bank",
+    [
+     "+",
+     ""
+    ],
+    "14|pacs.009"
+   ],
+   [
+    "The bank passes the EUR 10,000,000 to Banque Vernoux",
+    "T2 (TARGET), pacs.009",
+    "EUR 10,000,000.00",
+    "10/30/26",
+    "UETR 7db276ef-ad37-4fa0-8598-4e7bb4552dc8; Msg ID HRGV20261030T200622",
+    "Bank\u2019s Frankfurt branch \u2192 Hedge counterparty\u2019s Frankfurt branch",
+    [
+     "-",
+     ""
+    ],
+    "14|pacs.009"
+   ],
+   [
+    "The fund\u2019s custodian pays EUR 10,000,000 to the bank through T2",
+    "T2 (TARGET), pacs.009",
+    "EUR 10,000,000.00",
+    "10/30/26",
+    "UETR 8b6b4f21-3bf6-44ba-88fe-83346f7392b3; Msg ID BSCM20261030T200614",
+    "Custodian\u2019s Frankfurt branch, for the fund \u2192 Bank\u2019s Frankfurt branch",
+    [
+     "+",
+     "-"
+    ],
+    "12|pacs.009"
+   ],
+   [
+    "The bank pays USD 11,210,500 on the far leg of its hedge",
+    "Fedwire Funds, pacs.009",
+    "USD 11,210,500.00",
+    "01/29/27",
+    "UETR 20102908-8e66-491a-bda0-989798552641; IMAD HRGV20270129FW00341",
+    "Bank \u2192 Hedge counterparty\u2019s New York branch",
+    [
+     "-",
+     ""
+    ],
+    "19|pacs.009"
+   ],
+   [
+    "The bank returns EUR 10,000,000 to the fund through T2",
+    "T2 (TARGET), pacs.009",
+    "EUR 10,000,000.00",
+    "01/29/27",
+    "UETR 4e5207d5-7864-4aa9-9852-76bd9ce03355; Msg ID HRGV20270129T200207",
+    "Bank\u2019s Frankfurt branch \u2192 Custodian\u2019s Frankfurt branch",
+    [
+     "-",
+     "+"
+    ],
+    "17|pacs.009"
+   ],
+   [
+    "Banque Vernoux returns EUR 10,000,000 on the far leg",
+    "T2 (TARGET), pacs.009",
+    "EUR 10,000,000.00",
+    "01/29/27",
+    "UETR 97ca6848-9187-4a9d-81f5-1923871c781e; Msg ID VRNX20270129T200388",
+    "Hedge counterparty\u2019s Frankfurt branch \u2192 Bank\u2019s Frankfurt branch",
+    [
+     "+",
+     ""
+    ],
+    "19|pacs.009"
+   ],
+   [
+    "The fund\u2019s custodian repays USD 11,212,500 over Fedwire",
+    "Fedwire Funds, pacs.009",
+    "USD 11,212,500.00",
+    "01/29/27",
+    "UETR a58f72d0-ff4a-4ef6-85eb-9ac43cc4fe3f; IMAD BSCM20270129FW00233",
+    "Custodian, for the fund \u2192 Bank",
+    [
+     "+",
+     "-"
+    ],
+    "18|Fedwire"
+   ]
+  ],
+  "life": [
+   [
+    "10/28/26",
+    "1",
+    "Request for quote",
+    "Client \u2192 Bank",
+    [
+     "1|Voice",
+     "1|Chat",
+     "1|RFQ platform"
+    ]
+   ],
+   [
+    "10/28/26",
+    "2",
+    "Credit check",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26",
+    "3",
+    "Market prices",
+    "Bank \u2192 Market",
+    [
+     "3|Interdealer broker"
+    ]
+   ],
+   [
+    "10/28/26",
+    "4",
+    "Quote",
+    "Bank \u2192 Client",
+    [
+     "4|Voice",
+     "4|Chat",
+     "4|RFQ platform"
+    ]
+   ],
+   [
+    "10/28/26",
+    "5",
+    "Deal done",
+    "Client \u2192 Bank",
+    [
+     "5|Voice",
+     "5|Chat",
+     "5|RFQ platform",
+     "5|CDM"
+    ]
+   ],
+   [
+    "10/28/26",
+    "6",
+    "Trade captured in the front-office system",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26",
+    "7",
+    "Hedge the points",
+    "Bank \u2192 Market",
+    [
+     "7|Interdealer broker",
+     "7|ECN",
+     "7|Voice"
+    ]
+   ],
+   [
+    "10/28/26",
+    "8",
+    "Trade and hedge booked",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26",
+    "9",
+    "Confirmation",
+    "Bank \u2192 Client",
+    [
+     "9|MT300",
+     "9|Platform"
+    ]
+   ],
+   [
+    "10/28/26",
+    "10",
+    "Confirmation",
+    "Bank \u2192 Market",
+    [
+     "10|MT300"
+    ]
+   ],
+   [
+    "10/28/26",
+    "11",
+    "Swap data report",
+    "Bank \u2192 Trade repository",
+    [
+     "11|SDR"
+    ]
+   ],
+   [
+    "10/30/26",
+    "12",
+    "Client pays EUR 10,000,000",
+    "Client \u2192 Payment rails",
+    [
+     "12|pacs.009",
+     "12|T2",
+     "12|CDM"
+    ]
+   ],
+   [
+    "10/30/26",
+    "13",
+    "Pay USD 11,170,500 to the client",
+    "Bank \u2192 Payment rails",
+    [
+     "13|Fedwire",
+     "13|CHIPS"
+    ]
+   ],
+   [
+    "10/30/26",
+    "14",
+    "Settle the hedge, near leg",
+    "Bank \u2192 Payment rails",
+    [
+     "14|pacs.009",
+     "14|T2",
+     "14|Fedwire"
+    ]
+   ],
+   [
+    "daily, to 01/29/27",
+    "15",
+    "Daily mark to market of the far leg",
+    "Bank",
+    []
+   ],
+   [
+    "daily, under the CSA",
+    "16",
+    "Variation margin, if a CSA applies",
+    "Bank \u2192 Client",
+    [
+     "16|Email",
+     "16|Collateral platform"
+    ]
+   ],
+   [
+    "01/29/27",
+    "17",
+    "Pay EUR 10,000,000 to the client",
+    "Bank \u2192 Payment rails",
+    [
+     "17|pacs.009",
+     "17|T2",
+     "17|CDM"
+    ]
+   ],
+   [
+    "01/29/27",
+    "18",
+    "Client pays USD 11,212,500",
+    "Client \u2192 Payment rails",
+    [
+     "18|Fedwire",
+     "18|CHIPS"
+    ]
+   ],
+   [
+    "01/29/27",
+    "19",
+    "Settle the hedge, far leg",
+    "Bank \u2192 Payment rails",
+    [
+     "19|pacs.009",
+     "19|T2",
+     "19|Fedwire"
+    ]
+   ],
+   [
+    "01/29/27, end of day",
+    "20",
+    "Nostro statements",
+    "Payment rails \u2192 Bank",
+    [
+     "20|MT950",
+     "20|camt.053"
+    ]
+   ]
+  ],
+  "parties": [
+   [
+    "Client (Party B)",
+    "Granberry Global Fund",
+    "ZZGRANBERRUSFD000079",
+    ""
+   ],
+   [
+    "Investment manager",
+    "Granberry Asset Management",
+    "",
+    "GRNBUS33"
+   ],
+   [
+    "Bank (Party A)",
+    "Hargrove Bank, N.A.",
+    "ZZHARGROVEUSBK000065",
+    "HRGVUS33"
+   ],
+   [
+    "Bank's EUR nostro",
+    "Hargrove Bank, Frankfurt Branch",
+    "",
+    "HRGVDEFF"
+   ],
+   [
+    "Fund custodian",
+    "Bascom Bank and Trust",
+    "",
+    "BSCMUS33"
+   ],
+   [
+    "Hedge counterparty",
+    "Banque Vernoux",
+    "",
+    "VRNXGB2L"
+   ],
+   [
+    "Swap data repository",
+    "DTCC Data Repository (US)",
+    "",
+    ""
+   ]
+  ],
+  "refs": [
+   [
+    "UTI suffix (MT300 22N)",
+    "FXSW261028001"
+   ],
+   [
+    "Near leg ref",
+    "FXSW261028001N"
+   ],
+   [
+    "Far leg ref",
+    "FXSW261028001F"
+   ],
+   [
+    "Common ref, near",
+    "GRNB301705HRGV30"
+   ],
+   [
+    "Common ref, far",
+    "GRNB302125HRGV30"
+   ]
+  ]
+ },
+ "trade_file": {
+  "id": "BNK_US/fx-swap",
+  "title": "FX Swap, Sell-and-Buy EUR, 3 Months",
+  "cls": "FX",
+  "trade_date": "2026-10-28",
+  "parties": [
+   {
+    "role": "Client",
+    "registry": "exam",
+    "steps": 7,
+    "entity": "exam",
+    "institution_type": "asset-manager",
+    "basis": "assumed"
+   },
+   {
+    "role": "Bank",
+    "registry": "party:exdb",
+    "steps": 18
+   },
+   {
+    "role": "Market",
+    "registry": "sys:ebs",
+    "steps": 3,
+    "institution_type": "market",
+    "basis": "assumed"
+   },
+   {
+    "role": "Trade repository",
+    "registry": "sys:dtcc-sdr",
+    "steps": 1
+   },
+   {
+    "role": "Payment rails",
+    "registry": "sys:fedwire-funds",
+    "steps": 7
+   }
+  ],
+  "references": [
+   {
+    "name": "Bank trade reference",
+    "value": "HRGV-FXSWAP-2610280001",
+    "rule": "valid_iso_ref35"
+   },
+   {
+    "name": "UTI",
+    "value": "ZZHARGROVEUSBK000065HRGVUSFXSWAP2610280001",
+    "rule": "valid_uti"
+   },
+   {
+    "name": "UETR (cash leg)",
+    "value": "c6332333-23fe-4b1a-83e1-51003858874d",
+    "rule": "valid_uetr"
+   },
+   {
+    "name": "IMAD (cash leg)",
+    "value": "20261028HRGVF001000001",
+    "rule": "valid_imad"
+   }
+  ],
+  "econ": [
+   [
+    "EUR sold",
+    "EUR 10,000,000",
+    "in",
+    ""
+   ],
+   [
+    "Near date",
+    "2026-10-30",
+    "der",
+    "T+2"
+   ],
+   [
+    "Far date, 3 months",
+    "2027-01-29",
+    "der",
+    "spot + 3 months"
+   ],
+   [
+    "SDR, report date",
+    "2026-10-28",
+    "in",
+    "stated on the screen: report to SDR"
+   ]
+  ],
+  "dates": {
+   "near": "2026-10-30",
+   "far": "2027-01-29",
+   "rx1": "2026-10-28"
+  },
+  "coverage": "inputs and dates",
+  "as_of": "2026-11-23",
+  "party_details": [
+   {
+    "label": "Client (Party B)",
+    "lei": "ZZGRANBERRUSFD000079",
+    "name": "Granberry Global Fund"
+   },
+   {
+    "bic": "GRNBUS33",
+    "label": "Investment manager",
+    "name": "Granberry Asset Management"
+   },
+   {
+    "bic": "HRGVUS33",
+    "label": "Bank (Party A)",
+    "lei": "ZZHARGROVEUSBK000065",
+    "name": "Hargrove Bank, N.A."
+   },
+   {
+    "bic": "HRGVDEFF",
+    "label": "Bank's EUR nostro",
+    "name": "Hargrove Bank, Frankfurt Branch"
+   },
+   {
+    "bic": "BSCMUS33",
+    "label": "Fund custodian",
+    "name": "Bascom Bank and Trust"
+   },
+   {
+    "bic": "VRNXGB2L",
+    "label": "Hedge counterparty",
+    "name": "Banque Vernoux"
+   },
+   {
+    "label": "Swap data repository",
+    "name": "DTCC Data Repository (US)"
+   }
+  ],
+  "identifiers": [
+   {
+    "field": ":22N:",
+    "label": "UTI suffix (MT300 22N)",
+    "messages": 5,
+    "pos": [
+     0
+    ],
+    "ref": 1,
+    "source": "screen+messages",
+    "steps": [
+     "5|RFQ platform",
+     "5|Voice",
+     "9|MT300",
+     "9|Platform"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "FXSW261028001"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "Near leg ref",
+    "messages": 5,
+    "pos": [
+     1
+    ],
+    "ref": 2,
+    "source": "screen+messages",
+    "steps": [
+     "12|T2",
+     "12|pacs.009",
+     "13|CHIPS",
+     "13|Fedwire",
+     "9|MT300",
+     "9|Platform"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "FXSW261028001N"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "Far leg ref",
+    "messages": 5,
+    "pos": [
+     2
+    ],
+    "ref": 3,
+    "source": "screen+messages",
+    "steps": [
+     "17|T2",
+     "17|pacs.009",
+     "18|CHIPS",
+     "18|Fedwire",
+     "9|MT300",
+     "9|Platform"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "FXSW261028001F"
+   },
+   {
+    "field": ":22C:",
+    "label": "Common ref, near",
+    "messages": 1,
+    "pos": [
+     3
+    ],
+    "ref": 4,
+    "source": "screen+messages",
+    "steps": [
+     "9|MT300"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "GRNB301705HRGV30"
+   },
+   {
+    "field": ":22C:",
+    "label": "Common ref, far",
+    "messages": 1,
+    "pos": [
+     4
+    ],
+    "ref": 5,
+    "source": "screen+messages",
+    "steps": [
+     "9|MT300"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "GRNB302125HRGV30"
+   },
+   {
+    "label": "Hedge refs",
+    "pos": [
+     5
+    ],
+    "source": "screen",
+    "trades": [
+     0
+    ],
+    "value": "FXSW261028002N / FXSW261028002F"
+   },
+   {
+    "field": ":20:",
+    "label": ":20:",
+    "messages": 2,
+    "source": "messages",
+    "steps": [
+     "10|MT300",
+     "14|T2",
+     "14|pacs.009"
+    ],
+    "value": "FXSW261028002N"
+   },
+   {
+    "field": ":22C:",
+    "label": ":22C:",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "10|MT300"
+    ],
+    "value": "HRGV301705VRNX20"
+   },
+   {
+    "field": ":22N:",
+    "label": ":22N:",
+    "messages": 2,
+    "source": "messages",
+    "steps": [
+     "10|MT300"
+    ],
+    "value": "FXSW261028002"
+   },
+   {
+    "field": ":20:",
+    "label": ":20:",
+    "messages": 2,
+    "source": "messages",
+    "steps": [
+     "10|MT300",
+     "19|Fedwire",
+     "19|pacs.009"
+    ],
+    "value": "FXSW261028002F"
+   },
+   {
+    "field": ":22C:",
+    "label": ":22C:",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "10|MT300"
+    ],
+    "value": "HRGV302105VRNX20"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "12|T2",
+     "12|pacs.009"
+    ],
+    "value": "BSCM20261030T200614"
+   },
+   {
+    "field": "DbtrAcct",
+    "label": "DbtrAcct",
+    "messages": 2,
+    "source": "messages",
+    "steps": [
+     "12|T2",
+     "12|pacs.009",
+     "17|T2",
+     "17|pacs.009"
+    ],
+    "value": "0042EURFUND"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13|Fedwire"
+    ],
+    "value": "HRGV20261030FW00918"
+   },
+   {
+    "field": "CdtrAcct",
+    "label": "CdtrAcct",
+    "messages": 4,
+    "source": "messages",
+    "steps": [
+     "13|CHIPS",
+     "13|Fedwire",
+     "18|CHIPS",
+     "18|Fedwire"
+    ],
+    "value": "0042USDFUND"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13|CHIPS"
+    ],
+    "value": "HRGV20261030CH00918"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|T2",
+     "14|pacs.009"
+    ],
+    "value": "HRGV20261030T200622"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|Fedwire",
+     "14|pacs.009"
+    ],
+    "value": "VRNX20261030FW04471"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "EndToEndId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|Fedwire",
+     "14|pacs.009"
+    ],
+    "value": "VRNX-FX-553108N"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "17|T2",
+     "17|pacs.009"
+    ],
+    "value": "HRGV20270129T200207"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "18|Fedwire"
+    ],
+    "value": "BSCM20270129FW00233"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "18|CHIPS"
+    ],
+    "value": "BSCM20270129CH00233"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "19|T2",
+     "19|pacs.009"
+    ],
+    "value": "VRNX20270129T200388"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "EndToEndId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "19|T2",
+     "19|pacs.009"
+    ],
+    "value": "VRNX-FX-553108F"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "19|Fedwire",
+     "19|pacs.009"
+    ],
+    "value": "HRGV20270129FW00341"
+   },
+   {
+    "field": ":25:",
+    "label": ":25:",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "20|MT950"
+    ],
+    "value": "HRGVNY-EUR-0001"
+   },
+   {
+    "field": "AcctSvcrRef",
+    "label": "AcctSvcrRef",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "20|camt.053"
+    ],
+    "value": "T2-0129-20455"
+   },
+   {
+    "field": "AcctSvcrRef",
+    "label": "AcctSvcrRef",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "20|camt.053"
+    ],
+    "value": "T2-0129-20471"
+   },
+   {
+    "field": "UTI",
+    "label": "UTI",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "11|SDR"
+    ],
+    "value": "ZZHARGROVEUSBK000065FXSW261028001"
+   }
+  ],
+  "reporting": [
+   {
+    "trade": 0,
+    "regime": "SDR",
+    "who": "One swap with two legs, CFTC Parts 43 and 45, by the bank",
+    "date": {
+     "text": "10/28/26",
+     "iso": "2026-10-28",
+     "key": "rx1"
+    },
+    "reference": {
+     "text": "FXSW261028001",
+     "id": true
+    }
+   },
+   {
+    "trade": 0,
+    "regime": "Clearing and SEF",
+    "who": "Exempt under the 2012 Treasury determination",
+    "date": {
+     "text": ""
+    },
+    "reference": {
+     "text": ""
+    }
+   }
+  ],
+  "risk": [
+   {
+    "trade": 0,
+    "measure": "Spot risk",
+    "text": "None, both legs at the same amount",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 0,
+    "measure": "Rate risk",
+    "text": "USD and EUR rate differential on the far leg, run by the swaps desk",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 0,
+    "measure": "Credit",
+    "text": "Far leg forward exposure on the fund's line",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 0,
+    "measure": "Collateral",
+    "text": "Daily VM in USD cash on the far leg mark, zero threshold",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 0,
+    "measure": "Settlement risk",
+    "text": "EUR 10,000,000 gross on each value date",
+    "tag": "s",
+    "note": ""
+   }
+  ],
+  "settlement": [
+   {
+    "trade": 0,
+    "what": "Nostro statement, EUR, far date",
+    "rail": "MT950 and camt.053, HRGVNY-EUR-0001",
+    "amount": {
+     "text": "EUR 10,000,000.00 in and out, nets to nil",
+     "currency": "EUR",
+     "value": 10000000,
+     "econ": "EUR sold"
+    },
+    "date": {
+     "text": "01/29/27",
+     "iso": "2027-01-29",
+     "key": "far"
+    },
+    "reference": {
+     "text": "STM2701290022, T2-0129-20455, T2-0129-20471"
+    }
+   }
+  ],
+  "messages": {
+   "Term sheet": [
+    {
+     "meta": {
+      "std": "Dealer indicative term sheet, ISDA 2002 and 1998 FX Definitions",
+      "fam": "doc",
+      "name": "Term sheet",
+      "code": "Indicative terms",
+      "title": "The bank\u2019s indicative terms for the 3-month EUR/USD sell/buy swap, sent to the fund manager",
+      "frm": "Bank (FX swaps desk)",
+      "to": "Asset manager",
+      "note": "Illustrative: the bank, the fund, its manager and the agreement are fictional. The far value date follows the card\u2019s end-end rule (January 29, 2027). Once dealt, the MT300s confirm the two legs.",
+      "check": "Near: 10,000,000 \u00d7 1.11705 = USD 11,170,500.00; far rate 1.11705 + 0.0042 = 1.12125; 10,000,000 \u00d7 1.12125 = USD 11,212,500.00; net USD 42,000.00; implied USD rate (1.12125 / 1.11705 \u00d7 (1 + 2.65% \u00d7 91/360) \u2212 1) \u00d7 360/91 = 4.1474%; mark 10,000,000 \u00d7 (1.12095 \u2212 1.12125) \u00d7 0.989646 = \u2212USD 2,968.94"
+     },
+     "rows": [
+      [
+       "Document",
+       "Indicative terms",
+       [],
+       "The indicative term sheet the bank\u2019s swaps desk sends the fund manager for a funding swap: both legs, the points and the implied cost. Most FX swaps are dealt on screen without one; managers ask for it for larger or longer swaps and for their files. The pre-trade mid-market mark is the swap dealer\u2019s disclosure before the trade.",
+       "k0"
+      ],
+      [
+       "Party A",
+       "Hargrove Bank, N.A. (LEI {0})",
+       [
+        "party_details/2/lei"
+       ],
+       "The dealer, principal to the trade, booked at its New York head office",
+       "k1"
+      ],
+      [
+       "Party B",
+       "Granberry Global Fund (LEI {0}), acting through Granberry Asset Management",
+       [
+        "party_details/0/lei"
+       ],
+       "A US registered fund; its investment adviser, Granberry Asset Management, deals and instructs for it",
+       "k2"
+      ],
+      [
+       "Trade Date",
+       "Wednesday, {0:long}",
+       [
+        "econ:SDR, report date"
+       ],
+       "Both legs are agreed together, in one trade",
+       "k3"
+      ],
+      [
+       "Near Value Date",
+       "Friday, {0:long} (spot)",
+       [
+        "econ:Near date"
+       ],
+       "The first exchange, settled like a spot",
+       "k4"
+      ],
+      [
+       "Far Value Date",
+       "Friday, {0:long} (3 months)",
+       [
+        "econ:Far date, 3 months"
+       ],
+       "Three months from spot, last business day of January (end-end rule)",
+       "k5"
+      ],
+      [
+       "Term",
+       "{0}",
+       [
+        "issue/1"
+       ],
+       "Between the two value dates: the period of the USD borrowing",
+       "k6"
+      ],
+      [
+       "Party B Sells",
+       "{0}.00",
+       [
+        "econ:EUR sold"
+       ],
+       "The fund hands over EUR",
+       "k7"
+      ],
+      [
+       "Party B Buys",
+       "{0}",
+       [
+        "issue/2"
+       ],
+       "EUR 10,000,000 \u00d7 1.11705: the USD the fund raises",
+       "k8"
+      ],
+      [
+       "Near Rate",
+       "{0}",
+       [
+        "issue/3"
+       ],
+       "The spot reference at the mid of 1.1170 / 1.1171: the near rate carries no margin",
+       "k9"
+      ],
+      [
+       "Party B Buys",
+       "{0}.00",
+       [
+        "econ:EUR sold"
+       ],
+       "The same EUR come back",
+       "k10"
+      ],
+      [
+       "Party B Sells",
+       "{0}",
+       [
+        "issue/4"
+       ],
+       "EUR 10,000,000 \u00d7 1.12125: the USD repaid",
+       "k11"
+      ],
+      [
+       "Far Rate",
+       "{0}",
+       [
+        "issue/5"
+       ],
+       "The near rate plus the swap points",
+       "k12"
+      ],
+      [
+       "Swap Points",
+       "{0}",
+       [
+        "issue/6"
+       ],
+       "The market +38 / +40 plus 2 pips, USD 2,000: the fund buys EUR on the far leg, so it deals on the offer side",
+       "k13"
+      ],
+      [
+       "Net Cost of the Swap",
+       "{0}",
+       [
+        "issue/7"
+       ],
+       "USD repaid less USD received: 42 pips on EUR 10,000,000, the net interest for 91 days",
+       "k14"
+      ],
+      [
+       "Implied USD Rate (Illustrative)",
+       "{0}",
+       [
+        "issue/8"
+       ],
+       "The USD rate the fund pays through the swap, given what its EUR would earn: 1.50% over the EUR rate, margin and basis included",
+       "k15"
+      ],
+      [
+       "Settlement",
+       "{0}",
+       [
+        "issue/9"
+       ],
+       "The settlement risk arises twice, once on each leg",
+       "k16"
+      ],
+      [
+       "Settlement Instructions",
+       "Party B: through Bascom Bank and Trust (EUR BSCMDEFF, USD {0}); Party A: EUR HRGVDEFF, USD {1}",
+       [
+        "party_details/4/bic",
+        "party_details/2/bic"
+       ],
+       "The standing instructions on file, used for both legs",
+       "k17"
+      ],
+      [
+       "Credit Support",
+       "Credit Support Annex: daily variation margin in USD cash on the mark of the far leg, zero threshold",
+       [],
+       "Between the legs the far leg is a forward exposure; the mark moves as collateral each day",
+       "k18"
+      ],
+      [
+       "Documentation",
+       "{0}",
+       [
+        "issue/11"
+       ],
+       "The fund\u2019s master agreement with the Bank",
+       "k19"
+      ],
+      [
+       "Governing Law",
+       "New York law",
+       [],
+       "The law of the master agreement, elected in its schedule",
+       "k20"
+      ],
+      [
+       "Confirmation",
+       "{0}",
+       [
+        "issue/13"
+       ],
+       "Swift confirms each leg separately; the two share the trade date and the identifier",
+       "k21"
+      ],
+      [
+       "Regulatory Status",
+       "{0}",
+       [
+        "issue/14"
+       ],
+       "Like a forward, the FX swap keeps the reporting and business conduct rules",
+       "k22"
+      ],
+      [
+       "Reporting",
+       "Party A reports the Transaction to a swap data repository as one transaction with two legs",
+       [],
+       "One UTI for both legs",
+       "k23"
+      ],
+      [
+       "Pre-Trade Mid-Market Mark",
+       "{0}",
+       [
+        "issue/16"
+       ],
+       "The far leg at the mid points +39 (1.12095) against 1.12125 on EUR 10,000,000, discounted over 93 days at 4.05%; the near leg is dealt at mid",
+       "k24"
+      ],
+      [
+       "Daily Mark",
+       "Provided each business day until the Far Value Date",
+       [],
+       "The value of the far leg, the basis of the variation margin",
+       "k25"
+      ]
+     ],
+     "lines": [
+      [
+       "HARGROVE BANK, N.A., GLOBAL MARKETS, FX SALES",
+       []
+      ],
+      [
+       "Indicative Term Sheet: FX Swap Transaction (Sell/Buy)",
+       []
+      ],
+      [
+       "EUR/USD 3-Month FX Swap: Party B Sells {0} Spot and",
+       [
+        "econ:EUR sold"
+       ]
+      ],
+      [
+       "Buys Them Back on {0:long}",
+       [
+        "econ:Far date, 3 months"
+       ]
+      ],
+      [
+       "Indicative as of {0:long}, 10:15 a.m. New York time",
+       [
+        "econ:SDR, report date"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Parties and Dates",
+       []
+      ],
+      [
+       "Party A                 Hargrove Bank, N.A. (LEI",
+       []
+      ],
+      [
+       "                        {0})",
+       [
+        "party_details/2/lei"
+       ]
+      ],
+      [
+       "Party B                 Granberry Global Fund (LEI",
+       []
+      ],
+      [
+       "                        {0}), acting through",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       "                        Granberry Asset Management",
+       []
+      ],
+      [
+       "Trade Date              Wednesday, {0:long}",
+       [
+        "econ:SDR, report date"
+       ]
+      ],
+      [
+       "Near Value Date         Friday, {0:long} (spot)",
+       [
+        "econ:Near date"
+       ]
+      ],
+      [
+       "Far Value Date          Friday, {0:long} (3 months)",
+       [
+        "econ:Far date, 3 months"
+       ]
+      ],
+      [
+       "Term                    {0}",
+       [
+        "issue/1"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Near Leg",
+       []
+      ],
+      [
+       "Party B Sells           {0}.00",
+       [
+        "econ:EUR sold"
+       ]
+      ],
+      [
+       "Party B Buys            {0}",
+       [
+        "issue/2"
+       ]
+      ],
+      [
+       "Near Rate               {0}",
+       [
+        "issue/3"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Far Leg",
+       []
+      ],
+      [
+       "Party B Buys            {0}.00",
+       [
+        "econ:EUR sold"
+       ]
+      ],
+      [
+       "Party B Sells           {0}",
+       [
+        "issue/4"
+       ]
+      ],
+      [
+       "Far Rate                {0}",
+       [
+        "issue/5"
+       ]
+      ],
+      [
+       "Swap Points             {0}",
+       [
+        "issue/6"
+       ]
+      ],
+      [
+       "Net Cost of the Swap    {0}",
+       [
+        "issue/7"
+       ]
+      ],
+      [
+       "Implied USD Rate (Illustrative)",
+       []
+      ],
+      [
+       "                        {0}",
+       [
+        "issue/8"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Settlement and Credit",
+       []
+      ],
+      [
+       "Settlement              Each leg in full on its value date: in",
+       []
+      ],
+      [
+       "                        CLS where both parties settle there,",
+       []
+      ],
+      [
+       "                        otherwise gross (T2 for EUR, Fedwire",
+       []
+      ],
+      [
+       "                        Funds or CHIPS for USD)",
+       []
+      ],
+      [
+       "Settlement Instructions",
+       []
+      ],
+      [
+       "                        Party B: through Bascom Bank and Trust",
+       []
+      ],
+      [
+       "                        (EUR BSCMDEFF, USD {0}); Party A:",
+       [
+        "party_details/4/bic"
+       ]
+      ],
+      [
+       "                        EUR HRGVDEFF, USD {0}",
+       [
+        "party_details/2/bic"
+       ]
+      ],
+      [
+       "Credit Support          Credit Support Annex: daily variation",
+       []
+      ],
+      [
+       "                        margin in USD cash on the mark of the",
+       []
+      ],
+      [
+       "                        far leg, zero threshold",
+       []
+      ],
+      [
+       "Documentation           ISDA 2002 Master Agreement dated as of",
+       []
+      ],
+      [
+       "                        March 2, 2026, with a Credit Support",
+       []
+      ],
+      [
+       "                        Annex; the 1998 FX and Currency Option",
+       []
+      ],
+      [
+       "                        Definitions",
+       []
+      ],
+      [
+       "Governing Law           New York law",
+       []
+      ],
+      [
+       "Confirmation            {0}",
+       [
+        "issue/13"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Regulatory Disclosures",
+       []
+      ],
+      [
+       "Regulatory Status       A swap under the Commodity Exchange Act,",
+       []
+      ],
+      [
+       "                        exempt from clearing, SEF trading and",
+       []
+      ],
+      [
+       "                        the uncleared margin rules under the",
+       []
+      ],
+      [
+       "                        2012 Treasury determination",
+       []
+      ],
+      [
+       "Reporting               Party A reports the Transaction to a",
+       []
+      ],
+      [
+       "                        swap data repository as one transaction",
+       []
+      ],
+      [
+       "                        with two legs",
+       []
+      ],
+      [
+       "Pre-Trade Mid-Market Mark",
+       []
+      ],
+      [
+       "                        {0}",
+       [
+        "issue/16"
+       ]
+      ],
+      [
+       "Daily Mark              Provided each business day until the Far",
+       []
+      ],
+      [
+       "                        Value Date",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Indicative and for discussion only: this term sheet is not an",
+       []
+      ],
+      [
+       "offer or a commitment to deal. Rates move with the market until",
+       []
+      ],
+      [
+       "execution, and the terms of an executed transaction are those of",
+       []
+      ],
+      [
+       "its confirmation under the master agreement.",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Hargrove Bank, N.A. is registered with the CFTC as a swap",
+       []
+      ],
+      [
+       "dealer (fictional). The pre-trade mid-market mark is not a price",
+       []
+      ],
+      [
+       "at which the Bank will deal and excludes its profit, credit",
+       []
+      ],
+      [
+       "charge and hedging costs; the material risks of the transaction",
+       []
+      ],
+      [
+       "are described in the Bank\u2019s risk disclosure statement.",
+       []
+      ]
+     ]
+    }
+   ],
+   "FXall RFQ": [
+    {
+     "meta": {
+      "std": "FXall RFQ ticket, illustrative layout",
+      "fam": "doc",
+      "name": "FXall RFQ",
+      "code": "RFQ",
+      "title": "The fund sends a 3-month sell/buy EUR/USD swap RFQ on FXall for EUR 10,000,000",
+      "frm": "Client",
+      "to": "Bank",
+      "note": "The forward is rolled at maturity with an FX swap; the trade feeds the fund\u2019s hedge records and the custodian\u2019s CLS instructions.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Venue",
+       "FXall RFQ",
+       [],
+       "LSEG\u2019s dealer-to-client FX platform; FX swaps trade off-SEF; layout illustrative",
+       "k0"
+      ],
+      [
+       "Client",
+       "Granberry Global Fund",
+       [],
+       "The manager trades for the fund (LEI ZZGRANBERRUSFD000079)",
+       "k1"
+      ],
+      [
+       "Protocol",
+       "RFQ to 3",
+       [],
+       "The banks stream firm points for a few seconds",
+       "k2"
+      ],
+      [
+       "Side and amount",
+       "sell/buy {0}",
+       [
+        "econ:EUR sold"
+       ],
+       "Near leg: the fund sells EUR; far leg: it buys the same amount back",
+       "k3"
+      ],
+      [
+       "Dates",
+       "{0}",
+       [
+        "issue/1"
+       ],
+       "Spot date and the 3-month date",
+       "k4"
+      ],
+      [
+       "Sent",
+       "09:30:30",
+       [],
+       "Illustrative time just before the deal",
+       "k5"
+      ],
+      [
+       "Status",
+       "request sent",
+       [],
+       "Each bank checks the fund\u2019s line and prices the points",
+       "k6"
+      ],
+      [
+       "Panel",
+       "three banks",
+       [],
+       "The fund\u2019s FX swap panel; the others illustrative",
+       "k7"
+      ]
+     ],
+     "lines": [
+      [
+       "FXALL   RFQ TICKET   FX SWAP",
+       []
+      ],
+      [
+       "Client     Granberry Asset Management, FX desk, New York, for Granberry Global Fund",
+       []
+      ],
+      [
+       "Protocol   RFQ to 3 banks, disclosed, quotes live 15 seconds",
+       []
+      ],
+      [
+       "Trade      SELL/BUY {0}, EUR/USD swap, spot vs 3M",
+       [
+        "econ:EUR sold"
+       ]
+      ],
+      [
+       "Dates      near Fri Oct 30, 2026 / far Fri Jan 29, 2027 ({0})",
+       [
+        "issue/1"
+       ]
+      ],
+      [
+       "Sent       Wed Oct 28, 2026 09:30:30 ET",
+       []
+      ],
+      [
+       "Status     REQUEST SENT, awaiting quotes",
+       []
+      ],
+      [
+       "To         Hargrove Bank; Banque Vernoux; Wendlinger Bank",
+       []
+      ]
+     ]
+    },
+    {
+     "meta": {
+      "std": "FXall RFQ ticket, illustrative layout",
+      "fam": "doc",
+      "name": "FXall RFQ",
+      "code": "RFQ",
+      "title": "The banks\u2019 points on the fund\u2019s FXall swap RFQ: Hargrove Bank is best at +42",
+      "frm": "Bank",
+      "to": "Client",
+      "note": "The forward is rolled at maturity with an FX swap; the trade feeds the fund\u2019s hedge records and the custodian\u2019s CLS instructions.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Venue",
+       "FXall RFQ",
+       [],
+       "LSEG\u2019s dealer-to-client FX platform; FX swaps trade off-SEF; layout illustrative",
+       "k0"
+      ],
+      [
+       "Client",
+       "Granberry Global Fund",
+       [],
+       "The manager trades for the fund (LEI ZZGRANBERRUSFD000079)",
+       "k1"
+      ],
+      [
+       "Protocol",
+       "RFQ to 3",
+       [],
+       "The banks stream firm points for a few seconds",
+       "k2"
+      ],
+      [
+       "Side and amount",
+       "sell/buy {0}",
+       [
+        "econ:EUR sold"
+       ],
+       "Near leg: the fund sells EUR; far leg: it buys the same amount back",
+       "k3"
+      ],
+      [
+       "Dates",
+       "{0}",
+       [
+        "issue/1"
+       ],
+       "Spot date and the 3-month date",
+       "k4"
+      ],
+      [
+       "Sent",
+       "09:30:30",
+       [],
+       "The request time",
+       "k5"
+      ],
+      [
+       "Best",
+       "+42",
+       [],
+       "The near rate is set at mid 1.11705 so only the points carry the price: market +40 offer plus 2 pips",
+       "k6"
+      ],
+      [
+       "Other quotes",
+       "+43 / +44",
+       [],
+       "Illustrative quotes of the other banks",
+       "k7"
+      ],
+      [
+       "Market",
+       "+38 / +40",
+       [],
+       "From the swaps desk and the interdealer brokers",
+       "k8"
+      ],
+      [
+       "Status",
+       "quotes live",
+       [],
+       "The fund buys EUR on the far leg, so the lowest points are best for it",
+       "k9"
+      ]
+     ],
+     "lines": [
+      [
+       "FXALL   RFQ TICKET   FX SWAP",
+       []
+      ],
+      [
+       "Client     Granberry Asset Management, FX desk, New York, for Granberry Global Fund",
+       []
+      ],
+      [
+       "Protocol   RFQ to 3 banks, disclosed, quotes live 15 seconds",
+       []
+      ],
+      [
+       "Trade      SELL/BUY {0}, EUR/USD swap, spot vs 3M",
+       [
+        "econ:EUR sold"
+       ]
+      ],
+      [
+       "Dates      near Fri Oct 30, 2026 / far Fri Jan 29, 2027 ({0})",
+       [
+        "issue/1"
+       ]
+      ],
+      [
+       "Sent       Wed Oct 28, 2026 09:30:30 ET",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Bank                  Near rate  Points   Far rate   Received",
+       []
+      ],
+      [
+       "Hargrove Bank   {0}    +42.0    1.12125    09:31:00 BEST",
+       [
+        "issue/3"
+       ]
+      ],
+      [
+       "Banque Vernoux    {0}    +43.0    1.12135    09:31:01",
+       [
+        "issue/3"
+       ]
+      ],
+      [
+       "Wendlinger Bank  {0}    +44.0    1.12145    09:31:02",
+       [
+        "issue/3"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Mid        points +39.0 (market +38 / +40)",
+       []
+      ],
+      [
+       "Status     QUOTES LIVE, 15 seconds",
+       []
+      ]
+     ]
+    },
+    {
+     "meta": {
+      "std": "FXall RFQ ticket, illustrative layout",
+      "fam": "doc",
+      "name": "FXall RFQ",
+      "code": "RFQ",
+      "title": "The fund deals the 3-month sell/buy swap on FXall with Hargrove Bank at +42",
+      "frm": "Client",
+      "to": "Bank",
+      "note": "The forward is rolled at maturity with an FX swap; the trade feeds the fund\u2019s hedge records and the custodian\u2019s CLS instructions.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Venue",
+       "FXall RFQ",
+       [],
+       "LSEG\u2019s dealer-to-client FX platform; FX swaps trade off-SEF; layout illustrative",
+       "k0"
+      ],
+      [
+       "Client",
+       "Granberry Global Fund",
+       [],
+       "The manager trades for the fund (LEI ZZGRANBERRUSFD000079)",
+       "k1"
+      ],
+      [
+       "Protocol",
+       "RFQ to 3",
+       [],
+       "The banks stream firm points for a few seconds",
+       "k2"
+      ],
+      [
+       "Side and amount",
+       "sell/buy {0}",
+       [
+        "econ:EUR sold"
+       ],
+       "Near leg: the fund sells EUR; far leg: it buys the same amount back",
+       "k3"
+      ],
+      [
+       "Dates",
+       "{0}",
+       [
+        "issue/1"
+       ],
+       "Spot date and the 3-month date",
+       "k4"
+      ],
+      [
+       "Done",
+       "09:31:07",
+       [],
+       "The execution time in the SDR report (13:31:07 UTC)",
+       "k5"
+      ],
+      [
+       "Near leg",
+       "{0}",
+       [
+        "issue/2"
+       ],
+       "10,000,000 x 1.11705, value October 30, 2026",
+       "k6"
+      ],
+      [
+       "Far leg",
+       "{0}",
+       [
+        "issue/4"
+       ],
+       "1.11705 + 0.0042; value January 29, 2027",
+       "k7"
+      ],
+      [
+       "Cost of the swap",
+       "{0}",
+       [
+        "issue/7"
+       ],
+       "11,212,500 less 11,170,500: the fund\u2019s cost of borrowing USD for 91 days",
+       "k8"
+      ],
+      [
+       "References",
+       "{0}",
+       [
+        "identifiers/0/value"
+       ],
+       "The two legs; UTI ZZHARGROVEUSBK000065FXSW261028001",
+       "k9"
+      ],
+      [
+       "Confirmation",
+       "two MT300s",
+       [],
+       "One per leg, matched as one swap",
+       "k10"
+      ],
+      [
+       "Reporting",
+       "CFTC Part 45",
+       [],
+       "Exempt from clearing and trading, still reportable",
+       "k11"
+      ],
+      [
+       "Settlement",
+       "gross",
+       [],
+       "EUR to the bank\u2019s Frankfurt branch (HRGVDEFF); USD to Bascom Bank and Trust, account 0042USDFUND",
+       "k12"
+      ]
+     ],
+     "lines": [
+      [
+       "FXALL   RFQ TICKET   FX SWAP",
+       []
+      ],
+      [
+       "Client     Granberry Asset Management, FX desk, New York, for Granberry Global Fund",
+       []
+      ],
+      [
+       "Protocol   RFQ to 3 banks, disclosed, quotes live 15 seconds",
+       []
+      ],
+      [
+       "Trade      SELL/BUY {0}, EUR/USD swap, spot vs 3M",
+       [
+        "econ:EUR sold"
+       ]
+      ],
+      [
+       "Dates      near Fri Oct 30, 2026 / far Fri Jan 29, 2027 ({0})",
+       [
+        "issue/1"
+       ]
+      ],
+      [
+       "Done       Wed Oct 28, 2026 09:31:07 ET, Hargrove Bank, +42",
+       []
+      ],
+      [
+       "Near       fund sells {0} at {1} = {2}",
+       [
+        "econ:EUR sold",
+        "issue/3",
+        "issue/2"
+       ]
+      ],
+      [
+       "Far        fund buys {0} at 1.12125 = {1}",
+       [
+        "econ:EUR sold",
+        "issue/4"
+       ]
+      ],
+      [
+       "Cost       {0}: the points on {1}",
+       [
+        "issue/7",
+        "econ:EUR sold"
+       ]
+      ],
+      [
+       "Bank refs  {0} / {1}",
+       [
+        "identifiers/1/value",
+        "identifiers/2/value"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "After the trade",
+       []
+      ],
+      [
+       "Confirm    two MT300s, common refs {0} and {1}",
+       [
+        "identifiers/3/value",
+        "identifiers/4/value"
+       ]
+      ],
+      [
+       "SDR        one swap with two legs, reported by Hargrove Bank",
+       []
+      ],
+      [
+       "Settlement gross: EUR by T2, USD by Fedwire, on each value date",
+       []
+      ]
+     ]
+    }
+   ],
+   "MT300": [
+    {
+     "meta": {
+      "std": "Swift MT (SR 2025)",
+      "fam": "mt",
+      "name": "MT300",
+      "code": "MT300",
+      "title": "Confirmation of the near leg, bank to the asset manager",
+      "frm": "Bank",
+      "to": "Asset manager",
+      "check": "Checked against the MT300 field formats and mandatory fields (Swift Standards Release 2025, structures from Prowide Core)"
+     },
+     "rows": [
+      [
+       "Blocks 1 and 2",
+       "{0} to {1}",
+       [
+        "party_details/2/bic",
+        "party_details/1/bic"
+       ],
+       "Sender and receiver BICs; I for an input message, N for normal priority",
+       "hdr"
+      ],
+      [
+       ":15A:",
+       "",
+       [],
+       "Start of sequence A, general information",
+       "k0"
+      ],
+      [
+       ":20:",
+       "{0}",
+       [
+        "identifiers/1/value"
+       ],
+       "The bank\u2019s reference for the near leg; the far leg ends in F",
+       "k1"
+      ],
+      [
+       ":22A:",
+       "NEWT",
+       [],
+       "New confirmation (NEWT)",
+       "k2"
+      ],
+      [
+       ":94A:",
+       "BILA",
+       [],
+       "Bilateral trade between the two parties",
+       "k3"
+      ],
+      [
+       ":22C:",
+       "{0}",
+       [
+        "identifiers/3/value"
+       ],
+       "Common reference both sides rebuild: the two bank and location codes in alphabetical order around the four rightmost digits of the rate",
+       "k4"
+      ],
+      [
+       ":82A:",
+       "{0}",
+       [
+        "party_details/2/bic"
+       ],
+       "Party A, the sender: the bank",
+       "k5"
+      ],
+      [
+       ":87A:",
+       "{0}",
+       [
+        "party_details/1/bic"
+       ],
+       "Party B: the asset manager that traded for the fund",
+       "k6"
+      ],
+      [
+       ":83J:",
+       "/NAME/GRANBERRY GLOBAL FUND /LEIC/ZZGRANBERRUSFD000079",
+       [],
+       "The fund the trade is for, by name and LEI (option J, party identifier codes)",
+       "k7"
+      ],
+      [
+       ":77H:",
+       "ISDA",
+       [],
+       "Master agreement: ISDA",
+       "k8"
+      ],
+      [
+       ":15B:",
+       "",
+       [],
+       "Start of sequence B, transaction details",
+       "k9"
+      ],
+      [
+       ":30T:",
+       "20261028",
+       [],
+       "Trade date",
+       "k10"
+      ],
+      [
+       ":30V:",
+       "20261030",
+       [],
+       "Near value date: October 30, 2026, spot",
+       "k11"
+      ],
+      [
+       ":36:",
+       "1,11705",
+       [],
+       "Near rate 1.11705, the spot reference set at mid so the margin sits in the points",
+       "k12"
+      ],
+      [
+       ":32B:",
+       "EUR10000000,",
+       [],
+       "Amount bought by the bank on the near leg: EUR 10,000,000 from the fund",
+       "k13"
+      ],
+      [
+       ":57A:",
+       "HRGVDEFF",
+       [],
+       "Where the bank receives the EUR: its Frankfurt branch",
+       "k14"
+      ],
+      [
+       ":33B:",
+       "USD11170500,",
+       [],
+       "Amount sold by the bank: USD 11,170,500 at 1.11705",
+       "k15"
+      ],
+      [
+       ":57A:",
+       "/0042USDFUND {0}",
+       [
+        "party_details/4/bic"
+       ],
+       "Where the fund receives the USD: its account at the custodian",
+       "k16"
+      ],
+      [
+       ":15E:",
+       "",
+       [],
+       "Start of sequence E, reporting information",
+       "k17"
+      ],
+      [
+       ":22L:",
+       "CFTC",
+       [],
+       "Reporting jurisdiction: CFTC (Part 45 swap data reporting)",
+       "k18"
+      ],
+      [
+       ":22M:",
+       "{0}",
+       [
+        "party_details/2/lei"
+       ],
+       "UTI, first part: the LEI of the bank that generated it",
+       "k19"
+      ],
+      [
+       ":22N:",
+       "{0}",
+       [
+        "identifiers/0/value"
+       ],
+       "UTI, second part: one identifier for the whole swap, on both legs",
+       "k20"
+      ]
+     ],
+     "lines": [
+      [
+       "{{1:F01HRGVUS33AXXX0000000000}}{{2:I300GRNBUS33XXXXN}}{{4:",
+       []
+      ],
+      [
+       ":15A:",
+       []
+      ],
+      [
+       ":20:{0}",
+       [
+        "identifiers/1/value"
+       ]
+      ],
+      [
+       ":22A:NEWT",
+       []
+      ],
+      [
+       ":94A:BILA",
+       []
+      ],
+      [
+       ":22C:{0}",
+       [
+        "identifiers/3/value"
+       ]
+      ],
+      [
+       ":82A:{0}",
+       [
+        "party_details/2/bic"
+       ]
+      ],
+      [
+       ":87A:{0}",
+       [
+        "party_details/1/bic"
+       ]
+      ],
+      [
+       ":83J:/NAME/GRANBERRY GLOBAL FUND",
+       []
+      ],
+      [
+       "/LEIC/ZZGRANBERRUSFD000079",
+       []
+      ],
+      [
+       ":77H:ISDA",
+       []
+      ],
+      [
+       ":15B:",
+       []
+      ],
+      [
+       ":30T:20261028",
+       []
+      ],
+      [
+       ":30V:20261030",
+       []
+      ],
+      [
+       ":36:1,11705",
+       []
+      ],
+      [
+       ":32B:EUR10000000,",
+       []
+      ],
+      [
+       ":57A:HRGVDEFF",
+       []
+      ],
+      [
+       ":33B:USD11170500,",
+       []
+      ],
+      [
+       ":57A:/0042USDFUND",
+       []
+      ],
+      [
+       "{0}",
+       [
+        "party_details/4/bic"
+       ]
+      ],
+      [
+       ":15E:",
+       []
+      ],
+      [
+       ":22L:CFTC",
+       []
+      ],
+      [
+       ":22M:{0}",
+       [
+        "party_details/2/lei"
+       ]
+      ],
+      [
+       ":22N:{0}",
+       [
+        "identifiers/0/value"
+       ]
+      ],
+      [
+       "-}}",
+       []
+      ]
+     ]
+    },
+    {
+     "meta": {
+      "std": "Swift MT (SR 2025)",
+      "fam": "mt",
+      "name": "MT300",
+      "code": "MT300",
+      "title": "Confirmation of the far leg, bank to the asset manager",
+      "frm": "Bank",
+      "to": "Asset manager",
+      "note": "Swift confirms each leg of a swap as its own MT300; the two legs share the trade date and the UTI. The 42 points, USD 42,000, are the fund\u2019s cost of borrowing USD against EUR for three months.",
+      "check": "Checked against the MT300 field formats and mandatory fields (Swift Standards Release 2025, structures from Prowide Core)"
+     },
+     "rows": [
+      [
+       "Blocks 1 and 2",
+       "{0} to {1}",
+       [
+        "party_details/2/bic",
+        "party_details/1/bic"
+       ],
+       "Sender and receiver BICs; I for an input message, N for normal priority",
+       "hdr"
+      ],
+      [
+       ":15A:",
+       "",
+       [],
+       "Start of sequence A, general information",
+       "k0"
+      ],
+      [
+       ":20:",
+       "{0}",
+       [
+        "identifiers/2/value"
+       ],
+       "The bank\u2019s reference for the far leg",
+       "k1"
+      ],
+      [
+       ":22A:",
+       "NEWT",
+       [],
+       "New confirmation (NEWT)",
+       "k2"
+      ],
+      [
+       ":94A:",
+       "BILA",
+       [],
+       "Bilateral trade between the two parties",
+       "k3"
+      ],
+      [
+       ":22C:",
+       "{0}",
+       [
+        "identifiers/4/value"
+       ],
+       "Common reference both sides rebuild: the two bank and location codes in alphabetical order around the four rightmost digits of the rate",
+       "k4"
+      ],
+      [
+       ":82A:",
+       "{0}",
+       [
+        "party_details/2/bic"
+       ],
+       "Party A, the sender: the bank",
+       "k5"
+      ],
+      [
+       ":87A:",
+       "{0}",
+       [
+        "party_details/1/bic"
+       ],
+       "Party B: the asset manager that traded for the fund",
+       "k6"
+      ],
+      [
+       ":83J:",
+       "/NAME/GRANBERRY GLOBAL FUND /LEIC/ZZGRANBERRUSFD000079",
+       [],
+       "The fund the trade is for, by name and LEI (option J, party identifier codes)",
+       "k7"
+      ],
+      [
+       ":77H:",
+       "ISDA",
+       [],
+       "Master agreement: ISDA",
+       "k8"
+      ],
+      [
+       ":15B:",
+       "",
+       [],
+       "Start of sequence B, transaction details",
+       "k9"
+      ],
+      [
+       ":30T:",
+       "20261028",
+       [],
+       "Trade date, the same as the near leg",
+       "k10"
+      ],
+      [
+       ":30V:",
+       "20270129",
+       [],
+       "Far value date: January 29, 2027, three months after spot",
+       "k11"
+      ],
+      [
+       ":36:",
+       "1,12125",
+       [],
+       "Far rate 1.12125: 1.11705 plus 42 points, the market\u2019s +40 plus 2 of margin",
+       "k12"
+      ],
+      [
+       ":32B:",
+       "USD11212500,",
+       [],
+       "Amount bought by the bank on the far leg: USD 11,212,500",
+       "k13"
+      ],
+      [
+       ":57A:",
+       "{0}",
+       [
+        "party_details/2/bic"
+       ],
+       "Where the bank receives the USD: its own account",
+       "k14"
+      ],
+      [
+       ":33B:",
+       "EUR10000000,",
+       [],
+       "Amount sold by the bank: EUR 10,000,000 back to the fund",
+       "k15"
+      ],
+      [
+       ":57A:",
+       "/0042EURFUND BSCMDEFF",
+       [],
+       "Where the fund receives the EUR: its account at the custodian\u2019s Frankfurt branch",
+       "k16"
+      ],
+      [
+       ":15E:",
+       "",
+       [],
+       "Start of sequence E, reporting information",
+       "k17"
+      ],
+      [
+       ":22L:",
+       "CFTC",
+       [],
+       "Reporting jurisdiction: CFTC (Part 45 swap data reporting)",
+       "k18"
+      ],
+      [
+       ":22M:",
+       "{0}",
+       [
+        "party_details/2/lei"
+       ],
+       "UTI, first part: the LEI of the bank that generated it",
+       "k19"
+      ],
+      [
+       ":22N:",
+       "{0}",
+       [
+        "identifiers/0/value"
+       ],
+       "UTI, second part: the same identifier as the near leg",
+       "k20"
+      ]
+     ],
+     "lines": [
+      [
+       "{{1:F01HRGVUS33AXXX0000000000}}{{2:I300GRNBUS33XXXXN}}{{4:",
+       []
+      ],
+      [
+       ":15A:",
+       []
+      ],
+      [
+       ":20:{0}",
+       [
+        "identifiers/2/value"
+       ]
+      ],
+      [
+       ":22A:NEWT",
+       []
+      ],
+      [
+       ":94A:BILA",
+       []
+      ],
+      [
+       ":22C:{0}",
+       [
+        "identifiers/4/value"
+       ]
+      ],
+      [
+       ":82A:{0}",
+       [
+        "party_details/2/bic"
+       ]
+      ],
+      [
+       ":87A:{0}",
+       [
+        "party_details/1/bic"
+       ]
+      ],
+      [
+       ":83J:/NAME/GRANBERRY GLOBAL FUND",
+       []
+      ],
+      [
+       "/LEIC/ZZGRANBERRUSFD000079",
+       []
+      ],
+      [
+       ":77H:ISDA",
+       []
+      ],
+      [
+       ":15B:",
+       []
+      ],
+      [
+       ":30T:20261028",
+       []
+      ],
+      [
+       ":30V:20270129",
+       []
+      ],
+      [
+       ":36:1,12125",
+       []
+      ],
+      [
+       ":32B:USD11212500,",
+       []
+      ],
+      [
+       ":57A:{0}",
+       [
+        "party_details/2/bic"
+       ]
+      ],
+      [
+       ":33B:EUR10000000,",
+       []
+      ],
+      [
+       ":57A:/0042EURFUND",
+       []
+      ],
+      [
+       "BSCMDEFF",
+       []
+      ],
+      [
+       ":15E:",
+       []
+      ],
+      [
+       ":22L:CFTC",
+       []
+      ],
+      [
+       ":22M:{0}",
+       [
+        "party_details/2/lei"
+       ]
+      ],
+      [
+       ":22N:{0}",
+       [
+        "identifiers/0/value"
+       ]
+      ],
+      [
+       "-}}",
+       []
+      ]
+     ]
+    },
+    {
+     "meta": {
+      "std": "Swift MT (SR 2025)",
+      "fam": "mt",
+      "name": "MT300",
+      "code": "MT300",
+      "title": "Confirmation of the hedge swap, near leg",
+      "frm": "Bank",
+      "to": "Hedge counterparty (Banque Vernoux)",
+      "check": "Checked against the MT300 field formats and mandatory fields (Swift Standards Release 2025, structures from Prowide Core)"
+     },
+     "rows": [
+      [
+       "Blocks 1 and 2",
+       "{0} to {1}",
+       [
+        "party_details/2/bic",
+        "party_details/5/bic"
+       ],
+       "Sender and receiver BICs; I for an input message, N for normal priority",
+       "hdr"
+      ],
+      [
+       ":15A:",
+       "",
+       [],
+       "Start of sequence A, general information",
+       "k0"
+      ],
+      [
+       ":20:",
+       "{0}",
+       [
+        "identifiers/6/value"
+       ],
+       "The bank\u2019s reference for the hedge near leg",
+       "k1"
+      ],
+      [
+       ":22A:",
+       "NEWT",
+       [],
+       "New confirmation (NEWT)",
+       "k2"
+      ],
+      [
+       ":94A:",
+       "BILA",
+       [],
+       "Bilateral trade between the two parties",
+       "k3"
+      ],
+      [
+       ":22C:",
+       "{0}",
+       [
+        "identifiers/7/value"
+       ],
+       "Common reference both sides rebuild: the two bank and location codes in alphabetical order around the four rightmost digits of the rate",
+       "k4"
+      ],
+      [
+       ":82A:",
+       "{0}",
+       [
+        "party_details/2/bic"
+       ],
+       "Party A, the sender: the bank",
+       "k5"
+      ],
+      [
+       ":87A:",
+       "{0}",
+       [
+        "party_details/5/bic"
+       ],
+       "Party B: Banque Vernoux",
+       "k6"
+      ],
+      [
+       ":77H:",
+       "ISDA",
+       [],
+       "Master agreement: ISDA",
+       "k7"
+      ],
+      [
+       ":15B:",
+       "",
+       [],
+       "Start of sequence B, transaction details",
+       "k8"
+      ],
+      [
+       ":30T:",
+       "20261028",
+       [],
+       "Trade date",
+       "k9"
+      ],
+      [
+       ":30V:",
+       "20261030",
+       [],
+       "Near value date: October 30, 2026",
+       "k10"
+      ],
+      [
+       ":36:",
+       "1,11705",
+       [],
+       "Near rate 1.11705, the same spot reference",
+       "k11"
+      ],
+      [
+       ":32B:",
+       "USD11170500,",
+       [],
+       "Amount bought by the bank on the near leg: USD 11,170,500",
+       "k12"
+      ],
+      [
+       ":57A:",
+       "{0}",
+       [
+        "party_details/2/bic"
+       ],
+       "Where the bank receives the USD",
+       "k13"
+      ],
+      [
+       ":33B:",
+       "EUR10000000,",
+       [],
+       "Amount sold by the bank: EUR 10,000,000",
+       "k14"
+      ],
+      [
+       ":57A:",
+       "VRNXDEFF",
+       [],
+       "Where Banque Vernoux receives the EUR: its Frankfurt branch",
+       "k15"
+      ],
+      [
+       ":15E:",
+       "",
+       [],
+       "Start of sequence E, reporting information",
+       "k16"
+      ],
+      [
+       ":22L:",
+       "CFTC",
+       [],
+       "Reporting jurisdiction: CFTC (Part 45 swap data reporting)",
+       "k17"
+      ],
+      [
+       ":22M:",
+       "{0}",
+       [
+        "party_details/2/lei"
+       ],
+       "UTI, first part: the LEI of the bank that generated it",
+       "k18"
+      ],
+      [
+       ":22N:",
+       "{0}",
+       [
+        "identifiers/8/value"
+       ],
+       "UTI, second part: the hedge swap\u2019s identifier",
+       "k19"
+      ]
+     ],
+     "lines": [
+      [
+       "{{1:F01HRGVUS33AXXX0000000000}}{{2:I300VRNXGB2LXXXXN}}{{4:",
+       []
+      ],
+      [
+       ":15A:",
+       []
+      ],
+      [
+       ":20:{0}",
+       [
+        "identifiers/6/value"
+       ]
+      ],
+      [
+       ":22A:NEWT",
+       []
+      ],
+      [
+       ":94A:BILA",
+       []
+      ],
+      [
+       ":22C:{0}",
+       [
+        "identifiers/7/value"
+       ]
+      ],
+      [
+       ":82A:{0}",
+       [
+        "party_details/2/bic"
+       ]
+      ],
+      [
+       ":87A:{0}",
+       [
+        "party_details/5/bic"
+       ]
+      ],
+      [
+       ":77H:ISDA",
+       []
+      ],
+      [
+       ":15B:",
+       []
+      ],
+      [
+       ":30T:20261028",
+       []
+      ],
+      [
+       ":30V:20261030",
+       []
+      ],
+      [
+       ":36:1,11705",
+       []
+      ],
+      [
+       ":32B:USD11170500,",
+       []
+      ],
+      [
+       ":57A:{0}",
+       [
+        "party_details/2/bic"
+       ]
+      ],
+      [
+       ":33B:EUR10000000,",
+       []
+      ],
+      [
+       ":57A:VRNXDEFF",
+       []
+      ],
+      [
+       ":15E:",
+       []
+      ],
+      [
+       ":22L:CFTC",
+       []
+      ],
+      [
+       ":22M:{0}",
+       [
+        "party_details/2/lei"
+       ]
+      ],
+      [
+       ":22N:{0}",
+       [
+        "identifiers/8/value"
+       ]
+      ],
+      [
+       "-}}",
+       []
+      ]
+     ]
+    },
+    {
+     "meta": {
+      "std": "Swift MT (SR 2025)",
+      "fam": "mt",
+      "name": "MT300",
+      "code": "MT300",
+      "title": "Confirmation of the hedge swap, far leg",
+      "frm": "Bank",
+      "to": "Hedge counterparty (Banque Vernoux)",
+      "check": "Checked against the MT300 field formats and mandatory fields (Swift Standards Release 2025, structures from Prowide Core)"
+     },
+     "rows": [
+      [
+       "Blocks 1 and 2",
+       "{0} to {1}",
+       [
+        "party_details/2/bic",
+        "party_details/5/bic"
+       ],
+       "Sender and receiver BICs; I for an input message, N for normal priority",
+       "hdr"
+      ],
+      [
+       ":15A:",
+       "",
+       [],
+       "Start of sequence A, general information",
+       "k0"
+      ],
+      [
+       ":20:",
+       "{0}",
+       [
+        "identifiers/9/value"
+       ],
+       "The bank\u2019s reference for the hedge far leg",
+       "k1"
+      ],
+      [
+       ":22A:",
+       "NEWT",
+       [],
+       "New confirmation (NEWT)",
+       "k2"
+      ],
+      [
+       ":94A:",
+       "BILA",
+       [],
+       "Bilateral trade between the two parties",
+       "k3"
+      ],
+      [
+       ":22C:",
+       "{0}",
+       [
+        "identifiers/10/value"
+       ],
+       "Common reference both sides rebuild: the two bank and location codes in alphabetical order around the four rightmost digits of the rate",
+       "k4"
+      ],
+      [
+       ":82A:",
+       "{0}",
+       [
+        "party_details/2/bic"
+       ],
+       "Party A, the sender: the bank",
+       "k5"
+      ],
+      [
+       ":87A:",
+       "{0}",
+       [
+        "party_details/5/bic"
+       ],
+       "Party B: Banque Vernoux",
+       "k6"
+      ],
+      [
+       ":77H:",
+       "ISDA",
+       [],
+       "Master agreement: ISDA",
+       "k7"
+      ],
+      [
+       ":15B:",
+       "",
+       [],
+       "Start of sequence B, transaction details",
+       "k8"
+      ],
+      [
+       ":30T:",
+       "20261028",
+       [],
+       "Trade date",
+       "k9"
+      ],
+      [
+       ":30V:",
+       "20270129",
+       [],
+       "Far value date: January 29, 2027",
+       "k10"
+      ],
+      [
+       ":36:",
+       "1,12105",
+       [],
+       "Far rate 1.12105: 1.11705 plus the market\u2019s 40 points; the bank keeps 2 points, USD 2,000",
+       "k11"
+      ],
+      [
+       ":32B:",
+       "EUR10000000,",
+       [],
+       "Amount bought by the bank on the far leg: EUR 10,000,000",
+       "k12"
+      ],
+      [
+       ":57A:",
+       "HRGVDEFF",
+       [],
+       "Where the bank receives the EUR",
+       "k13"
+      ],
+      [
+       ":33B:",
+       "USD11210500,",
+       [],
+       "Amount sold by the bank: USD 11,210,500",
+       "k14"
+      ],
+      [
+       ":57A:",
+       "VRNXUS33",
+       [],
+       "Where Banque Vernoux receives the USD: its New York branch",
+       "k15"
+      ],
+      [
+       ":15E:",
+       "",
+       [],
+       "Start of sequence E, reporting information",
+       "k16"
+      ],
+      [
+       ":22L:",
+       "CFTC",
+       [],
+       "Reporting jurisdiction: CFTC (Part 45 swap data reporting)",
+       "k17"
+      ],
+      [
+       ":22M:",
+       "{0}",
+       [
+        "party_details/2/lei"
+       ],
+       "UTI, first part: the LEI of the bank that generated it",
+       "k18"
+      ],
+      [
+       ":22N:",
+       "{0}",
+       [
+        "identifiers/8/value"
+       ],
+       "UTI, second part: the same identifier as the near leg",
+       "k19"
+      ]
+     ],
+     "lines": [
+      [
+       "{{1:F01HRGVUS33AXXX0000000000}}{{2:I300VRNXGB2LXXXXN}}{{4:",
+       []
+      ],
+      [
+       ":15A:",
+       []
+      ],
+      [
+       ":20:{0}",
+       [
+        "identifiers/9/value"
+       ]
+      ],
+      [
+       ":22A:NEWT",
+       []
+      ],
+      [
+       ":94A:BILA",
+       []
+      ],
+      [
+       ":22C:{0}",
+       [
+        "identifiers/10/value"
+       ]
+      ],
+      [
+       ":82A:{0}",
+       [
+        "party_details/2/bic"
+       ]
+      ],
+      [
+       ":87A:{0}",
+       [
+        "party_details/5/bic"
+       ]
+      ],
+      [
+       ":77H:ISDA",
+       []
+      ],
+      [
+       ":15B:",
+       []
+      ],
+      [
+       ":30T:20261028",
+       []
+      ],
+      [
+       ":30V:20270129",
+       []
+      ],
+      [
+       ":36:1,12105",
+       []
+      ],
+      [
+       ":32B:EUR10000000,",
+       []
+      ],
+      [
+       ":57A:HRGVDEFF",
+       []
+      ],
+      [
+       ":33B:USD11210500,",
+       []
+      ],
+      [
+       ":57A:VRNXUS33",
+       []
+      ],
+      [
+       ":15E:",
+       []
+      ],
+      [
+       ":22L:CFTC",
+       []
+      ],
+      [
+       ":22M:{0}",
+       [
+        "party_details/2/lei"
+       ]
+      ],
+      [
+       ":22N:{0}",
+       [
+        "identifiers/8/value"
+       ]
+      ],
+      [
+       "-}}",
+       []
+      ]
+     ]
+    }
+   ],
+   "Part 45 SDR report": [
+    {
+     "meta": {
+      "std": "CFTC Parts 43 and 45 data elements (technical specification v3.3); SDR layout illustrative",
+      "fam": "doc",
+      "name": "Part 45 SDR report",
+      "code": "Part 45",
+      "title": "The swap data report to the SDR: the fund sells EUR 10,000,000 spot and buys it back in 3 months",
+      "frm": "The swap dealer",
+      "to": "The swap data repository (the CFTC reads it)",
+      "note": "The bank reports by T+1, then the valuation daily until the forward settles; FX spot settled within two business days is not a swap and is not reported.",
+      "check": "Data element names from the CFTC Parts 43 and 45 technical specification; values computed from the illustrative levels; the SDR\u2019s file layout is not reproduced",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Submitter",
+       "the swap dealer",
+       [],
+       "The bank, a swap dealer, is the reporting counterparty against a fund",
+       "k0"
+      ],
+      [
+       "Action type / Event type",
+       "NEWT / TRAD",
+       [],
+       "A new trade",
+       "k1"
+      ],
+      [
+       "UTI",
+       "{0}",
+       [
+        "identifiers/28/value"
+       ],
+       "The bank\u2019s LEI followed by its reference FXSW261028001, as in the MT300 fields 22M and 22N",
+       "k2"
+      ],
+      [
+       "Counterparty 1",
+       "{0}",
+       [
+        "party_details/2/lei"
+       ],
+       "HARGROVE BANK, the reporting counterparty",
+       "k3"
+      ],
+      [
+       "Counterparty 2",
+       "{0}",
+       [
+        "party_details/0/lei"
+       ],
+       "GRANBERRY GLOBAL FUND, which has no reporting obligation against a swap dealer",
+       "k4"
+      ],
+      [
+       "Unique product identifier",
+       "QZ6FX1D9T3P5 (fictional)",
+       [],
+       "The UPI of a deliverable EUR/USD FX swap",
+       "k5"
+      ],
+      [
+       "Platform identifier",
+       "BILT",
+       [],
+       "Bilateral, off facility (FX forwards are outside the trade execution mandate)",
+       "k6"
+      ],
+      [
+       "Execution timestamp",
+       "2026-10-28T13:31:07Z",
+       [],
+       "Execution time in UTC",
+       "k7"
+      ],
+      [
+       "Expiration date",
+       "{0}",
+       [
+        "econ:Far date, 3 months"
+       ],
+       "The far value date, 3 months from spot",
+       "k8"
+      ],
+      [
+       "Notional amount leg 1",
+       "{0}.00",
+       [
+        "econ:EUR sold"
+       ],
+       "The euros the fund sells on the near leg and buys back on the far leg",
+       "k9"
+      ],
+      [
+       "Notional amount leg 2",
+       "{0}",
+       [
+        "issue/2"
+       ],
+       "The dollars it receives on the near leg at 1.11705; it repays USD 11,212,500.00 on the far leg",
+       "k10"
+      ],
+      [
+       "Exchange rate",
+       "{0} / 1.12125",
+       [
+        "issue/3"
+       ],
+       "Near rate (spot mid) and far rate: 1.11705 plus 42 points",
+       "k11"
+      ],
+      [
+       "Exchange rate basis",
+       "EUR/USD",
+       [],
+       "The currency pair",
+       "k12"
+      ],
+      [
+       "Delivery type",
+       "PHYS",
+       [],
+       "Physically settled, both legs",
+       "k13"
+      ],
+      [
+       "Cleared",
+       "N",
+       [],
+       "Not cleared: the Treasury\u2019s 2012 determination exempts the deliverable FX forwards and swaps from the swap definition for clearing and trading, not from reporting",
+       "k14"
+      ]
+     ],
+     "lines": [
+      [
+       "PART 45 SWAP CREATION DATA (SDR SUBMISSION)",
+       []
+      ],
+      [
+       "Submitted by                      Hargrove Bank",
+       []
+      ],
+      [
+       "Action type / Event type          NEWT / TRAD",
+       []
+      ],
+      [
+       "UTI                               {0}",
+       [
+        "identifiers/28/value"
+       ]
+      ],
+      [
+       "Counterparty 1                    {0}",
+       [
+        "party_details/2/lei"
+       ]
+      ],
+      [
+       "Counterparty 2                    {0}",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       "Unique product identifier         QZ6FX1D9T3P5 (fictional)",
+       []
+      ],
+      [
+       "Platform identifier               BILT",
+       []
+      ],
+      [
+       "Execution timestamp               2026-10-28T13:31:07Z",
+       []
+      ],
+      [
+       "Expiration date                   {0}",
+       [
+        "econ:Far date, 3 months"
+       ]
+      ],
+      [
+       "Notional amount leg 1             {0}.00",
+       [
+        "econ:EUR sold"
+       ]
+      ],
+      [
+       "Notional amount leg 2             {0}",
+       [
+        "issue/2"
+       ]
+      ],
+      [
+       "Exchange rate, near / far         {0} / 1.12125",
+       [
+        "issue/3"
+       ]
+      ],
+      [
+       "Exchange rate basis               EUR/USD",
+       []
+      ],
+      [
+       "Delivery type                     PHYS",
+       []
+      ],
+      [
+       "Cleared                           N",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "The CFTC data elements; each SDR (DTCC Data Repository,",
+       []
+      ],
+      [
+       "ICE Trade Vault) sets its own submission layout",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  "issue": [
+   [
+    "Document",
+    "Indicative terms",
+    "The indicative term sheet the bank\u2019s swaps desk sends the fund manager for a funding swap: both legs, the points and the implied cost. Most FX swaps are dealt on screen without one; managers ask for it for larger or longer swaps and for their files. The pre-trade mid-market mark is the swap dealer\u2019s disclosure before the trade."
+   ],
+   [
+    "Term",
+    "91 days",
+    "Between the two value dates: the period of the USD borrowing"
+   ],
+   [
+    "Party B Buys",
+    "USD 11,170,500.00",
+    "EUR 10,000,000 \u00d7 1.11705: the USD the fund raises"
+   ],
+   [
+    "Near Rate",
+    "1.11705",
+    "The spot reference at the mid of 1.1170 / 1.1171: the near rate carries no margin"
+   ],
+   [
+    "Party B Sells",
+    "USD 11,212,500.00",
+    "EUR 10,000,000 \u00d7 1.12125: the USD repaid"
+   ],
+   [
+    "Far Rate",
+    "1.12125 (indicative)",
+    "The near rate plus the swap points"
+   ],
+   [
+    "Swap Points",
+    "+42 (indicative)",
+    "The market +38 / +40 plus 2 pips, USD 2,000: the fund buys EUR on the far leg, so it deals on the offer side"
+   ],
+   [
+    "Net Cost of the Swap",
+    "USD 42,000.00",
+    "USD repaid less USD received: 42 pips on EUR 10,000,000, the net interest for 91 days"
+   ],
+   [
+    "Implied USD Rate (Illustrative)",
+    "4.15% (Act/360), with EUR at 2.65%",
+    "The USD rate the fund pays through the swap, given what its EUR would earn: 1.50% over the EUR rate, margin and basis included"
+   ],
+   [
+    "Settlement",
+    "Each leg in full on its value date: in CLS where both parties settle there, otherwise gross (T2 for EUR, Fedwire Funds or CHIPS for USD)",
+    "The settlement risk arises twice, once on each leg"
+   ],
+   [
+    "Credit Support",
+    "Credit Support Annex: daily variation margin in USD cash on the mark of the far leg, zero threshold",
+    "Between the legs the far leg is a forward exposure; the mark moves as collateral each day"
+   ],
+   [
+    "Documentation",
+    "ISDA 2002 Master Agreement dated as of March 2, 2026, with a Credit Support Annex; the 1998 FX and Currency Option Definitions",
+    "The fund\u2019s master agreement with the Bank"
+   ],
+   [
+    "Governing Law",
+    "New York law",
+    "The law of the master agreement, elected in its schedule"
+   ],
+   [
+    "Confirmation",
+    "One MT300 for each leg, sharing one UTI",
+    "Swift confirms each leg separately; the two share the trade date and the identifier"
+   ],
+   [
+    "Regulatory Status",
+    "A swap under the Commodity Exchange Act, exempt from clearing, SEF trading and the uncleared margin rules under the 2012 Treasury determination",
+    "Like a forward, the FX swap keeps the reporting and business conduct rules"
+   ],
+   [
+    "Reporting",
+    "Party A reports the Transaction to a swap data repository as one transaction with two legs",
+    "One UTI for both legs"
+   ],
+   [
+    "Pre-Trade Mid-Market Mark",
+    "\u2212USD 2,968.94 for Party B",
+    "The far leg at the mid points +39 (1.12095) against 1.12125 on EUR 10,000,000, discounted over 93 days at 4.05%; the near leg is dealt at mid"
+   ],
+   [
+    "Daily Mark",
+    "Provided each business day until the Far Value Date",
+    "The value of the far leg, the basis of the variation margin"
+   ]
+  ]
+ },
+ "amendable_fields": [
+  {
+   "field": "eur",
+   "label": "EUR sold",
+   "value": "EUR 10,000,000",
+   "format": "usd0"
+  }
+ ],
+ "trade_file_matches_spec": true,
+ "disclaimer": "Illustrative: all trades, firms, prices and figures in the Atlas are examples, not market data. Documentation by Ferr\u00e9ol de Naurois, atlas.naurois.net.",
+ "_snapshot": {
+  "fetched": "2026-12-12",
+  "tool": "atlas_trade_screen",
+  "institution": "BNK",
+  "jurisdiction": "us"
+ }
+}

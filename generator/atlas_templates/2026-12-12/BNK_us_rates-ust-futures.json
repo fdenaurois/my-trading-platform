@@ -1,0 +1,3153 @@
+{
+ "id": "rates-ust-futures",
+ "name": "Treasury Futures",
+ "title": "Treasury Note Futures, Hedging and Delivery",
+ "institution": "Banks",
+ "jurisdiction": "United States",
+ "page": "BNK_US",
+ "url": "https://atlas.naurois.net/Flows/BNK/FinMktsAtlas_Flows_BNK_US.html#rates-ust-futures",
+ "source": "The screen is the one the site shows: the authored terms joined with the trade file (parties, identifiers, lifecycle) and the schedules computed from it. The trade file is returned with it; amendable_fields lists what atlas_trade_amend recomputes.",
+ "screen": {
+  "trades": [
+   {
+    "tpl": "future",
+    "name": "500 10-Year T-Note futures, June 2027 (TY M7), sold to hedge a bond portfolio",
+    "status": "Live, short 500 TY M7",
+    "persp": [
+     "Hargrove Bank",
+     "Cottrell Macro Fund"
+    ],
+    "side": [
+     "Execute and clear as FCM",
+     "Short 500 TY M7 at 105-31"
+    ],
+    "head": [
+     [
+      "Contracts",
+      "500, USD 50,000,000 face"
+     ],
+     [
+      "Traded",
+      "10/28/26 09:31 ET"
+     ],
+     [
+      "Venue",
+      "CBOT on CME Globex"
+     ],
+     [
+      "Clearing",
+      "CME Clearing, customer segregated"
+     ]
+    ],
+    "blocks": [
+     {
+      "h": "Contract",
+      "rows": [
+       [
+        "Contract",
+        "10-Year T-Note futures, June 2027 (ZNM7)",
+        "s",
+        ""
+       ],
+       [
+        "Unit",
+        "USD 100,000 face of a 6% notional note",
+        "s",
+        ""
+       ],
+       [
+        "Tick",
+        "Half a 32nd, USD 15.625",
+        "s",
+        ""
+       ],
+       [
+        "Deliverable",
+        "Notes with 6.5 to 10 years left",
+        "s",
+        ""
+       ],
+       [
+        "First notice",
+        "05/28/27",
+        "s",
+        ""
+       ],
+       [
+        "Last trading / delivery",
+        "06/21/27 / 06/30/27",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Trade",
+      "rows": [
+       [
+        "Side",
+        "Sell 500",
+        "s",
+        ""
+       ],
+       [
+        "Price",
+        "105-31 (105.96875)",
+        "s",
+        ""
+       ],
+       [
+        "Notional",
+        "USD 52,984,375.00",
+        "s",
+        "500 \u00d7 100,000 \u00d7 105.96875 / 100"
+       ],
+       [
+        "Commission",
+        "USD 0.50 a contract, USD 250",
+        "s",
+        ""
+       ],
+       [
+        "Market",
+        "105-30+ / 105-31",
+        "i",
+        "illustrative"
+       ]
+      ]
+     },
+     {
+      "h": "Margin and risk",
+      "rows": [
+       [
+        "Initial margin",
+        "About USD 2,000 a contract, USD 1,000,000",
+        "i",
+        "CME SPAN, illustrative"
+       ],
+       [
+        "One 32nd",
+        "USD 15,625",
+        "s",
+        "500 \u00d7 31.25"
+       ],
+       [
+        "One tick",
+        "USD 7,812.50",
+        "s",
+        "500 \u00d7 15.625"
+       ],
+       [
+        "Cheapest to deliver",
+        "4.625% 08/15/2036, factor 0.9106",
+        "i",
+        "lowest basis after carry"
+       ],
+       [
+        "Invoice if delivered",
+        "Settlement \u00d7 0.9106 + accrued",
+        "s",
+        ""
+       ]
+      ]
+     }
+    ],
+    "ids": [
+     [
+      "Client order",
+      "CTRL-TY-2610280021"
+     ],
+     [
+      "FCM order",
+      "HRGV-F-2610280612"
+     ],
+     [
+      "Execution",
+      "HRGV-F-2610280612-1"
+     ],
+     [
+      "Futures account",
+      "CTRL-F-7702"
+     ],
+     [
+      "Roll order",
+      "CTRL-TYROLL-270514"
+     ]
+    ],
+    "flows": {
+     "cols": [
+      "Date",
+      "Event",
+      "Amount"
+     ],
+     "dirs": [
+      null,
+      null,
+      "*"
+     ],
+     "rows": [
+      [
+       "10/29/26",
+       "Initial margin to CME Clearing, customer origin",
+       "USD 1,000,000.00"
+      ],
+      [
+       "10/30/26",
+       "Variation margin to CME for 10/29, futures up a 32nd",
+       "USD 15,625.00"
+      ]
+     ],
+     "rdirs": [
+      "",
+      ""
+     ]
+    },
+    "flownote": "The bank is FCM, not the counterparty: margin passes between CME Clearing and the fund's segregated sub-account. The fund rolls into September before first notice, so no note is delivered.",
+    "risk": [
+     [
+      "Position",
+      [
+       "None, agent and FCM",
+       "Short duration, gains when yields rise"
+      ],
+      "s",
+      ""
+     ],
+     [
+      "Roll",
+      "June bought and September sold as one calendar spread, 05/14/27",
+      "s",
+      ""
+     ],
+     [
+      "Delivery option",
+      "The short chooses the note, the futures track the CTD",
+      "s",
+      ""
+     ],
+     [
+      "Limits",
+      "CBOT accountability levels; large trader reporting (Part 17)",
+      "s",
+      ""
+     ]
+    ],
+    "settle": [],
+    "report": [
+     [
+      "CFTC",
+      "Large trader reporting, Part 17",
+      "daily",
+      "account CTRL-F-7702"
+     ]
+    ],
+    "docs": [
+     [
+      "Contract specifications",
+      "TY with a worked example",
+      "ts"
+     ],
+     [
+      "Order",
+      "FIX 35=D, sell 500 ZNM7",
+      "1|FIX API"
+     ],
+     [
+      "Fill",
+      "FIX 35=8 at 105.96875",
+      "6|FIX API"
+     ],
+     [
+      "Margin call",
+      "Call on the fund's account",
+      "9|Email"
+     ],
+     [
+      "Roll",
+      "FIX 35=AB, ZNM7-ZNU7 spread",
+      "13|FIX API"
+     ],
+     [
+      "Margin report",
+      "CME Clearing house report",
+      "8|CME Clearing"
+     ],
+     [
+      "Trade register",
+      "CME FIXML, one of the 12 fills",
+      "5|CME Clearing"
+     ],
+     [
+      "Variation margin",
+      "CME report, USD 15,625",
+      "10|CME Clearing"
+     ],
+     [
+      "Agreement",
+      "FCM customer agreement, CBOT and CME rules",
+      ""
+     ],
+     [
+      "Globex fill",
+      "iLink execution report, last 40 of 500 at 105-31",
+      "4|Globex"
+     ]
+    ],
+    "view": "dealer"
+   }
+  ],
+  "pay": [
+   [
+    "The bank posts initial margin for the short TY position",
+    "Fedwire Funds, pacs.009",
+    "USD 1,000,000.00",
+    "10/29/26",
+    "UETR 6fba2de7-4b9c-4a82-a318-076357d6ad68; IMAD 20261029HRGVF001002205",
+    "Bank (FCM) \u2192 CME Clearing",
+    [
+     "-",
+     ""
+    ],
+    "8|Fedwire"
+   ],
+   [
+    "The bank pays the day\u2019s variation margin: the futures rose a 32nd",
+    "Fedwire Funds, pacs.009",
+    "USD 15,625.00",
+    "10/30/26",
+    "UETR a16ffd7f-d752-44d2-9b59-6a3d0be205bc; IMAD 20261030HRGVF001003110",
+    "Bank (FCM) \u2192 CME Clearing",
+    [
+     "-",
+     ""
+    ],
+    "10|Fedwire"
+   ]
+  ],
+  "life": [
+   [
+    "10/28/26 09:31",
+    "1",
+    "Order",
+    "Client \u2192 Bank",
+    [
+     "1|FIX API",
+     "1|Voice"
+    ]
+   ],
+   [
+    "10/28/26 09:31",
+    "2",
+    "FCM pre-trade risk check",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26 09:31",
+    "3",
+    "Order to CBOT on Globex",
+    "Bank \u2192 Market",
+    [
+     "3|Globex"
+    ]
+   ],
+   [
+    "10/28/26 09:31",
+    "4",
+    "Matched trades to clearing",
+    "Market \u2192 CME Clearing",
+    [
+     "4|Globex"
+    ]
+   ],
+   [
+    "10/28/26",
+    "5",
+    "Cleared trade record",
+    "CME Clearing \u2192 Bank",
+    [
+     "5|CME Clearing"
+    ]
+   ],
+   [
+    "10/28/26 09:32",
+    "6",
+    "Fill report",
+    "Bank \u2192 Client",
+    [
+     "6|FIX API",
+     "6|Platform"
+    ]
+   ],
+   [
+    "10/28/26",
+    "7",
+    "Trades booked",
+    "Bank",
+    []
+   ],
+   [
+    "10/29/26 08:12",
+    "8",
+    "Initial margin call",
+    "CME Clearing \u2192 Bank",
+    [
+     "8|CME Clearing",
+     "8|Fedwire"
+    ]
+   ],
+   [
+    "10/29/26 07:52",
+    "9",
+    "Margin call to the client",
+    "Bank \u2192 Client",
+    [
+     "9|Platform",
+     "9|Email"
+    ]
+   ],
+   [
+    "daily; USD 15,625 paid 10/30/26",
+    "10",
+    "Daily variation margin",
+    "CME Clearing \u2192 Bank",
+    [
+     "10|CME Clearing",
+     "10|Fedwire"
+    ]
+   ],
+   [
+    "daily",
+    "11",
+    "Daily statement and VM",
+    "Bank \u2192 Client",
+    [
+     "11|Platform",
+     "11|Email"
+    ]
+   ],
+   [
+    "daily; roll from about two weeks before first notice",
+    "12",
+    "Cheapest-to-deliver tracked",
+    "Bank",
+    []
+   ],
+   [
+    "05/14/27 10:20",
+    "13",
+    "Roll or close",
+    "Client \u2192 Bank",
+    [
+     "13|FIX API",
+     "13|Voice"
+    ]
+   ],
+   [
+    "June 2027, if held",
+    "14",
+    "Delivery notice, if held",
+    "Bank \u2192 CME Clearing",
+    [
+     "14|CME Clearing"
+    ]
+   ],
+   [
+    "by 06/30/27, if held",
+    "15",
+    "Invoice and delivery",
+    "CME Clearing \u2192 Bank",
+    [
+     "15|CME Clearing",
+     "15|Fedwire Securities"
+    ]
+   ]
+  ],
+  "parties": [
+   [
+    "FCM, CME clearing member 991",
+    "Hargrove Bank, N.A.",
+    "ZZHARGROVEUSBK000065",
+    "HRGVUS33"
+   ],
+   [
+    "Customer",
+    "Cottrell Macro Fund LP",
+    "ZZCOTTRE01USFD000007",
+    ""
+   ],
+   [
+    "Investment manager",
+    "Cottrell Capital Partners",
+    "ZZBUTTONBUUSX0000045",
+    "CTRLUS33"
+   ],
+   [
+    "Exchange",
+    "CBOT on CME Globex",
+    "",
+    ""
+   ],
+   [
+    "Clearing house",
+    "CME Clearing",
+    "",
+    ""
+   ],
+   [
+    "Delivery",
+    "Fedwire Securities Service",
+    "",
+    ""
+   ]
+  ],
+  "refs": [
+   [
+    "Client order",
+    "CTRL-TY-2610280021"
+   ],
+   [
+    "FCM order",
+    "HRGV-F-2610280612"
+   ],
+   [
+    "Execution",
+    "HRGV-F-2610280612-1"
+   ],
+   [
+    "Futures account",
+    "CTRL-F-7702"
+   ],
+   [
+    "Roll order",
+    "CTRL-TYROLL-270514"
+   ]
+  ]
+ },
+ "trade_file": {
+  "id": "BNK_US/rates-ust-futures",
+  "title": "Treasury Note Futures, Hedging and Delivery",
+  "ref": "TY-M27-SELL-500",
+  "parties": [
+   [
+    "Bank (FCM)",
+    "Hargrove Bank, futures desk",
+    "CME clearing member; customer-segregated account"
+   ],
+   [
+    "Client",
+    "Cottrell Macro Fund",
+    "sub-account at the FCM"
+   ],
+   [
+    "Exchange",
+    "CBOT on CME Globex",
+    "central limit order book"
+   ],
+   [
+    "CCP",
+    "CME Clearing",
+    "daily settlement, delivery assignment"
+   ],
+   [
+    "Delivery",
+    "Fedwire Securities",
+    "invoice amount against the note"
+   ]
+  ],
+  "product": [
+   [
+    "Contract",
+    "10-Year T-Note futures (TY), June 2027",
+    [
+     "in"
+    ]
+   ],
+   [
+    "Contract size",
+    "USD 100,000 face",
+    [
+     "in"
+    ]
+   ],
+   [
+    "Tick",
+    "half a 32nd = USD 15.625",
+    [
+     "in"
+    ]
+   ],
+   [
+    "Deliverable",
+    "notes with 6\u00bd to 10 years remaining; conversion factor at 6%",
+    [
+     "in"
+    ]
+   ],
+   [
+    "Last trading day",
+    "seventh business day before the last business day of June",
+    [
+     "in"
+    ]
+   ]
+  ],
+  "econ": [
+   [
+    "Quantity",
+    "500 contracts, sell",
+    "in",
+    ""
+   ],
+   [
+    "Trade date",
+    "2026-10-28",
+    "in",
+    ""
+   ],
+   [
+    "Fill price",
+    "105-31",
+    "ill",
+    "against the Globex order book"
+   ],
+   [
+    "Notional",
+    "USD 52,984,375.00",
+    "der",
+    "500 \u00d7 100,000 \u00d7 105.96875 / 100"
+   ],
+   [
+    "Initial margin, per contract",
+    "USD 2,000",
+    "ill",
+    "CME SPAN, illustrative"
+   ],
+   [
+    "Initial margin",
+    "USD 1,000,000",
+    "der",
+    "500 \u00d7 2,000"
+   ],
+   [
+    "One tick, 500 lots",
+    "USD 7,812.50",
+    "der",
+    "500 \u00d7 15.625"
+   ],
+   [
+    "One 32nd, 500 lots",
+    "USD 15,625",
+    "der",
+    "500 \u00d7 31.25"
+   ],
+   [
+    "Cheapest to deliver",
+    "4.625% 08/15/2036, factor 0.9106",
+    "ill",
+    "lowest basis after carry"
+   ],
+   [
+    "Invoice price, if delivered",
+    "settlement \u00d7 0.9106 + accrued",
+    "der",
+    "per CME rule"
+   ],
+   [
+    "Commission",
+    "USD 0.50 a contract, USD 250",
+    "in",
+    ""
+   ]
+  ],
+  "events": [
+   [
+    "2026-10-28 09:31",
+    "Order: sell 500 TY M27",
+    "Client \u2192 Bank",
+    "FIX API, Voice"
+   ],
+   [
+    "2026-10-28 09:31",
+    "Order to CBOT on Globex",
+    "Bank \u2192 Market",
+    "Globex"
+   ],
+   [
+    "2026-10-28 09:31",
+    "Matched to clearing",
+    "Globex \u2192 CME Clearing",
+    "Globex"
+   ],
+   [
+    "2026-10-28",
+    "Cleared trade record",
+    "CME \u2192 Bank",
+    "CME Clearing"
+   ],
+   [
+    "2026-10-28 09:32",
+    "Fill report",
+    "Bank \u2192 Client",
+    "FIX API, Platform"
+   ],
+   [
+    "2026-10-29 before 08:30",
+    "Initial margin call",
+    "CME \u2192 Bank",
+    "CME Clearing, Fedwire"
+   ],
+   [
+    "2026-10-29",
+    "Margin call to the client",
+    "Bank \u2192 Client",
+    "Platform, Email"
+   ],
+   [
+    "daily",
+    "Variation margin",
+    "CME \u2192 Bank",
+    "CME Clearing, Fedwire"
+   ],
+   [
+    "daily",
+    "Statement and VM",
+    "Bank \u2192 Client",
+    "Platform, Email"
+   ],
+   [
+    "2027-05-28",
+    "Roll or close before first notice",
+    "Client \u2192 Bank",
+    "FIX API, Voice"
+   ],
+   [
+    "2027-06",
+    "Delivery notice, if held",
+    "Bank \u2192 CME",
+    "CME Clearing"
+   ],
+   [
+    "2027-06-30",
+    "Invoice and delivery",
+    "CME \u2192 Bank",
+    "CME Clearing, Fedwire Securities"
+   ]
+  ],
+  "levels": [
+   [
+    "TY June 2027",
+    "105-30+ / 105-31",
+    "ill"
+   ],
+   [
+    "CTD note yield",
+    "4.949%",
+    "ill"
+   ]
+  ],
+  "refs": [
+   [
+    "Client order ID",
+    "CTRL-TY-2610280021"
+   ],
+   [
+    "Exchange trade IDs",
+    "CBOT fills, 12 clips"
+   ],
+   [
+    "Account",
+    "customer-segregated, CTRL-F-7702"
+   ]
+  ],
+  "feeds": [
+   "Contract specifications",
+   "FIX 35=D order and 35=8 fills",
+   "Globex execution",
+   "CME cleared trade record",
+   "Margin call and daily statement",
+   "Fedwire margin payment",
+   "Delivery notice and invoice"
+  ],
+  "checks": {
+   "bics": {},
+   "as_of": "2026-11-23",
+   "dates": "shared.calendars, shared.schedule, shared.futures"
+  },
+  "view": false,
+  "panel": "BNK_US/rates-ust-futures",
+  "coverage": "full",
+  "party_details": [
+   {
+    "bic": "HRGVUS33",
+    "label": "FCM, CME clearing member 991",
+    "lei": "ZZHARGROVEUSBK000065",
+    "name": "Hargrove Bank, N.A."
+   },
+   {
+    "label": "Customer",
+    "lei": "ZZCOTTRE01USFD000007",
+    "name": "Cottrell Macro Fund LP"
+   },
+   {
+    "bic": "CTRLUS33",
+    "label": "Investment manager",
+    "lei": "ZZBUTTONBUUSX0000045",
+    "name": "Cottrell Capital Partners"
+   },
+   {
+    "label": "Exchange",
+    "name": "CBOT on CME Globex"
+   },
+   {
+    "label": "Clearing house",
+    "name": "CME Clearing"
+   },
+   {
+    "label": "Delivery",
+    "name": "Fedwire Securities Service"
+   }
+  ],
+  "identifiers": [
+   {
+    "field": "Client order",
+    "label": "Client order",
+    "messages": 6,
+    "pos": [
+     0
+    ],
+    "ref": 1,
+    "source": "screen+messages",
+    "steps": [
+     "11|Platform",
+     "1|FIX API",
+     "1|Voice",
+     "6|FIX API",
+     "6|Platform",
+     "9|Platform"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "CTRL-TY-2610280021"
+   },
+   {
+    "field": "FCM order",
+    "label": "FCM order",
+    "messages": 7,
+    "pos": [
+     1
+    ],
+    "ref": 2,
+    "source": "screen+messages",
+    "steps": [
+     "11|Platform",
+     "1|Voice",
+     "3|Globex",
+     "4|Globex",
+     "6|FIX API",
+     "6|Platform",
+     "9|Platform"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "HRGV-F-2610280612"
+   },
+   {
+    "field": "Execution",
+    "label": "Execution",
+    "messages": 4,
+    "pos": [
+     2
+    ],
+    "ref": 3,
+    "source": "screen+messages",
+    "steps": [
+     "11|Platform",
+     "6|FIX API",
+     "6|Platform",
+     "9|Platform"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "HRGV-F-2610280612-1"
+   },
+   {
+    "field": "1 Account",
+    "label": "Futures account",
+    "messages": 7,
+    "pos": [
+     3
+    ],
+    "ref": 4,
+    "source": "screen+messages",
+    "steps": [
+     "10|CME Clearing",
+     "13|FIX API",
+     "15|Fedwire Securities",
+     "1|FIX API",
+     "1|Voice",
+     "6|FIX API",
+     "8|CME Clearing"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "CTRL-F-7702"
+   },
+   {
+    "field": "11 ClOrdID",
+    "label": "Roll order",
+    "messages": 1,
+    "pos": [
+     4
+    ],
+    "ref": 5,
+    "source": "screen+messages",
+    "steps": [
+     "13|FIX API"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "CTRL-TYROLL-270514"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "8|Fedwire"
+    ],
+    "value": "20261029HRGVF001002205"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "EndToEndId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "8|Fedwire"
+    ],
+    "value": "CME-IM-261028-HRGV-TY"
+   },
+   {
+    "field": "DbtrAcct",
+    "label": "DbtrAcct",
+    "messages": 2,
+    "source": "messages",
+    "steps": [
+     "10|Fedwire",
+     "8|Fedwire"
+    ],
+    "value": "HRGV-FCM-CUSTSEG-01"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "10|Fedwire"
+    ],
+    "value": "20261030HRGVF001003110"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "EndToEndId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "10|Fedwire"
+    ],
+    "value": "CME-VM-261029-HRGV-TY"
+   },
+   {
+    "field": "48 SecurityID",
+    "label": "48 SecurityID",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13|FIX API"
+    ],
+    "value": "ZNM7-ZNU7"
+   },
+   {
+    "field": "5392 SenderID",
+    "label": "5392 SenderID",
+    "messages": 2,
+    "source": "messages",
+    "steps": [
+     "3|Globex",
+     "4|Globex"
+    ],
+    "value": "HRGVFUT01"
+   },
+   {
+    "field": "17 ExecID",
+    "label": "17 ExecID",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "4|Globex"
+    ],
+    "value": "76931:M:31602TN0000117"
+   },
+   {
+    "field": "CUSIP",
+    "label": "CUSIP",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "15|Fedwire Securities"
+    ],
+    "value": "9999T10A9"
+   },
+   {
+    "field": "Sender reference",
+    "label": "Sender reference",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "15|Fedwire Securities"
+    ],
+    "value": "HRGV2027SEC000630"
+   },
+   {
+    "field": "Reference",
+    "label": "Reference",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|CME Clearing"
+    ],
+    "value": "CC2026102879841918"
+   },
+   {
+    "field": "Reference",
+    "label": "Reference",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "15|CME Clearing"
+    ],
+    "value": "CC2026102814332541"
+   }
+  ],
+  "reporting": [
+   {
+    "date": {
+     "text": "daily"
+    },
+    "reference": {
+     "text": "account CTRL-F-7702"
+    },
+    "regime": "CFTC",
+    "trade": 0,
+    "who": "Large trader reporting, Part 17"
+   }
+  ],
+  "risk": [
+   {
+    "measure": "Position",
+    "note": "",
+    "tag": "s",
+    "text": [
+     "None, agent and FCM",
+     "Short duration, gains when yields rise"
+    ],
+    "trade": 0
+   },
+   {
+    "measure": "Roll",
+    "note": "",
+    "tag": "s",
+    "text": "June bought and September sold as one calendar spread, 05/14/27",
+    "trade": 0
+   },
+   {
+    "measure": "Delivery option",
+    "note": "",
+    "tag": "s",
+    "text": "The short chooses the note, the futures track the CTD",
+    "trade": 0
+   },
+   {
+    "measure": "Limits",
+    "note": "",
+    "tag": "s",
+    "text": "CBOT accountability levels; large trader reporting (Part 17)",
+    "trade": 0
+   }
+  ],
+  "settlement": [],
+  "messages": {
+   "Term sheet": [
+    {
+     "meta": {
+      "std": "Contract specifications, CME Group (CBOT)",
+      "fam": "doc",
+      "name": "Term sheet",
+      "code": "Contract specifications",
+      "title": "The exchange\u2019s contract specifications for the June 2027 TY future, with the fund\u2019s October 28, 2026 hedge",
+      "frm": "Exchange (CBOT)",
+      "to": "Market participants",
+      "note": "Illustrative: the client and the broker are fictional; the specifications are summarized from the exchange\u2019s published terms, and the list of deliverable bonds is published for each contract month.",
+      "check": "Terms checked against the worked example: 105-31 = 105.96875; one 32nd is USD 31.25 per contract, \u00d7 500 = USD 15,625; 105.96875 \u00d7 0.8937 + 1.4917 = 96.1960 per 100, \u00d7 500,000 = USD 48,097,992.29; 500 \u00d7 USD 2,000 = USD 1,000,000; (106-10 \u2212 105-31) = 11/32 \u00d7 USD 31.25 \u00d7 500 = USD 171,875 paid; June 30, 2027 is the last business day and the seventh business day before it is June 21",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Document",
+       "Contract specifications",
+       [],
+       "There is no term sheet for a listed future: the exchange\u2019s contract specifications set the terms of every contract, including the delivery rules, and the broker confirms the fills and the margin on its statement. These are the CBOT contract\u2019s specifications; the last section adds the client\u2019s hedge from the flow.",
+       "k0"
+      ],
+      [
+       "Contract Unit",
+       "{0}",
+       [
+        "issue/1"
+       ],
+       "The 6% coupon only scales the conversion factors; real notes are delivered",
+       "k1"
+      ],
+      [
+       "Price Quotation",
+       "{0}",
+       [
+        "issue/2"
+       ],
+       "105-31 is 105 and 31/32, or 105.96875",
+       "k2"
+      ],
+      [
+       "Minimum Price Fluctuation",
+       "{0}",
+       [
+        "issue/3"
+       ],
+       "A 32nd is USD 31.25 per contract",
+       "k3"
+      ],
+      [
+       "Contract Months",
+       "The first three consecutive contracts in the March, June, September and December cycle",
+       [],
+       "Hedgers hold the front contract and roll each quarter",
+       "k4"
+      ],
+      [
+       "Trading Hours",
+       "{0}",
+       [
+        "issue/5"
+       ],
+       "Nearly around the clock, with a daily one-hour break",
+       "k5"
+      ],
+      [
+       "Deliverable Grades",
+       "{0}",
+       [
+        "issue/6"
+       ],
+       "The basket: the notes with 6.5 to 10 years left on June 1, 2027; the 4.625% August 2036 is cheapest in the worked example",
+       "k6"
+      ],
+      [
+       "Conversion Factor",
+       "{0}",
+       [
+        "issue/7"
+       ],
+       "Published by CBOT for each note, four decimals",
+       "k7"
+      ],
+      [
+       "Invoice Price",
+       "Futures settlement price \u00d7 conversion factor, plus accrued interest",
+       [],
+       "What the long pays for the note the short delivers",
+       "k8"
+      ],
+      [
+       "First Notice Day",
+       "{0}",
+       [
+        "issue/9"
+       ],
+       "May 31, 2027 is Memorial Day; a long can be assigned a delivery from then",
+       "k9"
+      ],
+      [
+       "Last Trading Day",
+       "{0}",
+       [
+        "issue/10"
+       ],
+       "After it, the open shorts must deliver",
+       "k10"
+      ],
+      [
+       "Last Delivery Day",
+       "{0}",
+       [
+        "issue/11"
+       ],
+       "With positive carry the short waits for the last day",
+       "k11"
+      ],
+      [
+       "Delivery Method",
+       "Fedwire Securities book-entry against the invoice amount, any business day of the delivery month at the short\u2019s choice, three business days from the declaration of intention",
+       [],
+       "The short holds the quality and timing options",
+       "k12"
+      ],
+      [
+       "Clearing House",
+       "CME Clearing",
+       [],
+       "A derivatives clearing organization registered with the CFTC",
+       "k13"
+      ],
+      [
+       "Margin",
+       "Initial margin set by CME Clearing, collected by the FCM at or above that level; variation margin in cash each day",
+       [],
+       "One 32nd on one contract is USD 31.25 of variation margin",
+       "k14"
+      ],
+      [
+       "Block Trades and EFPs",
+       "Permitted under CBOT rules and reported to the exchange",
+       [],
+       "Size or a futures leg against cash Treasuries, off the order book",
+       "k15"
+      ],
+      [
+       "Position Limits",
+       "{0}",
+       [
+        "issue/16"
+       ],
+       "Reported through the FCM",
+       "k16"
+      ],
+      [
+       "Order",
+       "Sell 500 June 2027 TY at {0}, {1:long}, Cottrell Capital Partners for Cottrell Macro Fund LP through Hargrove Bank as FCM",
+       [
+        "econ:Fill price",
+        "econ:Trade date"
+       ],
+       "A futures hedge of the fund\u2019s bond portfolio duration, account CTRL-F-7702",
+       "k17"
+      ],
+      [
+       "Notional",
+       "{0}",
+       [
+        "econ:Notional"
+       ],
+       "The market value of the futures sold, the size of the hedge in cash terms",
+       "k18"
+      ],
+      [
+       "Cheapest to Deliver",
+       "{0}",
+       [
+        "econ:Cheapest to deliver"
+       ],
+       "The note with the lowest basis after carry: the future follows it (illustrative)",
+       "k19"
+      ],
+      [
+       "Value of One 32nd",
+       "{0} on 500 contracts",
+       [
+        "econ:One 32nd, 500 lots"
+       ],
+       "500 \u00d7 USD 31.25",
+       "k20"
+      ],
+      [
+       "Value of One Tick",
+       "{0} on 500 contracts",
+       [
+        "econ:One tick, 500 lots"
+       ],
+       "500 \u00d7 USD 15.625, half a 32nd",
+       "k25"
+      ],
+      [
+       "Initial Margin",
+       "About {0} per contract, {1}, posted October 29, 2026",
+       [
+        "econ:Initial margin, per contract",
+        "econ:Initial margin"
+       ],
+       "CME SPAN, illustrative level",
+       "k21"
+      ],
+      [
+       "First Day",
+       "Up a 32nd on October 29, 2026: {0} of variation margin paid October 30",
+       [
+        "econ:One 32nd, 500 lots"
+       ],
+       "The short pays while the hedged bonds gain",
+       "k22"
+      ],
+      [
+       "Roll",
+       "{0}",
+       [
+        "issue/17"
+       ],
+       "Two weeks before the first notice day, order CTRL-TYROLL-270514",
+       "k23"
+      ],
+      [
+       "Delivery If Held",
+       "At {0} the CTD would be invoiced at USD 49,109,968.29 for USD 50,000,000 face, June 30, 2027",
+       [
+        "econ:Fill price"
+       ],
+       "Settlement \u00d7 0.9106 plus accrued; the fund rolls instead, so no note is delivered",
+       "k24"
+      ]
+     ],
+     "lines": [
+      [
+       "CME GROUP, CHICAGO BOARD OF TRADE (CBOT)",
+       []
+      ],
+      [
+       "Contract Specifications, 10-Year U.S. Treasury Note Futures (TY;",
+       []
+      ],
+      [
+       "CME Globex: ZN)",
+       []
+      ],
+      [
+       "June 2027 Contract (TYM7)",
+       []
+      ],
+      [
+       "Contract terms in force on {0:long}; worked example",
+       [
+        "econ:Trade date"
+       ]
+      ],
+      [
+       "illustrative",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Contract Terms",
+       []
+      ],
+      [
+       "Contract Unit           Face value at maturity of USD 100,000 of",
+       []
+      ],
+      [
+       "                        a notional note with a 6% coupon",
+       []
+      ],
+      [
+       "Price Quotation         Points and fractions of a point; par is",
+       []
+      ],
+      [
+       "                        100 points, one point is USD 1,000",
+       []
+      ],
+      [
+       "Minimum Price Fluctuation",
+       []
+      ],
+      [
+       "                        One half of 1/32 of a point, USD 15.625",
+       []
+      ],
+      [
+       "                        per contract",
+       []
+      ],
+      [
+       "Contract Months         The first three consecutive contracts in",
+       []
+      ],
+      [
+       "                        the March, June, September and December",
+       []
+      ],
+      [
+       "                        cycle",
+       []
+      ],
+      [
+       "Trading Hours           CME Globex: Sunday to Friday, 5:00 p.m.",
+       []
+      ],
+      [
+       "                        to 4:00 p.m. Chicago time",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Delivery",
+       []
+      ],
+      [
+       "Deliverable Grades      U.S. Treasury notes with a remaining",
+       []
+      ],
+      [
+       "                        term to maturity of at least 6 1/2 years",
+       []
+      ],
+      [
+       "                        and not more than 10 years from the",
+       []
+      ],
+      [
+       "                        first day of the delivery month, and an",
+       []
+      ],
+      [
+       "                        original term of not more than 10 years",
+       []
+      ],
+      [
+       "Conversion Factor       The price per USD 1 of face of a",
+       []
+      ],
+      [
+       "                        deliverable note at a 6% yield, its",
+       []
+      ],
+      [
+       "                        maturity measured from the first day of",
+       []
+      ],
+      [
+       "                        the delivery month and rounded down to",
+       []
+      ],
+      [
+       "                        the quarter",
+       []
+      ],
+      [
+       "Invoice Price           Futures settlement price \u00d7 conversion",
+       []
+      ],
+      [
+       "                        factor, plus accrued interest",
+       []
+      ],
+      [
+       "First Notice Day        The last business day before the",
+       []
+      ],
+      [
+       "                        delivery month: May 28, 2027",
+       []
+      ],
+      [
+       "Last Trading Day        The seventh business day before the last",
+       []
+      ],
+      [
+       "                        business day of the delivery month;",
+       []
+      ],
+      [
+       "                        trading in the expiring contract ends at",
+       []
+      ],
+      [
+       "                        12:01 p.m. Chicago time: June 21, 2027",
+       []
+      ],
+      [
+       "Last Delivery Day       The last business day of the delivery",
+       []
+      ],
+      [
+       "                        month: June 30, 2027",
+       []
+      ],
+      [
+       "Delivery Method         Fedwire Securities book-entry against",
+       []
+      ],
+      [
+       "                        the invoice amount, any business day of",
+       []
+      ],
+      [
+       "                        the delivery month at the short\u2019s",
+       []
+      ],
+      [
+       "                        choice, three business days from the",
+       []
+      ],
+      [
+       "                        declaration of intention",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Clearing and Margin",
+       []
+      ],
+      [
+       "Clearing House          CME Clearing",
+       []
+      ],
+      [
+       "Margin                  Initial margin set by CME Clearing,",
+       []
+      ],
+      [
+       "                        collected by the FCM at or above that",
+       []
+      ],
+      [
+       "                        level; variation margin in cash each day",
+       []
+      ],
+      [
+       "Block Trades and EFPs   Permitted under CBOT rules and reported",
+       []
+      ],
+      [
+       "                        to the exchange",
+       []
+      ],
+      [
+       "Position Limits         Position accountability levels set by",
+       []
+      ],
+      [
+       "                        CBOT; large trader reporting to the CFTC",
+       []
+      ],
+      [
+       "                        (Part 17)",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "The Worked Example",
+       []
+      ],
+      [
+       "Order                   Sell 500 June 2027 TY at {0}, October",
+       [
+        "econ:Fill price"
+       ]
+      ],
+      [
+       "                        28, 2026 09:31 ET, Buttonbush Mesa Capital",
+       []
+      ],
+      [
+       "                        Partners for Cottrell Macro Fund LP",
+       []
+      ],
+      [
+       "                        through Hargrove Bank as FCM",
+       []
+      ],
+      [
+       "Notional                {0}: 500 \u00d7 100,000 \u00d7",
+       [
+        "econ:Notional"
+       ]
+      ],
+      [
+       "                        105.96875 / 100",
+       []
+      ],
+      [
+       "Cheapest to Deliver     4.625% Aug 15, 2036 note, conversion",
+       []
+      ],
+      [
+       "                        factor 0.9106",
+       []
+      ],
+      [
+       "Value of One 32nd       {0} on 500 contracts",
+       [
+        "econ:One 32nd, 500 lots"
+       ]
+      ],
+      [
+       "Value of One Tick       {0} on 500 contracts",
+       [
+        "econ:One tick, 500 lots"
+       ]
+      ],
+      [
+       "Initial Margin          About {0} per contract, USD",
+       [
+        "econ:Initial margin, per contract"
+       ]
+      ],
+      [
+       "                        1,000,000, posted October 29, 2026",
+       []
+      ],
+      [
+       "First Day               The future up a 32nd on October 29, 2026:",
+       []
+      ],
+      [
+       "                        {0} of variation margin paid",
+       [
+        "econ:One 32nd, 500 lots"
+       ]
+      ],
+      [
+       "                        October 30",
+       []
+      ],
+      [
+       "Roll                    June bought back and September sold in",
+       []
+      ],
+      [
+       "                        one calendar spread, May 14, 2027",
+       []
+      ],
+      [
+       "Delivery If Held        At {0} the CTD would be invoiced at",
+       [
+        "econ:Fill price"
+       ]
+      ],
+      [
+       "                        USD 49,109,968.29 for USD 50,000,000",
+       []
+      ],
+      [
+       "                        face, June 30, 2027",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Summary of the contract terms for information; the exchange\u2019s",
+       []
+      ],
+      [
+       "rules and the clearing house\u2019s rules prevail, and the exchange",
+       []
+      ],
+      [
+       "may amend them.",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Futures involve the risk of loss beyond the initial margin. The",
+       []
+      ],
+      [
+       "worked example is illustrative and is not a recommendation.",
+       []
+      ]
+     ]
+    }
+   ],
+   "NewOrderSingle": [
+    {
+     "meta": {
+      "std": "FIX Latest",
+      "fam": "fix",
+      "name": "NewOrderSingle",
+      "code": "35=D",
+      "title": "The client sends its order to sell 500 TY June",
+      "frm": "Client (hedge fund manager)",
+      "to": "Bank (FCM)",
+      "note": "Treasury futures prices are quoted in 32nds (105-31) and carried in decimal in FIX. On the wire the fields run on one line separated by the SOH character (shown as | in the wire form); here one field per line.",
+      "check": "Checked against the FIX Latest repository (FIX Trading Community Orchestra): tags allowed in the message, code values, required fields, data types, BodyLength and CheckSum",
+      "wire": "8=FIXT.1.1|9=214|35=D|1128=10|49=CTRL|56=HRGVFUT|34=3402|52=20261028-13:31:40.000|11=CTRL-TY-2610280021|1=CTRL-F-7702|55=ZN|48=ZNM7|22=8|167=FUT|200=202706|207=XCBT|54=2|60=20261028-13:31:40.000|38=500|854=1|40=2|44=105.96875|59=0|10=134|"
+     },
+     "rows": [
+      [
+       "8 BeginString",
+       "FIXT.1.1",
+       [],
+       "Session protocol version: FIXT 1.1 carries the application messages",
+       "k0"
+      ],
+      [
+       "9 BodyLength",
+       "214",
+       [],
+       "Number of characters from the next field to the checksum",
+       "k1"
+      ],
+      [
+       "35 MsgType",
+       "D",
+       [],
+       "New order single",
+       "k2"
+      ],
+      [
+       "1128 ApplVerID",
+       "10",
+       [],
+       "Application version: FIX Latest",
+       "k3"
+      ],
+      [
+       "49 SenderCompID",
+       "CTRL",
+       [],
+       "Sender: the client\u2019s order session",
+       "k4"
+      ],
+      [
+       "56 TargetCompID",
+       "HRGVFUT",
+       [],
+       "Target: the bank\u2019s futures gateway",
+       "k5"
+      ],
+      [
+       "34 MsgSeqNum",
+       "3402",
+       [],
+       "Message sequence number on the session, checked for gaps",
+       "k6"
+      ],
+      [
+       "52 SendingTime",
+       "20261028-13:31:40.000",
+       [],
+       "Sending time, UTC",
+       "k7"
+      ],
+      [
+       "11 ClOrdID",
+       "{0}",
+       [
+        "identifiers/0/value"
+       ],
+       "The client\u2019s order reference",
+       "k8"
+      ],
+      [
+       "1 Account",
+       "{0}",
+       [
+        "identifiers/3/value"
+       ],
+       "The fund\u2019s futures account at the FCM",
+       "k9"
+      ],
+      [
+       "55 Symbol",
+       "ZN",
+       [],
+       "Contract: 10-year Treasury note futures (TY in clearing, ZN on Globex)",
+       "k10"
+      ],
+      [
+       "48 SecurityID",
+       "ZNM7",
+       [],
+       "Exchange symbol of the June 2027 contract",
+       "k11"
+      ],
+      [
+       "22 SecurityIDSource",
+       "8 (Exchange Symbol)",
+       [],
+       "Identifier source: the exchange symbol",
+       "k12"
+      ],
+      [
+       "167 SecurityType",
+       "FUT (Future)",
+       [],
+       "A future",
+       "k13"
+      ],
+      [
+       "200 MaturityMonthYear",
+       "202706",
+       [],
+       "Contract month: June 2027",
+       "k14"
+      ],
+      [
+       "207 SecurityExchange",
+       "XCBT",
+       [],
+       "Exchange: CBOT (MIC XCBT)",
+       "k15"
+      ],
+      [
+       "54 Side",
+       "2 (Sell)",
+       [],
+       "Sell: the hedge of a bond portfolio",
+       "k16"
+      ],
+      [
+       "60 TransactTime",
+       "20261028-13:31:40.000",
+       [],
+       "Time the order was created",
+       "k17"
+      ],
+      [
+       "38 OrderQty",
+       "500",
+       [],
+       "500 contracts of USD 100,000 face each",
+       "k18"
+      ],
+      [
+       "854 QtyType",
+       "1 (Contracts)",
+       [],
+       "Quantity in contracts",
+       "k19"
+      ],
+      [
+       "40 OrdType",
+       "2 (Limit)",
+       [],
+       "Limit order",
+       "k20"
+      ],
+      [
+       "44 Price",
+       "105.96875",
+       [],
+       "Limit 105-31 written in decimal: 105 and 31/32 = 105.96875",
+       "k21"
+      ],
+      [
+       "59 TimeInForce",
+       "0 (Day)",
+       [],
+       "Good for the day",
+       "k22"
+      ],
+      [
+       "10 CheckSum",
+       "134",
+       [],
+       "Sum of the bytes modulo 256: the receiver rejects the message if it does not match",
+       "k23"
+      ]
+     ],
+     "lines": [
+      [
+       "8=FIXT.1.1",
+       []
+      ],
+      [
+       "9=214",
+       []
+      ],
+      [
+       "35=D",
+       []
+      ],
+      [
+       "1128=10",
+       []
+      ],
+      [
+       "49=CTRL",
+       []
+      ],
+      [
+       "56=HRGVFUT",
+       []
+      ],
+      [
+       "34=3402",
+       []
+      ],
+      [
+       "52=20261028-13:31:40.000",
+       []
+      ],
+      [
+       "11={0}",
+       [
+        "identifiers/0/value"
+       ]
+      ],
+      [
+       "1={0}",
+       [
+        "identifiers/3/value"
+       ]
+      ],
+      [
+       "55=ZN",
+       []
+      ],
+      [
+       "48=ZNM7",
+       []
+      ],
+      [
+       "22=8",
+       []
+      ],
+      [
+       "167=FUT",
+       []
+      ],
+      [
+       "200=202706",
+       []
+      ],
+      [
+       "207=XCBT",
+       []
+      ],
+      [
+       "54=2",
+       []
+      ],
+      [
+       "60=20261028-13:31:40.000",
+       []
+      ],
+      [
+       "38=500",
+       []
+      ],
+      [
+       "854=1",
+       []
+      ],
+      [
+       "40=2",
+       []
+      ],
+      [
+       "44=105.96875",
+       []
+      ],
+      [
+       "59=0",
+       []
+      ],
+      [
+       "10=134",
+       []
+      ]
+     ]
+    }
+   ],
+   "ExecutionReport": [
+    {
+     "meta": {
+      "std": "FIX Latest",
+      "fam": "fix",
+      "name": "ExecutionReport",
+      "code": "35=8",
+      "title": "Filled: 500 TY June sold at 105-31",
+      "frm": "Bank (FCM)",
+      "to": "Client (hedge fund manager)",
+      "note": "One 32nd on 500 contracts is USD 15,625 of daily variation margin. On the wire the fields run on one line separated by the SOH character (shown as | in the wire form); here one field per line.",
+      "check": "Checked against the FIX Latest repository (FIX Trading Community Orchestra): tags allowed in the message, code values, required fields, data types, BodyLength and CheckSum",
+      "wire": "8=FIXT.1.1|9=342|35=8|1128=10|49=HRGVFUT|56=CTRL|34=7811|52=20261028-13:31:41.090|37=HRGV-F-2610280612|11=CTRL-TY-2610280021|17=HRGV-F-2610280612-1|150=F|39=2|1=CTRL-F-7702|55=ZN|48=ZNM7|22=8|167=FUT|200=202706|207=XCBT|54=2|38=500|854=1|40=2|44=105.96875|32=500|31=105.96875|30=XCBT|151=0|14=500|6=105.96875|75=20261028|60=20261028-13:31:41.072|12=0.50|13=1|10=133|"
+     },
+     "rows": [
+      [
+       "8 BeginString",
+       "FIXT.1.1",
+       [],
+       "Session protocol version: FIXT 1.1 carries the application messages",
+       "k0"
+      ],
+      [
+       "9 BodyLength",
+       "342",
+       [],
+       "Number of characters from the next field to the checksum",
+       "k1"
+      ],
+      [
+       "35 MsgType",
+       "8",
+       [],
+       "Execution report",
+       "k2"
+      ],
+      [
+       "1128 ApplVerID",
+       "10",
+       [],
+       "Application version: FIX Latest",
+       "k3"
+      ],
+      [
+       "49 SenderCompID",
+       "HRGVFUT",
+       [],
+       "Sender: the bank\u2019s futures gateway",
+       "k4"
+      ],
+      [
+       "56 TargetCompID",
+       "CTRL",
+       [],
+       "Target: the client",
+       "k5"
+      ],
+      [
+       "34 MsgSeqNum",
+       "7811",
+       [],
+       "Message sequence number on the session, checked for gaps",
+       "k6"
+      ],
+      [
+       "52 SendingTime",
+       "20261028-13:31:41.090",
+       [],
+       "Sending time, UTC",
+       "k7"
+      ],
+      [
+       "37 OrderID",
+       "{0}",
+       [
+        "identifiers/1/value"
+       ],
+       "The bank\u2019s order reference",
+       "k8"
+      ],
+      [
+       "11 ClOrdID",
+       "{0}",
+       [
+        "identifiers/0/value"
+       ],
+       "The client\u2019s order",
+       "k9"
+      ],
+      [
+       "17 ExecID",
+       "{0}",
+       [
+        "identifiers/2/value"
+       ],
+       "Execution reference",
+       "k10"
+      ],
+      [
+       "150 ExecType",
+       "F (Trade)",
+       [],
+       "Trade",
+       "k11"
+      ],
+      [
+       "39 OrdStatus",
+       "2 (Filled)",
+       [],
+       "Filled",
+       "k12"
+      ],
+      [
+       "1 Account",
+       "{0}",
+       [
+        "identifiers/3/value"
+       ],
+       "The fund\u2019s futures account",
+       "k13"
+      ],
+      [
+       "55 Symbol",
+       "ZN",
+       [],
+       "Contract: 10-year Treasury note futures (TY in clearing, ZN on Globex)",
+       "k14"
+      ],
+      [
+       "48 SecurityID",
+       "ZNM7",
+       [],
+       "Exchange symbol of the June 2027 contract",
+       "k15"
+      ],
+      [
+       "22 SecurityIDSource",
+       "8 (Exchange Symbol)",
+       [],
+       "Identifier source: the exchange symbol",
+       "k16"
+      ],
+      [
+       "167 SecurityType",
+       "FUT (Future)",
+       [],
+       "A future",
+       "k17"
+      ],
+      [
+       "200 MaturityMonthYear",
+       "202706",
+       [],
+       "Contract month: June 2027",
+       "k18"
+      ],
+      [
+       "207 SecurityExchange",
+       "XCBT",
+       [],
+       "Exchange: CBOT (MIC XCBT)",
+       "k19"
+      ],
+      [
+       "54 Side",
+       "2 (Sell)",
+       [],
+       "Sell",
+       "k20"
+      ],
+      [
+       "38 OrderQty",
+       "500",
+       [],
+       "Order quantity",
+       "k21"
+      ],
+      [
+       "854 QtyType",
+       "1 (Contracts)",
+       [],
+       "In contracts",
+       "k22"
+      ],
+      [
+       "40 OrdType",
+       "2 (Limit)",
+       [],
+       "Limit order",
+       "k23"
+      ],
+      [
+       "44 Price",
+       "105.96875",
+       [],
+       "The limit",
+       "k24"
+      ],
+      [
+       "32 LastQty",
+       "500",
+       [],
+       "Filled: 500 contracts",
+       "k25"
+      ],
+      [
+       "31 LastPx",
+       "105.96875",
+       [],
+       "At 105-31 (105.96875)",
+       "k26"
+      ],
+      [
+       "30 LastMkt",
+       "XCBT",
+       [],
+       "Market of execution: CBOT on Globex",
+       "k27"
+      ],
+      [
+       "151 LeavesQty",
+       "0",
+       [],
+       "Nothing left open",
+       "k28"
+      ],
+      [
+       "14 CumQty",
+       "500",
+       [],
+       "Total filled",
+       "k29"
+      ],
+      [
+       "6 AvgPx",
+       "105.96875",
+       [],
+       "Average price 105-31",
+       "k30"
+      ],
+      [
+       "75 TradeDate",
+       "20261028",
+       [],
+       "Trade date",
+       "k31"
+      ],
+      [
+       "60 TransactTime",
+       "20261028-13:31:41.072",
+       [],
+       "Time of the fill",
+       "k32"
+      ],
+      [
+       "12 Commission",
+       "0.50",
+       [],
+       "Commission USD 0.50 (illustrative)",
+       "k33"
+      ],
+      [
+       "13 CommType",
+       "1 (Per Unit)",
+       [],
+       "Per contract",
+       "k34"
+      ],
+      [
+       "10 CheckSum",
+       "133",
+       [],
+       "Sum of the bytes modulo 256: the receiver rejects the message if it does not match",
+       "k35"
+      ]
+     ],
+     "lines": [
+      [
+       "8=FIXT.1.1",
+       []
+      ],
+      [
+       "9=342",
+       []
+      ],
+      [
+       "35=8",
+       []
+      ],
+      [
+       "1128=10",
+       []
+      ],
+      [
+       "49=HRGVFUT",
+       []
+      ],
+      [
+       "56=CTRL",
+       []
+      ],
+      [
+       "34=7811",
+       []
+      ],
+      [
+       "52=20261028-13:31:41.090",
+       []
+      ],
+      [
+       "37={0}",
+       [
+        "identifiers/1/value"
+       ]
+      ],
+      [
+       "11={0}",
+       [
+        "identifiers/0/value"
+       ]
+      ],
+      [
+       "17={0}",
+       [
+        "identifiers/2/value"
+       ]
+      ],
+      [
+       "150=F",
+       []
+      ],
+      [
+       "39=2",
+       []
+      ],
+      [
+       "1={0}",
+       [
+        "identifiers/3/value"
+       ]
+      ],
+      [
+       "55=ZN",
+       []
+      ],
+      [
+       "48=ZNM7",
+       []
+      ],
+      [
+       "22=8",
+       []
+      ],
+      [
+       "167=FUT",
+       []
+      ],
+      [
+       "200=202706",
+       []
+      ],
+      [
+       "207=XCBT",
+       []
+      ],
+      [
+       "54=2",
+       []
+      ],
+      [
+       "38=500",
+       []
+      ],
+      [
+       "854=1",
+       []
+      ],
+      [
+       "40=2",
+       []
+      ],
+      [
+       "44=105.96875",
+       []
+      ],
+      [
+       "32=500",
+       []
+      ],
+      [
+       "31=105.96875",
+       []
+      ],
+      [
+       "30=XCBT",
+       []
+      ],
+      [
+       "151=0",
+       []
+      ],
+      [
+       "14=500",
+       []
+      ],
+      [
+       "6=105.96875",
+       []
+      ],
+      [
+       "75=20261028",
+       []
+      ],
+      [
+       "60=20261028-13:31:41.072",
+       []
+      ],
+      [
+       "12=0.50",
+       []
+      ],
+      [
+       "13=1",
+       []
+      ],
+      [
+       "10=133",
+       []
+      ]
+     ]
+    }
+   ],
+   "NewOrderMultileg": [
+    {
+     "meta": {
+      "std": "FIX Latest",
+      "fam": "fix",
+      "name": "NewOrderMultileg",
+      "code": "35=AB",
+      "title": "The client rolls its short from June into September",
+      "frm": "Client (hedge fund manager)",
+      "to": "Bank (FCM)",
+      "note": "One spread order moves the whole hedge without legging risk; the exchange matches it in the spread book and fills both legs. On the wire the fields run on one line separated by the SOH character (shown as | in the wire form); here one field per line.",
+      "check": "Checked against the FIX Latest repository (FIX Trading Community Orchestra): tags allowed in the message, code values, required fields, data types, BodyLength and CheckSum",
+      "wire": "8=FIXT.1.1|9=313|35=AB|1128=10|49=CTRL|56=HRGVFUT|34=9120|52=20270514-14:20:05.000|11=CTRL-TYROLL-270514|1=CTRL-F-7702|54=1|55=ZN|48=ZNM7-ZNU7|22=8|167=MLEG|207=XCBT|555=2|600=ZN|602=ZNM7|603=8|609=FUT|610=202706|623=1|624=1|600=ZN|602=ZNU7|603=8|609=FUT|610=202709|623=1|624=2|60=20270514-14:20:05.000|38=500|40=2|44=0.3125|59=0|10=024|"
+     },
+     "rows": [
+      [
+       "8 BeginString",
+       "FIXT.1.1",
+       [],
+       "Session protocol version: FIXT 1.1 carries the application messages",
+       "k0"
+      ],
+      [
+       "9 BodyLength",
+       "313",
+       [],
+       "Number of characters from the next field to the checksum",
+       "k1"
+      ],
+      [
+       "35 MsgType",
+       "AB",
+       [],
+       "New order multileg",
+       "k2"
+      ],
+      [
+       "1128 ApplVerID",
+       "10",
+       [],
+       "Application version: FIX Latest",
+       "k3"
+      ],
+      [
+       "49 SenderCompID",
+       "CTRL",
+       [],
+       "Sender: the client\u2019s order session",
+       "k4"
+      ],
+      [
+       "56 TargetCompID",
+       "HRGVFUT",
+       [],
+       "Target: the bank\u2019s futures gateway",
+       "k5"
+      ],
+      [
+       "34 MsgSeqNum",
+       "9120",
+       [],
+       "Message sequence number on the session, checked for gaps",
+       "k6"
+      ],
+      [
+       "52 SendingTime",
+       "20270514-14:20:05.000",
+       [],
+       "Sending time, UTC",
+       "k7"
+      ],
+      [
+       "11 ClOrdID",
+       "{0}",
+       [
+        "identifiers/4/value"
+       ],
+       "The client\u2019s order reference",
+       "k8"
+      ],
+      [
+       "1 Account",
+       "{0}",
+       [
+        "identifiers/3/value"
+       ],
+       "The fund\u2019s futures account",
+       "k9"
+      ],
+      [
+       "54 Side",
+       "1 (Buy)",
+       [],
+       "Buy the spread: buy the front leg, sell the back leg",
+       "k10"
+      ],
+      [
+       "55 Symbol",
+       "ZN",
+       [],
+       "Contract: 10-year note futures",
+       "k11"
+      ],
+      [
+       "48 SecurityID",
+       "{0}",
+       [
+        "identifiers/10/value"
+       ],
+       "The listed June/September calendar spread",
+       "k12"
+      ],
+      [
+       "22 SecurityIDSource",
+       "8 (Exchange Symbol)",
+       [],
+       "Identifier source: the exchange symbol",
+       "k13"
+      ],
+      [
+       "167 SecurityType",
+       "MLEG (Multileg Instrument)",
+       [],
+       "A multileg instrument",
+       "k14"
+      ],
+      [
+       "207 SecurityExchange",
+       "XCBT",
+       [],
+       "Exchange: CBOT",
+       "k15"
+      ],
+      [
+       "555 NoLegs",
+       "2",
+       [],
+       "Two legs follow",
+       "k16"
+      ],
+      [
+       "600 LegSymbol",
+       "ZN",
+       [],
+       "Leg contract: 10-year note futures",
+       "k17"
+      ],
+      [
+       "602 LegSecurityID",
+       "ZNM7",
+       [],
+       "Leg: June 2027 (first) and September 2027 (second)",
+       "k18"
+      ],
+      [
+       "603 LegSecurityIDSource",
+       "8 (Exchange Symbol)",
+       [],
+       "Leg identifier source: exchange symbol",
+       "k19"
+      ],
+      [
+       "609 LegSecurityType",
+       "FUT (Future)",
+       [],
+       "Each leg is a future",
+       "k20"
+      ],
+      [
+       "610 LegMaturityMonthYear",
+       "202706",
+       [],
+       "Leg contract month",
+       "k21"
+      ],
+      [
+       "623 LegRatioQty",
+       "1",
+       [],
+       "One contract of each leg per spread",
+       "k22"
+      ],
+      [
+       "624 LegSide",
+       "1 (Buy)",
+       [],
+       "First leg bought (closes the June short), second leg sold (opens the September short)",
+       "k23"
+      ],
+      [
+       "600 LegSymbol",
+       "ZN",
+       [],
+       "Leg contract: 10-year note futures",
+       "k24"
+      ],
+      [
+       "602 LegSecurityID",
+       "ZNU7",
+       [],
+       "Leg: June 2027 (first) and September 2027 (second)",
+       "k25"
+      ],
+      [
+       "603 LegSecurityIDSource",
+       "8 (Exchange Symbol)",
+       [],
+       "Leg identifier source: exchange symbol",
+       "k26"
+      ],
+      [
+       "609 LegSecurityType",
+       "FUT (Future)",
+       [],
+       "Each leg is a future",
+       "k27"
+      ],
+      [
+       "610 LegMaturityMonthYear",
+       "202709",
+       [],
+       "Leg contract month",
+       "k28"
+      ],
+      [
+       "623 LegRatioQty",
+       "1",
+       [],
+       "One contract of each leg per spread",
+       "k29"
+      ],
+      [
+       "624 LegSide",
+       "2 (Sell)",
+       [],
+       "First leg bought (closes the June short), second leg sold (opens the September short)",
+       "k30"
+      ],
+      [
+       "60 TransactTime",
+       "20270514-14:20:05.000",
+       [],
+       "Time sent: May 14, 2027, two weeks before first notice day (May 28)",
+       "k31"
+      ],
+      [
+       "38 OrderQty",
+       "500",
+       [],
+       "500 spreads",
+       "k32"
+      ],
+      [
+       "40 OrdType",
+       "2 (Limit)",
+       [],
+       "Limit order",
+       "k33"
+      ],
+      [
+       "44 Price",
+       "0.3125",
+       [],
+       "Spread price 0-10 (10/32 = 0.3125): June minus September (illustrative)",
+       "k34"
+      ],
+      [
+       "59 TimeInForce",
+       "0 (Day)",
+       [],
+       "Good for the day",
+       "k35"
+      ],
+      [
+       "10 CheckSum",
+       "024",
+       [],
+       "Sum of the bytes modulo 256: the receiver rejects the message if it does not match",
+       "k36"
+      ]
+     ],
+     "lines": [
+      [
+       "8=FIXT.1.1",
+       []
+      ],
+      [
+       "9=313",
+       []
+      ],
+      [
+       "35=AB",
+       []
+      ],
+      [
+       "1128=10",
+       []
+      ],
+      [
+       "49=CTRL",
+       []
+      ],
+      [
+       "56=HRGVFUT",
+       []
+      ],
+      [
+       "34=9120",
+       []
+      ],
+      [
+       "52=20270514-14:20:05.000",
+       []
+      ],
+      [
+       "11={0}",
+       [
+        "identifiers/4/value"
+       ]
+      ],
+      [
+       "1={0}",
+       [
+        "identifiers/3/value"
+       ]
+      ],
+      [
+       "54=1",
+       []
+      ],
+      [
+       "55=ZN",
+       []
+      ],
+      [
+       "48={0}",
+       [
+        "identifiers/10/value"
+       ]
+      ],
+      [
+       "22=8",
+       []
+      ],
+      [
+       "167=MLEG",
+       []
+      ],
+      [
+       "207=XCBT",
+       []
+      ],
+      [
+       "555=2",
+       []
+      ],
+      [
+       "600=ZN",
+       []
+      ],
+      [
+       "602=ZNM7",
+       []
+      ],
+      [
+       "603=8",
+       []
+      ],
+      [
+       "609=FUT",
+       []
+      ],
+      [
+       "610=202706",
+       []
+      ],
+      [
+       "623=1",
+       []
+      ],
+      [
+       "624=1",
+       []
+      ],
+      [
+       "600=ZN",
+       []
+      ],
+      [
+       "602=ZNU7",
+       []
+      ],
+      [
+       "603=8",
+       []
+      ],
+      [
+       "609=FUT",
+       []
+      ],
+      [
+       "610=202709",
+       []
+      ],
+      [
+       "623=1",
+       []
+      ],
+      [
+       "624=2",
+       []
+      ],
+      [
+       "60=20270514-14:20:05.000",
+       []
+      ],
+      [
+       "38=500",
+       []
+      ],
+      [
+       "40=2",
+       []
+      ],
+      [
+       "44=0.3125",
+       []
+      ],
+      [
+       "59=0",
+       []
+      ],
+      [
+       "10=024",
+       []
+      ]
+     ]
+    }
+   ],
+   "iLink 3 order": [
+    {
+     "meta": {
+      "std": "CME iLink 3: Simple Binary Encoding on the wire, shown here as its FIX tag=value equivalent (the tags CME publishes for each field)",
+      "fam": "fix",
+      "name": "iLink 3 order",
+      "code": "514 NewOrderSingle514",
+      "title": "The FCM\u2019s order to sell 500 June 10-year T-note futures (ZNM7) at 105-31 on CME Globex, for the hedge fund\u2019s account",
+      "frm": "Bank",
+      "to": "Market",
+      "note": "Globex acknowledges with an ExecutionReportNew522; the order fills at 105-31 in 12 clips, reported as ExecutionReportTradeOutright525 messages.",
+      "check": "Checked: the standard tags against the FIX Latest repository (data types and code values); the venue tags and codes against the venue\u2019s published message specification",
+      "generic": false
+     },
+     "rows": [
+      [
+       "SBE header",
+       "template 514 NewOrderSingle514",
+       [],
+       "The binary message header names the template",
+       "hdr"
+      ],
+      [
+       "9726 SeqNum",
+       "880398",
+       [],
+       "Sequence number on the FCM\u2019s iLink 3 session (illustrative)",
+       "k0"
+      ],
+      [
+       "44 Price",
+       "105.96875",
+       [],
+       "Limit price 105-31: 105 and 31/32",
+       "k1"
+      ],
+      [
+       "38 OrderQty",
+       "500",
+       [],
+       "500 contracts, USD 50,000,000 face",
+       "k2"
+      ],
+      [
+       "48 SecurityID",
+       "42188",
+       [],
+       "ZNM7, the June 2027 contract, by its Globex identifier (illustrative number)",
+       "k3"
+      ],
+      [
+       "54 Side",
+       "2 (Sell)",
+       [],
+       "Sell: the fund hedges a bond portfolio",
+       "k4"
+      ],
+      [
+       "5392 SenderID",
+       "{0}",
+       [
+        "identifiers/11/value"
+       ],
+       "Operator ID of the FCM\u2019s order routing system, registered with CME",
+       "k5"
+      ],
+      [
+       "11 ClOrdID",
+       "{0}",
+       [
+        "identifiers/1/value"
+       ],
+       "The FCM\u2019s order ID for the client order CTRL-TY-2610280021",
+       "k6"
+      ],
+      [
+       "1505 PartyDetailsListReqID",
+       "7700245",
+       [],
+       "The party details registered beforehand: clearing firm 991, customer account CTRL-F-7702, customer type indicator 4, origin customer (illustrative number)",
+       "k7"
+      ],
+      [
+       "2422 OrderRequestID",
+       "2610280612",
+       [],
+       "Identifies this request",
+       "k8"
+      ],
+      [
+       "5297 SendingTimeEpoch",
+       "13:31:40.512 UTC",
+       [],
+       "Nanoseconds since 1970 UTC: 08:31:40.512 Chicago, 09:31:40.512 New York, as the client\u2019s FIX order arrives",
+       "k9"
+      ],
+      [
+       "9537 Location",
+       "US",
+       [],
+       "Location of the order\u2019s originator",
+       "k10"
+      ],
+      [
+       "40 OrdType",
+       "2 (Limit)",
+       [],
+       "Limit order",
+       "k11"
+      ],
+      [
+       "59 TimeInForce",
+       "0 (Day)",
+       [],
+       "Day order",
+       "k12"
+      ],
+      [
+       "1028 ManualOrderIndicator",
+       "0 (Automated)",
+       [],
+       "The client\u2019s FIX order routed without manual entry",
+       "k13"
+      ]
+     ],
+     "lines": [
+      [
+       "SBE template 514 NewOrderSingle514",
+       []
+      ],
+      [
+       "9726=880398",
+       []
+      ],
+      [
+       "44=105.96875",
+       []
+      ],
+      [
+       "38=500",
+       []
+      ],
+      [
+       "48=42188",
+       []
+      ],
+      [
+       "54=2",
+       []
+      ],
+      [
+       "5392={0}",
+       [
+        "identifiers/11/value"
+       ]
+      ],
+      [
+       "11={0}",
+       [
+        "identifiers/1/value"
+       ]
+      ],
+      [
+       "1505=7700245",
+       []
+      ],
+      [
+       "2422=2610280612",
+       []
+      ],
+      [
+       "5297=1793194300512000000",
+       []
+      ],
+      [
+       "9537=US",
+       []
+      ],
+      [
+       "40=2",
+       []
+      ],
+      [
+       "59=0",
+       []
+      ],
+      [
+       "1028=0",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  "issue": [
+   [
+    "Document",
+    "Contract specifications",
+    "There is no term sheet for a listed future: the exchange\u2019s contract specifications set the terms of every contract, including the delivery rules, and the broker confirms the fills and the margin on its statement. These are the CBOT contract\u2019s specifications; the last section adds the client\u2019s hedge from the flow."
+   ],
+   [
+    "Contract Unit",
+    "Face value at maturity of USD 100,000 of a notional note with a 6% coupon",
+    "The 6% coupon only scales the conversion factors; real notes are delivered"
+   ],
+   [
+    "Price Quotation",
+    "Points and fractions of a point; par is 100 points, one point is USD 1,000",
+    "105-31 is 105 and 31/32, or 105.96875"
+   ],
+   [
+    "Minimum Price Fluctuation",
+    "One half of 1/32 of a point, USD 15.625 per contract",
+    "A 32nd is USD 31.25 per contract"
+   ],
+   [
+    "Contract Months",
+    "The first three consecutive contracts in the March, June, September and December cycle",
+    "Hedgers hold the front contract and roll each quarter"
+   ],
+   [
+    "Trading Hours",
+    "CME Globex: Sunday to Friday, 5:00 p.m. to 4:00 p.m. Chicago time",
+    "Nearly around the clock, with a daily one-hour break"
+   ],
+   [
+    "Deliverable Grades",
+    "U.S. Treasury notes with a remaining term to maturity of at least 6 1/2 years and not more than 10 years from the first day of the delivery month, and an original term of not more than 10 years",
+    "The basket: the notes with 6.5 to 10 years left on June 1, 2027; the 4.625% August 2036 is cheapest in the worked example"
+   ],
+   [
+    "Conversion Factor",
+    "The price per USD 1 of face of a deliverable note at a 6% yield, its maturity measured from the first day of the delivery month and rounded down to the quarter",
+    "Published by CBOT for each note, four decimals"
+   ],
+   [
+    "Invoice Price",
+    "Futures settlement price \u00d7 conversion factor, plus accrued interest",
+    "What the long pays for the note the short delivers"
+   ],
+   [
+    "First Notice Day",
+    "The last business day before the delivery month: May 28, 2027",
+    "May 31, 2027 is Memorial Day; a long can be assigned a delivery from then"
+   ],
+   [
+    "Last Trading Day",
+    "The seventh business day before the last business day of the delivery month; trading in the expiring contract ends at 12:01 p.m. Chicago time: June 21, 2027",
+    "After it, the open shorts must deliver"
+   ],
+   [
+    "Last Delivery Day",
+    "The last business day of the delivery month: June 30, 2027",
+    "With positive carry the short waits for the last day"
+   ],
+   [
+    "Delivery Method",
+    "Fedwire Securities book-entry against the invoice amount, any business day of the delivery month at the short\u2019s choice, three business days from the declaration of intention",
+    "The short holds the quality and timing options"
+   ],
+   [
+    "Clearing House",
+    "CME Clearing",
+    "A derivatives clearing organization registered with the CFTC"
+   ],
+   [
+    "Margin",
+    "Initial margin set by CME Clearing, collected by the FCM at or above that level; variation margin in cash each day",
+    "One 32nd on one contract is USD 31.25 of variation margin"
+   ],
+   [
+    "Block Trades and EFPs",
+    "Permitted under CBOT rules and reported to the exchange",
+    "Size or a futures leg against cash Treasuries, off the order book"
+   ],
+   [
+    "Position Limits",
+    "Position accountability levels set by CBOT; large trader reporting to the CFTC (Part 17)",
+    "Reported through the FCM"
+   ],
+   [
+    "Roll",
+    "June bought back and September sold in one calendar spread, May 14, 2027",
+    "Two weeks before the first notice day, order CTRL-TYROLL-270514"
+   ]
+  ]
+ },
+ "amendable_fields": [],
+ "trade_file_matches_spec": false,
+ "disclaimer": "Illustrative: all trades, firms, prices and figures in the Atlas are examples, not market data. Documentation by Ferr\u00e9ol de Naurois, atlas.naurois.net.",
+ "_snapshot": {
+  "fetched": "2026-12-12",
+  "tool": "atlas_trade_screen",
+  "institution": "BNK",
+  "jurisdiction": "us"
+ }
+}

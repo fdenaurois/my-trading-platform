@@ -1,0 +1,20 @@
+/* Stream E screens (front office): pre-trade checks, orders and execution. Colors come from the shell.css and blotter.css tokens. */
+.scr .e-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;font-weight:700}
+.scr .e-sub{color:var(--lab);text-transform:uppercase;font-size:11px;letter-spacing:.04em;margin:12px 0 4px}
+.scr .e-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px}
+.scr .e-act input{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:3px;padding:3px 6px;min-width:120px;flex:1}
+.scr .e-log{padding:2px 0;border-bottom:1px dotted var(--bd2)}
+.scr .e-note{border-left:3px solid var(--acc);background:var(--bg2);padding:5px 8px;margin:6px 0;border-radius:0 3px 3px 0}
+.scr .e-note.bad{border-left-color:var(--neg)}
+.scr .e-note.ok{border-left-color:var(--pos)}
+.scr table.e-chk td.res-hard:first-child{color:var(--neg);font-weight:700}
+.scr table.e-chk td.res-soft:first-child{color:var(--lab);font-weight:700}
+.scr table.e-cmp td.dif{color:var(--neg);font-weight:700}
+.scr table.e-q tr.win td{font-weight:700}
+.scr .e-dots{display:inline-flex;gap:3px;vertical-align:middle}
+.scr .e-dot{width:9px;height:9px;border-radius:50%;background:var(--pos);display:inline-block}
+.scr .e-dot.soft{background:var(--lab)}
+.scr .e-dot.hard{background:var(--neg)}
+.scr .e-good{color:var(--pos)}
+.scr .e-bad{color:var(--neg)}
+.scr .e-miss .pb{max-height:160px}

@@ -1,0 +1,6539 @@
+{
+ "id": "fi-corp-bonds",
+ "name": "Corporate Bonds",
+ "title": "Investment-Grade Corporate Bond, Secondary",
+ "institution": "Banks",
+ "jurisdiction": "United States",
+ "page": "BNK_US",
+ "url": "https://atlas.naurois.net/Flows/BNK/FinMktsAtlas_Flows_BNK_US.html#fi-corp-bonds",
+ "source": "The screen is the one the site shows: the authored terms joined with the trade file (parties, identifiers, lifecycle) and the schedules computed from it. The trade file is returned with it; amendable_fields lists what atlas_trade_amend recomputes.",
+ "screen": {
+  "trades": [
+   {
+    "tpl": "bond",
+    "name": "Mattox Industries 5.425% 11/15/2036, USD 10,000,000 sold from inventory at T+94",
+    "status": "Settled 10/29/26",
+    "persp": [
+     "Hargrove Bank",
+     "Granberry Asset Management"
+    ],
+    "side": [
+     "Sell USD 10,000,000 at 96.50",
+     "Buy USD 10,000,000 at 96.50"
+    ],
+    "head": [
+     [
+      "Face",
+      "USD 10,000,000"
+     ],
+     [
+      "Traded",
+      "10/28/26 11:04 ET"
+     ],
+     [
+      "Venue",
+      "MarketAxess, RFQ to 5 dealers"
+     ],
+     [
+      "Settlement",
+      "10/29/26, DTC DVP"
+     ]
+    ],
+    "blocks": [
+     {
+      "h": "Security",
+      "rows": [
+       [
+        "Issuer",
+        "Mattox Industries, Inc., A2 / A",
+        "s",
+        ""
+       ],
+       [
+        "CUSIP",
+        "99MTTX2A8",
+        "s",
+        ""
+       ],
+       [
+        "Coupon",
+        "5.425%, May 15 and Nov 15, 30/360",
+        "s",
+        ""
+       ],
+       [
+        "Maturity",
+        "11/15/36",
+        "s",
+        ""
+       ],
+       [
+        "Calls",
+        "Make-whole at T+20 bp to 08/15/36, then par",
+        "s",
+        ""
+       ],
+       [
+        "Issued",
+        "USD 750,000,000 at 99.764, T+102, 11/12/24",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Price",
+      "rows": [
+       [
+        "Last print",
+        "T+95 bp",
+        "s",
+        ""
+       ],
+       [
+        "Dealer runs",
+        "97 / 93 bp",
+        "s",
+        ""
+       ],
+       [
+        "Quote",
+        "T+94 bp offer, 10-year Treasury",
+        "s",
+        ""
+       ],
+       [
+        "Price",
+        "96.50",
+        "s",
+        ""
+       ],
+       [
+        "Yield",
+        "5.89%",
+        "s",
+        ""
+       ],
+       [
+        "Desk margin",
+        "2 bp, about USD 14,600",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Amounts",
+      "rows": [
+       [
+        "Face",
+        "USD 10,000,000",
+        "s",
+        ""
+       ],
+       [
+        "Principal",
+        "USD 9,650,000.00",
+        "d",
+        "10,000,000 \u00d7 96.50 / 100"
+       ],
+       [
+        "Accrued",
+        "USD 247,138.89, 164 days",
+        "d",
+        "10,000,000 \u00d7 5.425% \u00d7 164/360"
+       ],
+       [
+        "Net amount",
+        "USD 9,897,138.89",
+        "s",
+        ""
+       ],
+       [
+        "Settlement date",
+        "10/29/26, T+1",
+        "s",
+        ""
+       ],
+       [
+        "Inventory after",
+        "USD 5,000,000",
+        "s",
+        ""
+       ]
+      ]
+     }
+    ],
+    "ids": [
+     [
+      "CUSIP",
+      "99MTTX2A8"
+     ],
+     [
+      "ISIN",
+      "US99MTTX2A82"
+     ],
+     [
+      "Bank trade ID",
+      "HRGVCB2610280118"
+     ],
+     [
+      "CTM confirmation",
+      "HRGV-CNF-0495-1"
+     ],
+     [
+      "Client allocation",
+      "GRNB-ALC-77420"
+     ],
+     [
+      "DTC settlement",
+      "DTC-SET-20261029-0991"
+     ]
+    ],
+    "flows": {
+     "dirs": [
+      null,
+      null,
+      null,
+      null,
+      "*"
+     ],
+     "rdirs": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "legs": 1,
+     "left": [
+      1,
+      2
+     ],
+     "cols": [
+      "Pay date",
+      "Leg",
+      "Accrual",
+      "Days",
+      "Amount"
+     ],
+     "rows": [
+      [
+       "11/16/26",
+       "Coupon 5.425%",
+       "05/15/26 to 11/16/26",
+       "185",
+       "271,250.00"
+      ],
+      [
+       "05/17/27",
+       "Coupon 5.425%",
+       "11/16/26 to 05/17/27",
+       "182",
+       "271,250.00"
+      ],
+      [
+       "11/15/27",
+       "Coupon 5.425%",
+       "05/17/27 to 11/15/27",
+       "182",
+       "271,250.00"
+      ],
+      [
+       "05/15/28",
+       "Coupon 5.425%",
+       "11/15/27 to 05/15/28",
+       "182",
+       "271,250.00"
+      ],
+      [
+       "11/15/28",
+       "Coupon 5.425%",
+       "05/15/28 to 11/15/28",
+       "184",
+       "271,250.00"
+      ],
+      [
+       "05/15/29",
+       "Coupon 5.425%",
+       "11/15/28 to 05/15/29",
+       "181",
+       "271,250.00"
+      ],
+      [
+       "11/15/29",
+       "Coupon 5.425%",
+       "05/15/29 to 11/15/29",
+       "184",
+       "271,250.00"
+      ],
+      [
+       "05/15/30",
+       "Coupon 5.425%",
+       "11/15/29 to 05/15/30",
+       "181",
+       "271,250.00"
+      ],
+      [
+       "11/15/30",
+       "Coupon 5.425%",
+       "05/15/30 to 11/15/30",
+       "184",
+       "271,250.00"
+      ],
+      [
+       "05/15/31",
+       "Coupon 5.425%",
+       "11/15/30 to 05/15/31",
+       "181",
+       "271,250.00"
+      ],
+      [
+       "11/17/31",
+       "Coupon 5.425%",
+       "05/15/31 to 11/17/31",
+       "186",
+       "271,250.00"
+      ],
+      [
+       "05/17/32",
+       "Coupon 5.425%",
+       "11/17/31 to 05/17/32",
+       "182",
+       "271,250.00"
+      ],
+      [
+       "11/15/32",
+       "Coupon 5.425%",
+       "05/17/32 to 11/15/32",
+       "182",
+       "271,250.00"
+      ],
+      [
+       "05/16/33",
+       "Coupon 5.425%",
+       "11/15/32 to 05/16/33",
+       "182",
+       "271,250.00"
+      ],
+      [
+       "11/15/33",
+       "Coupon 5.425%",
+       "05/16/33 to 11/15/33",
+       "183",
+       "271,250.00"
+      ],
+      [
+       "05/15/34",
+       "Coupon 5.425%",
+       "11/15/33 to 05/15/34",
+       "181",
+       "271,250.00"
+      ],
+      [
+       "11/15/34",
+       "Coupon 5.425%",
+       "05/15/34 to 11/15/34",
+       "184",
+       "271,250.00"
+      ],
+      [
+       "05/15/35",
+       "Coupon 5.425%",
+       "11/15/34 to 05/15/35",
+       "181",
+       "271,250.00"
+      ],
+      [
+       "11/15/35",
+       "Coupon 5.425%",
+       "05/15/35 to 11/15/35",
+       "184",
+       "271,250.00"
+      ],
+      [
+       "05/15/36",
+       "Coupon 5.425%",
+       "11/15/35 to 05/15/36",
+       "182",
+       "271,250.00"
+      ],
+      [
+       "11/17/36",
+       "Coupon 5.425%",
+       "05/15/36 to 11/17/36",
+       "186",
+       "271,250.00"
+      ],
+      [
+       "11/17/36",
+       "Coupon 5.425%",
+       "principal",
+       "",
+       "10,000,000.00"
+      ]
+     ]
+    },
+    "flownote": "Coupons the issuer pays the holder through DTC, USD 271,250.00 each, then the face. The purchase settles DVP at DTC on 10/29/26 for USD 9,897,138.89 (Settlement tab).",
+    "risk": [
+     [
+      "Rate hedge",
+      "Buy back USD 10,000,000 of the Treasury or futures hedge",
+      "s",
+      ""
+     ],
+     [
+      "Credit spread",
+      [
+       "CS01 on USD 5,000,000 left in inventory",
+       "CS01 on USD 10,000,000"
+      ],
+      "s",
+      ""
+     ],
+     [
+      "Spread hedge",
+      "Run, or hedged with CDX",
+      "s",
+      ""
+     ],
+     [
+      "Financing",
+      "Remaining inventory in repo at a wider haircut",
+      "s",
+      ""
+     ]
+    ],
+    "settle": [
+     [
+      "Bonds",
+      "DTC, DVP, trade for trade on affirmation",
+      "USD 9,897,138.89 against 10,000,000 face",
+      "10/29/26",
+      "HRGV-CNF-0495-1"
+     ],
+     [
+      "DTC net settlement",
+      "Settling bank, camt.054",
+      "USD 9,897,138.89 credit",
+      "10/29/26",
+      "BRML-DTC-1029-0991"
+     ],
+     [
+      "Coupon on inventory",
+      "DTC, seev.036",
+      "USD 135,625.00 on USD 5,000,000",
+      "11/16/26",
+      "DTC-PAY-20261116-0991-0457"
+     ]
+    ],
+    "report": [
+     [
+      "FINRA TRACE",
+      "Sale to a customer; IG size capped at 5MM+ on the tape",
+      "10/28/26, within 15 minutes",
+      "CUSIP 99MTTX2A8"
+     ]
+    ],
+    "docs": [
+     [
+      "Term sheet",
+      "Issuer's pricing term sheet, 2024",
+      "ts"
+     ],
+     [
+      "RFQ ticket",
+      "MarketAxess RFQ to 5 dealers, done at T+94",
+      "5|MarketAxess"
+     ],
+     [
+      "Chat",
+      "Bloomberg IB, the axe",
+      "4|Bloomberg"
+     ],
+     [
+      "Trade state",
+      "CDM TradeState at 96.5",
+      "5|CDM"
+     ],
+     [
+      "Hedge buyback",
+      "BrokerTec, buy USD 10,000,000 10-year",
+      "7|BrokerTec"
+     ],
+     [
+      "TRACE report",
+      "FIX 35=AE",
+      "8|TRACE"
+     ],
+     [
+      "VCON",
+      "Bloomberg VCON, 96.50",
+      "9|Bloomberg"
+     ],
+     [
+      "Confirmation",
+      "CTM 35=AK",
+      "9|CTM"
+     ],
+     [
+      "DVP",
+      "DTC deliver order, USD 9,897,138.89",
+      "11|DTC"
+     ],
+     [
+      "DTC statement",
+      "Final net settlement credit",
+      "12|DTC"
+     ],
+     [
+      "Cash",
+      "camt.054 DTC settlement credit",
+      "12|Fedwire"
+     ],
+     [
+      "Statements",
+      "MT535 position",
+      "13|MT535"
+     ],
+     [
+      "Statements",
+      "MT950 cash",
+      "13|MT950"
+     ],
+     [
+      "Coupon",
+      "DTC seev.036 on the inventory",
+      "14|DTC"
+     ]
+    ],
+    "view": "dealer"
+   }
+  ],
+  "pay": [],
+  "life": [
+   [
+    "10/28/26 11:02",
+    "1",
+    "RFQ in competition",
+    "Client \u2192 Bank",
+    [
+     "1|MarketAxess",
+     "1|Tradeweb",
+     "1|Bloomberg"
+    ]
+   ],
+   [
+    "10/28/26",
+    "2",
+    "Inventory check",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26",
+    "3",
+    "Market prices",
+    "Bank \u2192 Market",
+    [
+     "3|Interdealer broker"
+    ]
+   ],
+   [
+    "10/28/26 11:02",
+    "4",
+    "Quote",
+    "Bank \u2192 Client",
+    [
+     "4|MarketAxess",
+     "4|Tradeweb",
+     "4|Bloomberg"
+    ]
+   ],
+   [
+    "10/28/26 11:04",
+    "5",
+    "Done on the platform",
+    "Client \u2192 Bank",
+    [
+     "5|MarketAxess",
+     "5|Bloomberg",
+     "5|CDM"
+    ]
+   ],
+   [
+    "10/28/26",
+    "6",
+    "Inventory down to 5m",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26 11:05",
+    "7",
+    "Rate hedge adjustment",
+    "Bank \u2192 Market",
+    [
+     "7|BrokerTec",
+     "7|Globex"
+    ]
+   ],
+   [
+    "10/28/26, within 15 minutes",
+    "8",
+    "TRACE report",
+    "Bank \u2192 Market",
+    [
+     "8|TRACE"
+    ]
+   ],
+   [
+    "10/28/26 14:30",
+    "9",
+    "Confirmation and allocation",
+    "Bank \u2192 Client",
+    [
+     "9|CTM",
+     "9|Bloomberg"
+    ]
+   ],
+   [
+    "10/28/26",
+    "10",
+    "Trade to NSCC",
+    "Bank \u2192 DTC / NSCC",
+    [
+     "10|NSCC"
+    ]
+   ],
+   [
+    "10/29/26",
+    "11",
+    "Deliver USD 10,000,000 bonds",
+    "Bank \u2192 DTC / NSCC",
+    [
+     "11|DTC"
+    ]
+   ],
+   [
+    "10/29/26 16:15, posted 17:02",
+    "12",
+    "Cash versus securities",
+    "DTC / NSCC \u2192 Bank",
+    [
+     "12|DTC",
+     "12|Fedwire"
+    ]
+   ],
+   [
+    "10/29/26, end of day",
+    "13",
+    "Statements",
+    "DTC / NSCC \u2192 Bank",
+    [
+     "13|MT535",
+     "13|MT950"
+    ]
+   ],
+   [
+    "semiannual; 11/16/26 on the inventory",
+    "14",
+    "Coupons and corporate actions",
+    "DTC / NSCC \u2192 Bank",
+    [
+     "14|DTC"
+    ]
+   ],
+   [
+    "daily",
+    "15",
+    "Remaining inventory financed in repo (corporate bonds are repo-able at a wider haircut) an",
+    "Bank",
+    []
+   ]
+  ],
+  "parties": [
+   [
+    "Bank, seller",
+    "Hargrove Bank, N.A., DTC participant 0991",
+    "ZZHARGROVEUSBK000065",
+    "HRGVUS33"
+   ],
+   [
+    "Client, buyer",
+    "Granberry Asset Management",
+    "ZZGRANBE03USX0000050",
+    ""
+   ],
+   [
+    "Allocated fund",
+    "Granberry Global Fund (GRNB-GLOBAL)",
+    "",
+    ""
+   ],
+   [
+    "Bank's settling bank",
+    "Bramlett Bank",
+    "",
+    "BRMLUS33"
+   ],
+   [
+    "Venue",
+    "MarketAxess Corporation",
+    "",
+    ""
+   ],
+   [
+    "Issuer",
+    "Mattox Industries, Inc.",
+    "",
+    ""
+   ],
+   [
+    "Depository",
+    "DTC",
+    "",
+    "DTCYUS33"
+   ]
+  ],
+  "refs": [
+   [
+    "CUSIP",
+    "99MTTX2A8"
+   ],
+   [
+    "ISIN",
+    "US99MTTX2A82"
+   ],
+   [
+    "Bank trade ID",
+    "HRGVCB2610280118"
+   ],
+   [
+    "CTM confirmation",
+    "HRGV-CNF-0495-1"
+   ],
+   [
+    "Client allocation",
+    "GRNB-ALC-77420"
+   ],
+   [
+    "DTC settlement",
+    "DTC-SET-20261029-0991"
+   ]
+  ]
+ },
+ "trade_file": {
+  "id": "BNK_US/fi-corp-bonds",
+  "title": "Investment-Grade Corporate Bond, Secondary",
+  "cls": "Fixed Income",
+  "trade_date": "2026-10-28",
+  "parties": [
+   {
+    "role": "Client",
+    "registry": "exam",
+    "steps": 4,
+    "entity": "exam",
+    "institution_type": "asset-manager",
+    "basis": "stated"
+   },
+   {
+    "role": "Bank",
+    "registry": "party:exdb",
+    "steps": 15
+   },
+   {
+    "role": "Market",
+    "registry": "party:exdt",
+    "steps": 3,
+    "institution_type": "market",
+    "basis": "assumed"
+   },
+   {
+    "role": "DTC / NSCC",
+    "registry": "sys:nscc",
+    "steps": 5
+   }
+  ],
+  "references": [
+   {
+    "name": "CUSIP",
+    "value": "99MTTX2A8",
+    "rule": "valid_cusip"
+   },
+   {
+    "name": "ISIN",
+    "value": "US99MTTX2A82",
+    "rule": "valid_isin"
+   },
+   {
+    "name": "Bank trade ID",
+    "value": "HRGVCB2610280118",
+    "rule": "text"
+   },
+   {
+    "name": "CTM confirmation",
+    "value": "HRGV-CNF-0495-1",
+    "rule": "text"
+   },
+   {
+    "name": "Client allocation",
+    "value": "GRNB-ALC-77420",
+    "rule": "text"
+   },
+   {
+    "name": "DTC settlement",
+    "value": "DTC-SET-20261029-0991",
+    "rule": "text"
+   }
+  ],
+  "econ": [
+   [
+    "Face",
+    "USD 10,000,000",
+    "in",
+    ""
+   ],
+   [
+    "Price",
+    "96.50",
+    "in",
+    ""
+   ],
+   [
+    "Coupon, % semiannual",
+    "5.425%",
+    "in",
+    ""
+   ],
+   [
+    "10-year Treasury yield, %",
+    "4.95%",
+    "in",
+    ""
+   ],
+   [
+    "Spread to the 10-year Treasury, bp",
+    "94",
+    "in",
+    ""
+   ],
+   [
+    "Desk margin, about",
+    "USD 14,600",
+    "in",
+    ""
+   ],
+   [
+    "Inventory after the trade",
+    "USD 5,000,000",
+    "in",
+    ""
+   ],
+   [
+    "Settlement date",
+    "2026-10-29",
+    "der",
+    "T+1"
+   ],
+   [
+    "Yield, %",
+    "5.89%",
+    "der",
+    "4.95% + 94 bp"
+   ],
+   [
+    "Principal at 96.50",
+    "USD 9,650,000.00",
+    "der",
+    "USD 10,000,000 \u00d7 96.50 / 100"
+   ],
+   [
+    "Last coupon date",
+    "2026-05-15",
+    "in",
+    "semiannual coupons on May 15 and November 15"
+   ],
+   [
+    "Days of accrued interest, 30/360",
+    "164",
+    "der",
+    "May 15 to October 29 on 30/360"
+   ],
+   [
+    "Accrued interest",
+    "USD 247,138.89",
+    "der",
+    "USD 10,000,000 \u00d7 5.425% \u00d7 164 / 360"
+   ],
+   [
+    "Settlement amount, DVP at DTC",
+    "USD 9,897,138.89",
+    "der",
+    "principal + accrued"
+   ],
+   [
+    "Next coupon date",
+    "2026-11-16",
+    "der",
+    "November 15, 2026 is a Sunday: paid Monday, November 16"
+   ],
+   [
+    "Next coupon",
+    "USD 271,250.00",
+    "der",
+    "5.425% / 2 on USD 10,000,000"
+   ],
+   [
+    "Maturity",
+    "2036-11-15",
+    "in",
+    "November 15, 2036"
+   ],
+   [
+    "Coupon payments a year",
+    "2",
+    "in",
+    "semiannual coupons"
+   ],
+   [
+    "Last print",
+    "T+95 bp",
+    "in",
+    "stated on the screen: Price block, Last print"
+   ],
+   [
+    "Dealer runs",
+    "97 / 93 bp",
+    "in",
+    "stated on the screen: Price block, Dealer runs"
+   ],
+   [
+    "Quote",
+    "T+94 bp offer, 10-year Treasury",
+    "in",
+    "stated on the screen: Price block, Quote"
+   ],
+   [
+    "head Traded: 10/28/26 11:04 ET",
+    "10/28/26 11:04 ET",
+    "in",
+    "stated on the screen: head Traded"
+   ],
+   [
+    "Coupon rate of one period, %",
+    "2.7125",
+    "der",
+    "coupon / payments a year, as the event label shows it"
+   ],
+   [
+    "Coupon schedule, accrual start",
+    "2026-05-15",
+    "der",
+    "last coupon date paid on the next business day"
+   ],
+   [
+    "Coupon 1, nominal date",
+    "2026-11-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 1, pay date",
+    "2026-11-16",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 1, days",
+    "185",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 1, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 2, nominal date",
+    "2027-05-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 2, pay date",
+    "2027-05-17",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 2, days",
+    "182",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 2, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 3, nominal date",
+    "2027-11-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 3, pay date",
+    "2027-11-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 3, days",
+    "182",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 3, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 4, nominal date",
+    "2028-05-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 4, pay date",
+    "2028-05-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 4, days",
+    "182",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 4, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 5, nominal date",
+    "2028-11-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 5, pay date",
+    "2028-11-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 5, days",
+    "184",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 5, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 6, nominal date",
+    "2029-05-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 6, pay date",
+    "2029-05-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 6, days",
+    "181",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 6, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 7, nominal date",
+    "2029-11-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 7, pay date",
+    "2029-11-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 7, days",
+    "184",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 7, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 8, nominal date",
+    "2030-05-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 8, pay date",
+    "2030-05-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 8, days",
+    "181",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 8, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 9, nominal date",
+    "2030-11-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 9, pay date",
+    "2030-11-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 9, days",
+    "184",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 9, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 10, nominal date",
+    "2031-05-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 10, pay date",
+    "2031-05-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 10, days",
+    "181",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 10, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 11, nominal date",
+    "2031-11-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 11, pay date",
+    "2031-11-17",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 11, days",
+    "186",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 11, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 12, nominal date",
+    "2032-05-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 12, pay date",
+    "2032-05-17",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 12, days",
+    "182",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 12, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 13, nominal date",
+    "2032-11-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 13, pay date",
+    "2032-11-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 13, days",
+    "182",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 13, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 14, nominal date",
+    "2033-05-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 14, pay date",
+    "2033-05-16",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 14, days",
+    "182",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 14, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 15, nominal date",
+    "2033-11-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 15, pay date",
+    "2033-11-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 15, days",
+    "183",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 15, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 16, nominal date",
+    "2034-05-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 16, pay date",
+    "2034-05-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 16, days",
+    "181",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 16, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 17, nominal date",
+    "2034-11-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 17, pay date",
+    "2034-11-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 17, days",
+    "184",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 17, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 18, nominal date",
+    "2035-05-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 18, pay date",
+    "2035-05-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 18, days",
+    "181",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 18, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 19, nominal date",
+    "2035-11-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 19, pay date",
+    "2035-11-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 19, days",
+    "184",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 19, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 20, nominal date",
+    "2036-05-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 20, pay date",
+    "2036-05-15",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 20, days",
+    "182",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 20, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Coupon 21, nominal date",
+    "2036-11-15",
+    "in",
+    "coupon schedule: nominal date, back from maturity"
+   ],
+   [
+    "Coupon 21, pay date",
+    "2036-11-17",
+    "der",
+    "nominal date paid on the next business day"
+   ],
+   [
+    "Coupon 21, days",
+    "186",
+    "der",
+    "days of the accrual period"
+   ],
+   [
+    "Coupon 21, amount",
+    "271,250.00",
+    "der",
+    "face x coupon / payments a year"
+   ],
+   [
+    "Principal, pay date",
+    "2036-11-17",
+    "der",
+    "maturity paid on the next business day"
+   ],
+   [
+    "Principal, amount",
+    "10,000,000.00",
+    "der",
+    "face"
+   ],
+   [
+    "Calc: desk inventory before the trade",
+    "USD 15,000,000",
+    "in",
+    "the desk holding the panel text gives (step 2), illustrative"
+   ]
+  ],
+  "dates": {
+   "sd": "2026-10-29",
+   "lcd": "2026-05-15",
+   "nc": "2026-11-16",
+   "mat": "2036-11-15"
+  },
+  "coverage": "full",
+  "as_of": "2026-11-23",
+  "instruments": [
+   {
+    "calls": [
+     "Make-whole at T+20 bp to 08/15/36, then par"
+    ],
+    "coupon": {
+     "dates": "May 15 and Nov 15",
+     "freq": 2,
+     "rate": 5.425,
+     "text": "5.425%, May 15 and Nov 15, 30/360"
+    },
+    "ids": {
+     "CUSIP": "99MTTX2A8"
+    },
+    "issue": [
+     {
+      "date": "2024-11-12",
+      "price": 99.764,
+      "text": "USD 750,000,000 at 99.764, T+102, 11/12/24"
+     }
+    ],
+    "issuer": "Mattox Industries, Inc., A2 / A",
+    "maturity": {
+     "date": "2036-11-15",
+     "text": "11/15/36"
+    },
+    "trade": 0,
+    "short_name": "MATTOX INDUSTRIES 5.425 15NOV2036",
+    "issuer_short": "MATTOX INDUSTRIES",
+    "issuer_short_note": "stated: SecurityDesc of the Confirmation message"
+   }
+  ],
+  "party_details": [
+   {
+    "bic": "HRGVUS33",
+    "label": "Bank, seller",
+    "lei": "ZZHARGROVEUSBK000065",
+    "name": "Hargrove Bank, N.A., DTC participant 0991",
+    "legal_name": "HARGROVE BANK"
+   },
+   {
+    "label": "Client, buyer",
+    "lei": "ZZGRANBE03USX0000050",
+    "name": "Granberry Asset Management",
+    "legal_name": "GRANBERRY ASSET MANAGEMENT"
+   },
+   {
+    "label": "Allocated fund",
+    "name": "Granberry Global Fund (GRNB-GLOBAL)"
+   },
+   {
+    "bic": "BRMLUS33",
+    "label": "Bank's settling bank",
+    "name": "Bramlett Bank"
+   },
+   {
+    "label": "Venue",
+    "name": "MarketAxess Corporation",
+    "legal_name": "MARKETAXESS CORPORATION"
+   },
+   {
+    "label": "Issuer",
+    "name": "Mattox Industries, Inc."
+   },
+   {
+    "bic": "DTCYUS33",
+    "label": "Depository",
+    "name": "DTC"
+   },
+   {
+    "name": "Banque Vernoux",
+    "lei": "ZZVERNOUX0GBX0000002",
+    "bic": "VRNXCATT",
+    "label": "Dealer in competition",
+    "note": "a dealer the RFQ asked (added Dec 9, 2026)"
+   },
+   {
+    "name": "Wendlinger Bank",
+    "lei": "ZZWENDLINGUSBK000089",
+    "bic": "WNDLUS33",
+    "label": "Dealer in competition",
+    "note": "a dealer the RFQ asked (added Dec 9, 2026)"
+   },
+   {
+    "name": "Harrier Run Capital Markets",
+    "label": "Dealer in competition",
+    "note": "a dealer the RFQ asked (added Dec 9, 2026)"
+   },
+   {
+    "name": "Pomeroy Securities LLC",
+    "lei": "ZZPOMEROY0USX0000012",
+    "bic": "PMRYUS33",
+    "label": "Dealer in competition",
+    "note": "a dealer the RFQ asked (added Dec 9, 2026)"
+   }
+  ],
+  "identifiers": [
+   {
+    "field": "Security",
+    "label": "CUSIP",
+    "messages": 7,
+    "pos": [
+     0
+    ],
+    "ref": 1,
+    "source": "screen+messages",
+    "steps": [
+     "11|DTC",
+     "1|Bloomberg",
+     "1|MarketAxess",
+     "1|Tradeweb",
+     "4|MarketAxess",
+     "4|Tradeweb",
+     "5|Bloomberg",
+     "5|MarketAxess",
+     "8|TRACE",
+     "9|Bloomberg",
+     "9|CTM"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "99MTTX2A8"
+   },
+   {
+    "field": "FinInstrmId",
+    "label": "ISIN",
+    "messages": 1,
+    "pos": [
+     1
+    ],
+    "ref": 2,
+    "source": "screen+messages",
+    "steps": [
+     "14|DTC"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "US99MTTX2A82"
+   },
+   {
+    "field": "571 TradeReportID",
+    "label": "Bank trade ID",
+    "messages": 1,
+    "pos": [
+     2
+    ],
+    "ref": 3,
+    "source": "screen+messages",
+    "steps": [
+     "8|TRACE"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "HRGVCB2610280118"
+   },
+   {
+    "field": "664 ConfirmID",
+    "label": "CTM confirmation",
+    "messages": 1,
+    "pos": [
+     3
+    ],
+    "ref": 4,
+    "source": "screen+messages",
+    "steps": [
+     "9|CTM"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "HRGV-CNF-0495-1"
+   },
+   {
+    "field": "70 AllocID",
+    "label": "Client allocation",
+    "messages": 1,
+    "pos": [
+     4
+    ],
+    "ref": 5,
+    "source": "screen+messages",
+    "steps": [
+     "9|CTM"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "GRNB-ALC-77420"
+   },
+   {
+    "field": "MktInfrstrctrTxId",
+    "label": "DTC settlement",
+    "messages": 1,
+    "pos": [
+     5
+    ],
+    "ref": 6,
+    "source": "screen+messages",
+    "steps": [
+     "12|Fedwire"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "DTC-SET-20261029-0991"
+   },
+   {
+    "field": "AcctSvcrRef",
+    "label": "DTC net settlement",
+    "messages": 1,
+    "section": "settlement",
+    "source": "screen+messages",
+    "steps": [
+     "12|Fedwire"
+    ],
+    "value": "BRML-DTC-1029-0991"
+   },
+   {
+    "field": "MvmntConfId",
+    "label": "Coupon on inventory",
+    "messages": 1,
+    "section": "settlement",
+    "source": "screen+messages",
+    "steps": [
+     "14|DTC"
+    ],
+    "value": "DTC-PAY-20261116-0991-0457"
+   },
+   {
+    "field": "Ntfctn/Id",
+    "label": "Ntfctn/Id",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "12|Fedwire"
+    ],
+    "value": "BRML054261029-0151"
+   },
+   {
+    "field": "Acct",
+    "label": "Acct",
+    "messages": 2,
+    "source": "messages",
+    "steps": [
+     "12|Fedwire",
+     "13|MT950"
+    ],
+    "value": "0991-USD-SETL"
+   },
+   {
+    "field": ":20:",
+    "label": ":20:",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13|MT950"
+    ],
+    "value": "BRML950261029B"
+   },
+   {
+    "field": "CorpActnEvtId",
+    "label": "CorpActnEvtId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|DTC"
+    ],
+    "value": "DTC-INTR-2026-1115-MTTX2"
+   },
+   {
+    "field": "Security",
+    "label": "Security",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "7|BrokerTec"
+    ],
+    "value": "9999T10A9"
+   },
+   {
+    "field": "5392 SenderID",
+    "label": "5392 SenderID",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "7|Globex"
+    ],
+    "value": "HRGVTRD07"
+   },
+   {
+    "field": "11 ClOrdID",
+    "label": "11 ClOrdID",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "7|Globex"
+    ],
+    "value": "HRGV-ZN-2610280771"
+   },
+   {
+    "field": "CUSIP",
+    "label": "CUSIP",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "10|NSCC"
+    ],
+    "value": "99MTTX101"
+   },
+   {
+    "field": "ISIN",
+    "label": "ISIN",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "10|NSCC"
+    ],
+    "value": "US99MTTX1019"
+   }
+  ],
+  "reporting": [
+   {
+    "date": {
+     "text": "10/28/26, within 15 minutes"
+    },
+    "reference": {
+     "text": "CUSIP 99MTTX2A8"
+    },
+    "regime": "FINRA TRACE",
+    "trade": 0,
+    "who": "Sale to a customer; IG size capped at 5MM+ on the tape"
+   }
+  ],
+  "risk": [
+   {
+    "measure": "Rate hedge",
+    "note": "",
+    "tag": "s",
+    "text": "Buy back USD 10,000,000 of the Treasury or futures hedge",
+    "trade": 0
+   },
+   {
+    "measure": "Credit spread",
+    "note": "",
+    "tag": "s",
+    "text": [
+     "CS01 on USD 5,000,000 left in inventory",
+     "CS01 on USD 10,000,000"
+    ],
+    "trade": 0
+   },
+   {
+    "measure": "Spread hedge",
+    "note": "",
+    "tag": "s",
+    "text": "Run, or hedged with CDX",
+    "trade": 0
+   },
+   {
+    "measure": "Financing",
+    "note": "",
+    "tag": "s",
+    "text": "Remaining inventory in repo at a wider haircut",
+    "trade": 0
+   }
+  ],
+  "settlement": [
+   {
+    "amount": {
+     "currency": "USD",
+     "econ": "Settlement amount, DVP at DTC",
+     "text": "USD 9,897,138.89 against 10,000,000 face",
+     "value": 9897138.89
+    },
+    "date": {
+     "iso": "2026-10-29",
+     "key": "sd",
+     "text": "10/29/26"
+    },
+    "rail": "DTC, DVP, trade for trade on affirmation",
+    "reference": {
+     "id": true,
+     "text": "HRGV-CNF-0495-1"
+    },
+    "trade": 0,
+    "what": "Bonds"
+   },
+   {
+    "amount": {
+     "currency": "USD",
+     "econ": "Settlement amount, DVP at DTC",
+     "text": "USD 9,897,138.89 credit",
+     "value": 9897138.89
+    },
+    "date": {
+     "iso": "2026-10-29",
+     "key": "sd",
+     "text": "10/29/26"
+    },
+    "rail": "Settling bank, camt.054",
+    "reference": {
+     "id": true,
+     "text": "BRML-DTC-1029-0991"
+    },
+    "trade": 0,
+    "what": "DTC net settlement"
+   },
+   {
+    "amount": {
+     "currency": "USD",
+     "text": "USD 135,625.00 on USD 5,000,000",
+     "value": 135625
+    },
+    "date": {
+     "iso": "2026-11-16",
+     "key": "nc",
+     "text": "11/16/26"
+    },
+    "rail": "DTC, seev.036",
+    "reference": {
+     "id": true,
+     "text": "DTC-PAY-20261116-0991-0457"
+    },
+    "trade": 0,
+    "what": "Coupon on inventory"
+   }
+  ],
+  "display": {
+   "Amounts": [
+    [
+     "Face",
+     [
+      "Face"
+     ],
+     "",
+     "s"
+    ],
+    [
+     "Principal",
+     [
+      "Principal at 96.50"
+     ],
+     "10,000,000 \u00d7 96.50 / 100",
+     "d"
+    ],
+    [
+     "Accrued",
+     [
+      "Days of accrued interest, 30/360",
+      "Accrued interest"
+     ],
+     "10,000,000 \u00d7 5.425% \u00d7 164/360",
+     "d"
+    ],
+    [
+     "Net amount",
+     [
+      "Settlement amount, DVP at DTC"
+     ],
+     "",
+     "s"
+    ],
+    [
+     "Settlement date",
+     [
+      "Settlement date"
+     ],
+     "",
+     "s"
+    ],
+    [
+     "Inventory after",
+     [
+      "Inventory after the trade"
+     ],
+     "",
+     "s"
+    ]
+   ],
+   "Price": [
+    [
+     "Last print",
+     [
+      "Last print"
+     ],
+     "",
+     "s"
+    ],
+    [
+     "Dealer runs",
+     [
+      "Dealer runs"
+     ],
+     "",
+     "s"
+    ],
+    [
+     "Quote",
+     [
+      "Quote"
+     ],
+     "",
+     "s"
+    ],
+    [
+     "Price",
+     [
+      "Price"
+     ],
+     "",
+     "s"
+    ],
+    [
+     "Yield",
+     [
+      "Yield, %"
+     ],
+     "",
+     "s"
+    ],
+    [
+     "Desk margin",
+     [
+      "Desk margin, about"
+     ],
+     "",
+     "s"
+    ]
+   ],
+   "head": [
+    [
+     "Face",
+     "{0}",
+     [
+      "Face"
+     ]
+    ],
+    [
+     "Traded",
+     "{0}",
+     [
+      "head Traded: 10/28/26 11:04 ET"
+     ]
+    ],
+    [
+     "Venue",
+     "MarketAxess, RFQ to 5 dealers",
+     []
+    ],
+    [
+     "Settlement",
+     "{0}, DTC DVP",
+     [
+      "Settlement date"
+     ]
+    ]
+   ],
+   "side": [
+    [
+     "Sell {0} at {1}",
+     [
+      "Face",
+      "Price"
+     ]
+    ],
+    [
+     "Buy {0} at {1}",
+     [
+      "Face",
+      "Price"
+     ]
+    ]
+   ],
+   "status": [
+    [
+     "Settled {0}",
+     [
+      "Settlement date"
+     ]
+    ]
+   ]
+  },
+  "messages": {
+   "Term sheet": [
+    {
+     "meta": {
+      "std": "Pricing term sheet, SEC Rule 433 free writing prospectus",
+      "fam": "doc",
+      "name": "Term sheet",
+      "code": "Pricing term sheet",
+      "title": "The issuer\u2019s pricing term sheet for the 5.425% notes due 2036",
+      "frm": "Issuer and bookrunners",
+      "to": "Investors",
+      "note": "Illustrative: Mattox Industries, the banks, the registration number and the identifiers are fictional, and the market levels of November 2024 are invented. The secondary trade of the worked example creates no new term sheet: it is confirmed through CTM and settles at DTC.",
+      "check": "4.432% + 1.020% = 5.452%; at 5.452% semiannual (30/360, 24 coupons) the 5.425% Notes price at 99.764: USD 750,000,000 \u00d7 99.764% = USD 748,230,000.00, less 0.450% = USD 744,855,000.00 to the issuer; coupon USD 10,000,000 \u00d7 5.425% / 2 = USD 271,250.00; accrued at the October 29, 2026 settlement of the worked example: USD 10,000,000 \u00d7 5.425% \u00d7 164/360 = USD 247,138.89"
+     },
+     "rows": [
+      [
+       "Document",
+       "Pricing term sheet",
+       [],
+       "The final terms of the issue, sent by the bookrunners to investors after pricing on November 12, 2024 and filed on EDGAR as a free writing prospectus under Rule 433; the final prospectus supplement under Rule 424(b) follows. The client of the worked example buys USD 10,000,000 of these notes in the secondary market on October 28, 2026: this document still sets their coupon, dates and call terms.",
+       "k0"
+      ],
+      [
+       "Issuer",
+       "Mattox Industries, Inc.",
+       [],
+       "A US industrial company; the holders are its senior unsecured creditors",
+       "k1"
+      ],
+      [
+       "Security",
+       "{0} Senior Notes due 2036 (the Notes)",
+       [
+        "econ:Coupon, % semiannual"
+       ],
+       "Senior unsecured, ranking equally with the issuer\u2019s other unsubordinated debt",
+       "k2"
+      ],
+      [
+       "Expected Ratings*",
+       "{0}",
+       [
+        "issue/2"
+       ],
+       "Illustrative: the A rating of the worked example; the asterisk points to the rating legend below",
+       "k3"
+      ],
+      [
+       "Principal Amount",
+       "{0}",
+       [
+        "issue/3"
+       ],
+       "The size of the issue; the client of the worked example holds USD 10,000,000 of it",
+       "k4"
+      ],
+      [
+       "Trade Date",
+       "{0:long}",
+       [
+        "instruments/0/issue/0/date"
+       ],
+       "The pricing date: the spread, the coupon and the price are fixed once the order book is covered",
+       "k5"
+      ],
+      [
+       "Settlement Date",
+       "{0}",
+       [
+        "issue/4"
+       ],
+       "New issues settle later than the T+1 secondary market by agreement with the buyers; interest accrues from this date",
+       "k6"
+      ],
+      [
+       "Maturity Date",
+       "{0:long}",
+       [
+        "econ:Maturity"
+       ],
+       "Twelve years at issue, ten left at the trade of October 28, 2026; the date is a Saturday, so the last payment is made on Monday, November 17, 2036, with no extra interest",
+       "k7"
+      ],
+      [
+       "Coupon",
+       "{0} per annum",
+       [
+        "econ:Coupon, % semiannual"
+       ],
+       "Fixed for the life of the Notes, set just below the reoffer yield",
+       "k8"
+      ],
+      [
+       "Price to Public",
+       "{0}% of the principal amount",
+       [
+        "instruments/0/issue/0/price"
+       ],
+       "USD 748,230,000.00 for the issue, before the underwriting discount of 0.450%",
+       "k9"
+      ],
+      [
+       "Benchmark Treasury",
+       "{0}",
+       [
+        "issue/5"
+       ],
+       "The government bond the spread is quoted over; a real term sheet names it by coupon and maturity",
+       "k10"
+      ],
+      [
+       "Benchmark Treasury Yield",
+       "{0}",
+       [
+        "issue/6"
+       ],
+       "The Treasury yield when the spread was fixed (illustrative)",
+       "k11"
+      ],
+      [
+       "Spread to Benchmark Treasury",
+       "{0}",
+       [
+        "issue/7"
+       ],
+       "The credit spread the book cleared at; the bond has been quoted on this basis since (T+94 at the October 2026 trade)",
+       "k12"
+      ],
+      [
+       "Yield to Maturity",
+       "{0}",
+       [
+        "issue/8"
+       ],
+       "The Treasury yield plus the spread, semiannual: the yield of the price to public",
+       "k13"
+      ],
+      [
+       "Interest Payment Dates",
+       "{0}",
+       [
+        "issue/9"
+       ],
+       "Semiannual coupons of USD 27.125 per USD 1,000: USD 271,250.00 on the client\u2019s USD 10,000,000",
+       "k14"
+      ],
+      [
+       "Record Dates",
+       "{0}",
+       [
+        "issue/10"
+       ],
+       "The holder of record on these dates is paid; DTC credits its participants",
+       "k15"
+      ],
+      [
+       "Day Count",
+       "{0}",
+       [
+        "issue/11"
+       ],
+       "Accrued interest counts 30-day months: 164 days from May 15 to October 29, 2026 at the settlement of the worked example",
+       "k16"
+      ],
+      [
+       "Make-Whole Call",
+       "{0}",
+       [
+        "issue/12"
+       ],
+       "The issuer may repay early, but at a price that keeps the holders whole at a spread of only 20 bps, so a call to refinance at a lower rate rarely pays",
+       "k17"
+      ],
+      [
+       "Par Call",
+       "{0}",
+       [
+        "issue/13"
+       ],
+       "In the last three months the issuer can refinance at par",
+       "k18"
+      ],
+      [
+       "Change of Control",
+       "{0}",
+       [
+        "issue/14"
+       ],
+       "A put for the holders if the company is taken over and cut to below investment grade",
+       "k19"
+      ],
+      [
+       "CUSIP / ISIN",
+       "{0} / {1}",
+       [
+        "references/0/value",
+        "references/1/value"
+       ],
+       "Identifiers of the Notes (fictional, valid check digits)",
+       "k20"
+      ],
+      [
+       "Denominations",
+       "{0}",
+       [
+        "issue/15"
+       ],
+       "The minimum holding and the trading increment",
+       "k21"
+      ],
+      [
+       "Joint Book-Running Managers",
+       "Hargrove Securities LLC, Vernoux Securities (USA) LLC",
+       [],
+       "The banks that ran the book and allocated the Notes; the dealer of the worked example makes a market in them",
+       "k22"
+      ],
+      [
+       "Trustee",
+       "Abernathy Trust Company, N.A.",
+       [],
+       "Acts for the holders under the indenture and pays the coupons through DTC",
+       "k23"
+      ],
+      [
+       "Form",
+       "Book-entry only, through DTC",
+       [],
+       "One global note held at DTC; investors own interests through their custodians",
+       "k24"
+      ]
+     ],
+     "lines": [
+      [
+       "MATTOX INDUSTRIES, INC.",
+       []
+      ],
+      [
+       "Pricing Term Sheet, Filed Pursuant to Rule 433, Registration",
+       []
+      ],
+      [
+       "Statement No. 333-299999",
+       []
+      ],
+      [
+       "{0} {1} Senior Notes due 2036",
+       [
+        "issue/3",
+        "econ:Coupon, % semiannual"
+       ]
+      ],
+      [
+       "{0:long}",
+       [
+        "instruments/0/issue/0/date"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Issuer                  Mattox Industries, Inc.",
+       []
+      ],
+      [
+       "Security                {0} Senior Notes due 2036 (the Notes)",
+       [
+        "econ:Coupon, % semiannual"
+       ]
+      ],
+      [
+       "Expected Ratings*       {0}",
+       [
+        "issue/2"
+       ]
+      ],
+      [
+       "Principal Amount        {0}",
+       [
+        "issue/3"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Pricing",
+       []
+      ],
+      [
+       "Trade Date              {0:long}",
+       [
+        "instruments/0/issue/0/date"
+       ]
+      ],
+      [
+       "Settlement Date         {0}",
+       [
+        "issue/4"
+       ]
+      ],
+      [
+       "Maturity Date           {0:long}",
+       [
+        "econ:Maturity"
+       ]
+      ],
+      [
+       "Coupon                  {0} per annum",
+       [
+        "econ:Coupon, % semiannual"
+       ]
+      ],
+      [
+       "Price to Public         {0}% of the principal amount",
+       [
+        "instruments/0/issue/0/price"
+       ]
+      ],
+      [
+       "Benchmark Treasury      {0}",
+       [
+        "issue/5"
+       ]
+      ],
+      [
+       "Benchmark Treasury Yield",
+       []
+      ],
+      [
+       "                        {0}",
+       [
+        "issue/6"
+       ]
+      ],
+      [
+       "Spread to Benchmark Treasury",
+       []
+      ],
+      [
+       "                        {0}",
+       [
+        "issue/7"
+       ]
+      ],
+      [
+       "Yield to Maturity       {0}",
+       [
+        "issue/8"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Interest and Redemption",
+       []
+      ],
+      [
+       "Interest Payment Dates  May 15 and November 15, commencing May",
+       []
+      ],
+      [
+       "                        15, 2025",
+       []
+      ],
+      [
+       "Record Dates            {0}",
+       [
+        "issue/10"
+       ]
+      ],
+      [
+       "Day Count               {0}",
+       [
+        "issue/11"
+       ]
+      ],
+      [
+       "Make-Whole Call         At any time before August 15, 2036 (the",
+       []
+      ],
+      [
+       "                        Par Call Date), at the greater of 100%",
+       []
+      ],
+      [
+       "                        and the remaining scheduled payments",
+       []
+      ],
+      [
+       "                        discounted at the Treasury Rate plus 20",
+       []
+      ],
+      [
+       "                        bps, plus accrued interest",
+       []
+      ],
+      [
+       "Par Call                On or after the Par Call Date, at 100%",
+       []
+      ],
+      [
+       "                        plus accrued interest",
+       []
+      ],
+      [
+       "Change of Control       Offer to repurchase at 101% plus accrued",
+       []
+      ],
+      [
+       "                        interest upon a Change of Control",
+       []
+      ],
+      [
+       "                        Triggering Event",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Identifiers and Distribution",
+       []
+      ],
+      [
+       "CUSIP / ISIN            {0} / {1}",
+       [
+        "references/0/value",
+        "references/1/value"
+       ]
+      ],
+      [
+       "Denominations           USD 2,000 and integral multiples of USD",
+       []
+      ],
+      [
+       "                        1,000 in excess thereof",
+       []
+      ],
+      [
+       "Joint Book-Running Managers",
+       []
+      ],
+      [
+       "                        Hargrove Securities LLC,",
+       []
+      ],
+      [
+       "                        Vernoux Securities (USA) LLC",
+       []
+      ],
+      [
+       "Trustee                 Abernathy Trust Company, N.A.",
+       []
+      ],
+      [
+       "Form                    Book-entry only, through DTC",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "The issuer has filed a registration statement (including a",
+       []
+      ],
+      [
+       "prospectus) with the SEC for the offering to which this",
+       []
+      ],
+      [
+       "communication relates. Before you invest, you should read the",
+       []
+      ],
+      [
+       "prospectus in that registration statement and the other",
+       []
+      ],
+      [
+       "documents the issuer has filed with the SEC for more complete",
+       []
+      ],
+      [
+       "information about the issuer and this offering. You may get",
+       []
+      ],
+      [
+       "these documents for free by visiting EDGAR on the SEC website at",
+       []
+      ],
+      [
+       "www.sec.gov.",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "*A securities rating is not a recommendation to buy, sell or",
+       []
+      ],
+      [
+       "hold securities and may be subject to revision or withdrawal at",
+       []
+      ],
+      [
+       "any time. Delivery of the Notes is expected on the third",
+       []
+      ],
+      [
+       "business day after the Trade Date; under Rule 15c6-1, secondary",
+       []
+      ],
+      [
+       "trades settle in one business day unless the parties agree",
+       []
+      ],
+      [
+       "otherwise.",
+       []
+      ]
+     ]
+    }
+   ],
+   "MarketAxess RFQ": [
+    {
+     "meta": {
+      "std": "MarketAxess RFQ ticket, illustrative layout",
+      "fam": "doc",
+      "name": "MarketAxess RFQ",
+      "code": "RFQ",
+      "title": "A manager buys USD 10,000,000 of the Mattox Industries 5.425% 2036 by RFQ to five dealers on MarketAxess",
+      "frm": "Asset manager (MarketAxess)",
+      "to": "Dealers and Open Trading, then the OMS",
+      "note": "The fill reaches the OMS by FIX and the allocations go to the counterparty; the funds\u2019 custodians then match its settlement instructions.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Venue",
+       "MarketAxess Corporation",
+       [],
+       "MarketAxess Corporation is an SEC-registered broker-dealer and FINRA member; it operates an ATS under Regulation ATS and an exempt ATS for US government bonds",
+       "k0"
+      ],
+      [
+       "Client",
+       "Granberry Asset Management",
+       [],
+       "The buy-side credit trader; the order is a block for two funds, allocated after the trade",
+       "k1"
+      ],
+      [
+       "Protocol",
+       "5 dealers and Open Trading",
+       [],
+       "The client asks named dealers and, at the same time, the all-to-all Open Trading pool, where other investors and dealers can answer anonymously",
+       "k2"
+      ],
+      [
+       "Security",
+       "{0}",
+       [
+        "references/0/value"
+       ],
+       "Mattox Industries 5.425% November 15, 2036, A rated (fictional CUSIP)",
+       "k3"
+      ],
+      [
+       "Side and size",
+       "buy 10mm",
+       [],
+       "The client buys USD 10,000,000 face; dealers and Open Trading answer with offers",
+       "k4"
+      ],
+      [
+       "Quote basis",
+       "T+ spread",
+       [],
+       "The bond trades on spread to the 10-year Treasury (4.625% 08/15/2036); the venue turns the spread into a price at the benchmark yield when the trade is done (the spot); on the next line, CP+, the venue\u2019s composite level shown beside the request (illustrative)",
+       "k5"
+      ],
+      [
+       "Settlement",
+       "T+1",
+       [],
+       "Corporate bonds settle T+1 at DTC since May 28, 2024",
+       "k6"
+      ],
+      [
+       "Sent",
+       "11:02:00",
+       [],
+       "The request goes out with a response window of about two minutes, usual for credit",
+       "k7"
+      ],
+      [
+       "Best bid",
+       "T+94 96.340",
+       [],
+       "The best offer: Hargrove Bank at 94 bp over the 10-year Treasury, price 96.34, from inventory",
+       "k8"
+      ],
+      [
+       "Cover",
+       "T+95 96.432",
+       [],
+       "The second best offer",
+       "k9"
+      ],
+      [
+       "Open Trading",
+       "T+96.34 96.330",
+       [],
+       "An anonymous Open Trading response",
+       "k10"
+      ],
+      [
+       "No quote",
+       "PASS",
+       [],
+       "A dealer can decline to quote; it still counts toward the dealers asked",
+       "k11"
+      ],
+      [
+       "Done",
+       "T+94 = 96.340",
+       [],
+       "The client lifts the best offer at 11:04:02 ET",
+       "k12"
+      ],
+      [
+       "Cover gap",
+       "T+95",
+       [],
+       "The cover: USD 6,800 away on the size",
+       "k13"
+      ],
+      [
+       "Principal",
+       "USD 9,630,000.00",
+       [],
+       "10,000,000 x 96.34 / 100",
+       "k14"
+      ],
+      [
+       "Accrued interest",
+       "{0}",
+       [
+        "econ:Accrued interest"
+       ],
+       "164 days of 5.425% on a 30/360 basis",
+       "k15"
+      ],
+      [
+       "Net amount",
+       "{0}",
+       [
+        "econ:Settlement amount, DVP at DTC"
+       ],
+       "Principal plus accrued, paid against delivery",
+       "k16"
+      ],
+      [
+       "TRACE report",
+       "FINRA Rule 6730",
+       [],
+       "MarketAxess, a FINRA member, faces both the client and the anonymous buyer and reports both legs to TRACE within 15 minutes; FINRA disseminates them at once, an investment grade size above USD 5 million shown as 5MM+",
+       "k17"
+      ],
+      [
+       "Execution report",
+       "FIX 35=8",
+       [],
+       "The fill reaches the order management system: 54=2 sell, 32 the face, 31 the price derived from the spread, 64 the settlement date, 60 the execution time in UTC",
+       "k18"
+      ],
+      [
+       "Allocation",
+       "FIX 35=J",
+       [],
+       "The block is split between two funds (78=2: GRNB 3,000,000, HRGV 2,000,000); the counterparty books one trade per fund and the custodians match its instructions",
+       "k19"
+      ],
+      [
+       "Settlement",
+       "DTC",
+       [],
+       "Delivery versus payment in DTC once the custodian\u2019s instruction matches the counterparty\u2019s",
+       "k20"
+      ]
+     ],
+     "lines": [
+      [
+       "MARKETAXESS   RFQ TICKET   US CREDIT",
+       []
+      ],
+      [
+       "Venue      MarketAxess, operated by MarketAxess Corporation",
+       []
+      ],
+      [
+       "Client     Granberry Asset Management, credit desk, New York",
+       []
+      ],
+      [
+       "Protocol   RFQ to 5 dealers plus Open Trading",
+       []
+      ],
+      [
+       "Security   MATTOX INDUSTRIES {0} 11/15/2036",
+       [
+        "econ:Coupon, % semiannual"
+       ]
+      ],
+      [
+       "           CUSIP {0}, A rated",
+       [
+        "references/0/value"
+       ]
+      ],
+      [
+       "Side/size  BUY  {0} face",
+       [
+        "econ:Face"
+       ]
+      ],
+      [
+       "Quote      spread to UST 10y at 4.950%",
+       []
+      ],
+      [
+       "Composite  CP+ T+95.4 bid / T+93.6 offer",
+       []
+      ],
+      [
+       "Settle     T+1, Thu Oct 29, 2026, DTC",
+       []
+      ],
+      [
+       "Sent       Wed Oct 28, 2026 11:02:00 ET",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Dealer                   Spread    Price      Received",
+       []
+      ],
+      [
+       "Hargrove Bank      T+94      96.340     11:02:31  DONE",
+       []
+      ],
+      [
+       "Banque Vernoux       T+95      96.432     11:02:44  COVER",
+       []
+      ],
+      [
+       "Open Trading, anon. 1    T+95.5    96.398     11:02:50",
+       []
+      ],
+      [
+       "Wendlinger Bank     T+96      96.364     11:03:05",
+       []
+      ],
+      [
+       "Open Trading, anon. 2    T+96.34    96.330     11:03:12",
+       []
+      ],
+      [
+       "Harrier Run Capital Markets  T+97      96.296     11:03:20",
+       []
+      ],
+      [
+       "Pomeroy Securities       PASS                 11:03:41",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Done       11:04:02 ET, Hargrove Bank, T+94, 96.340, {0}",
+       [
+        "econ:Yield, %"
+       ]
+      ],
+      [
+       "Cover      T+95, 96.432, USD 6,800.00 away",
+       []
+      ],
+      [
+       "Principal  USD 9,630,000.00",
+       []
+      ],
+      [
+       "Accrued    {0}, 164 of 180 days",
+       [
+        "econ:Accrued interest"
+       ]
+      ],
+      [
+       "Net        {0}",
+       [
+        "econ:Settlement amount, DVP at DTC"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "After the trade",
+       []
+      ],
+      [
+       "TRACE      Hargrove Bank reports, 15 minutes",
+       []
+      ],
+      [
+       "FIX to OMS 35=8 150=F 39=2 54=1 48={0} 22=1 32=10000000",
+       [
+        "references/0/value"
+       ]
+      ],
+      [
+       "           31=96.34 64=20261029 60=20261028-15:04:02",
+       []
+      ],
+      [
+       "Allocation 35=J 71=0 78=1 79=GRNB-GLOBAL 80=10000000",
+       []
+      ],
+      [
+       "Settlement DTC, Oct 29, DVP",
+       []
+      ]
+     ]
+    }
+   ],
+   "Tradeweb RFQ": [
+    {
+     "meta": {
+      "std": "Tradeweb RFQ ticket, illustrative layout",
+      "fam": "doc",
+      "name": "Tradeweb RFQ",
+      "code": "RFQ",
+      "title": "A manager buys USD 10,000,000 of the Mattox Industries 5.425% 2036 by RFQ; the order runs on MarketAxess",
+      "frm": "Asset manager",
+      "to": "Dealers, then the OMS",
+      "note": "The fill reaches the OMS by FIX; CTM then matches the allocation with the custodian.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Venue",
+       "MarketAxess",
+       [],
+       "The dealer-to-client RFQ platform; the client chooses the dealers it asks",
+       "k0"
+      ],
+      [
+       "Client",
+       "Granberry Asset Management",
+       [],
+       "The buy-side credit trader; the block goes to one fund",
+       "k1"
+      ],
+      [
+       "Protocol",
+       "4 dealers",
+       [],
+       "Each dealer sees the request and answers with a firm level; no dealer sees the others\u2019 levels",
+       "k2"
+      ],
+      [
+       "Security",
+       "{0}",
+       [
+        "references/0/value"
+       ],
+       "Mattox Industries 5.425% November 15, 2036 (fictional CUSIP), quoted as a spread to the 10-year Treasury",
+       "k3"
+      ],
+      [
+       "Side and size",
+       "buy 10mm",
+       [],
+       "The client buys USD 10,000,000 face; the dealers answer with offers",
+       "k4"
+      ],
+      [
+       "Settlement",
+       "T+1",
+       [],
+       "Corporate bonds settle T+1 DVP at DTC",
+       "k5"
+      ],
+      [
+       "Sent",
+       "11:03:43",
+       [],
+       "The request goes to the dealers with a response window set by the client",
+       "k6"
+      ],
+      [
+       "Best offer",
+       "T+94",
+       [],
+       "94 bp over the 10-year Treasury at 4.95%: 96.34, yield 5.89%",
+       "k7"
+      ],
+      [
+       "Cover",
+       "T+95",
+       [],
+       "The second best level: each dealer learns whether it won, covered or missed",
+       "k8"
+      ],
+      [
+       "No quote",
+       "PASS",
+       [],
+       "A dealer can decline to quote; it still counts toward the dealers asked",
+       "k9"
+      ],
+      [
+       "Done",
+       "96.34",
+       [],
+       "The client takes the best level; the trade is binding at the venue\u2019s execution time",
+       "k10"
+      ],
+      [
+       "Cover gap",
+       "96.432",
+       [],
+       "1 bp wider, about 0.068 of a point",
+       "k11"
+      ],
+      [
+       "Principal",
+       "USD 9,630,000.00",
+       [],
+       "10,000,000 x 96.34 / 100",
+       "k12"
+      ],
+      [
+       "Accrued interest",
+       "{0}",
+       [
+        "econ:Accrued interest"
+       ],
+       "164 days of 5.425% on a 30/360 basis",
+       "k13"
+      ],
+      [
+       "Net amount",
+       "{0}",
+       [
+        "econ:Settlement amount, DVP at DTC"
+       ],
+       "Principal plus accrued: the cash paid at settlement",
+       "k14"
+      ],
+      [
+       "Trade report",
+       "TRACE",
+       [],
+       "The dealer reports within 15 minutes (FINRA Rule 6730); the tape caps investment grade sizes at 5MM+",
+       "k15"
+      ],
+      [
+       "Execution report",
+       "FIX 35=8",
+       [],
+       "The venue sends the fill to the client\u2019s order management system: 31 the price, 64 the settlement date, 60 the execution time in UTC",
+       "k16"
+      ],
+      [
+       "Allocation",
+       "FIX 35=J",
+       [],
+       "The client books the trade to one account",
+       "k17"
+      ],
+      [
+       "Settlement",
+       "DTC",
+       [],
+       "The custodian receives the bonds against payment once both instructions match",
+       "k18"
+      ],
+      [
+       "Sent",
+       "",
+       [],
+       "",
+       "k19"
+      ]
+     ],
+     "lines": [
+      [
+       "MARKETAXESS   RFQ TICKET   US CREDIT",
+       []
+      ],
+      [
+       "Venue      MarketAxess, MarketAxess Corporation",
+       []
+      ],
+      [
+       "Client     Granberry Asset Management, credit desk, New York",
+       []
+      ],
+      [
+       "Protocol   RFQ to 4 dealers, disclosed, competitive",
+       []
+      ],
+      [
+       "Security   MATTOX INDUSTRIES {0} 11/15/2036, A rated",
+       [
+        "econ:Coupon, % semiannual"
+       ]
+      ],
+      [
+       "           CUSIP {0}",
+       [
+        "references/0/value"
+       ]
+      ],
+      [
+       "Side/size  BUY  {0} face",
+       [
+        "econ:Face"
+       ]
+      ],
+      [
+       "Settle     T+1, Thu Oct 29, 2026, DTC",
+       []
+      ],
+      [
+       "Sent       Wed Oct 28, 2026 11:03:43 ET",
+       []
+      ],
+      [
+       "Dealer                   Offer     Price      Received",
+       []
+      ],
+      [
+       "Hargrove Bank      T+94      96.340     11:03:45  DONE",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Banque Vernoux       T+95      96.432     11:03:46  COVER",
+       []
+      ],
+      [
+       "Wendlinger Bank     T+96      96.364     11:03:47",
+       []
+      ],
+      [
+       "Harrier Run Capital Markets  PASS                 11:03:48",
+       []
+      ],
+      [
+       "Done       11:04:02 ET, Hargrove Bank, T+94, 96.34",
+       []
+      ],
+      [
+       "Cover      T+95, 96.432, USD 6,800.00 away",
+       []
+      ],
+      [
+       "Principal  USD 9,630,000.00",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Accrued    {0}, 164 days, {1}",
+       [
+        "econ:Accrued interest",
+        "issue/11"
+       ]
+      ],
+      [
+       "Net        {0}",
+       [
+        "econ:Settlement amount, DVP at DTC"
+       ]
+      ],
+      [
+       "After the trade",
+       []
+      ],
+      [
+       "TRACE      Hargrove Bank reports to TRACE within 15 minutes",
+       []
+      ],
+      [
+       "FIX to OMS 35=8 150=F 39=2 54=1 48={0} 22=1 32=10000000",
+       [
+        "references/0/value"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "           31=96.34 64=20261029 60=20261028-15:04:02",
+       []
+      ],
+      [
+       "Allocation 35=J 71=0 78=1 79=GRNB-GLOBAL 80=10000000",
+       []
+      ],
+      [
+       "Settlement DTC, Oct 29, DVP",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "",
+       []
+      ]
+     ]
+    }
+   ],
+   "Bloomberg RFQ": [
+    {
+     "meta": {
+      "std": "Bloomberg RFQ ticket, illustrative layout",
+      "fam": "doc",
+      "name": "Bloomberg RFQ",
+      "code": "RFQ",
+      "title": "A manager buys USD 10,000,000 of the Mattox Industries 5.425% 2036 by RFQ; the order runs on MarketAxess",
+      "frm": "Asset manager",
+      "to": "Dealers, then the OMS",
+      "note": "The fill reaches the OMS by FIX; CTM then matches the allocation with the custodian.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Venue",
+       "MarketAxess",
+       [],
+       "The dealer-to-client RFQ platform; the client chooses the dealers it asks",
+       "k0"
+      ],
+      [
+       "Client",
+       "Granberry Asset Management",
+       [],
+       "The buy-side credit trader; the block goes to one fund",
+       "k1"
+      ],
+      [
+       "Protocol",
+       "4 dealers",
+       [],
+       "Each dealer sees the request and answers with a firm level; no dealer sees the others\u2019 levels",
+       "k2"
+      ],
+      [
+       "Security",
+       "{0}",
+       [
+        "references/0/value"
+       ],
+       "Mattox Industries 5.425% November 15, 2036 (fictional CUSIP), quoted as a spread to the 10-year Treasury",
+       "k3"
+      ],
+      [
+       "Side and size",
+       "buy 10mm",
+       [],
+       "The client buys USD 10,000,000 face; the dealers answer with offers",
+       "k4"
+      ],
+      [
+       "Settlement",
+       "T+1",
+       [],
+       "Corporate bonds settle T+1 DVP at DTC",
+       "k5"
+      ],
+      [
+       "Sent",
+       "11:03:43",
+       [],
+       "The request goes to the dealers with a response window set by the client",
+       "k6"
+      ],
+      [
+       "Best offer",
+       "T+94",
+       [],
+       "94 bp over the 10-year Treasury at 4.95%: 96.34, yield 5.89%",
+       "k7"
+      ],
+      [
+       "Cover",
+       "T+95",
+       [],
+       "The second best level: each dealer learns whether it won, covered or missed",
+       "k8"
+      ],
+      [
+       "No quote",
+       "PASS",
+       [],
+       "A dealer can decline to quote; it still counts toward the dealers asked",
+       "k9"
+      ],
+      [
+       "Done",
+       "96.34",
+       [],
+       "The client takes the best level; the trade is binding at the venue\u2019s execution time",
+       "k10"
+      ],
+      [
+       "Cover gap",
+       "96.432",
+       [],
+       "1 bp wider, about 0.068 of a point",
+       "k11"
+      ],
+      [
+       "Principal",
+       "USD 9,630,000.00",
+       [],
+       "10,000,000 x 96.34 / 100",
+       "k12"
+      ],
+      [
+       "Accrued interest",
+       "{0}",
+       [
+        "econ:Accrued interest"
+       ],
+       "164 days of 5.425% on a 30/360 basis",
+       "k13"
+      ],
+      [
+       "Net amount",
+       "{0}",
+       [
+        "econ:Settlement amount, DVP at DTC"
+       ],
+       "Principal plus accrued: the cash paid at settlement",
+       "k14"
+      ],
+      [
+       "Trade report",
+       "TRACE",
+       [],
+       "The dealer reports within 15 minutes (FINRA Rule 6730); the tape caps investment grade sizes at 5MM+",
+       "k15"
+      ],
+      [
+       "Execution report",
+       "FIX 35=8",
+       [],
+       "The venue sends the fill to the client\u2019s order management system: 31 the price, 64 the settlement date, 60 the execution time in UTC",
+       "k16"
+      ],
+      [
+       "Allocation",
+       "FIX 35=J",
+       [],
+       "The client books the trade to one account",
+       "k17"
+      ],
+      [
+       "Settlement",
+       "DTC",
+       [],
+       "The custodian receives the bonds against payment once both instructions match",
+       "k18"
+      ],
+      [
+       "Sent",
+       "",
+       [],
+       "",
+       "k19"
+      ]
+     ],
+     "lines": [
+      [
+       "MARKETAXESS   RFQ TICKET   US CREDIT",
+       []
+      ],
+      [
+       "Venue      MarketAxess, MarketAxess Corporation",
+       []
+      ],
+      [
+       "Client     Granberry Asset Management, credit desk, New York",
+       []
+      ],
+      [
+       "Protocol   RFQ to 4 dealers, disclosed, competitive",
+       []
+      ],
+      [
+       "Security   MATTOX INDUSTRIES {0} 11/15/2036, A rated",
+       [
+        "econ:Coupon, % semiannual"
+       ]
+      ],
+      [
+       "           CUSIP {0}",
+       [
+        "references/0/value"
+       ]
+      ],
+      [
+       "Side/size  BUY  {0} face",
+       [
+        "econ:Face"
+       ]
+      ],
+      [
+       "Settle     T+1, Thu Oct 29, 2026, DTC",
+       []
+      ],
+      [
+       "Sent       Wed Oct 28, 2026 11:03:43 ET",
+       []
+      ],
+      [
+       "Dealer                   Offer     Price      Received",
+       []
+      ],
+      [
+       "Hargrove Bank      T+94      96.340     11:03:45  DONE",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Banque Vernoux       T+95      96.432     11:03:46  COVER",
+       []
+      ],
+      [
+       "Wendlinger Bank     T+96      96.364     11:03:47",
+       []
+      ],
+      [
+       "Harrier Run Capital Markets  PASS                 11:03:48",
+       []
+      ],
+      [
+       "Done       11:04:02 ET, Hargrove Bank, T+94, 96.34",
+       []
+      ],
+      [
+       "Cover      T+95, 96.432, USD 6,800.00 away",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Principal  USD 9,630,000.00",
+       []
+      ],
+      [
+       "Accrued    {0}, 164 days, {1}",
+       [
+        "econ:Accrued interest",
+        "issue/11"
+       ]
+      ],
+      [
+       "Net        {0}",
+       [
+        "econ:Settlement amount, DVP at DTC"
+       ]
+      ],
+      [
+       "After the trade",
+       []
+      ],
+      [
+       "TRACE      Hargrove Bank reports to TRACE within 15 minutes",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "FIX to OMS 35=8 150=F 39=2 54=1 48={0} 22=1 32=10000000",
+       [
+        "references/0/value"
+       ]
+      ],
+      [
+       "           31=96.34 64=20261029 60=20261028-15:04:02",
+       []
+      ],
+      [
+       "Allocation 35=J 71=0 78=1 79=GRNB-GLOBAL 80=10000000",
+       []
+      ],
+      [
+       "Settlement DTC, Oct 29, DVP",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "",
+       []
+      ]
+     ]
+    }
+   ],
+   "iLink 3 order": [
+    {
+     "meta": {
+      "std": "CME iLink 3: Simple Binary Encoding on the wire, shown here as its FIX tag=value equivalent (the tags CME publishes for each field)",
+      "fam": "fix",
+      "name": "iLink 3 order",
+      "code": "514 NewOrderSingle514",
+      "title": "An order to buy back 100 10-year US Treasury note futures, the rate hedge of the bonds sold",
+      "frm": "Clearing member (the firm\u2019s iLink 3 session)",
+      "to": "CME Globex",
+      "note": "iLink 3 sends this order in Simple Binary Encoding (template 514, NewOrderSingle514); the gateway acknowledges it with an ExecutionReportNew522, and the fill follows as an ExecutionReportTradeOutright525.",
+      "check": "Checked: the standard tags against the FIX Latest repository (data types and code values); the venue tags and codes against the venue\u2019s published message specification",
+      "generic": false
+     },
+     "rows": [
+      [
+       "SBE header",
+       "template 514 NewOrderSingle514",
+       [],
+       "The binary message header names the template, 514 NewOrderSingle514; the fields below follow in the template\u2019s fixed order and sizes",
+       "hdr"
+      ],
+      [
+       "9726 SeqNum",
+       "880412",
+       [],
+       "Sequence number of the message on the iLink 3 session",
+       "k0"
+      ],
+      [
+       "44 Price",
+       "106.71875",
+       [],
+       "Limit price: 106-23 (106 and 23/32)",
+       "k1"
+      ],
+      [
+       "38 OrderQty",
+       "100",
+       [],
+       "100 contracts, USD 50,000,000 face",
+       "k2"
+      ],
+      [
+       "48 SecurityID",
+       "42004",
+       [],
+       "The instrument\u2019s identifier in the Globex security definition, here ZNZ6 (illustrative number); the order carries no symbol",
+       "k3"
+      ],
+      [
+       "54 Side",
+       "2 (Sell)",
+       [],
+       "Sell: the hedge of a long position in Treasuries or of a received fixed swap",
+       "k4"
+      ],
+      [
+       "5392 SenderID",
+       "{0}",
+       [
+        "identifiers/13/value"
+       ],
+       "Operator ID: the person or the automated system that entered the order, registered with CME (Rule 576)",
+       "k5"
+      ],
+      [
+       "11 ClOrdID",
+       "{0}",
+       [
+        "identifiers/14/value"
+       ],
+       "The firm\u2019s order reference, unique for the trading day",
+       "k6"
+      ],
+      [
+       "1505 PartyDetailsListReqID",
+       "7700131",
+       [],
+       "The party details the firm registered beforehand (Party Details Definition Request 518): the clearing firm, the customer account, the customer type indicator and the origin; the order points to them by this number",
+       "k7"
+      ],
+      [
+       "2422 OrderRequestID",
+       "2610281455",
+       [],
+       "Identifies this request; echoed on every execution report",
+       "k8"
+      ],
+      [
+       "5297 SendingTimeEpoch",
+       "1793194880300000000",
+       [],
+       "Time sent, nanoseconds since January 1, 1970 UTC: 08:41:20.300 Chicago",
+       "k9"
+      ],
+      [
+       "9537 Location",
+       "US",
+       [],
+       "Location of the head trader: the United States",
+       "k10"
+      ],
+      [
+       "40 OrdType",
+       "2 (Limit)",
+       [],
+       "Limit order",
+       "k11"
+      ],
+      [
+       "59 TimeInForce",
+       "0 (Day)",
+       [],
+       "Day order",
+       "k12"
+      ],
+      [
+       "1028 ManualOrderIndicator",
+       "0 (Automated)",
+       [],
+       "Automated: generated by the firm\u2019s system, not typed by a person (CME Rule 536.B.2)",
+       "k13"
+      ]
+     ],
+     "lines": [
+      [
+       "SBE template 514 NewOrderSingle514",
+       []
+      ],
+      [
+       "9726=880412",
+       []
+      ],
+      [
+       "44=106.71875",
+       []
+      ],
+      [
+       "38=100",
+       []
+      ],
+      [
+       "48=42004",
+       []
+      ],
+      [
+       "54=1",
+       []
+      ],
+      [
+       "5392={0}",
+       [
+        "identifiers/13/value"
+       ]
+      ],
+      [
+       "11={0}",
+       [
+        "identifiers/14/value"
+       ]
+      ],
+      [
+       "1505=7700131",
+       []
+      ],
+      [
+       "2422=2610281455",
+       []
+      ],
+      [
+       "5297=1793194880300000000",
+       []
+      ],
+      [
+       "9537=US",
+       []
+      ],
+      [
+       "40=2",
+       []
+      ],
+      [
+       "59=0",
+       []
+      ],
+      [
+       "1028=0",
+       []
+      ]
+     ]
+    }
+   ],
+   "DTC deliver order": [
+    {
+     "meta": {
+      "std": "Illustrative layout of a DTC Settlement Web screen; DTCC publishes its input and output formats to participants only",
+      "fam": "doc",
+      "name": "DTC deliver order",
+      "code": "DO",
+      "title": "DTC settles the dealer\u2019s delivery of USD 10,000,000 Mattox Industries 5.425% 2036 to the fund\u2019s custodian against payment",
+      "frm": "Dealer (DTC participant)",
+      "to": "DTC; the custodian sees the receive",
+      "note": "A delivery that fails the risk checks or the deliverer\u2019s position pends and recycles through the day until the 15:10 ET cutoff for valued deliveries (illustrative); the custodian books the fund on the DTC receive and reports it to the manager by MT545 or the ISO 20022 equivalent.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Deliverer",
+       "0991",
+       [],
+       "The delivering DTC participant, by its participant number: the dealer (fictional number)",
+       "k0"
+      ],
+      [
+       "Receiver",
+       "0993",
+       [],
+       "The receiving participant: the fund\u2019s custodian bank",
+       "k1"
+      ],
+      [
+       "Receiver\u2019s internal account",
+       "GRNB-GLOBAL",
+       [],
+       "The custodian\u2019s own account for the fund, carried on the deliver order so the custodian can book it",
+       "k2"
+      ],
+      [
+       "CUSIP",
+       "{0}",
+       [
+        "references/0/value"
+       ],
+       "The security, by CUSIP: DTC moves positions by CUSIP in book entry",
+       "k3"
+      ],
+      [
+       "Quantity",
+       "{0} face",
+       [
+        "econ:Face"
+       ],
+       "Face amount of the bonds delivered",
+       "k4"
+      ],
+      [
+       "Money amount",
+       "{0}",
+       [
+        "econ:Settlement amount, DVP at DTC"
+       ],
+       "Principal 9,630,000.00 at 96.34 plus 164 days of accrued interest on a 30/360 basis, 247,138.89",
+       "k5"
+      ],
+      [
+       "Settlement date",
+       "{0:long}",
+       [
+        "econ:Settlement date"
+       ],
+       "T+1 for a trade done on Wednesday, October 28, 2026",
+       "k6"
+      ],
+      [
+       "Transaction type",
+       "Institutional delivery",
+       [],
+       "The deliver order comes from the trade affirmed in CTM by 21:00 ET on T (SEC Rule 15c6-2) through the match-to-instruct workflow; the dealer does not key it",
+       "k7"
+      ],
+      [
+       "Control number",
+       "ID 2026102800495118",
+       [],
+       "The institutional delivery control number that ties the deliver order to the affirmed trade (fictional)",
+       "k8"
+      ],
+      [
+       "Received",
+       "20:31:07 ET on T",
+       [],
+       "The instruction reaches DTC for the night cycle, which runs from 20:30 ET on T for the next day\u2019s deliveries",
+       "k9"
+      ],
+      [
+       "Risk checks",
+       "Passed",
+       [],
+       "DTC completes a valued delivery only if the receiver\u2019s net debit stays within its net debit cap and is covered by the collateral in its account (the collateral monitor); otherwise the delivery pends and recycles",
+       "k10"
+      ],
+      [
+       "Status",
+       "Completed",
+       [],
+       "Settled by book entry in the night cycle, effective on the settlement date; a pended delivery would show PENDING with the reason",
+       "k11"
+      ],
+      [
+       "Settlement balance",
+       "+/- 9,897,138.89",
+       [],
+       "The money moves only in each side\u2019s DTC settlement balance during the day; the cash itself settles once, net, at the end of the day",
+       "k12"
+      ],
+      [
+       "End of day",
+       "NSS",
+       [],
+       "Final figures are posted about 15:45 ET and the settling banks settle through the Fed\u2019s National Settlement Service about 16:15 ET",
+       "k13"
+      ]
+     ],
+     "lines": [
+      [
+       "DTC SETTLEMENT WEB   Activity Inquiry   Deliver Order detail",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Deliverer             0991 HARGROVE BANK",
+       []
+      ],
+      [
+       "Receiver              0993 BASCOM BANK AND TRUST",
+       []
+      ],
+      [
+       "Rcvr internal acct    GRNB-GLOBAL",
+       []
+      ],
+      [
+       "CUSIP                 {0}  MATTOX INDUSTRIES {1} 15NOV2036",
+       [
+        "references/0/value",
+        "instruments/0/coupon/rate"
+       ]
+      ],
+      [
+       "Quantity              10,000,000",
+       []
+      ],
+      [
+       "Money amount          {0}",
+       [
+        "econ:Settlement amount, DVP at DTC"
+       ]
+      ],
+      [
+       "Settlement date       10/29/2026",
+       []
+      ],
+      [
+       "Transaction type      DVP, institutional delivery (from the affirmed trade)",
+       []
+      ],
+      [
+       "Control number        ID 2026102800495118",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "PROCESSING",
+       []
+      ],
+      [
+       "Received              10/28/2026 20:31:07 ET   night cycle input",
+       []
+      ],
+      [
+       "Risk checks           Collateral monitor: passed   Net debit cap: passed",
+       []
+      ],
+      [
+       "Status                COMPLETED  10/28/2026 21:42:18 ET (night cycle)",
+       []
+      ],
+      [
+       "Deliverer balance     +9,897,138.89 (credit)",
+       []
+      ],
+      [
+       "Receiver balance      -9,897,138.89 (debit)",
+       []
+      ],
+      [
+       "End of day            net-net through the settling banks on the Fed\u2019s NSS",
+       []
+      ]
+     ]
+    }
+   ],
+   "Confirmation": [
+    {
+     "meta": {
+      "std": "FIX Latest",
+      "fam": "fix",
+      "name": "Confirmation",
+      "code": "35=AK",
+      "title": "The bank confirms USD 10,000,000 of the A-rated industrial",
+      "frm": "Bank",
+      "to": "Asset manager, through CTM",
+      "note": "Affirmation in CTM by 21:00 ET on trade date lets DTC settle the trade on T+1 without further instruction. CTM accepts FIX and Swift formats; its own message specifications need a DTCC login. Shown in FIX Latest, one field per line; on the wire the fields are separated by the SOH character.",
+      "check": "Checked against the FIX Latest repository (FIX Trading Community Orchestra): tags allowed in the message, code values, required fields, data types, BodyLength and CheckSum",
+      "wire": "8=FIXT.1.1|9=593|35=AK|1128=10|49=HRGV|56=CTM|34=88460|52=20261028-18:30:00.000|664=HRGV-CNF-0495-1|666=0|773=2|665=4|453=2|448=ZZHARGROVEUSBK000065|447=N|452=1|448=ZZGRANBE03USX0000050|447=N|452=13|70=GRNB-ALC-77420|60=20261028-18:30:00.000|75=20261028|55=[N/A]|48=99MTTX2A8|22=1|460=3|167=CORP|541=20361115|223=0.05425|106=MATTOX INDUSTRIES INC|107=MATTOX INDUSTRIES 5.425 15NOV2036|80=10000000|54=1|15=USD|862=1|528=P|863=10000000|79=GRNB-GLOBAL|661=4|6=96.34|423=1|218=94|220=USD|221=Treasury|222=10Y|235=MATURITY|236=0.0589|381=9630000.00|157=164|159=247138.89|118=9897138.89|63=0|64=20261029|172=0|169=2|10=034|"
+     },
+     "rows": [
+      [
+       "8 BeginString",
+       "FIXT.1.1",
+       [],
+       "Session protocol version: FIXT 1.1 carries the application messages",
+       "k0"
+      ],
+      [
+       "9 BodyLength",
+       "593",
+       [],
+       "Number of characters from the next field to the checksum",
+       "k1"
+      ],
+      [
+       "35 MsgType",
+       "AK",
+       [],
+       "Confirmation",
+       "k2"
+      ],
+      [
+       "1128 ApplVerID",
+       "10",
+       [],
+       "Application version: FIX Latest",
+       "k3"
+      ],
+      [
+       "49 SenderCompID",
+       "HRGV",
+       [],
+       "Sender: the bank\u2019s CTM session",
+       "k4"
+      ],
+      [
+       "56 TargetCompID",
+       "CTM",
+       [],
+       "Target: CTM, which matches the confirmation against the manager\u2019s allocation",
+       "k5"
+      ],
+      [
+       "34 MsgSeqNum",
+       "88460",
+       [],
+       "Message sequence number on the session, checked for gaps",
+       "k6"
+      ],
+      [
+       "52 SendingTime",
+       "20261028-18:30:00.000",
+       [],
+       "Sending time, UTC",
+       "k7"
+      ],
+      [
+       "664 ConfirmID",
+       "{0}",
+       [
+        "references/3/value"
+       ],
+       "The bank\u2019s confirmation reference",
+       "k8"
+      ],
+      [
+       "666 ConfirmTransType",
+       "0 (New)",
+       [],
+       "A new confirmation",
+       "k9"
+      ],
+      [
+       "773 ConfirmType",
+       "2 (Confirmation)",
+       [],
+       "A trade confirmation",
+       "k10"
+      ],
+      [
+       "665 ConfirmStatus",
+       "4 (Confirmed)",
+       [],
+       "Confirmed as booked by the bank; CTM reports the match status to both sides",
+       "k11"
+      ],
+      [
+       "453 NoPartyIDs",
+       "2",
+       [],
+       "Two parties identified",
+       "k12"
+      ],
+      [
+       "448 PartyID",
+       "{0}",
+       [
+        "party_details/0/lei"
+       ],
+       "LEIs: the bank as executing firm, then the firm that placed the order",
+       "k13"
+      ],
+      [
+       "447 PartyIDSource",
+       "N (Legal Entity Identifier)",
+       [],
+       "Identifier type: LEI",
+       "k14"
+      ],
+      [
+       "452 PartyRole",
+       "1 (Executing Firm)",
+       [],
+       "Roles: executing firm (1), then order origination firm (13)",
+       "k15"
+      ],
+      [
+       "448 PartyID",
+       "{0}",
+       [
+        "party_details/1/lei"
+       ],
+       "LEIs: the bank as executing firm, then the firm that placed the order",
+       "k16"
+      ],
+      [
+       "447 PartyIDSource",
+       "N (Legal Entity Identifier)",
+       [],
+       "Identifier type: LEI",
+       "k17"
+      ],
+      [
+       "452 PartyRole",
+       "13 (Order Origination Firm)",
+       [],
+       "Roles: executing firm (1), then order origination firm (13)",
+       "k18"
+      ],
+      [
+       "70 AllocID",
+       "{0}",
+       [
+        "references/4/value"
+       ],
+       "The client\u2019s allocation reference, which CTM uses to pair this confirmation with the allocation",
+       "k19"
+      ],
+      [
+       "60 TransactTime",
+       "20261028-18:30:00.000",
+       [],
+       "Time the confirmation was generated",
+       "k20"
+      ],
+      [
+       "75 TradeDate",
+       "20261028",
+       [],
+       "Trade date",
+       "k21"
+      ],
+      [
+       "55 Symbol",
+       "[N/A]",
+       [],
+       "Symbol: not used for bonds, the CUSIP identifies the security",
+       "k22"
+      ],
+      [
+       "48 SecurityID",
+       "{0}",
+       [
+        "references/0/value"
+       ],
+       "CUSIP 99MTTX2A8",
+       "k23"
+      ],
+      [
+       "22 SecurityIDSource",
+       "1 (CUSIP)",
+       [],
+       "Identifier type: CUSIP",
+       "k24"
+      ],
+      [
+       "460 Product",
+       "3 (CORPORATE)",
+       [],
+       "Product: corporate",
+       "k25"
+      ],
+      [
+       "167 SecurityType",
+       "CORP (Corporate Bond)",
+       [],
+       "Corporate bond",
+       "k26"
+      ],
+      [
+       "541 MaturityDate",
+       "20361115",
+       [],
+       "Maturity November 15, 2036",
+       "k27"
+      ],
+      [
+       "223 CouponRate",
+       "0.05425",
+       [],
+       "Coupon 5.425%, paid May 15 and November 15",
+       "k28"
+      ],
+      [
+       "106 Issuer",
+       "MATTOX INDUSTRIES INC",
+       [],
+       "Issuer",
+       "k29"
+      ],
+      [
+       "107 SecurityDesc",
+       "MATTOX INDUSTRIES {0} 15NOV2036",
+       [
+        "instruments/0/coupon/rate"
+       ],
+       "Security description",
+       "k30"
+      ],
+      [
+       "80 AllocQty",
+       "10000000",
+       [],
+       "Face amount: USD 10,000,000",
+       "k31"
+      ],
+      [
+       "54 Side",
+       "1 (Buy)",
+       [],
+       "The fund buys",
+       "k32"
+      ],
+      [
+       "15 Currency",
+       "USD",
+       [],
+       "Trade currency: USD",
+       "k33"
+      ],
+      [
+       "862 NoCapacities",
+       "1",
+       [],
+       "One trading capacity follows",
+       "k34"
+      ],
+      [
+       "528 OrderCapacity",
+       "P (Principal)",
+       [],
+       "The bank dealt as principal, from its own book",
+       "k35"
+      ],
+      [
+       "863 OrderCapacityQty",
+       "10000000",
+       [],
+       "Quantity dealt in that capacity",
+       "k36"
+      ],
+      [
+       "79 AllocAccount",
+       "GRNB-GLOBAL",
+       [],
+       "The account of Granberry Global Fund in CTM and ALERT",
+       "k37"
+      ],
+      [
+       "661 AllocAcctIDSource",
+       "4 (OMGEO)",
+       [],
+       "Account identifier as held in CTM and ALERT",
+       "k38"
+      ],
+      [
+       "6 AvgPx",
+       "96.34",
+       [],
+       "Price 96.34",
+       "k39"
+      ],
+      [
+       "423 PriceType",
+       "1 (Percentage)",
+       [],
+       "Price expressed as a percentage of par",
+       "k40"
+      ],
+      [
+       "218 Spread",
+       "94",
+       [],
+       "Spread: Treasury + 94 bp",
+       "k41"
+      ],
+      [
+       "220 BenchmarkCurveCurrency",
+       "USD",
+       [],
+       "Benchmark currency",
+       "k42"
+      ],
+      [
+       "221 BenchmarkCurveName",
+       "Treasury (Treasury)",
+       [],
+       "Benchmark curve: Treasuries",
+       "k43"
+      ],
+      [
+       "222 BenchmarkCurvePoint",
+       "10Y",
+       [],
+       "Benchmark point: the 10-year Treasury at 4.95%",
+       "k44"
+      ],
+      [
+       "235 YieldType",
+       "MATURITY (Yield To Maturity)",
+       [],
+       "Yield to maturity",
+       "k45"
+      ],
+      [
+       "236 Yield",
+       "0.0589",
+       [],
+       "Yield 5.89%: 4.95% + 0.94%",
+       "k46"
+      ],
+      [
+       "381 GrossTradeAmt",
+       "9630000.00",
+       [],
+       "Principal: USD 9,630,000.00",
+       "k47"
+      ],
+      [
+       "157 NumDaysInterest",
+       "164",
+       [],
+       "Days of accrued interest: May 15 to October 29, 164 days (30/360)",
+       "k48"
+      ],
+      [
+       "159 AccruedInterestAmt",
+       "247138.89",
+       [],
+       "Accrued: 10,000,000 \u00d7 5.425% \u00d7 164 / 360 = USD 247,138.89",
+       "k49"
+      ],
+      [
+       "118 NetMoney",
+       "9897138.89",
+       [],
+       "Net amount: USD 9,897,138.89",
+       "k50"
+      ],
+      [
+       "63 SettlType",
+       "0 (Regular)",
+       [],
+       "Regular settlement, T+1",
+       "k51"
+      ],
+      [
+       "64 SettlDate",
+       "20261029",
+       [],
+       "Settlement date, October 29, 2026",
+       "k52"
+      ],
+      [
+       "172 SettlDeliveryType",
+       "0 (Versus)",
+       [],
+       "Delivery versus payment",
+       "k53"
+      ],
+      [
+       "169 StandInstDbType",
+       "2 (Thomson ALERT)",
+       [],
+       "Settlement instructions taken from ALERT, the standing settlement instruction database",
+       "k54"
+      ],
+      [
+       "10 CheckSum",
+       "034",
+       [],
+       "Sum of the bytes modulo 256, checked by the receiver",
+       "k55"
+      ]
+     ],
+     "lines": [
+      [
+       "8=FIXT.1.1",
+       []
+      ],
+      [
+       "9=593",
+       []
+      ],
+      [
+       "35=AK",
+       []
+      ],
+      [
+       "1128=10",
+       []
+      ],
+      [
+       "49=HRGV",
+       []
+      ],
+      [
+       "56=CTM",
+       []
+      ],
+      [
+       "34=88460",
+       []
+      ],
+      [
+       "52=20261028-18:30:00.000",
+       []
+      ],
+      [
+       "664={0}",
+       [
+        "references/3/value"
+       ]
+      ],
+      [
+       "666=0",
+       []
+      ],
+      [
+       "773=2",
+       []
+      ],
+      [
+       "665=4",
+       []
+      ],
+      [
+       "453=2",
+       []
+      ],
+      [
+       "448={0}",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       "447=N",
+       []
+      ],
+      [
+       "452=1",
+       []
+      ],
+      [
+       "448={0}",
+       [
+        "party_details/1/lei"
+       ]
+      ],
+      [
+       "447=N",
+       []
+      ],
+      [
+       "452=13",
+       []
+      ],
+      [
+       "70={0}",
+       [
+        "references/4/value"
+       ]
+      ],
+      [
+       "60=20261028-18:30:00.000",
+       []
+      ],
+      [
+       "75=20261028",
+       []
+      ],
+      [
+       "55=[N/A]",
+       []
+      ],
+      [
+       "48={0}",
+       [
+        "references/0/value"
+       ]
+      ],
+      [
+       "22=1",
+       []
+      ],
+      [
+       "460=3",
+       []
+      ],
+      [
+       "167=CORP",
+       []
+      ],
+      [
+       "541=20361115",
+       []
+      ],
+      [
+       "223=0.05425",
+       []
+      ],
+      [
+       "106=MATTOX INDUSTRIES INC",
+       []
+      ],
+      [
+       "107=MATTOX INDUSTRIES {0} 15NOV2036",
+       [
+        "instruments/0/coupon/rate"
+       ]
+      ],
+      [
+       "80=10000000",
+       []
+      ],
+      [
+       "54=1",
+       []
+      ],
+      [
+       "15=USD",
+       []
+      ],
+      [
+       "862=1",
+       []
+      ],
+      [
+       "528=P",
+       []
+      ],
+      [
+       "863=10000000",
+       []
+      ],
+      [
+       "79=GRNB-GLOBAL",
+       []
+      ],
+      [
+       "661=4",
+       []
+      ],
+      [
+       "6=96.34",
+       []
+      ],
+      [
+       "423=1",
+       []
+      ],
+      [
+       "218=94",
+       []
+      ],
+      [
+       "220=USD",
+       []
+      ],
+      [
+       "221=Treasury",
+       []
+      ],
+      [
+       "222=10Y",
+       []
+      ],
+      [
+       "235=MATURITY",
+       []
+      ],
+      [
+       "236=0.0589",
+       []
+      ],
+      [
+       "381=9630000.00",
+       []
+      ],
+      [
+       "157=164",
+       []
+      ],
+      [
+       "159=247138.89",
+       []
+      ],
+      [
+       "118=9897138.89",
+       []
+      ],
+      [
+       "63=0",
+       []
+      ],
+      [
+       "64=20261029",
+       []
+      ],
+      [
+       "172=0",
+       []
+      ],
+      [
+       "169=2",
+       []
+      ],
+      [
+       "10=034",
+       []
+      ]
+     ]
+    }
+   ],
+   "TRACE trade report": [
+    {
+     "meta": {
+      "std": "FIX 4.4 TradeCaptureReport (FINRA TRACE FIX specification v2.1)",
+      "fam": "doc",
+      "name": "TRACE trade report",
+      "code": "35=AE",
+      "title": "The TRACE report: the dealer sells USD 10,000,000 of Mattox Industries 5.425% 2036 to a customer",
+      "frm": "The dealer (FINRA member)",
+      "to": "FINRA TRACE",
+      "note": "TRACE acknowledges the report and disseminates it at once on the Bond Trade Dissemination Service with the size shown as 5MM+ (the cap for investment grade); the 15-minute deadline stands, FINRA and the MSRB having withdrawn the one-minute rule. A trade on an ATS carries the ATS\u2019s MPID in tag 22036; a trade with no markup or commission, the NoRemunerationIndicator.",
+      "check": "Standard tags and code values checked against the FIX Latest repository; the FINRA tag 22016 and its values follow the TRACE FIX specification for corporate and agency debt (v2.1, February 2026); BodyLength and CheckSum computed",
+      "generic": false
+     },
+     "rows": [
+      [
+       "8 BeginString",
+       "FIX.4.4",
+       [],
+       "BeginString: FIX.4.4",
+       "k0"
+      ],
+      [
+       "9 BodyLength",
+       "263",
+       [],
+       "BodyLength, counted from tag 35 to the delimiter before tag 10",
+       "k1"
+      ],
+      [
+       "35 MsgType",
+       "AE",
+       [],
+       "TradeCaptureReport: a trade report to TRACE",
+       "k2"
+      ],
+      [
+       "49 SenderCompID",
+       "HRGS",
+       [],
+       "SenderCompID: the reporting dealer (its MPID, fictional)",
+       "k3"
+      ],
+      [
+       "56 TargetCompID",
+       "FNRA",
+       [],
+       "TargetCompID: FINRA",
+       "k4"
+      ],
+      [
+       "34 MsgSeqNum",
+       "842",
+       [],
+       "MsgSeqNum",
+       "k5"
+      ],
+      [
+       "52 SendingTime",
+       "20261028-15:04:39",
+       [],
+       "SendingTime (UTC): 37 seconds after the execution",
+       "k6"
+      ],
+      [
+       "571 TradeReportID",
+       "{0}",
+       [
+        "references/2/value"
+       ],
+       "TradeReportID: the dealer\u2019s reference, quoted on a correction or a cancel",
+       "k7"
+      ],
+      [
+       "487 TradeReportTransType",
+       "0",
+       [],
+       "TradeReportTransType 0: new",
+       "k8"
+      ],
+      [
+       "856 TradeReportType",
+       "0",
+       [],
+       "TradeReportType 0: submit",
+       "k9"
+      ],
+      [
+       "570 PreviouslyReported",
+       "N",
+       [],
+       "PreviouslyReported N",
+       "k10"
+      ],
+      [
+       "22 SecurityIDSource",
+       "1",
+       [],
+       "SecurityIDSource 1: CUSIP",
+       "k11"
+      ],
+      [
+       "48 SecurityID",
+       "{0}",
+       [
+        "references/0/value"
+       ],
+       "SecurityID: the CUSIP of Mattox Industries 5.425% 2036 (fictional)",
+       "k12"
+      ],
+      [
+       "32 LastQty",
+       "10000000.00",
+       [],
+       "LastQty: the par value, USD 10,000,000",
+       "k13"
+      ],
+      [
+       "31 LastPx",
+       "96.500000",
+       [],
+       "LastPx: the price in percent of par; yield 5.89%",
+       "k14"
+      ],
+      [
+       "75 TradeDate",
+       "20261028",
+       [],
+       "TradeDate (Eastern Time)",
+       "k15"
+      ],
+      [
+       "60 TransactTime",
+       "20261028-15:04:02",
+       [],
+       "TransactTime: the execution time in UTC (11:04:02 ET)",
+       "k16"
+      ],
+      [
+       "64 SettlDate",
+       "20261029",
+       [],
+       "SettlDate: October 29, 2026, T+1",
+       "k17"
+      ],
+      [
+       "22016",
+       "S1",
+       [],
+       "TradingMarketIndicator S1: a secondary market trade, reported within 15 minutes",
+       "k18"
+      ],
+      [
+       "552 NoSides",
+       "2",
+       [],
+       "NoSides: always 2",
+       "k19"
+      ],
+      [
+       "54 Side",
+       "2",
+       [],
+       "Side: 2, the dealer sells; 1, the customer buys",
+       "k20"
+      ],
+      [
+       "453 NoPartyIDs",
+       "1",
+       [],
+       "NoPartyIDs",
+       "k21"
+      ],
+      [
+       "448 PartyID",
+       "HRGS",
+       [],
+       "PartyID: the dealer\u2019s MPID; C for a customer as the contra party",
+       "k22"
+      ],
+      [
+       "447 PartyIDSource",
+       "C",
+       [],
+       "PartyIDSource C: general identifier",
+       "k23"
+      ],
+      [
+       "452 PartyRole",
+       "1",
+       [],
+       "PartyRole 1 executing firm (the reporting side); 17 contra firm",
+       "k24"
+      ],
+      [
+       "528 OrderCapacity",
+       "P",
+       [],
+       "OrderCapacity P: principal",
+       "k25"
+      ],
+      [
+       "54 Side",
+       "1",
+       [],
+       "Side: 2, the dealer sells; 1, the customer buys",
+       "k26"
+      ],
+      [
+       "453 NoPartyIDs",
+       "1",
+       [],
+       "NoPartyIDs",
+       "k27"
+      ],
+      [
+       "448 PartyID",
+       "C",
+       [],
+       "PartyID: the dealer\u2019s MPID; C for a customer as the contra party",
+       "k28"
+      ],
+      [
+       "447 PartyIDSource",
+       "C",
+       [],
+       "PartyIDSource C: general identifier",
+       "k29"
+      ],
+      [
+       "452 PartyRole",
+       "17",
+       [],
+       "PartyRole 1 executing firm (the reporting side); 17 contra firm",
+       "k30"
+      ],
+      [
+       "10 CheckSum",
+       "104",
+       [],
+       "CheckSum: the byte sum modulo 256",
+       "k31"
+      ]
+     ],
+     "lines": [
+      [
+       "8=FIX.4.4",
+       []
+      ],
+      [
+       "9=263",
+       []
+      ],
+      [
+       "35=AE",
+       []
+      ],
+      [
+       "49=HRGS",
+       []
+      ],
+      [
+       "56=FNRA",
+       []
+      ],
+      [
+       "34=842",
+       []
+      ],
+      [
+       "52=20261028-15:04:39",
+       []
+      ],
+      [
+       "571={0}",
+       [
+        "references/2/value"
+       ]
+      ],
+      [
+       "487=0",
+       []
+      ],
+      [
+       "856=0",
+       []
+      ],
+      [
+       "570=N",
+       []
+      ],
+      [
+       "22=1",
+       []
+      ],
+      [
+       "48={0}",
+       [
+        "references/0/value"
+       ]
+      ],
+      [
+       "32=10000000.00",
+       []
+      ],
+      [
+       "31=96.500000",
+       []
+      ],
+      [
+       "75=20261028",
+       []
+      ],
+      [
+       "60=20261028-15:04:02",
+       []
+      ],
+      [
+       "64=20261029",
+       []
+      ],
+      [
+       "22016=S1",
+       []
+      ],
+      [
+       "552=2",
+       []
+      ],
+      [
+       "54=2",
+       []
+      ],
+      [
+       "453=1",
+       []
+      ],
+      [
+       "448=HRGS",
+       []
+      ],
+      [
+       "447=C",
+       []
+      ],
+      [
+       "452=1",
+       []
+      ],
+      [
+       "528=P",
+       []
+      ],
+      [
+       "54=1",
+       []
+      ],
+      [
+       "453=1",
+       []
+      ],
+      [
+       "448=C",
+       []
+      ],
+      [
+       "447=C",
+       []
+      ],
+      [
+       "452=17",
+       []
+      ],
+      [
+       "10=104",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  "issue": [
+   [
+    "Document",
+    "Pricing term sheet",
+    "The final terms of the issue, sent by the bookrunners to investors after pricing on November 12, 2024 and filed on EDGAR as a free writing prospectus under Rule 433; the final prospectus supplement under Rule 424(b) follows. The client of the worked example buys USD 10,000,000 of these notes in the secondary market on October 28, 2026: this document still sets their coupon, dates and call terms."
+   ],
+   [
+    "Issuer",
+    "Mattox Industries, Inc.",
+    "A US industrial company; the holders are its senior unsecured creditors"
+   ],
+   [
+    "Expected Ratings*",
+    "A2 / A (Moody\u2019s / S&P)",
+    "Illustrative: the A rating of the worked example; the asterisk points to the rating legend below"
+   ],
+   [
+    "Principal Amount",
+    "USD 750,000,000",
+    "The size of the issue; the client of the worked example holds USD 10,000,000 of it"
+   ],
+   [
+    "Settlement Date",
+    "November 15, 2024 (T+3)",
+    "New issues settle later than the T+1 secondary market by agreement with the buyers; interest accrues from this date"
+   ],
+   [
+    "Benchmark Treasury",
+    "The on-the-run 10-year US Treasury note",
+    "The government bond the spread is quoted over; a real term sheet names it by coupon and maturity"
+   ],
+   [
+    "Benchmark Treasury Yield",
+    "4.432%",
+    "The Treasury yield when the spread was fixed (illustrative)"
+   ],
+   [
+    "Spread to Benchmark Treasury",
+    "+102 bps",
+    "The credit spread the book cleared at; the bond has been quoted on this basis since (T+94 at the October 2026 trade)"
+   ],
+   [
+    "Yield to Maturity",
+    "5.452%",
+    "The Treasury yield plus the spread, semiannual: the yield of the price to public"
+   ],
+   [
+    "Interest Payment Dates",
+    "May 15 and November 15, commencing May 15, 2025",
+    "Semiannual coupons of USD 27.125 per USD 1,000: USD 271,250.00 on the client\u2019s USD 10,000,000"
+   ],
+   [
+    "Record Dates",
+    "May 1 and November 1",
+    "The holder of record on these dates is paid; DTC credits its participants"
+   ],
+   [
+    "Day Count",
+    "30/360",
+    "Accrued interest counts 30-day months: 164 days from May 15 to October 29, 2026 at the settlement of the worked example"
+   ],
+   [
+    "Make-Whole Call",
+    "At any time before August 15, 2036 (the Par Call Date), at the greater of 100% and the remaining scheduled payments discounted at the Treasury Rate plus 20 bps, plus accrued interest",
+    "The issuer may repay early, but at a price that keeps the holders whole at a spread of only 20 bps, so a call to refinance at a lower rate rarely pays"
+   ],
+   [
+    "Par Call",
+    "On or after the Par Call Date, at 100% plus accrued interest",
+    "In the last three months the issuer can refinance at par"
+   ],
+   [
+    "Change of Control",
+    "Offer to repurchase at 101% plus accrued interest upon a Change of Control Triggering Event",
+    "A put for the holders if the company is taken over and cut to below investment grade"
+   ],
+   [
+    "Denominations",
+    "USD 2,000 and integral multiples of USD 1,000 in excess thereof",
+    "The minimum holding and the trading increment"
+   ],
+   [
+    "Joint Book-Running Managers",
+    "Hargrove Securities LLC, Vernoux Securities (USA) LLC",
+    "The banks that ran the book and allocated the Notes; the dealer of the worked example makes a market in them"
+   ],
+   [
+    "Trustee",
+    "Abernathy Trust Company, N.A.",
+    "Acts for the holders under the indenture and pays the coupons through DTC"
+   ],
+   [
+    "Form",
+    "Book-entry only, through DTC",
+    "One global note held at DTC; investors own interests through their custodians"
+   ]
+  ],
+  "execution": [
+   [
+    "Sent",
+    "2026-10-28T11:02:00-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Hargrove Bank T+94 96.500",
+    "2026-10-28T11:02:31-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Banque Vernoux T+95 96.432",
+    "2026-10-28T11:02:44-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Open Trading, anon. 1 T+95.5 96.398",
+    "2026-10-28T11:02:50-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Wendlinger Bank T+96 96.364",
+    "2026-10-28T11:03:05-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Open Trading, anon. 2 T+96.34 96.330",
+    "2026-10-28T11:03:12-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Harrier Run Capital Markets T+97 96.296",
+    "2026-10-28T11:03:20-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Pomeroy Securities PASS",
+    "2026-10-28T11:03:41-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Sent",
+    "2026-10-28T11:03:43-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Hargrove Bank T+94 96.500",
+    "2026-10-28T11:03:45-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Banque Vernoux T+95 96.432",
+    "2026-10-28T11:03:46-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Wendlinger Bank T+96 96.364",
+    "2026-10-28T11:03:47-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Harrier Run Capital Markets PASS",
+    "2026-10-28T11:03:48-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Done",
+    "2026-10-28T11:04:02-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "SendingTime",
+    "2026-10-28T11:04:39-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "TransactTime",
+    "2026-10-28T14:30:00.000-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Received",
+    "2026-10-28T20:31:07-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Status COMPLETED 10/28/2026",
+    "2026-10-28T21:42:18-04:00",
+    "time",
+    "stated in the messages"
+   ],
+   [
+    "Best bid",
+    "96.500",
+    "number",
+    "corrected Dec 9, 2026 to the trade file price (the messages stated 96.340)"
+   ],
+   [
+    "Cover",
+    "96.432",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "Open Trading",
+    "96.330",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "Principal",
+    "USD 9,650,000.00",
+    "number",
+    "corrected Dec 9, 2026 to the trade file price (the messages stated USD 9,630,000.00)"
+   ],
+   [
+    "TRACE report",
+    "6730",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "Quote spread to UST 10y at",
+    "4.950%",
+    "rate",
+    "stated in the messages"
+   ],
+   [
+    "Composite CP+ T+",
+    "95.4",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "Composite CP+ T+95.4 bid / T+",
+    "93.6",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "Open Trading, anon. 1 T+",
+    "95.5",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "Open Trading, anon. 1 T+95.5",
+    "96.398",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "Wendlinger Bank T+96",
+    "96.364",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "Harrier Run Capital Markets T+97",
+    "96.296",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "Cover T+95, 96.432",
+    "USD 6,800.00",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "SeqNum",
+    "880412",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "Price",
+    "106.71875",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "SecurityID",
+    "42004",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "PartyDetailsListReqID",
+    "7700131",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "OrderRequestID",
+    "2610281455",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "SendingTimeEpoch",
+    "1793194880300000000",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "9726=880412",
+    "9726",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "5392=HRGVTRD07",
+    "5392",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "1505=7700131",
+    "1505",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "2422=2610281455",
+    "2422",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "5297=179319488030000",
+    "5297",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "9537=US",
+    "9537",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "1028=0",
+    "1028",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "Deliverer",
+    "0991",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "Receiver",
+    "0993",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "Control number",
+    "2026102800495118",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "LastPx",
+    "96.500000",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "22016=S1",
+    "22016",
+    "number",
+    "stated in the messages"
+   ],
+   [
+    "Settlement",
+    "T+1",
+    "spread",
+    "stated in the MarketAxess RFQ"
+   ],
+   [
+    "Best bid",
+    "T+94",
+    "spread",
+    "stated in the MarketAxess RFQ"
+   ],
+   [
+    "Cover",
+    "T+95",
+    "spread",
+    "stated in the MarketAxess RFQ"
+   ],
+   [
+    "Wendlinger Bank",
+    "T+96",
+    "spread",
+    "stated in the MarketAxess RFQ"
+   ],
+   [
+    "Harrier Run Capital Markets",
+    "T+97",
+    "spread",
+    "stated in the MarketAxess RFQ"
+   ],
+   [
+    "<CreDtTm>",
+    "2026-10-29T17:02:00-04:00",
+    "time",
+    "message camt.054.001.08 (step 12)"
+   ],
+   [
+    ":28E:",
+    "00001",
+    "id",
+    "message MT535 (step 13)"
+   ],
+   [
+    ":61:",
+    "DTC-SET-0991",
+    "id",
+    "message MT950 (step 13)"
+   ],
+   [
+    ":61:",
+    "BRML-DTC-1029",
+    "id",
+    "message MT950 (step 13)"
+   ],
+   [
+    "RcrdDt",
+    "2026-11-13",
+    "date",
+    "message seev.036.001.17 (step 14)"
+   ],
+   [
+    "Principal",
+    "9,750,000.00",
+    "number",
+    "message BrokerTec (step 7)"
+   ],
+   [
+    "Accrued interest",
+    "94,259.51",
+    "number",
+    "message BrokerTec (step 7)"
+   ],
+   [
+    "Net amount",
+    "9,844,259.51",
+    "number",
+    "message BrokerTec (step 7)"
+   ],
+   [
+    "Venue fee",
+    "150.00",
+    "number",
+    "message BrokerTec (step 7)"
+   ],
+   [
+    "Security UST",
+    "4.625%",
+    "rate",
+    "message BrokerTec (step 7)"
+   ],
+   [
+    "Fill 1 USD 10mm at 97-160, 11:05",
+    "10.004",
+    "number",
+    "message BrokerTec (step 7)"
+   ],
+   [
+    "5), LastQty 10 (lots of USD 1mm), LastPx",
+    "97.50",
+    "number",
+    "message BrokerTec (step 7)"
+   ],
+   [
+    "Position Before Day Cycle",
+    "-12000",
+    "number",
+    "message CNS Projection (step 10)"
+   ],
+   [
+    "Day Cycle Allocations (Rec/Del)",
+    "12000",
+    "number",
+    "message CNS Projection (step 10)"
+   ],
+   [
+    "Settling Trades (Purchased/Sold) from CNS Projection",
+    "35000",
+    "number",
+    "message CNS Projection (step 10)"
+   ],
+   [
+    "One Day Settling Trades (Purchased/Sold)",
+    "-8500",
+    "number",
+    "message CNS Projection (step 10)"
+   ],
+   [
+    "Projected Net Position Long/Short (-)",
+    "26500",
+    "number",
+    "message CNS Projection (step 10)"
+   ],
+   [
+    "Projected Market Value LMV/SMV (-)",
+    "1388600.00",
+    "number",
+    "message CNS Projection (step 10)"
+   ],
+   [
+    "Settling bank",
+    "0994",
+    "number",
+    "message DTC settlement statement (step 12)"
+   ],
+   [
+    "CNS",
+    "-18,412,650.00",
+    "number",
+    "message DTC settlement statement (step 12)"
+   ],
+   [
+    "Valued deliveries",
+    "-264,118,400.00",
+    "number",
+    "message DTC settlement statement (step 12)"
+   ],
+   [
+    "Valued deliveries",
+    "251,907,220.00",
+    "number",
+    "message DTC settlement statement (step 12)"
+   ],
+   [
+    "Payment orders",
+    "-1,250,000.00",
+    "number",
+    "message DTC settlement statement (step 12)"
+   ],
+   [
+    "Income",
+    "3,184,200.00",
+    "number",
+    "message DTC settlement statement (step 12)"
+   ],
+   [
+    "DTC net",
+    "-3,771,921.67",
+    "number",
+    "message DTC settlement statement (step 12)"
+   ],
+   [
+    "NSCC net",
+    "-2,846,550.00",
+    "number",
+    "message DTC settlement statement (step 12)"
+   ],
+   [
+    "Final net",
+    "6,618,471.67",
+    "number",
+    "message DTC settlement statement (step 12)"
+   ],
+   [
+    "Net debit cap",
+    "2,150,000,000",
+    "number",
+    "message DTC settlement statement (step 12)"
+   ]
+  ],
+  "roles": {
+   "seller": 0,
+   "buyer": 1,
+   "venue": 4,
+   "trade_id": 2,
+   "source": "the CDM trade state of the panel",
+   "execution_type": "Electronic"
+  },
+  "trades": [
+   {
+    "id": "1",
+    "label": "the trade",
+    "facts": {
+     "face": "econ:Face",
+     "price": "econ:Price",
+     "settlement": "econ:Settlement date",
+     "yield": "econ:Yield, %",
+     "accrued_amount": "econ:Accrued interest"
+    },
+    "roles": {
+     "buyer": 1,
+     "execution_type": "Electronic",
+     "seller": 0,
+     "source": "the CDM trade state of the panel",
+     "trade_id": 2,
+     "venue": 4
+    },
+    "note": "the roles of the file"
+   }
+  ],
+  "issue_facts": [
+   [
+    "Make-Whole Call At any time before",
+    "2036-08-15",
+    "date",
+    "stated in the Term sheet"
+   ],
+   [
+    "Par Call Date), at the greater of",
+    "100%",
+    "rate",
+    "stated in the Term sheet"
+   ],
+   [
+    "Change of Control Offer to repurchase at",
+    "101%",
+    "rate",
+    "stated in the Term sheet"
+   ],
+   [
+    "Denominations",
+    "USD 2,000",
+    "amount",
+    "stated in the Term sheet"
+   ],
+   [
+    "1,000 in excess ther",
+    "1,000",
+    "number",
+    "stated in the Term sheet"
+   ],
+   [
+    "Security",
+    "2036",
+    "number",
+    "stated in the Term sheet"
+   ],
+   [
+    "15",
+    "2025",
+    "number",
+    "stated in the Term sheet"
+   ]
+  ],
+  "quotes": [
+   {
+    "dealer": "Hargrove Bank",
+    "k": 0,
+    "party": 0,
+    "rfq": "MarketAxess RFQ",
+    "status": "DONE",
+    "time": "execution/1/1",
+    "values": {
+     "Price": "execution/18/1",
+     "Spread": "execution/50/1"
+    }
+   },
+   {
+    "dealer": "Banque Vernoux",
+    "k": 0,
+    "party": 7,
+    "rfq": "MarketAxess RFQ",
+    "status": "COVER",
+    "time": "execution/2/1",
+    "values": {
+     "Price": "execution/19/1",
+     "Spread": "execution/51/1"
+    }
+   },
+   {
+    "dealer": "Open Trading, anon. 1",
+    "k": 0,
+    "party": null,
+    "rfq": "MarketAxess RFQ",
+    "time": "execution/3/1",
+    "values": {
+     "Price": "execution/27/1",
+     "Spread": "T+95.5"
+    }
+   },
+   {
+    "dealer": "Wendlinger Bank",
+    "k": 0,
+    "party": 8,
+    "rfq": "MarketAxess RFQ",
+    "time": "execution/4/1",
+    "values": {
+     "Price": "execution/28/1",
+     "Spread": "execution/52/1"
+    }
+   },
+   {
+    "dealer": "Open Trading, anon. 2",
+    "k": 0,
+    "party": null,
+    "rfq": "MarketAxess RFQ",
+    "time": "execution/5/1",
+    "values": {
+     "Price": "execution/20/1",
+     "Spread": "T+96.34"
+    }
+   },
+   {
+    "dealer": "Harrier Run Capital Markets",
+    "k": 0,
+    "party": 9,
+    "rfq": "MarketAxess RFQ",
+    "time": "execution/6/1",
+    "values": {
+     "Price": "execution/29/1",
+     "Spread": "execution/53/1"
+    }
+   },
+   {
+    "dealer": "Pomeroy Securities",
+    "k": 0,
+    "party": 10,
+    "rfq": "MarketAxess RFQ",
+    "status": "PASS",
+    "time": "execution/7/1",
+    "values": {}
+   },
+   {
+    "dealer": "Hargrove Bank",
+    "k": 0,
+    "party": 0,
+    "rfq": "Tradeweb RFQ",
+    "status": "DONE",
+    "time": "execution/9/1",
+    "values": {
+     "Offer": "execution/50/1",
+     "Price": "execution/18/1"
+    }
+   },
+   {
+    "dealer": "Hargrove Bank",
+    "k": 0,
+    "party": 0,
+    "rfq": "Bloomberg RFQ",
+    "status": "DONE",
+    "time": "execution/9/1",
+    "values": {
+     "Offer": "execution/50/1",
+     "Price": "execution/18/1"
+    }
+   }
+  ],
+  "screen_facts": [
+   [
+    "Term sheet",
+    "2024",
+    "number",
+    "stated on the screen (trade 1, docs)"
+   ],
+   [
+    "Desk margin",
+    "2 bp",
+    "spread",
+    "stated on the screen (trade 1, blocks)"
+   ]
+  ],
+  "allocations": [
+   {
+    "confirm_id": {
+     "ref": "references/3/value",
+     "form": "",
+     "ann": ""
+    },
+    "confirm_type": {
+     "text": "2",
+     "ann": "Confirmation"
+    },
+    "alloc_id": {
+     "ref": "references/4/value",
+     "form": "",
+     "ann": ""
+    },
+    "transact_time": {
+     "ref": "execution/15/1",
+     "form": "fixts",
+     "ann": ""
+    },
+    "trade_date": {
+     "ref": "trade_date",
+     "form": "fixd",
+     "ann": ""
+    },
+    "security_id": {
+     "ref": "references/0/value",
+     "form": "",
+     "ann": ""
+    },
+    "security_id_source": {
+     "text": "1",
+     "ann": "CUSIP"
+    },
+    "qty": {
+     "ref": "econ:Face",
+     "form": "num",
+     "ann": ""
+    },
+    "side": {
+     "text": "1",
+     "ann": "Buy"
+    },
+    "currency": {
+     "text": "USD",
+     "ann": ""
+    },
+    "account": {
+     "text": "GRNB-GLOBAL",
+     "ann": ""
+    },
+    "price": {
+     "ref": "execution/18/1",
+     "form": "trim",
+     "ann": ""
+    },
+    "price_type": {
+     "text": "1",
+     "ann": "Percentage"
+    },
+    "principal": {
+     "ref": "execution/21/1",
+     "form": "num",
+     "ann": ""
+    },
+    "accrued": {
+     "ref": "econ:Accrued interest",
+     "form": "num",
+     "ann": ""
+    },
+    "net": {
+     "ref": "econ:Settlement amount, DVP at DTC",
+     "form": "num",
+     "ann": ""
+    },
+    "settle_date": {
+     "ref": "econ:Settlement date",
+     "form": "fixd",
+     "ann": ""
+    },
+    "trade": 0,
+    "source": "the FIX confirmation Confirmation of the panel"
+   }
+  ],
+  "process": {
+   "version": 1,
+   "seeded": "2026-12-11",
+   "calendar": "USGS",
+   "calendar_basis": "settlement rail DTC",
+   "trade_date": {
+    "ref": "trade_date"
+   },
+   "lanes": [
+    {
+     "id": "client",
+     "name": "Client",
+     "party": 0,
+     "type": "client",
+     "text": {
+      "role": "map:spec/parties/client/role"
+     }
+    },
+    {
+     "id": "bank",
+     "name": "Bank",
+     "party": 1,
+     "type": "bank_s",
+     "text": {
+      "role": "map:spec/parties/bank/role"
+     }
+    },
+    {
+     "id": "market",
+     "name": "Market",
+     "party": 2,
+     "type": "market_participants",
+     "text": {
+      "role": "map:spec/parties/market/role"
+     }
+    },
+    {
+     "id": "dtcnscc",
+     "name": "DTC / NSCC",
+     "party": 3,
+     "type": "market_infrastructure",
+     "text": {
+      "role": "map:spec/parties/dtcnscc/role"
+     }
+    }
+   ],
+   "phases": [
+    {
+     "id": "pre",
+     "text": {
+      "name": "map:spec/phases/pre/name"
+     },
+     "timing": {
+      "text": "map:spec/phases/pre/timing",
+      "anchors": [
+       {
+        "i": 0,
+        "kind": "T",
+        "when": {
+         "ref": "trade_date"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "exe",
+     "text": {
+      "name": "map:spec/phases/exe/name"
+     },
+     "timing": {
+      "text": "map:spec/phases/exe/timing",
+      "anchors": [
+       {
+        "i": 0,
+        "kind": "T",
+        "when": {
+         "ref": "trade_date"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "post",
+     "text": {
+      "name": "map:spec/phases/post/name"
+     },
+     "timing": {
+      "text": "map:spec/phases/post/timing",
+      "anchors": [
+       {
+        "i": 0,
+        "kind": "T",
+        "when": {
+         "ref": "trade_date"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "stl",
+     "text": {
+      "name": "map:spec/phases/stl/name"
+     },
+     "timing": {
+      "text": "map:spec/phases/stl/timing",
+      "anchors": [
+       {
+        "i": 0,
+        "kind": "T",
+        "when": {
+         "event": "e12"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "life",
+     "text": {
+      "name": "map:spec/phases/life/name"
+     },
+     "timing": {
+      "text": "map:spec/phases/life/timing"
+     }
+    }
+   ],
+   "events": [
+    {
+     "id": "e1",
+     "n": 1,
+     "phase": "pre",
+     "kind": "msg",
+     "type": "execution",
+     "actor": {
+      "lane": "client",
+      "party": 0
+     },
+     "cpty": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "ref": "execution/0/1"
+     },
+     "when_basis": "message records (execution rule)",
+     "channels": [
+      {
+       "name": "MarketAxess",
+       "msgs": [
+        "MarketAxess RFQ#0"
+       ]
+      },
+      {
+       "name": "Tradeweb",
+       "msgs": [
+        "Tradeweb RFQ#0"
+       ]
+      },
+      {
+       "name": "Bloomberg",
+       "msgs": [
+        "Bloomberg RFQ#0"
+       ]
+      }
+     ],
+     "text": {
+      "label": "map:spec/steps/1/label",
+      "key": "map:spec/steps/1/key",
+      "detail": "sharpen:steps/1/detail"
+     }
+    },
+    {
+     "id": "e2",
+     "n": 2,
+     "phase": "pre",
+     "kind": "self",
+     "type": "execution",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "ref": "trade_date"
+     },
+     "when_basis": "panel record date (phase)",
+     "channels": [],
+     "text": {
+      "label": "sharpen:steps/2/label"
+     }
+    },
+    {
+     "id": "e3",
+     "n": 3,
+     "phase": "pre",
+     "kind": "msg",
+     "type": "execution",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "market",
+      "party": 2
+     },
+     "when": {
+      "ref": "trade_date"
+     },
+     "when_basis": "message records (execution rule)",
+     "channels": [
+      {
+       "name": "Market data",
+       "msgs": []
+      },
+      {
+       "name": "Streaming rates",
+       "msgs": []
+      },
+      {
+       "name": "Interdealer broker",
+       "msgs": [
+        "Call transcript#0"
+       ]
+      }
+     ],
+     "style": "both dashed",
+     "text": {
+      "label": "map:spec/steps/3/label",
+      "key": "map:spec/steps/3/key",
+      "detail": "sharpen:steps/3/detail"
+     }
+    },
+    {
+     "id": "e4",
+     "n": 4,
+     "phase": "pre",
+     "kind": "msg",
+     "type": "execution",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "client",
+      "party": 0
+     },
+     "when": {
+      "ref": "execution/0/1"
+     },
+     "when_basis": "message records (execution rule)",
+     "channels": [
+      {
+       "name": "MarketAxess",
+       "msgs": [
+        "MarketAxess RFQ#0"
+       ]
+      },
+      {
+       "name": "Tradeweb",
+       "msgs": [
+        "Tradeweb RFQ#0"
+       ]
+      },
+      {
+       "name": "Bloomberg",
+       "msgs": [
+        "Bloomberg IB chat#0"
+       ]
+      }
+     ],
+     "text": {
+      "label": "map:spec/steps/4/label",
+      "key": "map:spec/steps/4/key",
+      "detail": "sharpen:steps/4/detail"
+     }
+    },
+    {
+     "id": "e5",
+     "n": 5,
+     "phase": "exe",
+     "kind": "msg",
+     "type": "execution",
+     "actor": {
+      "lane": "client",
+      "party": 0
+     },
+     "cpty": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "ref": "execution/0/1"
+     },
+     "when_basis": "message records (execution rule)",
+     "channels": [
+      {
+       "name": "MarketAxess",
+       "msgs": [
+        "MarketAxess RFQ#0"
+       ]
+      },
+      {
+       "name": "Bloomberg",
+       "msgs": [
+        "Bloomberg RFQ#0"
+       ]
+      },
+      {
+       "name": "CDM",
+       "msgs": [
+        "CDM TradeState#0=CDM"
+       ],
+       "button": true
+      }
+     ],
+     "cdm": true,
+     "text": {
+      "label": "map:spec/steps/5/label",
+      "key": "map:spec/steps/5/key",
+      "detail": "map:spec/steps/5/detail"
+     }
+    },
+    {
+     "id": "e6",
+     "n": 6,
+     "phase": "exe",
+     "kind": "self",
+     "type": "oversight",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "ref": "trade_date"
+     },
+     "when_basis": "panel record date (fixed)",
+     "channels": [],
+     "text": {
+      "label": "sharpen:steps/6/label"
+     }
+    },
+    {
+     "id": "e7",
+     "n": 7,
+     "phase": "exe",
+     "kind": "msg",
+     "type": "execution",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "market",
+      "party": 2
+     },
+     "when": {
+      "ref": "trade_date"
+     },
+     "when_basis": "message records (execution rule)",
+     "channels": [
+      {
+       "name": "BrokerTec",
+       "msgs": [
+        "BrokerTec#0"
+       ]
+      },
+      {
+       "name": "Globex",
+       "msgs": [
+        "iLink 3 order#0"
+       ]
+      }
+     ],
+     "style": "both dashed",
+     "text": {
+      "label": "map:spec/steps/7/label",
+      "key": "map:spec/steps/7/key",
+      "detail": "sharpen:steps/7/detail"
+     }
+    },
+    {
+     "id": "e8",
+     "n": 8,
+     "phase": "post",
+     "kind": "msg",
+     "type": "report",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "market",
+      "party": 2
+     },
+     "when": {
+      "ref": "execution/13/1"
+     },
+     "when_basis": "message records (report rule)",
+     "channels": [
+      {
+       "name": "TRACE",
+       "msgs": [
+        "TRACE trade report#0"
+       ]
+      }
+     ],
+     "text": {
+      "label": "map:spec/steps/8/label",
+      "key": "map:spec/steps/8/key",
+      "detail": "sharpen:steps/8/detail"
+     }
+    },
+    {
+     "id": "e9",
+     "n": 9,
+     "phase": "post",
+     "kind": "msg",
+     "type": "confirmation",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "client",
+      "party": 0
+     },
+     "when": {
+      "ref": "execution/13/1"
+     },
+     "when_basis": "message records (confirmation rule)",
+     "channels": [
+      {
+       "name": "CTM",
+       "msgs": [
+        "Confirmation#0"
+       ]
+      },
+      {
+       "name": "Bloomberg",
+       "msgs": [
+        "VCON#0"
+       ]
+      },
+      {
+       "name": "CDM",
+       "msgs": [
+        "CDM Confirmation#0=CDM"
+       ],
+       "button": true
+      }
+     ],
+     "style": "both",
+     "text": {
+      "label": "map:spec/steps/9/label",
+      "detail": "map:spec/steps/9/detail"
+     }
+    },
+    {
+     "id": "e10",
+     "n": 10,
+     "phase": "post",
+     "kind": "msg",
+     "type": "execution",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "dtcnscc",
+      "party": 3
+     },
+     "when": {
+      "ref": "trade_date"
+     },
+     "when_basis": "panel record date (fixed)",
+     "channels": [
+      {
+       "name": "NSCC",
+       "msgs": [
+        "CNS Projection#0"
+       ]
+      }
+     ],
+     "text": {
+      "label": "map:spec/steps/10/label",
+      "detail": "map:spec/steps/10/detail"
+     }
+    },
+    {
+     "id": "e11",
+     "n": 11,
+     "phase": "stl",
+     "kind": "msg",
+     "type": "instruction",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "cpty": {
+      "lane": "dtcnscc",
+      "party": 3
+     },
+     "when": {
+      "ref": "execution/16/1"
+     },
+     "when_basis": "message records (instruction rule)",
+     "channels": [
+      {
+       "name": "DTC",
+       "msgs": [
+        "DTC deliver order#0"
+       ]
+      }
+     ],
+     "text": {
+      "label": "map:spec/steps/11/label",
+      "key": "map:spec/steps/11/key",
+      "detail": "sharpen:steps/11/detail"
+     }
+    },
+    {
+     "id": "e12",
+     "n": 12,
+     "phase": "stl",
+     "kind": "msg",
+     "type": "settlement",
+     "actor": {
+      "lane": "dtcnscc",
+      "party": 3
+     },
+     "cpty": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "ref": "execution/54/1"
+     },
+     "when_basis": "message records (settlement rule)",
+     "channels": [
+      {
+       "name": "DTC",
+       "msgs": [
+        "DTC settlement statement#0"
+       ]
+      },
+      {
+       "name": "Fedwire",
+       "msgs": [
+        "camt.054.001.08#0"
+       ]
+      }
+     ],
+     "style": "both",
+     "text": {
+      "label": "map:spec/steps/12/label",
+      "key": "map:spec/steps/12/key",
+      "detail": "map:spec/steps/12/detail"
+     }
+    },
+    {
+     "id": "e13",
+     "n": 13,
+     "phase": "stl",
+     "kind": "msg",
+     "type": "settlement",
+     "actor": {
+      "lane": "dtcnscc",
+      "party": 3
+     },
+     "cpty": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "ref": "econ:Settlement date"
+     },
+     "when_basis": "message records (settlement rule)",
+     "channels": [
+      {
+       "name": "MT535",
+       "msgs": [
+        "MT535#0"
+       ]
+      },
+      {
+       "name": "MT950",
+       "msgs": [
+        "MT950#0"
+       ]
+      }
+     ],
+     "text": {
+      "label": "map:spec/steps/13/label",
+      "detail": "map:spec/steps/13/detail"
+     }
+    },
+    {
+     "id": "e14",
+     "n": 14,
+     "phase": "life",
+     "kind": "msg",
+     "type": "coupon",
+     "actor": {
+      "lane": "dtcnscc",
+      "party": 3
+     },
+     "cpty": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "rule": "recurring",
+      "every": "phase timing",
+      "example": {
+       "ref": "execution/58/1"
+      }
+     },
+     "when_basis": "recurring phase (example: message records (coupon rule))",
+     "channels": [
+      {
+       "name": "DTC",
+       "msgs": [
+        "seev.036.001.17#0"
+       ]
+      }
+     ],
+     "style": "dashed",
+     "text": {
+      "label": "map:spec/steps/14/label",
+      "key": "map:spec/steps/14/key",
+      "detail": "map:spec/steps/14/detail"
+     }
+    },
+    {
+     "id": "e15",
+     "n": 15,
+     "phase": "life",
+     "kind": "self",
+     "type": "execution",
+     "actor": {
+      "lane": "bank",
+      "party": 1
+     },
+     "when": {
+      "rule": "undated"
+     },
+     "when_basis": "no date in the trade file or the panel record",
+     "channels": [],
+     "text": {
+      "label": "sharpen:steps/15/label"
+     }
+    }
+   ],
+   "layout": {}
+  }
+ },
+ "amendable_fields": [
+  {
+   "field": "face",
+   "label": "Face",
+   "value": "USD 10,000,000",
+   "format": "usd0"
+  },
+  {
+   "field": "px",
+   "label": "Price",
+   "value": "96.50",
+   "format": "num2"
+  },
+  {
+   "field": "cpn",
+   "label": "Coupon, % semiannual",
+   "value": "5.425%",
+   "format": "pct3"
+  },
+  {
+   "field": "ust",
+   "label": "10-year Treasury yield, %",
+   "value": "4.95%",
+   "format": "pct2"
+  },
+  {
+   "field": "sp",
+   "label": "Spread to the 10-year Treasury, bp",
+   "value": "94",
+   "format": "num0"
+  },
+  {
+   "field": "mg",
+   "label": "Desk margin, about",
+   "value": "USD 14,600",
+   "format": "usd0"
+  },
+  {
+   "field": "rest",
+   "label": "Inventory after the trade",
+   "value": "USD 5,000,000",
+   "format": "usd0"
+  }
+ ],
+ "trade_file_matches_spec": true,
+ "disclaimer": "Illustrative: all trades, firms, prices and figures in the Atlas are examples, not market data. Documentation by Ferr\u00e9ol de Naurois, atlas.naurois.net.",
+ "_snapshot": {
+  "fetched": "2026-12-12",
+  "tool": "atlas_trade_screen",
+  "institution": "BNK",
+  "jurisdiction": "us"
+ }
+}

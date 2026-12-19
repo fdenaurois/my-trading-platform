@@ -1,0 +1,2901 @@
+{
+ "id": "mm-repo",
+ "name": "Repo",
+ "title": "Repurchase Agreements, Bilateral, Triparty and Sponsored",
+ "institution": "Banks",
+ "jurisdiction": "United States",
+ "page": "BNK_US",
+ "url": "https://atlas.naurois.net/Flows/BNK/FinMktsAtlas_Flows_BNK_US.html#mm-repo",
+ "source": "The screen is the one the site shows: the authored terms joined with the trade file (parties, identifiers, lifecycle) and the schedules computed from it. The trade file is returned with it; amendable_fields lists what atlas_trade_amend recomputes.",
+ "screen": {
+  "trades": [
+   {
+    "tpl": "financing",
+    "sub": "Triparty",
+    "name": "USD 1bn overnight GC repo, triparty at BNY",
+    "status": "Matured, repurchased 10/29/26",
+    "persp": [
+     "Hargrove Bank",
+     "Bobwhite Mesa Government Money Fund"
+    ],
+    "side": [
+     "Borrow USD 1,000,000,000 at 3.91%",
+     "Lend USD 1,000,000,000 at 3.91%"
+    ],
+    "head": [
+     [
+      "Cash",
+      "USD 1,000,000,000"
+     ],
+     [
+      "Traded",
+      "10/28/26, confirmed 08:15 ET"
+     ],
+     [
+      "Term",
+      "Overnight, 10/28/26 to 10/29/26"
+     ],
+     [
+      "Settlement",
+      "BNY triparty, Fedwire Funds"
+     ]
+    ],
+    "blocks": [
+     {
+      "h": "Repo terms",
+      "rows": [
+       [
+        "Purchase date",
+        "10/28/26",
+        "s",
+        ""
+       ],
+       [
+        "Repurchase date",
+        "10/29/26",
+        "s",
+        ""
+       ],
+       [
+        "Pricing rate",
+        "3.91%, ACT/360",
+        "s",
+        ""
+       ],
+       [
+        "Purchase price",
+        "USD 1,000,000,000.00",
+        "s",
+        ""
+       ],
+       [
+        "Price differential",
+        "USD 108,611.11",
+        "d",
+        "1,000,000,000 \u00d7 3.91% \u00d7 1/360"
+       ],
+       [
+        "Repurchase price",
+        "USD 1,000,108,611.11",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Collateral",
+      "rows": [
+       [
+        "Type",
+        "US Treasuries, general collateral by schedule",
+        "s",
+        ""
+       ],
+       [
+        "Margin",
+        "102%",
+        "s",
+        ""
+       ],
+       [
+        "Market value at start",
+        "USD 1,020,000,000.00",
+        "s",
+        ""
+       ],
+       [
+        "Allocation",
+        "By the agent from the bank's box, no CUSIPs named",
+        "s",
+        ""
+       ],
+       [
+        "Substitution",
+        "Permitted during the day, through the agent",
+        "s",
+        ""
+       ],
+       [
+        "Income",
+        "Coupons go to the seller",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Pricing",
+      "rows": [
+       [
+        "Overnight GC",
+        "3.90%, SOFR 3.90%",
+        "s",
+        ""
+       ],
+       [
+        "Fed RRP",
+        "3.75%",
+        "s",
+        ""
+       ],
+       [
+        "Over GC",
+        "1 bp",
+        "d",
+        "3.91% less 3.90%"
+       ],
+       [
+        "Agreement",
+        "SIFMA MRA, September 1996 version",
+        "s",
+        ""
+       ],
+       [
+        "Clearing",
+        "Not cleared",
+        "s",
+        ""
+       ],
+       [
+        "Fund treatment",
+        "Fully collateralized repo, Rule 2a-7",
+        "s",
+        ""
+       ]
+      ]
+     }
+    ],
+    "ids": [
+     [
+      "Repo reference",
+      "HRGVRP2610280009"
+     ],
+     [
+      "Confirmation ref",
+      "HRGV-MMREPO-2610280001"
+     ],
+     [
+      "MT527 sender ref",
+      "HRGVTP2610280009"
+     ],
+     [
+      "Fund payment ref",
+      "GRNB-RP-30441"
+     ],
+     [
+      "Fund triparty account",
+      "TP-0044-GMMF"
+     ]
+    ],
+    "flows": {
+     "cols": [
+      "Date",
+      "Event",
+      "Amount"
+     ],
+     "dirs": [
+      null,
+      null,
+      "*"
+     ],
+     "rows": [
+      [
+       "10/28/26",
+       "Purchase price, fund cash to the bank",
+       "USD 1,000,000,000.00"
+      ],
+      [
+       "10/29/26",
+       "Repurchase price, principal plus USD 108,611.11 interest",
+       "USD 1,000,108,611.11"
+      ]
+     ],
+     "rdirs": [
+      "+",
+      "-"
+     ]
+    },
+    "flownote": "The fund's cash reaches the agent at 13:45 ET and the bank's account at 16:10 ET; the repurchase returns to the fund's custodian at 09:40 ET the next morning.",
+    "risk": [
+     [
+      "Margin",
+      "102% of the cash, USD 1,020,000,000.00",
+      "s",
+      ""
+     ],
+     [
+      "Revaluation",
+      "Daily by the agent, shortfall reallocated from the seller's account",
+      "s",
+      ""
+     ],
+     [
+      "Rate risk",
+      "One day at 3.91%",
+      "s",
+      ""
+     ],
+     [
+      "Default",
+      "Close-out under the MRA, Bankruptcy Code safe harbor",
+      "s",
+      ""
+     ]
+    ],
+    "settle": [
+     [
+      "Collateral allocation",
+      "BNY triparty",
+      "USD 1,020,000,000.00 market value",
+      "10/28/26",
+      "MT527 HRGVTP2610280009"
+     ],
+     [
+      "Collateral unwind",
+      "BNY triparty",
+      "Treasuries back to the bank's box",
+      "10/29/26",
+      "HRGVRP2610280009"
+     ]
+    ],
+    "report": [],
+    "docs": [
+     [
+      "Confirmation",
+      "Repo confirmation under the MRA",
+      "ts"
+     ],
+     [
+      "Confirmation e-mail",
+      "Price, repurchase price, rate, collateral",
+      "8|Email"
+     ],
+     [
+      "Triparty instruction",
+      "MT527 to the agent, matched with the fund",
+      "8|MT527"
+     ],
+     [
+      "Trade state",
+      "CDM TradeState, USD 1bn at 3.91%",
+      "5|CDM"
+     ],
+     [
+      "Allocation report",
+      "BNY end-of-day collateral allocation",
+      "12t|BNY triparty"
+     ],
+     [
+      "Repurchase",
+      "CDM BusinessEvent, USD 1,000,108,611.11",
+      "14|CDM"
+     ],
+     [
+      "Master agreement",
+      "SIFMA Master Repurchase Agreement (1996), triparty custodial agreement",
+      ""
+     ],
+     [
+      "Deal",
+      "Bloomberg chat, USD 1bn at 3.91%",
+      "4|Bloomberg"
+     ]
+    ],
+    "view": "dealer"
+   },
+   {
+    "tpl": "financing",
+    "sub": "Sponsored",
+    "name": "USD 1bn overnight repo sponsored into FICC",
+    "status": "Matured, netted at FICC 10/29/26",
+    "persp": [
+     "Hargrove Bank",
+     "Bobwhite Mesa Government Money Fund"
+    ],
+    "side": [
+     "Borrow USD 1,000,000,000 at 3.91%",
+     "Lend USD 1,000,000,000 at 3.91%"
+    ],
+    "head": [
+     [
+      "Cash",
+      "USD 1,000,000,000"
+     ],
+     [
+      "Traded",
+      "10/28/26"
+     ],
+     [
+      "CCP",
+      "FICC GSD, sponsored service"
+     ],
+     [
+      "Settlement",
+      "BNY triparty, FICC net"
+     ]
+    ],
+    "blocks": [
+     {
+      "h": "Repo terms",
+      "rows": [
+       [
+        "Purchase date",
+        "10/28/26",
+        "s",
+        ""
+       ],
+       [
+        "Repurchase date",
+        "10/29/26",
+        "s",
+        ""
+       ],
+       [
+        "Pricing rate",
+        "3.91%, ACT/360",
+        "s",
+        ""
+       ],
+       [
+        "Cash",
+        "USD 1,000,000,000.00",
+        "s",
+        ""
+       ],
+       [
+        "Repurchase price",
+        "USD 1,000,108,611.11",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Clearing",
+      "rows": [
+       [
+        "Sponsoring member",
+        "Hargrove Bank, FICC member 0991",
+        "s",
+        ""
+       ],
+       [
+        "Sponsored member",
+        "Bobwhite Mesa Government Money Fund",
+        "s",
+        ""
+       ],
+       [
+        "Novation",
+        "Both sides face FICC on 10/28/26",
+        "s",
+        ""
+       ],
+       [
+        "Bank's side",
+        "Nets with its other FICC repo and cash",
+        "s",
+        ""
+       ],
+       [
+        "Collateral",
+        "US Treasuries, 102%, USD 1,020,000,000",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Margin",
+      "rows": [
+       [
+        "Clearing fund requirement",
+        "USD 291,840,000.00",
+        "s",
+        ""
+       ],
+       [
+        "Held after haircuts",
+        "USD 287,840,000.00",
+        "s",
+        ""
+       ],
+       [
+        "Deficit on the report",
+        "USD 4,000,000.00",
+        "s",
+        ""
+       ],
+       [
+        "Top-up wired",
+        "USD 4,000,000.00 at 10:30 ET",
+        "s",
+        ""
+       ],
+       [
+        "Sponsored book",
+        "USD 18.4bn with the money funds",
+        "s",
+        ""
+       ]
+      ]
+     }
+    ],
+    "ids": [
+     [
+      "Repo reference",
+      "HRGVRP2610280009"
+     ],
+     [
+      "Cleared trade, bank",
+      "HRGVRP2610280009B"
+     ],
+     [
+      "Cleared trade, fund",
+      "HRGVRP2610280009G"
+     ],
+     [
+      "FICC member",
+      "0991"
+     ],
+     [
+      "Margin payment ref",
+      "HRGV-GSD-CF-261028"
+     ]
+    ],
+    "flows": {
+     "cols": [
+      "Date",
+      "Event",
+      "Amount"
+     ],
+     "dirs": [
+      null,
+      null,
+      "*"
+     ],
+     "rows": [
+      [
+       "10/28/26",
+       "Clearing fund top-up to FICC",
+       "USD 4,000,000.00"
+      ],
+      [
+       "10/28/26",
+       "Cash from the fund, against FICC's guarantee",
+       "USD 1,000,000,000.00"
+      ],
+      [
+       "10/29/26",
+       "Repurchase price, netted at FICC",
+       "USD 1,000,108,611.11"
+      ]
+     ],
+     "rdirs": [
+      "-",
+      "+",
+      "-"
+     ]
+    },
+    "flownote": "The maturing sponsored repo nets with new ones at FICC, and FICC releases the margin.",
+    "risk": [
+     [
+      "Counterparty",
+      [
+       "FICC, after novation",
+       "FICC, guaranteed"
+      ],
+      "s",
+      ""
+     ],
+     [
+      "Clearing fund",
+      "VaR charge plus other components of the Required Fund Deposit",
+      "s",
+      ""
+     ],
+     [
+      "Balance sheet",
+      "Netting of the bank's FICC obligations",
+      "s",
+      ""
+     ],
+     [
+      "Margin",
+      "102% of the cash",
+      "s",
+      ""
+     ]
+    ],
+    "settle": [
+     [
+      "Collateral",
+      "BNY triparty, FICC counterparty of record",
+      "USD 1,020,000,000 market value",
+      "10/28/26",
+      "HRGVRP2610280009"
+     ],
+     [
+      "Net settlement",
+      "FICC GSD net, Fedwire Securities",
+      "one net movement per security",
+      "10/29/26",
+      "member 0991"
+     ]
+    ],
+    "report": [],
+    "docs": [
+     [
+      "Clearing event",
+      "CDM BusinessEvent, novated to FICC",
+      "9s|CDM"
+     ],
+     [
+      "Sponsored trade",
+      "FICC sponsored trade status, novated",
+      "9s|FICC"
+     ],
+     [
+      "Margin report",
+      "FICC clearing fund and cash settlement",
+      "10s|FICC"
+     ],
+     [
+      "Allocation report",
+      "BNY triparty allocation",
+      "11s|BNY triparty"
+     ],
+     [
+      "Rules",
+      "FICC sponsored service terms, SIFMA MRA",
+      ""
+     ],
+     [
+      "Net settlement",
+      "FICC net settlement positions, 10/28",
+      "12s|FICC"
+     ]
+    ],
+    "view": "dealer"
+   },
+   {
+    "tpl": "financing",
+    "sub": "Bilateral",
+    "name": "Overnight repo on the special 10-year, DVP on Fedwire Securities",
+    "status": "Matured",
+    "persp": [
+     "Hargrove Bank",
+     "Hedge fund client"
+    ],
+    "side": [
+     "Borrow USD 100,000,000 at 3.67%",
+     "Lend USD 100,000,000 at 3.67%"
+    ],
+    "head": [
+     [
+      "Cash",
+      "USD 100,000,000"
+     ],
+     [
+      "Collateral",
+      "USD 102,000,000 face UST 4.625% 08/15/36"
+     ],
+     [
+      "Traded",
+      "10/28/26"
+     ],
+     [
+      "Settlement",
+      "Fedwire Securities, DVP"
+     ]
+    ],
+    "blocks": [
+     {
+      "h": "Repo terms",
+      "rows": [
+       [
+        "Start",
+        "10/28/26",
+        "s",
+        ""
+       ],
+       [
+        "End",
+        "10/29/26",
+        "s",
+        "overnight"
+       ],
+       [
+        "Rate",
+        "3.67%, ACT/360",
+        "s",
+        ""
+       ],
+       [
+        "Cash",
+        "USD 100,000,000.00",
+        "s",
+        ""
+       ],
+       [
+        "Interest",
+        "USD 10,194.44",
+        "d",
+        "100,000,000 \u00d7 3.67% \u00d7 1/360"
+       ],
+       [
+        "Repurchase",
+        "USD 100,010,194.44",
+        "d",
+        "cash plus interest"
+       ]
+      ]
+     },
+     {
+      "h": "Collateral",
+      "rows": [
+       [
+        "Security",
+        "UST 4.625% 08/15/2036, the 10-year",
+        "s",
+        ""
+       ],
+       [
+        "CUSIP",
+        "9999T10A9",
+        "s",
+        ""
+       ],
+       [
+        "Face delivered",
+        "USD 102,000,000",
+        "s",
+        ""
+       ],
+       [
+        "Use",
+        "Covers the fund's short",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Pricing",
+      "rows": [
+       [
+        "GC overnight",
+        "3.90%",
+        "s",
+        ""
+       ],
+       [
+        "Special on BrokerTec",
+        "3.69%, 21 bp under GC",
+        "s",
+        ""
+       ],
+       [
+        "Quote to the fund",
+        "3.67%",
+        "s",
+        ""
+       ],
+       [
+        "Bank's spread",
+        "2 bp",
+        "s",
+        ""
+       ],
+       [
+        "Agreement",
+        "MRA with the client, margin calls daily",
+        "s",
+        ""
+       ]
+      ]
+     }
+    ],
+    "ids": [
+     [
+      "CUSIP",
+      "9999T10A9"
+     ],
+     [
+      "Fedwire Securities ref",
+      "BRML2026SEC004471"
+     ]
+    ],
+    "flows": {
+     "cols": [
+      "Date",
+      "Event",
+      "Amount"
+     ],
+     "dirs": [
+      null,
+      null,
+      "*"
+     ],
+     "rows": [
+      [
+       "10/28/26",
+       "Cash received against the note",
+       "USD 100,000,000.00"
+      ],
+      [
+       "10/29/26",
+       "Repurchase, cash plus interest",
+       "USD 100,010,194.44"
+      ]
+     ],
+     "rdirs": [
+      "+",
+      "-"
+     ]
+    },
+    "flownote": "Interest is derived at 3.67% for one day on ACT/360; the trade may roll as an open or new overnight repo.",
+    "risk": [
+     [
+      "Specialness",
+      "Bond trades 21 bp under GC",
+      "s",
+      ""
+     ],
+     [
+      "Margin",
+      "Daily mark to market, calls under the MRA",
+      "s",
+      ""
+     ],
+     [
+      "Substitution",
+      "None, specific CUSIP",
+      "s",
+      ""
+     ]
+    ],
+    "settle": [
+     [
+      "Securities leg, start",
+      "Fedwire Securities, DVP, 3 transfers",
+      "USD 102,000,000 face against USD 100,000,000.00",
+      "10/28/26",
+      "BRML2026SEC004471"
+     ],
+     [
+      "Cash to the bank",
+      "Fedwire Funds",
+      "USD 100,000,000.00",
+      "10/28/26",
+      "12b|Fedwire"
+     ],
+     [
+      "Securities leg, end",
+      "Fedwire Securities, DVP",
+      "note back against USD 100,010,194.44",
+      "10/29/26",
+      "CUSIP 9999T10A9"
+     ]
+    ],
+    "report": [],
+    "docs": [
+     [
+      "Market",
+      "BrokerTec repo CLOB, the special at 3.69%",
+      "3|BrokerTec"
+     ],
+     [
+      "Securities transfer",
+      "Fedwire Securities type 2000 against payment",
+      "11b|Fedwire Securities"
+     ],
+     [
+      "Master agreement",
+      "SIFMA Master Repurchase Agreement with the client",
+      ""
+     ],
+     [
+      "Cash",
+      "Clearing bank passes the cash, pacs.009",
+      "12b|Fedwire"
+     ],
+     [
+      "Sourcing",
+      "BrokerTec reverse repo at 3.69%",
+      "7|BrokerTec"
+     ],
+     [
+      "Return",
+      "Fedwire Securities return of the note",
+      "14|Fedwire Securities"
+     ]
+    ],
+    "view": "dealer"
+   }
+  ],
+  "pay": [
+   [
+    "The bank moves the repo cash from the triparty agent to its Federal Reserve account",
+    "Fedwire Funds, pacs.009",
+    "USD 1,000,000,000.00",
+    "10/28/26",
+    "UETR 0c82b4a6-6bee-4374-9504-ebaf9d417a28; IMAD 20261028RCNEF001008812",
+    "Triparty agent \u2192 Bank",
+    [
+     "+",
+     ""
+    ],
+    "13t|Fedwire"
+   ],
+   [
+    "The fund\u2019s custodian sends the USD 1 billion to the triparty agent",
+    "Fedwire Funds, pacs.009",
+    "USD 1,000,000,000.00",
+    "10/28/26",
+    "UETR 2982f6cf-de4a-45db-8147-c9451234f6b4; IMAD 20261028BSCMF001006114",
+    "Client\u2019s custodian \u2192 Triparty agent",
+    [
+     "",
+     "-"
+    ],
+    "11t|Fedwire"
+   ],
+   [
+    "The clearing bank passes the USD 100,000,000 repo cash to the bank\u2019s Federal Reserve account",
+    "Fedwire Funds, pacs.009",
+    "USD 100,000,000.00",
+    "10/28/26",
+    "UETR 9dd0cddd-0d5c-4ffe-b910-f2159136456e; IMAD 20261028BRMLF001000881",
+    "Bank\u2019s clearing bank \u2192 Bank",
+    [
+     "-",
+     ""
+    ],
+    "12b|Fedwire"
+   ],
+   [
+    "The bank tops up its FICC margin for the sponsored repo and its own position",
+    "Fedwire Funds, pacs.009",
+    "USD 4,000,000.00",
+    "10/28/26",
+    "UETR bbf2fedd-5071-4211-a9c6-254c4382d092; IMAD 20261028HRGVF001005208",
+    "Bank \u2192 FICC GSD",
+    [
+     "-",
+     ""
+    ],
+    "10s|Fedwire"
+   ],
+   [
+    "The repurchase proceeds return to the fund\u2019s custodian",
+    "Fedwire Funds, pacs.009",
+    "USD 1,000,108,611.11",
+    "10/29/26",
+    "UETR f8e25454-4e04-434a-b8d5-2e94e358e64e; IMAD 20261029RCNEF001001907",
+    "Triparty agent, after the unwind \u2192 Client\u2019s custodian",
+    [
+     "",
+     "+"
+    ],
+    "14|Fedwire"
+   ]
+  ],
+  "life": [
+   [
+    "10/28/26",
+    "1",
+    "Treasury and the repo desk",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26",
+    "2",
+    "Cash to invest",
+    "Client \u2192 Bank",
+    [
+     "2|Voice",
+     "2|Bloomberg",
+     "2|Platform"
+    ]
+   ],
+   [
+    "10/28/26 07:32",
+    "3",
+    "Repo market rates",
+    "Bank \u2192 Market",
+    [
+     "3|BrokerTec",
+     "3|Dealerweb"
+    ]
+   ],
+   [
+    "10/28/26",
+    "4",
+    "Quote",
+    "Bank \u2192 Client",
+    [
+     "4|Voice",
+     "4|Bloomberg",
+     "4|Platform"
+    ]
+   ],
+   [
+    "10/28/26",
+    "5",
+    "Done",
+    "Client \u2192 Bank",
+    [
+     "5|Voice",
+     "5|Bloomberg",
+     "5|Platform",
+     "5|CDM"
+    ]
+   ],
+   [
+    "10/28/26",
+    "6",
+    "Booked under the MRA (master repurchase agreement) with the client",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26",
+    "7",
+    "Matched book and interdealer GC",
+    "Bank \u2192 Market",
+    [
+     "7|BrokerTec",
+     "7|Dealerweb"
+    ]
+   ],
+   [
+    "10/28/26 08:15",
+    "8",
+    "Confirmation",
+    "Bank \u2192 Client",
+    [
+     "8|MT527",
+     "8|Platform",
+     "8|Email"
+    ]
+   ],
+   [
+    "10/28/26",
+    "9s",
+    "Sponsored trade submitted",
+    "Bank \u2192 FICC GSD",
+    [
+     "9s|FICC",
+     "9s|CDM"
+    ]
+   ],
+   [
+    "10/28/26 10:30",
+    "10s",
+    "Margin and clearing fund (S)",
+    "Bank \u2192 FICC GSD",
+    [
+     "10s|FICC",
+     "10s|Fedwire"
+    ]
+   ],
+   [
+    "10/28/26",
+    "11b",
+    "Deliver the specific note DVP (B)",
+    "Bank \u2192 Fedwire Securities",
+    [
+     "11b|Fedwire Securities"
+    ]
+   ],
+   [
+    "10/28/26",
+    "12b",
+    "Cash received",
+    "Fedwire Securities \u2192 Bank",
+    [
+     "12b|Fedwire Securities",
+     "12b|Fedwire"
+    ]
+   ],
+   [
+    "10/28/26 13:45",
+    "11t",
+    "Fund\u2019s cash to the triparty agent",
+    "Client \u2192 Triparty agent",
+    [
+     "11t|Fedwire"
+    ]
+   ],
+   [
+    "10/28/26 15:30",
+    "12t",
+    "Collateral allocation",
+    "Bank \u2192 Triparty agent",
+    [
+     "12t|BNY triparty"
+    ]
+   ],
+   [
+    "10/28/26 16:10",
+    "13t",
+    "Cash credited",
+    "Triparty agent \u2192 Bank",
+    [
+     "13t|BNY triparty",
+     "13t|Fedwire"
+    ]
+   ],
+   [
+    "10/28/26 15:30",
+    "11s",
+    "Cleared triparty settlement (S)",
+    "FICC GSD \u2192 Triparty agent",
+    [
+     "11s|FICC",
+     "11s|BNY triparty"
+    ]
+   ],
+   [
+    "10/28/26",
+    "12s",
+    "Net settlement with FICC",
+    "FICC GSD \u2192 Bank",
+    [
+     "12s|FICC",
+     "12s|Fedwire Securities"
+    ]
+   ],
+   [
+    "10/29/26 09:40",
+    "14",
+    "Repurchase and collateral return",
+    "Bank \u2192 Client",
+    [
+     "14|Fedwire",
+     "14|BNY triparty",
+     "14|Fedwire Securities",
+     "14|CDM"
+    ]
+   ],
+   [
+    "10/29/26",
+    "15s",
+    "Net settlement (S)",
+    "FICC GSD \u2192 Bank",
+    [
+     "15s|FICC"
+    ]
+   ],
+   [
+    "daily",
+    "16",
+    "Daily",
+    "Bank",
+    []
+   ]
+  ],
+  "parties": [
+   [
+    "Seller (cash borrower)",
+    "Hargrove Bank, N.A.",
+    "ZZHARGROVEUSBK000065",
+    "HRGVUS33"
+   ],
+   [
+    "Buyer (cash lender)",
+    "Bobwhite Mesa Government Money Fund",
+    "ZZREDBUD01USFD000055",
+    ""
+   ],
+   [
+    "Fund manager, liquidity desk",
+    "Granberry Asset Management",
+    "ZZGRANBE03USX0000050",
+    "GRNBUS33"
+   ],
+   [
+    "Fund custodian",
+    "Bascom Bank and Trust",
+    "ZZBASCOM00USTR000084",
+    "BSCMUS33"
+   ],
+   [
+    "Triparty agent",
+    "The Bank of New York Mellon",
+    "",
+    "RCNEUS22"
+   ],
+   [
+    "CCP (sponsored)",
+    "Fixed Income Clearing Corporation, GSD, member 0991",
+    "",
+    ""
+   ],
+   [
+    "Securities settlement (bilateral)",
+    "Fedwire Securities Service",
+    "",
+    ""
+   ]
+  ],
+  "refs": [
+   [
+    "Bank trade reference",
+    "HRGV-MMREPO-2610280001"
+   ],
+   [
+    "Repo reference",
+    "HRGVRP2610280009"
+   ],
+   [
+    "MT527 sender ref",
+    "HRGVTP2610280009"
+   ],
+   [
+    "Fund payment ref",
+    "GRNB-RP-30441"
+   ],
+   [
+    "Fund triparty account",
+    "TP-0044-GMMF"
+   ],
+   [
+    "Cleared trade, bank",
+    "HRGVRP2610280009B"
+   ],
+   [
+    "Cleared trade, fund",
+    "HRGVRP2610280009G"
+   ],
+   [
+    "Margin payment ref",
+    "HRGV-GSD-CF-261028"
+   ]
+  ]
+ },
+ "trade_file": {
+  "id": "BNK_US/mm-repo",
+  "title": "Repurchase Agreements, Bilateral, Triparty and Sponsored",
+  "cls": "Money Markets",
+  "trade_date": "2026-10-28",
+  "parties": [
+   {
+    "role": "Bank",
+    "registry": "party:exdb",
+    "steps": 18
+   },
+   {
+    "role": "Client",
+    "registry": "lt:ZZREDBUD01USFD000055",
+    "steps": 6,
+    "entity": "lt:ZZREDBUD01USFD000055",
+    "institution_type": "money-market-fund",
+    "basis": "stated"
+   },
+   {
+    "role": "Market",
+    "registry": "party:exdt",
+    "steps": 2,
+    "institution_type": "market",
+    "basis": "assumed"
+   },
+   {
+    "role": "FICC GSD",
+    "registry": "sys:ficc-gsd",
+    "steps": 5
+   },
+   {
+    "role": "Fedwire Securities",
+    "registry": "sys:fedwire-securities",
+    "steps": 2
+   },
+   {
+    "role": "Triparty agent",
+    "registry": "sys:triparty",
+    "steps": 4
+   }
+  ],
+  "references": [
+   {
+    "name": "Bank trade reference",
+    "value": "HRGV-MMREPO-2610280001",
+    "rule": "valid_iso_ref35"
+   },
+   {
+    "name": "CUSIP",
+    "value": "9999T10A9",
+    "rule": "valid_cusip"
+   },
+   {
+    "name": "ISIN",
+    "value": "US99MTTX1A91",
+    "rule": "valid_isin"
+   },
+   {
+    "name": "UETR (cash leg)",
+    "value": "63c99d90-6631-4f23-bbcc-9ec0ad2335c9",
+    "rule": "valid_uetr"
+   },
+   {
+    "name": "IMAD (cash leg)",
+    "value": "20261028HRGVF001000001",
+    "rule": "valid_imad"
+   }
+  ],
+  "econ": [
+   [
+    "Cash",
+    "USD 1,000,000,000",
+    "in",
+    ""
+   ],
+   [
+    "Maturity",
+    "2026-10-29",
+    "der",
+    "overnight"
+   ],
+   [
+    "Collateral allocation, settlement date",
+    "2026-10-28",
+    "in",
+    "stated on the screen: settlement of Collateral allocation"
+   ]
+  ],
+  "dates": {
+   "mat": "2026-10-29",
+   "sx1": "2026-10-28"
+  },
+  "coverage": "inputs and dates",
+  "as_of": "2026-11-23",
+  "party_details": [
+   {
+    "bic": "HRGVUS33",
+    "label": "Seller (cash borrower)",
+    "lei": "ZZHARGROVEUSBK000065",
+    "name": "Hargrove Bank, N.A."
+   },
+   {
+    "label": "Buyer (cash lender)",
+    "lei": "ZZREDBUD01USFD000055",
+    "name": "Bobwhite Mesa Government Money Fund"
+   },
+   {
+    "bic": "GRNBUS33",
+    "label": "Fund manager, liquidity desk",
+    "lei": "ZZGRANBE03USX0000050",
+    "name": "Granberry Asset Management"
+   },
+   {
+    "bic": "BSCMUS33",
+    "label": "Fund custodian",
+    "lei": "ZZBASCOM00USTR000084",
+    "name": "Bascom Bank and Trust"
+   },
+   {
+    "bic": "RCNEUS22",
+    "label": "Triparty agent",
+    "name": "The Bank of New York Mellon"
+   },
+   {
+    "label": "CCP (sponsored)",
+    "name": "Fixed Income Clearing Corporation, GSD, member 0991"
+   },
+   {
+    "label": "Securities settlement (bilateral)",
+    "name": "Fedwire Securities Service"
+   }
+  ],
+  "identifiers": [
+   {
+    "field": "before",
+    "label": "Repo reference",
+    "messages": 7,
+    "pos": [
+     0,
+     0
+    ],
+    "ref": 2,
+    "source": "screen+messages",
+    "steps": [
+     "13t|Fedwire",
+     "14|CDM",
+     "5|CDM",
+     "5|Platform",
+     "8|Platform",
+     "9s|CDM",
+     "9s|FICC"
+    ],
+    "trades": [
+     0,
+     1
+    ],
+    "value": "HRGVRP2610280009"
+   },
+   {
+    "field": "Bank trade reference",
+    "label": "Confirmation ref",
+    "messages": 2,
+    "pos": [
+     1
+    ],
+    "ref": 1,
+    "ref_label": "Bank trade reference",
+    "source": "screen+messages",
+    "steps": [
+     "5|Platform",
+     "8|Platform"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "HRGV-MMREPO-2610280001"
+   },
+   {
+    "field": "MT527 sender ref",
+    "label": "MT527 sender ref",
+    "messages": 2,
+    "pos": [
+     2
+    ],
+    "ref": 3,
+    "source": "screen+messages",
+    "steps": [
+     "5|Platform",
+     "8|Platform"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "HRGVTP2610280009"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "Fund payment ref",
+    "messages": 2,
+    "pos": [
+     3
+    ],
+    "ref": 4,
+    "source": "screen+messages",
+    "steps": [
+     "11t|Fedwire",
+     "14|Fedwire"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "GRNB-RP-30441"
+   },
+   {
+    "label": "Fund triparty account",
+    "pos": [
+     4
+    ],
+    "ref": 5,
+    "source": "screen",
+    "trades": [
+     0
+    ],
+    "value": "TP-0044-GMMF"
+   },
+   {
+    "field": "after[1]",
+    "label": "Cleared trade, bank",
+    "messages": 1,
+    "pos": [
+     1
+    ],
+    "ref": 6,
+    "source": "screen+messages",
+    "steps": [
+     "9s|CDM"
+    ],
+    "trades": [
+     1
+    ],
+    "value": "HRGVRP2610280009B"
+   },
+   {
+    "field": "after[2]",
+    "label": "Cleared trade, fund",
+    "messages": 2,
+    "pos": [
+     2
+    ],
+    "ref": 7,
+    "source": "screen+messages",
+    "steps": [
+     "10s|FICC",
+     "9s|CDM"
+    ],
+    "trades": [
+     1
+    ],
+    "value": "HRGVRP2610280009G"
+   },
+   {
+    "label": "FICC member",
+    "pos": [
+     3
+    ],
+    "source": "screen",
+    "trades": [
+     1
+    ],
+    "value": "0991"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "Margin payment ref",
+    "messages": 1,
+    "pos": [
+     4
+    ],
+    "ref": 8,
+    "source": "screen+messages",
+    "steps": [
+     "10s|Fedwire"
+    ],
+    "trades": [
+     1
+    ],
+    "value": "HRGV-GSD-CF-261028"
+   },
+   {
+    "field": "CUSIP",
+    "label": "CUSIP",
+    "messages": 3,
+    "pos": [
+     0
+    ],
+    "source": "screen+messages",
+    "steps": [
+     "11b|Fedwire Securities",
+     "12b|Fedwire Securities",
+     "12s|Fedwire Securities",
+     "14|Fedwire Securities"
+    ],
+    "trades": [
+     2
+    ],
+    "value": "9999T10A9"
+   },
+   {
+    "field": "Sender reference",
+    "label": "Fedwire Securities ref",
+    "messages": 2,
+    "pos": [
+     1
+    ],
+    "source": "screen+messages",
+    "steps": [
+     "11b|Fedwire Securities",
+     "12b|Fedwire",
+     "12b|Fedwire Securities"
+    ],
+    "trades": [
+     2
+    ],
+    "value": "BRML2026SEC004471"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "10s|Fedwire"
+    ],
+    "value": "20261028HRGVF001005208"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "11t|Fedwire"
+    ],
+    "value": "20261028BSCMF001006114"
+   },
+   {
+    "field": "DbtrAcct",
+    "label": "DbtrAcct",
+    "messages": 2,
+    "source": "messages",
+    "steps": [
+     "11t|Fedwire",
+     "14|Fedwire"
+    ],
+    "value": "0044USDGMMF"
+   },
+   {
+    "field": "CdtrAcct",
+    "label": "CdtrAcct",
+    "messages": 2,
+    "source": "messages",
+    "steps": [
+     "11t|Fedwire",
+     "14|Fedwire"
+    ],
+    "value": "TP-0044-GMMF-CASH"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13t|Fedwire"
+    ],
+    "value": "20261028RCNEF001008812"
+   },
+   {
+    "field": "DbtrAcct",
+    "label": "DbtrAcct",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "13t|Fedwire"
+    ],
+    "value": "TP-HRGV-CASH-01"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|Fedwire"
+    ],
+    "value": "20261029RCNEF001001907"
+   },
+   {
+    "field": "dayCountFraction",
+    "label": "dayCountFraction",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "5|CDM"
+    ],
+    "value": "ACT/360"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "12b|Fedwire"
+    ],
+    "value": "20261028BRMLF001000881"
+   },
+   {
+    "field": "Sender reference",
+    "label": "Sender reference",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "12s|Fedwire Securities"
+    ],
+    "value": "BRML2026SEC004465"
+   },
+   {
+    "field": "Sender reference",
+    "label": "Sender reference",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|Fedwire Securities"
+    ],
+    "value": "BSCM2026SEC010291"
+   },
+   {
+    "field": "Ticket",
+    "label": "Ticket",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "2|Bloomberg"
+    ],
+    "value": "BLOO261028472829"
+   },
+   {
+    "field": "Ticket",
+    "label": "Ticket",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "3|Dealerweb"
+    ],
+    "value": "DEAL261028652647"
+   },
+   {
+    "field": "Ticket",
+    "label": "Ticket",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "7|Dealerweb"
+    ],
+    "value": "DEAL261028313001"
+   }
+  ],
+  "reporting": [],
+  "risk": [
+   {
+    "trade": 0,
+    "measure": "Margin",
+    "text": "102% of the cash, USD 1,020,000,000.00",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 0,
+    "measure": "Revaluation",
+    "text": "Daily by the agent, shortfall reallocated from the seller's account",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 0,
+    "measure": "Rate risk",
+    "text": "One day at 3.91%",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 0,
+    "measure": "Default",
+    "text": "Close-out under the MRA, Bankruptcy Code safe harbor",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 1,
+    "measure": "Counterparty",
+    "text": [
+     "FICC, after novation",
+     "FICC, guaranteed"
+    ],
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 1,
+    "measure": "Clearing fund",
+    "text": "VaR charge plus other components of the Required Fund Deposit",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 1,
+    "measure": "Balance sheet",
+    "text": "Netting of the bank's FICC obligations",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 1,
+    "measure": "Margin",
+    "text": "102% of the cash",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 2,
+    "measure": "Specialness",
+    "text": "Bond trades 21 bp under GC",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 2,
+    "measure": "Margin",
+    "text": "Daily mark to market, calls under the MRA",
+    "tag": "s",
+    "note": ""
+   },
+   {
+    "trade": 2,
+    "measure": "Substitution",
+    "text": "None, specific CUSIP",
+    "tag": "s",
+    "note": ""
+   }
+  ],
+  "settlement": [
+   {
+    "trade": 0,
+    "what": "Collateral allocation",
+    "rail": "BNY triparty",
+    "amount": {
+     "text": "USD 1,020,000,000.00 market value",
+     "currency": "USD",
+     "value": 1020000000
+    },
+    "date": {
+     "text": "10/28/26",
+     "iso": "2026-10-28",
+     "key": "sx1"
+    },
+    "reference": {
+     "text": "MT527 HRGVTP2610280009"
+    }
+   },
+   {
+    "trade": 0,
+    "what": "Collateral unwind",
+    "rail": "BNY triparty",
+    "amount": {
+     "text": "Treasuries back to the bank's box"
+    },
+    "date": {
+     "text": "10/29/26",
+     "iso": "2026-10-29",
+     "key": "mat"
+    },
+    "reference": {
+     "text": "HRGVRP2610280009",
+     "id": true
+    }
+   },
+   {
+    "trade": 1,
+    "what": "Collateral",
+    "rail": "BNY triparty, FICC counterparty of record",
+    "amount": {
+     "text": "USD 1,020,000,000 market value",
+     "currency": "USD",
+     "value": 1020000000
+    },
+    "date": {
+     "text": "10/28/26",
+     "iso": "2026-10-28",
+     "key": "sx1"
+    },
+    "reference": {
+     "text": "HRGVRP2610280009",
+     "id": true
+    }
+   },
+   {
+    "trade": 1,
+    "what": "Net settlement",
+    "rail": "FICC GSD net, Fedwire Securities",
+    "amount": {
+     "text": "one net movement per security"
+    },
+    "date": {
+     "text": "10/29/26",
+     "iso": "2026-10-29",
+     "key": "mat"
+    },
+    "reference": {
+     "text": "member 0991"
+    }
+   },
+   {
+    "trade": 2,
+    "what": "Securities leg, start",
+    "rail": "Fedwire Securities, DVP, 3 transfers",
+    "amount": {
+     "text": "USD 102,000,000 face against USD 100,000,000.00",
+     "currency": "USD",
+     "value": 102000000
+    },
+    "date": {
+     "text": "10/28/26",
+     "iso": "2026-10-28",
+     "key": "sx1"
+    },
+    "reference": {
+     "text": "BRML2026SEC004471",
+     "id": true
+    }
+   },
+   {
+    "trade": 2,
+    "what": "Cash to the bank",
+    "rail": "Fedwire Funds",
+    "amount": {
+     "text": "USD 100,000,000.00",
+     "currency": "USD",
+     "value": 100000000
+    },
+    "date": {
+     "text": "10/28/26",
+     "iso": "2026-10-28",
+     "key": "sx1"
+    },
+    "reference": {
+     "text": "12b|Fedwire"
+    }
+   },
+   {
+    "trade": 2,
+    "what": "Securities leg, end",
+    "rail": "Fedwire Securities, DVP",
+    "amount": {
+     "text": "note back against USD 100,010,194.44"
+    },
+    "date": {
+     "text": "10/29/26",
+     "iso": "2026-10-29",
+     "key": "mat"
+    },
+    "reference": {
+     "text": "CUSIP 9999T10A9"
+    }
+   }
+  ],
+  "messages": {
+   "Term sheet": [
+    {
+     "meta": {
+      "std": "Repo confirmation, SIFMA Master Repurchase Agreement",
+      "fam": "doc",
+      "name": "Term sheet",
+      "code": "Repo confirmation",
+      "title": "The bank confirms the overnight triparty repo to the money market fund",
+      "frm": "Bank (repo desk)",
+      "to": "Money market fund (cash lender)",
+      "note": "Illustrative: the parties, the triparty agent\u2019s name and the reference are fictional. The MT527 to the triparty agent, the Fedwire cash legs and the unwind on October 29 follow; the hedge fund\u2019s special reverse repo (B) has its own confirmation.",
+      "check": "USD 1,000,000,000 \u00d7 3.91% \u00d7 1/360 = USD 108,611.11; repurchase price USD 1,000,108,611.11; collateral 102% \u00d7 USD 1,000,000,000 = USD 1,020,000,000.00; haircut 1 \u2212 1/1.02 = 1.96%; 3.91% \u2212 3.75% ON RRP = 16 bp; 3.91% \u2212 3.90% GC = 1 bp"
+     },
+     "rows": [
+      [
+       "Document",
+       "Repo confirmation",
+       [],
+       "A repo has no term sheet: the master agreement holds the legal terms and each trade is confirmed by its economic terms, sent by the repo desk to the fund on the trade date by platform or email while both sides instruct the triparty agent. This is that confirmation.",
+       "k0"
+      ],
+      [
+       "Seller",
+       "Hargrove Bank, N.A.",
+       [],
+       "The cash borrower: it sells the securities today and buys them back tomorrow",
+       "k1"
+      ],
+      [
+       "Buyer",
+       "Bobwhite Mesa Government Money Fund",
+       [],
+       "The cash lender: it holds the securities as collateral overnight",
+       "k2"
+      ],
+      [
+       "Agreement",
+       "{0}",
+       [
+        "issue/3"
+       ],
+       "The master agreement sets margin, substitution, income, default and close-out; each trade adds only its economic terms",
+       "k3"
+      ],
+      [
+       "Triparty Agent",
+       "The Bank of New York Mellon (BNY), under the parties\u2019 triparty custodial agreement",
+       [],
+       "The agent values the collateral, allocates it from the Seller\u2019s account to the Buyer\u2019s and unwinds the trade the next morning",
+       "k4"
+      ],
+      [
+       "Purchase Date",
+       "Wednesday, {0:long}",
+       [
+        "econ:Collateral allocation, settlement date"
+       ],
+       "The start leg: the cash moves against the collateral",
+       "k5"
+      ],
+      [
+       "Repurchase Date",
+       "Thursday, {0:long}",
+       [
+        "econ:Maturity"
+       ],
+       "Overnight; most of the cash rolls into a new repo the same afternoon",
+       "k6"
+      ],
+      [
+       "Purchase Price",
+       "{0}.00",
+       [
+        "econ:Cash"
+       ],
+       "The cash the fund lends",
+       "k7"
+      ],
+      [
+       "Pricing Rate",
+       "{0}",
+       [
+        "issue/5"
+       ],
+       "A basis point over GC (SOFR) at 3.90%, enough to win the fund\u2019s cash from the other dealers; the Federal Reserve\u2019s ON RRP rate of 3.75% is well below the market",
+       "k8"
+      ],
+      [
+       "Price Differential",
+       "{0}",
+       [
+        "issue/6"
+       ],
+       "The repo interest: 1,000,000,000 \u00d7 3.91% \u00d7 1/360",
+       "k9"
+      ],
+      [
+       "Repurchase Price",
+       "{0}",
+       [
+        "issue/7"
+       ],
+       "What the Seller pays back on the close leg",
+       "k10"
+      ],
+      [
+       "Purchased Securities",
+       "US Treasury bills, notes and bonds, general collateral, from the eligibility schedule agreed with the agent",
+       [],
+       "The Seller names no CUSIPs: the agent picks eligible Treasuries from its account",
+       "k11"
+      ],
+      [
+       "Market Value at Start",
+       "{0}",
+       [
+        "issue/9"
+       ],
+       "The collateral\u2019s value: the purchase price times the margin ratio",
+       "k12"
+      ],
+      [
+       "Margin Percentage",
+       "{0}",
+       [
+        "issue/10"
+       ],
+       "Collateral worth 102% of the cash: a haircut of 1.96% of the collateral value",
+       "k13"
+      ],
+      [
+       "Margin Maintenance",
+       "Collateral revalued daily by the agent; any shortfall reallocated from the Seller\u2019s account",
+       [],
+       "In triparty the agent restores the margin automatically; bilaterally either party would call it under the agreement",
+       "k14"
+      ],
+      [
+       "Substitution",
+       "Permitted during the day, through the agent",
+       [],
+       "The Seller can take back a security it needs if the agent replaces it with eligible collateral of equal value",
+       "k15"
+      ],
+      [
+       "Income",
+       "Coupons on the Purchased Securities go to the Seller",
+       [],
+       "The Seller stays the economic owner; the Buyer passes on any coupon it receives",
+       "k16"
+      ],
+      [
+       "Cash Settlement",
+       "{0}",
+       [
+        "issue/14"
+       ],
+       "Triparty settles in the afternoon and unwinds in the morning",
+       "k17"
+      ],
+      [
+       "Clearing",
+       "Not cleared; the same trade can be done as a sponsored repo at FICC",
+       [],
+       "Under the SEC\u2019s Treasury clearing mandate, eligible repo of FICC members is to be cleared from June 2027",
+       "k18"
+      ],
+      [
+       "Fund Treatment",
+       "{0}",
+       [
+        "issue/16"
+       ],
+       "The fund may treat the exposure as one to the collateral, not to the dealer",
+       "k19"
+      ],
+      [
+       "Default",
+       "Close-out under the agreement; the Bankruptcy Code safe harbor for repurchase agreements",
+       [],
+       "If the Seller fails the fund sells the securities and claims any shortfall",
+       "k20"
+      ],
+      [
+       "Governing Law",
+       "New York law",
+       [],
+       "The law of the master agreement",
+       "k21"
+      ]
+     ],
+     "lines": [
+      [
+       "HARGROVE BANK, N.A., REPO DESK",
+       []
+      ],
+      [
+       "Confirmation of Repurchase Transaction under the Master",
+       []
+      ],
+      [
+       "Repurchase Agreement",
+       []
+      ],
+      [
+       "{0} Overnight Triparty Repo against US Treasury",
+       [
+        "econ:Cash"
+       ]
+      ],
+      [
+       "Securities at 3.91%",
+       []
+      ],
+      [
+       "Trade date Wednesday, {0:long}; reference",
+       [
+        "econ:Collateral allocation, settlement date"
+       ]
+      ],
+      [
+       "{0}",
+       [
+        "identifiers/0/value"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Parties and Agreement",
+       []
+      ],
+      [
+       "Seller                 Hargrove Bank, N.A.",
+       []
+      ],
+      [
+       "Buyer                  Bobwhite Mesa Government Money Fund",
+       []
+      ],
+      [
+       "Agreement              SIFMA Master Repurchase Agreement",
+       []
+      ],
+      [
+       "                       (September 1996 version), with its",
+       []
+      ],
+      [
+       "                       annexes",
+       []
+      ],
+      [
+       "Triparty Agent         The Bank of New York Mellon, under the parties\u2019",
+       []
+      ],
+      [
+       "                       triparty custodial agreement",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Economic Terms",
+       []
+      ],
+      [
+       "Purchase Date          Wednesday, {0:long}",
+       [
+        "econ:Collateral allocation, settlement date"
+       ]
+      ],
+      [
+       "Repurchase Date        Thursday, {0:long}",
+       [
+        "econ:Maturity"
+       ]
+      ],
+      [
+       "Purchase Price         {0}.00",
+       [
+        "econ:Cash"
+       ]
+      ],
+      [
+       "Pricing Rate           {0}",
+       [
+        "issue/5"
+       ]
+      ],
+      [
+       "Price Differential     {0}",
+       [
+        "issue/6"
+       ]
+      ],
+      [
+       "Repurchase Price       {0}",
+       [
+        "issue/7"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Collateral and Margin",
+       []
+      ],
+      [
+       "Purchased Securities   US Treasury bills, notes and bonds,",
+       []
+      ],
+      [
+       "                       general collateral, from the eligibility",
+       []
+      ],
+      [
+       "                       schedule agreed with the agent",
+       []
+      ],
+      [
+       "Market Value at Start  USD 1,020,000,000.00, accrued interest",
+       []
+      ],
+      [
+       "                       included",
+       []
+      ],
+      [
+       "Margin Percentage      {0}",
+       [
+        "issue/10"
+       ]
+      ],
+      [
+       "Margin Maintenance     Collateral revalued daily by the agent;",
+       []
+      ],
+      [
+       "                       any shortfall reallocated from the",
+       []
+      ],
+      [
+       "                       Seller\u2019s account",
+       []
+      ],
+      [
+       "Substitution           Permitted during the day, through the",
+       []
+      ],
+      [
+       "                       agent",
+       []
+      ],
+      [
+       "Income                 Coupons on the Purchased Securities go to",
+       []
+      ],
+      [
+       "                       the Seller",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Settlement and Other Terms",
+       []
+      ],
+      [
+       "Cash Settlement        Fedwire Funds: the fund\u2019s cash to its",
+       []
+      ],
+      [
+       "                       triparty account on October 28; the",
+       []
+      ],
+      [
+       "                       Repurchase Price back on October 29",
+       []
+      ],
+      [
+       "Clearing               Not cleared; the same trade can be done",
+       []
+      ],
+      [
+       "                       as a sponsored repo at FICC",
+       []
+      ],
+      [
+       "Fund Treatment         A repo fully collateralized by government",
+       []
+      ],
+      [
+       "                       securities, under Rule 2a-7",
+       []
+      ],
+      [
+       "Default                Close-out under the agreement; the",
+       []
+      ],
+      [
+       "                       Bankruptcy Code safe harbor for",
+       []
+      ],
+      [
+       "                       repurchase agreements",
+       []
+      ],
+      [
+       "Governing Law          New York law",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "This confirmation supplements and forms part of the Master",
+       []
+      ],
+      [
+       "Repurchase Agreement between Seller and Buyer; in the event of a",
+       []
+      ],
+      [
+       "conflict, this confirmation prevails for this Transaction.",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Please report any discrepancy on the trade date; the triparty",
+       []
+      ],
+      [
+       "agent\u2019s allocation report shows the securities held for the",
+       []
+      ],
+      [
+       "Buyer.",
+       []
+      ]
+     ]
+    }
+   ],
+   "Allocation report": [
+    {
+     "meta": {
+      "std": "Illustrative layout of the triparty agent\u2019s allocation report",
+      "fam": "doc",
+      "name": "Allocation report",
+      "code": "Allocation report",
+      "title": "BNY allocates USD 1,020,000,000 of Treasuries to the bank\u2019s USD 1 billion overnight repo",
+      "frm": "Triparty agent",
+      "to": "Both sides (provider and receiver)",
+      "note": "Tomorrow the agent unwinds the repo: the cash plus interest goes back to the lender and the securities to the dealer, or the trade rolls and the collateral is reallocated.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Agent",
+       "BNY",
+       [],
+       "The triparty agent: it holds both sides\u2019 accounts, selects the collateral and moves cash and securities on its own books",
+       "k0"
+      ],
+      [
+       "Report",
+       "allocation, end of day",
+       [],
+       "Sent to both sides after the day\u2019s allocation and substitutions; the same data goes out as the MT569 statement",
+       "k1"
+      ],
+      [
+       "Provider",
+       "Hargrove Bank",
+       [],
+       "The dealer borrows the cash and gives the collateral",
+       "k2"
+      ],
+      [
+       "Receiver",
+       "BOBWHITE MESA GOVERNMENT MONEY FUND",
+       [],
+       "The cash lender: a money market fund or a securities lender\u2019s cash reinvestment",
+       "k3"
+      ],
+      [
+       "Deal",
+       "overnight",
+       [],
+       "Both sides instructed the same terms; the agent matched them",
+       "k4"
+      ],
+      [
+       "Cash",
+       "{0}.00 at 3.91%",
+       [
+        "econ:Cash"
+       ],
+       "The cash lent and the repo rate (illustrative)",
+       "k5"
+      ],
+      [
+       "Repurchase",
+       "{0}",
+       [
+        "issue/7"
+       ],
+       "Cash plus one day of interest: 1,000,000,000.00 \u00d7 3.91% / 360",
+       "k6"
+      ],
+      [
+       "Schedule",
+       "US Treasuries, margin {0}",
+       [
+        "issue/10"
+       ],
+       "The eligible collateral and margin the two sides agreed, set up in the agent\u2019s system",
+       "k7"
+      ],
+      [
+       "Collateral 1",
+       "600,000,000 face",
+       [],
+       "US TREASURY NOTE 4.625 15AUG2036 at 98.43 including accrued (illustrative): 590,580,000.00",
+       "k8"
+      ],
+      [
+       "Collateral 2",
+       "421,000,000 face",
+       [],
+       "US TREASURY NOTE 4.50 31OCT2028 at 102.02 including accrued (illustrative): 429,504,200.00",
+       "k9"
+      ],
+      [
+       "Required value",
+       "USD 1,020,000,000.00",
+       [],
+       "The cash times 102%: the margin protects the lender if the dealer fails",
+       "k10"
+      ],
+      [
+       "Allocated market value",
+       "USD 1,020,084,200.00",
+       [],
+       "Market value of the allocation, the second line sized to cover the requirement",
+       "k11"
+      ],
+      [
+       "Excess",
+       "USD 84,200.00",
+       [],
+       "Rounding of the last line to whole 100,000 face",
+       "k12"
+      ],
+      [
+       "Settlement",
+       "agent\u2019s books",
+       [],
+       "Maturing trades unwind and new trades settle on the agent\u2019s books at 3:30 p.m. ET; the dealer substitutes collateral through the day",
+       "k13"
+      ]
+     ],
+     "lines": [
+      [
+       "BNY   US TRI-PARTY REPO",
+       []
+      ],
+      [
+       "COLLATERAL ALLOCATION, END OF DAY      Wednesday, {0:long}",
+       [
+        "econ:Collateral allocation, settlement date"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Provider      HARGROVE BANK          account HRGV-TP-0001",
+       []
+      ],
+      [
+       "Receiver      BOBWHITE MESA GOVERNMENT MONEY FUND      account {0}",
+       [
+        "identifiers/4/value"
+       ]
+      ],
+      [
+       "Deal          {0}  overnight, {1} to {2}",
+       [
+        "identifiers/0/value",
+        "econ:Collateral allocation, settlement date",
+        "econ:Maturity"
+       ]
+      ],
+      [
+       "Cash          {0}.00 at 3.91%, actual/360",
+       [
+        "econ:Cash"
+       ]
+      ],
+      [
+       "Repurchase    {0}  (interest 108,611.11)",
+       [
+        "issue/7"
+       ]
+      ],
+      [
+       "Schedule      US Treasuries, margin {0}",
+       [
+        "issue/10"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "ALLOCATED COLLATERAL",
+       []
+      ],
+      [
+       "  CUSIP         Description",
+       []
+      ],
+      [
+       "                          Face    Price     Market value",
+       []
+      ],
+      [
+       "  {0}     US TREASURY NOTE 4.625 15AUG2036",
+       [
+        "references/1/value"
+       ]
+      ],
+      [
+       "                   600,000,000   98.43    590,580,000.00",
+       []
+      ],
+      [
+       "  9999T02A9     US TREASURY NOTE 4.50 31OCT2028",
+       []
+      ],
+      [
+       "                   421,000,000   102.02   429,504,200.00",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Required value ({0} of the cash)       1,020,000,000.00",
+       [
+        "issue/10"
+       ]
+      ],
+      [
+       "Allocated market value                  1,020,084,200.00",
+       []
+      ],
+      [
+       "Excess                                         84,200.00",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Maturing trades unwind and new trades settle on the agent\u2019s books",
+       []
+      ],
+      [
+       "at 3:30 p.m. ET; the dealer substitutes collateral through the day",
+       []
+      ]
+     ]
+    },
+    {
+     "meta": {
+      "std": "Illustrative layout of the triparty agent\u2019s allocation report",
+      "fam": "doc",
+      "name": "Allocation report",
+      "code": "Allocation report",
+      "title": "BNY allocates USD 1,020,000,000 of Treasuries to the bank\u2019s USD 1 billion overnight repo",
+      "frm": "Triparty agent",
+      "to": "Both sides (provider and receiver)",
+      "note": "Tomorrow the agent unwinds the repo: the cash plus interest goes back to the lender and the securities to the dealer, or the trade rolls and the collateral is reallocated.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Agent",
+       "BNY",
+       [],
+       "The triparty agent: it holds both sides\u2019 accounts, selects the collateral and moves cash and securities on its own books",
+       "k0"
+      ],
+      [
+       "Report",
+       "allocation, end of day",
+       [],
+       "Sent to both sides after the day\u2019s allocation and substitutions; the same data goes out as the MT569 statement",
+       "k1"
+      ],
+      [
+       "Provider",
+       "Hargrove Bank",
+       [],
+       "The dealer borrows the cash and gives the collateral",
+       "k2"
+      ],
+      [
+       "Receiver",
+       "BOBWHITE MESA GOVERNMENT MONEY FUND",
+       [],
+       "The cash lender: a money market fund or a securities lender\u2019s cash reinvestment",
+       "k3"
+      ],
+      [
+       "Deal",
+       "overnight",
+       [],
+       "Both sides instructed the same terms; the agent matched them",
+       "k4"
+      ],
+      [
+       "Cash",
+       "{0}.00 at 3.91%",
+       [
+        "econ:Cash"
+       ],
+       "The cash lent and the repo rate (illustrative)",
+       "k5"
+      ],
+      [
+       "Repurchase",
+       "{0}",
+       [
+        "issue/7"
+       ],
+       "Cash plus one day of interest: 1,000,000,000.00 \u00d7 3.91% / 360",
+       "k6"
+      ],
+      [
+       "Schedule",
+       "US Treasuries, margin {0}",
+       [
+        "issue/10"
+       ],
+       "The eligible collateral and margin the two sides agreed, set up in the agent\u2019s system",
+       "k7"
+      ],
+      [
+       "Collateral 1",
+       "600,000,000 face",
+       [],
+       "US TREASURY NOTE 4.625 15AUG2036 at 98.43 including accrued (illustrative): 590,580,000.00",
+       "k8"
+      ],
+      [
+       "Collateral 2",
+       "421,000,000 face",
+       [],
+       "US TREASURY NOTE 4.50 31OCT2028 at 102.02 including accrued (illustrative): 429,504,200.00",
+       "k9"
+      ],
+      [
+       "Required value",
+       "USD 1,020,000,000.00",
+       [],
+       "The cash times 102%: the margin protects the lender if the dealer fails",
+       "k10"
+      ],
+      [
+       "Allocated market value",
+       "USD 1,020,084,200.00",
+       [],
+       "Market value of the allocation, the second line sized to cover the requirement",
+       "k11"
+      ],
+      [
+       "Excess",
+       "USD 84,200.00",
+       [],
+       "Rounding of the last line to whole 100,000 face",
+       "k12"
+      ],
+      [
+       "Settlement",
+       "agent\u2019s books",
+       [],
+       "Maturing trades unwind and new trades settle on the agent\u2019s books at 3:30 p.m. ET; the dealer substitutes collateral through the day",
+       "k13"
+      ]
+     ],
+     "lines": [
+      [
+       "BNY   US TRI-PARTY REPO",
+       []
+      ],
+      [
+       "COLLATERAL ALLOCATION, END OF DAY      Wednesday, {0:long}",
+       [
+        "econ:Collateral allocation, settlement date"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Provider      HARGROVE BANK          account HRGV-TP-0001",
+       []
+      ],
+      [
+       "Receiver      FICC, SPONSORED: BOBWHITE MESA GOVERNMENT MONEY FUND, {0}",
+       [
+        "identifiers/4/value"
+       ]
+      ],
+      [
+       "Deal          {0}  overnight, {1} to {2}",
+       [
+        "identifiers/0/value",
+        "econ:Collateral allocation, settlement date",
+        "econ:Maturity"
+       ]
+      ],
+      [
+       "Cash          {0}.00 at 3.91%, actual/360",
+       [
+        "econ:Cash"
+       ]
+      ],
+      [
+       "Repurchase    {0}  (interest 108,611.11)",
+       [
+        "issue/7"
+       ]
+      ],
+      [
+       "Schedule      US Treasuries, margin {0}",
+       [
+        "issue/10"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "ALLOCATED COLLATERAL",
+       []
+      ],
+      [
+       "  CUSIP         Description",
+       []
+      ],
+      [
+       "                          Face    Price     Market value",
+       []
+      ],
+      [
+       "  {0}     US TREASURY NOTE 4.625 15AUG2036",
+       [
+        "references/1/value"
+       ]
+      ],
+      [
+       "                   600,000,000   98.43    590,580,000.00",
+       []
+      ],
+      [
+       "  9999T02A9     US TREASURY NOTE 4.50 31OCT2028",
+       []
+      ],
+      [
+       "                   421,000,000   102.02   429,504,200.00",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Required value ({0} of the cash)       1,020,000,000.00",
+       [
+        "issue/10"
+       ]
+      ],
+      [
+       "Allocated market value                  1,020,084,200.00",
+       []
+      ],
+      [
+       "Excess                                         84,200.00",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Maturing trades unwind and new trades settle on the agent\u2019s books",
+       []
+      ],
+      [
+       "at 3:30 p.m. ET; the dealer substitutes collateral through the day",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  "issue": [
+   [
+    "Document",
+    "Repo confirmation",
+    "A repo has no term sheet: the master agreement holds the legal terms and each trade is confirmed by its economic terms, sent by the repo desk to the fund on the trade date by platform or email while both sides instruct the triparty agent. This is that confirmation."
+   ],
+   [
+    "Seller",
+    "Hargrove Bank, N.A.",
+    "The cash borrower: it sells the securities today and buys them back tomorrow"
+   ],
+   [
+    "Buyer",
+    "Bobwhite Mesa Government Money Fund",
+    "The cash lender: it holds the securities as collateral overnight"
+   ],
+   [
+    "Agreement",
+    "SIFMA Master Repurchase Agreement (September 1996 version), with its annexes",
+    "The master agreement sets margin, substitution, income, default and close-out; each trade adds only its economic terms"
+   ],
+   [
+    "Triparty Agent",
+    "The Bank of New York Mellon (BNY), under the parties\u2019 triparty custodial agreement",
+    "The agent values the collateral, allocates it from the Seller\u2019s account to the Buyer\u2019s and unwinds the trade the next morning"
+   ],
+   [
+    "Pricing Rate",
+    "3.91% per annum, Actual/360",
+    "A basis point over GC (SOFR) at 3.90%, enough to win the fund\u2019s cash from the other dealers; the Federal Reserve\u2019s ON RRP rate of 3.75% is well below the market"
+   ],
+   [
+    "Price Differential",
+    "USD 108,611.11",
+    "The repo interest: 1,000,000,000 \u00d7 3.91% \u00d7 1/360"
+   ],
+   [
+    "Repurchase Price",
+    "USD 1,000,108,611.11",
+    "What the Seller pays back on the close leg"
+   ],
+   [
+    "Purchased Securities",
+    "US Treasury bills, notes and bonds, general collateral, from the eligibility schedule agreed with the agent",
+    "The Seller names no CUSIPs: the agent picks eligible Treasuries from its account"
+   ],
+   [
+    "Market Value at Start",
+    "USD 1,020,000,000.00, accrued interest included",
+    "The collateral\u2019s value: the purchase price times the margin ratio"
+   ],
+   [
+    "Margin Percentage",
+    "102%",
+    "Collateral worth 102% of the cash: a haircut of 1.96% of the collateral value"
+   ],
+   [
+    "Margin Maintenance",
+    "Collateral revalued daily by the agent; any shortfall reallocated from the Seller\u2019s account",
+    "In triparty the agent restores the margin automatically; bilaterally either party would call it under the agreement"
+   ],
+   [
+    "Substitution",
+    "Permitted during the day, through the agent",
+    "The Seller can take back a security it needs if the agent replaces it with eligible collateral of equal value"
+   ],
+   [
+    "Income",
+    "Coupons on the Purchased Securities go to the Seller",
+    "The Seller stays the economic owner; the Buyer passes on any coupon it receives"
+   ],
+   [
+    "Cash Settlement",
+    "Fedwire Funds: the fund\u2019s cash to its triparty account on October 28; the Repurchase Price back on October 29",
+    "Triparty settles in the afternoon and unwinds in the morning"
+   ],
+   [
+    "Clearing",
+    "Not cleared; the same trade can be done as a sponsored repo at FICC",
+    "Under the SEC\u2019s Treasury clearing mandate, eligible repo of FICC members is to be cleared from June 2027"
+   ],
+   [
+    "Fund Treatment",
+    "A repo fully collateralized by government securities, under Rule 2a-7",
+    "The fund may treat the exposure as one to the collateral, not to the dealer"
+   ],
+   [
+    "Default",
+    "Close-out under the agreement; the Bankruptcy Code safe harbor for repurchase agreements",
+    "If the Seller fails the fund sells the securities and claims any shortfall"
+   ],
+   [
+    "Governing Law",
+    "New York law",
+    "The law of the master agreement"
+   ]
+  ]
+ },
+ "amendable_fields": [
+  {
+   "field": "n",
+   "label": "Cash",
+   "value": "USD 1,000,000,000",
+   "format": "usd0"
+  }
+ ],
+ "trade_file_matches_spec": true,
+ "disclaimer": "Illustrative: all trades, firms, prices and figures in the Atlas are examples, not market data. Documentation by Ferr\u00e9ol de Naurois, atlas.naurois.net.",
+ "_snapshot": {
+  "fetched": "2026-12-12",
+  "tool": "atlas_trade_screen",
+  "institution": "BNK",
+  "jurisdiction": "us"
+ }
+}

@@ -1,0 +1,3138 @@
+{
+ "id": "fx-forward",
+ "name": "FX Forward",
+ "title": "FX Forward, 6-Month Outright",
+ "institution": "Banks",
+ "jurisdiction": "United States",
+ "page": "BNK_US",
+ "url": "https://atlas.naurois.net/Flows/BNK/FinMktsAtlas_Flows_BNK_US.html#fx-forward",
+ "source": "The screen is the one the site shows: the authored terms joined with the trade file (parties, identifiers, lifecycle) and the schedules computed from it. The trade file is returned with it; amendable_fields lists what atlas_trade_amend recomputes.",
+ "screen": {
+  "trades": [
+   {
+    "tpl": "fxcash",
+    "name": "EUR/USD 6-month outright forward, client buys EUR 10,000,000",
+    "status": "Live, value 04/30/27",
+    "persp": [
+     "Hargrove Bank",
+     "Mattox Industries"
+    ],
+    "side": [
+     "Sell EUR 10,000,000 at 1.1253",
+     "Buy EUR 10,000,000 at 1.1253"
+    ],
+    "head": [
+     [
+      "Amount",
+      "EUR 10,000,000"
+     ],
+     [
+      "Forward rate",
+      "1.1253"
+     ],
+     [
+      "Traded",
+      "10/28/26 10:15 ET"
+     ],
+     [
+      "Value",
+      "04/30/27"
+     ],
+     [
+      "Settlement",
+      "Gross, T2 and Fedwire"
+     ]
+    ],
+    "blocks": [
+     {
+      "h": "Amounts",
+      "rows": [
+       [
+        "Client buys",
+        "EUR 10,000,000.00",
+        "s",
+        ""
+       ],
+       [
+        "Client sells",
+        "USD 11,253,000.00",
+        "d",
+        "10,000,000 \u00d7 1.1253"
+       ],
+       [
+        "EUR paid to",
+        "Kimbrough Bank, Frankfurt, MTTX-EUR-4410",
+        "s",
+        ""
+       ],
+       [
+        "USD paid to",
+        "Hargrove Bank, New York, Fedwire or CHIPS",
+        "s",
+        ""
+       ],
+       [
+        "Purpose",
+        "Hedge of components from a German supplier, payable April 2027",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Dates",
+      "rows": [
+       [
+        "Trade date",
+        "10/28/26",
+        "s",
+        ""
+       ],
+       [
+        "Spot date",
+        "10/30/26",
+        "d",
+        "trade date + 2 business days, NY and TARGET"
+       ],
+       [
+        "Value date",
+        "04/30/27",
+        "d",
+        "spot date + 6 months, Modified Following"
+       ],
+       [
+        "Calendars",
+        "New York and TARGET",
+        "s",
+        ""
+       ]
+      ]
+     },
+     {
+      "h": "Pricing",
+      "rows": [
+       [
+        "Spot",
+        "1.1170 / 1.1171",
+        "i",
+        "EBS, Refinitiv Matching, bank streams"
+       ],
+       [
+        "6-month points",
+        "+77 / +79",
+        "i",
+        "USD rates 4.05% above EUR rates 2.65%"
+       ],
+       [
+        "Market outright",
+        "1.1247 / 1.1250",
+        "d",
+        "spot + points / 10,000"
+       ],
+       [
+        "Margin",
+        "3 pips, USD 3,000.00",
+        "d",
+        "10,000,000 \u00d7 0.0003, includes the credit charge"
+       ],
+       [
+        "Client rate",
+        "1.1253",
+        "d",
+        "market offer 1.1250 + 0.0003"
+       ],
+       [
+        "Mid-market mark",
+        "\u2212USD 4,408.74 for the client",
+        "s",
+        ""
+       ]
+      ]
+     }
+    ],
+    "ids": [
+     [
+      "Bank reference",
+      "FXF2610280001"
+     ],
+     [
+      "Common ref (MT300 22C)",
+      "HRGV301253MTTX30"
+     ],
+     [
+      "UTI",
+      "ZZHARGROVEUSBK000065 + FXF2610280001"
+     ],
+     [
+      "Hedge reference",
+      "FXF2610280002"
+     ],
+     [
+      "Hedge common ref",
+      "HRGV301125VRNX20"
+     ]
+    ],
+    "flows": {
+     "cols": [
+      "Date",
+      "Event",
+      "Amount"
+     ],
+     "dirs": [
+      null,
+      null,
+      "*"
+     ],
+     "rows": [
+      [
+       "04/30/27",
+       "EUR to Mattox Industries, T2",
+       "EUR 10,000,000.00"
+      ],
+      [
+       "04/30/27",
+       "USD from Mattox Industries, Fedwire",
+       "USD 11,253,000.00"
+      ],
+      [
+       "04/30/27",
+       "Hedge: EUR from Banque Vernoux, T2",
+       "EUR 10,000,000.00"
+      ],
+      [
+       "04/30/27",
+       "Hedge: USD to Banque Vernoux, Fedwire",
+       "USD 11,250,000.00"
+      ]
+     ],
+     "rdirs": [
+      "-",
+      "+",
+      "+",
+      "-"
+     ]
+    },
+    "flownote": "Nothing moves before the value date. The EUR legs of the client trade and the hedge net to nil on the bank's Frankfurt nostro; the USD 3,000 margin remains.",
+    "risk": [
+     [
+      "Credit exposure",
+      "Six months of potential future exposure within the client's line",
+      "s",
+      ""
+     ],
+     [
+      "Collateral",
+      "None, uncollateralized credit line",
+      "s",
+      ""
+     ],
+     [
+      "Mark to market",
+      "Daily against the forward curve; CVA monitored",
+      "s",
+      ""
+     ],
+     [
+      "Market risk",
+      [
+       "Flat, hedged at 1.1250",
+       "Long EUR 10,000,000 forward, hedge of a payable"
+      ],
+      "s",
+      ""
+     ],
+     [
+      "Settlement risk",
+      "EUR 10,000,000 gross on the value date",
+      "s",
+      ""
+     ]
+    ],
+    "settle": [
+     [
+      "Nostro statement, EUR",
+      "MT950 and camt.053, HRGVNY-EUR-0001",
+      "EUR 10,000,000.00 in and out, nets to nil",
+      "04/30/27",
+      "STM2704300084, T2-0430-30122, T2-0430-30141"
+     ]
+    ],
+    "report": [
+     [
+      "SDR",
+      "Swap creation data, CFTC Parts 43 and 45, bank as reporting counterparty",
+      "10/28/26",
+      "FXF2610280001"
+     ],
+     [
+      "SDR",
+      "Daily valuation until the value date",
+      "daily",
+      ""
+     ],
+     [
+      "Clearing and SEF",
+      "Exempt under the Treasury determination",
+      "",
+      ""
+     ]
+    ],
+    "docs": [
+     [
+      "Term sheet",
+      "Indicative terms",
+      "ts"
+     ],
+     [
+      "Execution",
+      "CDM execution event",
+      "5|CDM"
+     ],
+     [
+      "Confirmation",
+      "MT300 to Mattox Industries",
+      "9|MT300"
+     ],
+     [
+      "Contract formation",
+      "CDM, ISDA confirmation",
+      "9|CDM"
+     ],
+     [
+      "Hedge confirmation",
+      "MT300 to Banque Vernoux",
+      "10|MT300"
+     ],
+     [
+      "EUR payment",
+      "pacs.008 over T2",
+      "14|T2"
+     ],
+     [
+      "Settlement event",
+      "CDM transfer, trade matured",
+      "14|CDM"
+     ],
+     [
+      "USD receipt",
+      "pacs.008 over Fedwire",
+      "15|Fedwire"
+     ],
+     [
+      "Nostro statement",
+      "MT950, EUR nostro",
+      "17|MT950"
+     ],
+     [
+      "RFQ deal",
+      "FXall RFQ, done at 1.1253",
+      "5|RFQ platform"
+     ],
+     [
+      "Recorded line",
+      "Voice deal at 1.1253",
+      "5|Voice"
+     ],
+     [
+      "Hedge",
+      "Brokered outright with Banque Vernoux at 1.1250",
+      "7|Interdealer broker"
+     ],
+     [
+      "Master agreement",
+      "ISDA 2002 dated June 16, 2025, no CSA; 1998 FX Definitions",
+      ""
+     ],
+     [
+      "Swap data report",
+      "Part 45, UTI ZZHARGROVEUSBK000065FXF2610280001",
+      "11|SDR"
+     ],
+     [
+      "Valuation",
+      "Month-end mark, no CSA",
+      "13|Email"
+     ]
+    ],
+    "view": "dealer"
+   }
+  ],
+  "pay": [
+   [
+    "The bank pays EUR 10,000,000 to Mattox Industries through T2",
+    "T2 (TARGET), pacs.008",
+    "EUR 10,000,000.00",
+    "04/30/27",
+    "UETR 1f67ab83-47ef-4fa3-9d41-fedaac784b89; Msg ID HRGV20270430T200118",
+    "Bank\u2019s Frankfurt branch (its EUR nostro) \u2192 Corporate\u2019s bank, Frankfurt branch",
+    [
+     "-",
+     "+"
+    ],
+    "14|pacs.008"
+   ],
+   [
+    "Mattox Industries pays USD 11,253,000 over Fedwire",
+    "Fedwire Funds, pacs.008",
+    "USD 11,253,000.00",
+    "04/30/27",
+    "UETR 27cbb80f-46e6-4506-8cfd-51aed2cd0528; IMAD KMBR20270430FW03318",
+    "Corporate\u2019s bank, for Mattox Industries \u2192 Bank",
+    [
+     "+",
+     "-"
+    ],
+    "15|Fedwire"
+   ],
+   [
+    "Banque Vernoux delivers the EUR of the hedge outright",
+    "T2 (TARGET), pacs.009",
+    "EUR 10,000,000.00",
+    "04/30/27",
+    "UETR 70dba105-8df3-49b1-9766-91658f95a490; Msg ID VRNX20270430T201544",
+    "Hedge counterparty\u2019s Frankfurt branch \u2192 Bank\u2019s Frankfurt branch",
+    [
+     "+",
+     ""
+    ],
+    "16|pacs.009"
+   ],
+   [
+    "The bank pays USD 11,250,000 for the hedge over Fedwire",
+    "Fedwire Funds, pacs.009",
+    "USD 11,250,000.00",
+    "04/30/27",
+    "UETR fd97ab0a-ad9a-498f-bfe9-c8546b2cb1d7; IMAD HRGV20270430FW00812",
+    "Bank \u2192 Hedge counterparty\u2019s New York branch",
+    [
+     "-",
+     ""
+    ],
+    "16|pacs.009"
+   ]
+  ],
+  "life": [
+   [
+    "10/28/26 10:14",
+    "1",
+    "Request for quote",
+    "Client \u2192 Bank",
+    [
+     "1|Voice",
+     "1|Chat",
+     "1|RFQ platform"
+    ]
+   ],
+   [
+    "10/28/26 10:14",
+    "2",
+    "Credit check",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26 10:15",
+    "3",
+    "Market prices",
+    "Bank \u2192 Market",
+    [
+     "3|Interdealer broker"
+    ]
+   ],
+   [
+    "10/28/26 10:15",
+    "4",
+    "Quote",
+    "Bank \u2192 Client",
+    [
+     "4|Voice",
+     "4|Chat",
+     "4|RFQ platform"
+    ]
+   ],
+   [
+    "10/28/26 10:15",
+    "5",
+    "Deal done",
+    "Client \u2192 Bank",
+    [
+     "5|Voice",
+     "5|Chat",
+     "5|RFQ platform",
+     "5|CDM"
+    ]
+   ],
+   [
+    "10/28/26 10:15",
+    "6",
+    "Trade captured in the front-office system",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26",
+    "7",
+    "Hedge the outright",
+    "Bank \u2192 Market",
+    [
+     "7|Interdealer broker",
+     "7|ECN",
+     "7|Voice"
+    ]
+   ],
+   [
+    "10/28/26",
+    "8",
+    "Trade and hedge booked",
+    "Bank",
+    []
+   ],
+   [
+    "10/28/26",
+    "9",
+    "Confirmation",
+    "Bank \u2192 Client",
+    [
+     "9|MT300",
+     "9|Platform",
+     "9|CDM"
+    ]
+   ],
+   [
+    "10/28/26",
+    "10",
+    "Confirmation",
+    "Bank \u2192 Market",
+    [
+     "10|MT300"
+    ]
+   ],
+   [
+    "10/28/26",
+    "11",
+    "Swap data report",
+    "Bank \u2192 Trade repository",
+    [
+     "11|SDR"
+    ]
+   ],
+   [
+    "daily, to 04/30/27",
+    "12",
+    "Daily mark to market against the forward curve",
+    "Bank",
+    []
+   ],
+   [
+    "not applicable, no CSA",
+    "13",
+    "Variation margin, if a CSA applies",
+    "Bank \u2192 Client",
+    [
+     "13|Email",
+     "13|Collateral platform"
+    ]
+   ],
+   [
+    "04/30/27",
+    "14",
+    "Pay EUR 10,000,000 to the client",
+    "Bank \u2192 Payment rails",
+    [
+     "14|pacs.008",
+     "14|T2",
+     "14|CDM"
+    ]
+   ],
+   [
+    "04/30/27",
+    "15",
+    "Client pays USD 11,253,000",
+    "Client \u2192 Payment rails",
+    [
+     "15|Fedwire",
+     "15|CHIPS"
+    ]
+   ],
+   [
+    "04/30/27",
+    "16",
+    "Settle the hedge",
+    "Bank \u2192 Payment rails",
+    [
+     "16|pacs.009",
+     "16|T2",
+     "16|Fedwire"
+    ]
+   ],
+   [
+    "04/30/27, end of day",
+    "17",
+    "Nostro statements",
+    "Payment rails \u2192 Bank",
+    [
+     "17|MT950",
+     "17|camt.053"
+    ]
+   ]
+  ],
+  "parties": [
+   [
+    "Bank (Party A)",
+    "Hargrove Bank, N.A.",
+    "ZZHARGROVEUSBK000065",
+    "HRGVUS33"
+   ],
+   [
+    "Client (Party B)",
+    "Mattox Industries Inc.",
+    "ZZMATTOX05USX0000066",
+    "MTTXUS33"
+   ],
+   [
+    "Client's EUR bank",
+    "Kimbrough Bank, Frankfurt Branch",
+    "",
+    "KMBRDEFF"
+   ],
+   [
+    "Client's USD bank",
+    "Kimbrough Bank",
+    "",
+    "KMBRUS33"
+   ],
+   [
+    "Bank's EUR nostro",
+    "Hargrove Bank, Frankfurt Branch",
+    "",
+    "HRGVDEFF"
+   ],
+   [
+    "Hedge counterparty",
+    "Banque Vernoux",
+    "",
+    "VRNXGB2L"
+   ],
+   [
+    "Swap data repository",
+    "DTCC Data Repository (US)",
+    "",
+    ""
+   ]
+  ],
+  "refs": [
+   [
+    "Bank reference",
+    "FXF2610280001"
+   ],
+   [
+    "Common ref (MT300 22C)",
+    "HRGV301253MTTX30"
+   ],
+   [
+    "Hedge reference",
+    "FXF2610280002"
+   ],
+   [
+    "Hedge common ref",
+    "HRGV301125VRNX20"
+   ]
+  ]
+ },
+ "trade_file": {
+  "id": "BNK_US/fx-forward",
+  "title": "FX Forward, 6-Month Outright",
+  "ref": "FXS2610280001",
+  "parties": [
+   [
+    "Bank (Party A)",
+    "Hargrove Bank, N.A.",
+    "BIC HRGVUS33, LEI ZZHARGROVEUSBK000065"
+   ],
+   [
+    "Client (Party B)",
+    "Mattox Industries Inc.",
+    "LEI ZZMATTOX05USX0000066, corporate treasury"
+   ],
+   [
+    "Client\u2019s EUR bank",
+    "Kimbrough Bank, Frankfurt Branch",
+    "BIC KMBRDEFF, T2 participant"
+   ],
+   [
+    "Bank\u2019s EUR nostro",
+    "Hargrove Bank, Frankfurt Branch",
+    "BIC HRGVDEFF"
+   ],
+   [
+    "Trade repository",
+    "DTCC SDR",
+    "bank is reporting counterparty"
+   ]
+  ],
+  "product": [
+   [
+    "Instrument",
+    "Deliverable EUR/USD outright forward",
+    [
+     "in"
+    ]
+   ],
+   [
+    "Quotation",
+    "USD per EUR, 4 decimals",
+    [
+     "in"
+    ]
+   ],
+   [
+    "Settlement",
+    "physical, both currencies, CLS-eligible on the value date",
+    [
+     "in"
+    ]
+   ],
+   [
+    "Calendars",
+    "New York, TARGET; Modified Following",
+    [
+     "in"
+    ]
+   ],
+   [
+    "Documentation",
+    "ISDA 2002 Master, June 16, 2025, no CSA; 1998 FX Definitions",
+    [
+     "in"
+    ]
+   ]
+  ],
+  "econ": [
+   [
+    "Client buys",
+    "EUR 10,000,000.00",
+    "in",
+    ""
+   ],
+   [
+    "Trade date",
+    "2026-10-28",
+    "in",
+    ""
+   ],
+   [
+    "Spot date",
+    "2026-10-30",
+    "der",
+    "trade date + 2 business days, NY and TARGET"
+   ],
+   [
+    "Value date",
+    "2027-04-30",
+    "der",
+    "spot date + 6 months, Modified Following"
+   ],
+   [
+    "Spot reference",
+    "1.1170 / 1.1171",
+    "ill",
+    "EBS, Refinitiv Matching, bank streams"
+   ],
+   [
+    "Forward points, 6 months",
+    "+77 / +79",
+    "ill",
+    "USD rates above EUR rates"
+   ],
+   [
+    "Market outright",
+    "1.1247 / 1.1250",
+    "der",
+    "spot + points / 10,000"
+   ],
+   [
+    "Margin",
+    "3 pips",
+    "in",
+    "includes six months of credit exposure"
+   ],
+   [
+    "Client rate",
+    "1.1253",
+    "der",
+    "market offer 1.1250 + 0.0003"
+   ],
+   [
+    "Client pays",
+    "USD 11,253,000.00",
+    "der",
+    "10,000,000 \u00d7 1.1253"
+   ],
+   [
+    "Hedge, with the market",
+    "1.1250",
+    "der",
+    "market outright offer"
+   ],
+   [
+    "Margin, in dollars",
+    "USD 3,000.00",
+    "der",
+    "10,000,000 \u00d7 0.0003"
+   ]
+  ],
+  "events": [
+   [
+    "2026-10-28 10:14",
+    "Request for quote",
+    "Client \u2192 Bank",
+    "Voice, Chat, RFQ platform"
+   ],
+   [
+    "2026-10-28 10:15",
+    "Quote 1.1253",
+    "Bank \u2192 Client",
+    "Voice, Chat, RFQ platform"
+   ],
+   [
+    "2026-10-28 10:15",
+    "Deal done",
+    "Client \u2192 Bank",
+    "Voice, Chat, RFQ platform, CDM"
+   ],
+   [
+    "2026-10-28",
+    "Hedge the outright",
+    "Bank \u2192 Market",
+    "Interdealer broker, ECN, Voice"
+   ],
+   [
+    "2026-10-28",
+    "Confirmation",
+    "Bank \u2192 Client",
+    "MT300, Platform, CDM"
+   ],
+   [
+    "2026-10-28",
+    "Swap data report",
+    "Bank \u2192 SDR",
+    "SDR"
+   ],
+   [
+    "2027-04-30",
+    "Pay EUR 10,000,000",
+    "Bank \u2192 T2",
+    "pacs.008, T2, CDM"
+   ],
+   [
+    "2027-04-30",
+    "Client pays USD 11,253,000",
+    "Client \u2192 Fedwire",
+    "Fedwire, CHIPS"
+   ],
+   [
+    "2027-04-30",
+    "Settle the hedge",
+    "Bank \u2192 T2, Fedwire",
+    "pacs.009, T2, Fedwire"
+   ],
+   [
+    "2027-04-30",
+    "Nostro statements",
+    "Banks \u2192 Bank",
+    "MT950, camt.053"
+   ]
+  ],
+  "levels": [
+   [
+    "EUR/USD spot",
+    "1.1170 / 1.1171",
+    "ill"
+   ],
+   [
+    "6-month points",
+    "+77 / +79",
+    "ill"
+   ],
+   [
+    "USD 6-month rate",
+    "4.05%",
+    "ill"
+   ],
+   [
+    "EUR 6-month rate",
+    "2.65%",
+    "ill"
+   ]
+  ],
+  "refs": [
+   [
+    "Bank trade reference",
+    "FXF2610280001"
+   ],
+   [
+    "Common reference (MT300 :22C:)",
+    "HRGV301253MTTX30"
+   ],
+   [
+    "UETR (EUR payment)",
+    "1f67ab83-47ef-4fa3-9d41-fedaac784b89"
+   ],
+   [
+    "Client EUR account",
+    "MTTX-EUR-4410"
+   ]
+  ],
+  "feeds": [
+   "Indicative term sheet",
+   "Recorded line transcript",
+   "Bloomberg chat",
+   "FXall RFQ ticket",
+   "MT300 confirmation",
+   "pacs.008 and pacs.009",
+   "Fedwire payment",
+   "MT950 and camt.053 statements",
+   "SDR Part 45 report",
+   "CDM BusinessEvent"
+  ],
+  "checks": {
+   "bics": {
+    "HRGVUS33": true,
+    "BSCMDEFF": true,
+    "HRGVDEFF": true
+   },
+   "as_of": "2026-11-23",
+   "dates": "shared.calendars, shared.schedule, shared.futures"
+  },
+  "view": false,
+  "panel": "BNK_US/fx-forward",
+  "coverage": "full",
+  "party_details": [
+   {
+    "bic": "HRGVUS33",
+    "label": "Bank (Party A)",
+    "lei": "ZZHARGROVEUSBK000065",
+    "name": "Hargrove Bank, N.A."
+   },
+   {
+    "bic": "MTTXUS33",
+    "label": "Client (Party B)",
+    "lei": "ZZMATTOX05USX0000066",
+    "name": "Mattox Industries Inc."
+   },
+   {
+    "bic": "KMBRDEFF",
+    "label": "Client's EUR bank",
+    "name": "Kimbrough Bank, Frankfurt Branch"
+   },
+   {
+    "bic": "KMBRUS33",
+    "label": "Client's USD bank",
+    "name": "Kimbrough Bank"
+   },
+   {
+    "bic": "HRGVDEFF",
+    "label": "Bank's EUR nostro",
+    "name": "Hargrove Bank, Frankfurt Branch"
+   },
+   {
+    "bic": "VRNXGB2L",
+    "label": "Hedge counterparty",
+    "name": "Banque Vernoux"
+   },
+   {
+    "label": "Swap data repository",
+    "name": "DTCC Data Repository (US)"
+   }
+  ],
+  "identifiers": [
+   {
+    "label": "Bank reference",
+    "pos": [
+     0
+    ],
+    "ref": 1,
+    "source": "screen",
+    "trades": [
+     0
+    ],
+    "value": "FXF2610280001"
+   },
+   {
+    "field": ":22C:",
+    "label": "Common ref (MT300 22C)",
+    "messages": 2,
+    "pos": [
+     1
+    ],
+    "ref": 2,
+    "source": "screen+messages",
+    "steps": [
+     "9|MT300",
+     "9|Platform"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "HRGV301253MTTX30"
+   },
+   {
+    "label": "UTI",
+    "pos": [
+     2
+    ],
+    "source": "screen",
+    "trades": [
+     0
+    ],
+    "value": "ZZHARGROVEUSBK000065 + FXF2610280001"
+   },
+   {
+    "label": "Hedge reference",
+    "pos": [
+     3
+    ],
+    "ref": 3,
+    "source": "screen",
+    "trades": [
+     0
+    ],
+    "value": "FXF2610280002"
+   },
+   {
+    "field": ":22C:",
+    "label": "Hedge common ref",
+    "messages": 1,
+    "pos": [
+     4
+    ],
+    "ref": 4,
+    "source": "screen+messages",
+    "steps": [
+     "10|MT300"
+    ],
+    "trades": [
+     0
+    ],
+    "value": "HRGV301125VRNX20"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|T2",
+     "14|pacs.008"
+    ],
+    "value": "HRGV20270430T200118"
+   },
+   {
+    "field": "CdtrAcct",
+    "label": "CdtrAcct",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "14|T2",
+     "14|pacs.008"
+    ],
+    "value": "MTTX-EUR-4410"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "15|Fedwire"
+    ],
+    "value": "KMBR20270430FW03318"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "15|CHIPS"
+    ],
+    "value": "KMBR20270430CH03318"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "16|T2",
+     "16|pacs.009"
+    ],
+    "value": "VRNX20270430T201544"
+   },
+   {
+    "field": "EndToEndId",
+    "label": "EndToEndId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "16|T2",
+     "16|pacs.009"
+    ],
+    "value": "VRNX-FX-552417"
+   },
+   {
+    "field": "MsgId",
+    "label": "MsgId",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "16|Fedwire",
+     "16|pacs.009"
+    ],
+    "value": "HRGV20270430FW00812"
+   },
+   {
+    "field": ":25:",
+    "label": ":25:",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "17|MT950"
+    ],
+    "value": "HRGVNY-EUR-0001"
+   },
+   {
+    "field": "AcctSvcrRef",
+    "label": "AcctSvcrRef",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "17|camt.053"
+    ],
+    "value": "T2-0430-30122"
+   },
+   {
+    "field": "AcctSvcrRef",
+    "label": "AcctSvcrRef",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "17|camt.053"
+    ],
+    "value": "T2-0430-30141"
+   },
+   {
+    "field": "before",
+    "label": "before",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "9|CDM"
+    ],
+    "value": "tradestate-FXF2610280001"
+   },
+   {
+    "field": "UTI",
+    "label": "UTI",
+    "messages": 1,
+    "source": "messages",
+    "steps": [
+     "11|SDR"
+    ],
+    "value": "ZZHARGROVEUSBK000065FXF2610280001"
+   }
+  ],
+  "reporting": [
+   {
+    "date": {
+     "iso": "2026-10-28",
+     "text": "10/28/26"
+    },
+    "reference": {
+     "id": true,
+     "text": "FXF2610280001"
+    },
+    "regime": "SDR",
+    "trade": 0,
+    "who": "Swap creation data, CFTC Parts 43 and 45, bank as reporting counterparty"
+   },
+   {
+    "date": {
+     "text": "daily"
+    },
+    "reference": {
+     "text": ""
+    },
+    "regime": "SDR",
+    "trade": 0,
+    "who": "Daily valuation until the value date"
+   },
+   {
+    "date": {
+     "text": ""
+    },
+    "reference": {
+     "text": ""
+    },
+    "regime": "Clearing and SEF",
+    "trade": 0,
+    "who": "Exempt under the Treasury determination"
+   }
+  ],
+  "risk": [
+   {
+    "measure": "Credit exposure",
+    "note": "",
+    "tag": "s",
+    "text": "Six months of potential future exposure within the client's line",
+    "trade": 0
+   },
+   {
+    "measure": "Collateral",
+    "note": "",
+    "tag": "s",
+    "text": "None, uncollateralized credit line",
+    "trade": 0
+   },
+   {
+    "measure": "Mark to market",
+    "note": "",
+    "tag": "s",
+    "text": "Daily against the forward curve; CVA monitored",
+    "trade": 0
+   },
+   {
+    "measure": "Market risk",
+    "note": "",
+    "tag": "s",
+    "text": [
+     "Flat, hedged at 1.1250",
+     "Long EUR 10,000,000 forward, hedge of a payable"
+    ],
+    "trade": 0
+   },
+   {
+    "measure": "Settlement risk",
+    "note": "",
+    "tag": "s",
+    "text": "EUR 10,000,000 gross on the value date",
+    "trade": 0
+   }
+  ],
+  "settlement": [
+   {
+    "amount": {
+     "currency": "EUR",
+     "econ": "Client buys",
+     "text": "EUR 10,000,000.00 in and out, nets to nil",
+     "value": 10000000
+    },
+    "date": {
+     "iso": "2027-04-30",
+     "text": "04/30/27"
+    },
+    "rail": "MT950 and camt.053, HRGVNY-EUR-0001",
+    "reference": {
+     "text": "STM2704300084, T2-0430-30122, T2-0430-30141"
+    },
+    "trade": 0,
+    "what": "Nostro statement, EUR"
+   }
+  ],
+  "messages": {
+   "Term sheet": [
+    {
+     "meta": {
+      "std": "Dealer indicative term sheet, ISDA 2002 and 1998 FX Definitions",
+      "fam": "doc",
+      "name": "Term sheet",
+      "code": "Indicative terms",
+      "title": "The bank\u2019s indicative terms for the 6-month EUR/USD forward, sent to the corporate treasurer",
+      "frm": "Bank (FX sales)",
+      "to": "Corporate client",
+      "note": "Illustrative: the bank, the company and the agreement are fictional; the rates are those of the worked example. Once dealt, the MT300 confirms the trade and the swap data report follows.",
+      "check": "Outright offer 1.1171 + 0.0079 = 1.1250; client 1.1250 + 0.0003 = 1.1253; EUR 10,000,000 \u00d7 1.1253 = USD 11,253,000.00; margin 10,000,000 \u00d7 0.0003 = USD 3,000.00; mid outright (1.1247 + 1.1250) / 2 = 1.12485; mark 10,000,000 \u00d7 (1.12485 \u2212 1.1253) \u00d7 0.979720 = \u2212USD 4,408.74; value date Friday, April 30, 2027, 182 days from spot"
+     },
+     "rows": [
+      [
+       "Document",
+       "Indicative terms",
+       [],
+       "The indicative term sheet the bank\u2019s FX sales desk sends the corporate treasurer before the trade, for its approval and its hedge file. It mirrors the confirmation that follows execution; a vanilla forward has no filed document, so this is the closest thing to a term sheet. The pre-trade mid-market mark is the swap dealer\u2019s disclosure before the trade.",
+       "k0"
+      ],
+      [
+       "Party A",
+       "Hargrove Bank, N.A. (LEI {0})",
+       [
+        "party_details/0/lei"
+       ],
+       "The dealer, principal to the trade, booked at its New York head office",
+       "k1"
+      ],
+      [
+       "Party B",
+       "Mattox Industries Inc. (LEI {0})",
+       [
+        "party_details/1/lei"
+       ],
+       "A US manufacturer that buys components from a German supplier",
+       "k2"
+      ],
+      [
+       "Trade Date",
+       "Wednesday, {0:long}",
+       [
+        "econ:Trade date"
+       ],
+       "The day the rate would be fixed if Party B accepts the quote",
+       "k3"
+      ],
+      [
+       "Spot Date",
+       "Friday, {0:long}",
+       [
+        "econ:Spot date"
+       ],
+       "Two business days after the trade: the tenors are counted from it",
+       "k4"
+      ],
+      [
+       "Value Date",
+       "Friday, {0:long} (6 months)",
+       [
+        "econ:Value date"
+       ],
+       "Six months from the spot date: October 30 is the last business day of October, so the forward date is the last business day of April (end-end rule), 182 days from spot",
+       "k5"
+      ],
+      [
+       "Business Days",
+       "New York and TARGET; Modified Following",
+       [],
+       "The value date must be a business day for both currencies",
+       "k6"
+      ],
+      [
+       "Party B Buys",
+       "{0}",
+       [
+        "econ:Client buys"
+       ],
+       "The EUR the company needs on the value date",
+       "k7"
+      ],
+      [
+       "Party B Sells",
+       "{0}",
+       [
+        "econ:Client pays"
+       ],
+       "EUR 10,000,000 \u00d7 1.1253, paid on the value date; nothing is paid at the trade",
+       "k8"
+      ],
+      [
+       "Forward Rate",
+       "{0} (indicative)",
+       [
+        "econ:Client rate"
+       ],
+       "The market outright offer 1.1250 plus 3 pips of margin and credit charge, USD 3,000.00; fixed at execution",
+       "k9"
+      ],
+      [
+       "Spot Reference",
+       "{0}",
+       [
+        "econ:Spot reference"
+       ],
+       "Interdealer spot when the quote was given",
+       "k10"
+      ],
+      [
+       "Forward Points",
+       "{0} (6 months)",
+       [
+        "econ:Forward points, 6 months"
+       ],
+       "The interest differential over 182 days: with USD rates (4.05%) above EUR rates (2.65%) the EUR trades at a forward premium",
+       "k11"
+      ],
+      [
+       "Market Outright",
+       "{0}",
+       [
+        "econ:Market outright"
+       ],
+       "Spot plus the points; mid 1.12485",
+       "k12"
+      ],
+      [
+       "Purpose",
+       "{0}",
+       [
+        "issue/2"
+       ],
+       "Stated by Party B: it supports the company\u2019s hedge documentation",
+       "k13"
+      ],
+      [
+       "Settlement",
+       "Physical: both currencies delivered in full on the Value Date",
+       [],
+       "A deliverable forward: the whole EUR and USD amounts move, gross, since the company is not a CLS member",
+       "k14"
+      ],
+      [
+       "Party A Pays",
+       "{0} to Party B\u2019s EUR account at Kimbrough Bank, Frankfurt Branch",
+       [
+        "econ:Client buys"
+       ],
+       "Through T2 in the European morning of the value date",
+       "k15"
+      ],
+      [
+       "Party B Pays",
+       "{0} to Party A in New York, by Fedwire Funds or CHIPS",
+       [
+        "econ:Client pays"
+       ],
+       "From the company\u2019s USD operating account, quoting the Bank\u2019s reference",
+       "k16"
+      ],
+      [
+       "Early Delivery or Extension",
+       "On request, at the Bank\u2019s rates on the day",
+       [],
+       "A dated forward cannot be moved free of charge: an early take-up or an extension is done with an FX swap at the points of the day",
+       "k17"
+      ],
+      [
+       "Credit Support",
+       "None: within Party B\u2019s uncollateralized credit line",
+       [],
+       "The Bank takes six months of exposure on its line and charges for it in the rate; no collateral moves",
+       "k18"
+      ],
+      [
+       "Documentation",
+       "{0}",
+       [
+        "issue/6"
+       ],
+       "The master agreement signed at onboarding: netting and close-out if either party defaults; the 1998 definitions (ISDA, EMTA and the Foreign Exchange Committee) define the FX terms",
+       "k19"
+      ],
+      [
+       "Governing Law",
+       "New York law",
+       [],
+       "The law of the master agreement, elected in its schedule",
+       "k20"
+      ],
+      [
+       "Calculation Agent",
+       "Party A",
+       [],
+       "Determines the amounts in a disruption or an early termination",
+       "k21"
+      ],
+      [
+       "Confirmation",
+       "{0}",
+       [
+        "issue/9"
+       ],
+       "With the master agreement, the confirmation governs the trade; a new client also signs a long-form confirmation",
+       "k22"
+      ],
+      [
+       "Regulatory Status",
+       "{0}",
+       [
+        "issue/10"
+       ],
+       "A physically settled FX forward keeps the reporting and the business conduct rules of a swap",
+       "k23"
+      ],
+      [
+       "Reporting",
+       "Party A reports the Transaction to a swap data repository as reporting counterparty",
+       [],
+       "The swap dealer reports for both sides; the UTI built from its LEI also goes on the MT300",
+       "k24"
+      ],
+      [
+       "Pre-Trade Mid-Market Mark",
+       "{0}",
+       [
+        "issue/12"
+       ],
+       "The forward valued at the mid outright 1.12485: 10,000,000 \u00d7 (1.12485 \u2212 1.1253) discounted over 184 days at 4.05%; the gap to zero is the Bank\u2019s margin and half the bid-offer spread",
+       "k25"
+      ],
+      [
+       "Daily Mark",
+       "Provided each business day until the Value Date",
+       [],
+       "The swap dealer rules give the client the daily mark of an uncleared trade",
+       "k26"
+      ]
+     ],
+     "lines": [
+      [
+       "HARGROVE BANK, N.A., GLOBAL MARKETS, FX SALES",
+       []
+      ],
+      [
+       "Indicative Term Sheet: Deliverable FX Forward Transaction",
+       []
+      ],
+      [
+       "EUR/USD Outright Forward: Party B Buys EUR 10,000,000 for Value",
+       []
+      ],
+      [
+       "{0:long}",
+       [
+        "econ:Value date"
+       ]
+      ],
+      [
+       "Indicative as of {0:long}, 10:15 a.m. New York time",
+       [
+        "econ:Trade date"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Parties and Dates",
+       []
+      ],
+      [
+       "Party A                 Hargrove Bank, N.A. (LEI",
+       []
+      ],
+      [
+       "                        {0})",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       "Party B                 Mattox Industries Inc. (LEI",
+       []
+      ],
+      [
+       "                        {0})",
+       [
+        "party_details/1/lei"
+       ]
+      ],
+      [
+       "Trade Date              Wednesday, {0:long}",
+       [
+        "econ:Trade date"
+       ]
+      ],
+      [
+       "Spot Date               Friday, {0:long}",
+       [
+        "econ:Spot date"
+       ]
+      ],
+      [
+       "Value Date              Friday, {0:long} (6 months)",
+       [
+        "econ:Value date"
+       ]
+      ],
+      [
+       "Business Days           New York and TARGET; Modified Following",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Transaction",
+       []
+      ],
+      [
+       "Party B Buys            {0}",
+       [
+        "econ:Client buys"
+       ]
+      ],
+      [
+       "Party B Sells           {0}",
+       [
+        "econ:Client pays"
+       ]
+      ],
+      [
+       "Forward Rate            {0} (indicative)",
+       [
+        "econ:Client rate"
+       ]
+      ],
+      [
+       "Spot Reference          {0}",
+       [
+        "econ:Spot reference"
+       ]
+      ],
+      [
+       "Forward Points          {0} (6 months)",
+       [
+        "econ:Forward points, 6 months"
+       ]
+      ],
+      [
+       "Market Outright         {0}",
+       [
+        "econ:Market outright"
+       ]
+      ],
+      [
+       "Purpose                 Hedge of the EUR price of components",
+       []
+      ],
+      [
+       "                        from a German supplier, payable in April",
+       []
+      ],
+      [
+       "                        2027",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Settlement",
+       []
+      ],
+      [
+       "Settlement              Physical: both currencies delivered in",
+       []
+      ],
+      [
+       "                        full on the Value Date",
+       []
+      ],
+      [
+       "Party A Pays            {0} to Party B\u2019s EUR",
+       [
+        "econ:Client buys"
+       ]
+      ],
+      [
+       "                        account at Kimbrough Bank,",
+       []
+      ],
+      [
+       "                        Frankfurt Branch",
+       []
+      ],
+      [
+       "Party B Pays            {0} to Party A in New",
+       [
+        "econ:Client pays"
+       ]
+      ],
+      [
+       "                        York, by Fedwire Funds or CHIPS",
+       []
+      ],
+      [
+       "Early Delivery or Extension",
+       []
+      ],
+      [
+       "                        On request, at the Bank\u2019s rates on the",
+       []
+      ],
+      [
+       "                        day",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Credit and Documentation",
+       []
+      ],
+      [
+       "Credit Support          None: within Party B\u2019s uncollateralized",
+       []
+      ],
+      [
+       "                        credit line",
+       []
+      ],
+      [
+       "Documentation           ISDA 2002 Master Agreement dated as of",
+       []
+      ],
+      [
+       "                        June 16, 2025, without a Credit Support",
+       []
+      ],
+      [
+       "                        Annex; the 1998 FX and Currency Option",
+       []
+      ],
+      [
+       "                        Definitions",
+       []
+      ],
+      [
+       "Governing Law           New York law",
+       []
+      ],
+      [
+       "Calculation Agent       Party A",
+       []
+      ],
+      [
+       "Confirmation            {0}",
+       [
+        "issue/9"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Regulatory Disclosures",
+       []
+      ],
+      [
+       "Regulatory Status       A swap under the Commodity Exchange Act,",
+       []
+      ],
+      [
+       "                        exempt from clearing, SEF trading and",
+       []
+      ],
+      [
+       "                        the uncleared margin rules under the",
+       []
+      ],
+      [
+       "                        Treasury determination of November 2012",
+       []
+      ],
+      [
+       "Reporting               Party A reports the Transaction to a",
+       []
+      ],
+      [
+       "                        swap data repository as reporting",
+       []
+      ],
+      [
+       "                        counterparty",
+       []
+      ],
+      [
+       "Pre-Trade Mid-Market Mark",
+       []
+      ],
+      [
+       "                        {0}",
+       [
+        "issue/12"
+       ]
+      ],
+      [
+       "Daily Mark              Provided each business day until the",
+       []
+      ],
+      [
+       "                        Value Date",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Indicative and for discussion only: this term sheet is not an",
+       []
+      ],
+      [
+       "offer or a commitment to deal. Rates move with the market until",
+       []
+      ],
+      [
+       "execution, and the terms of an executed transaction are those of",
+       []
+      ],
+      [
+       "its confirmation under the master agreement.",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Hargrove Bank, N.A. is registered with the CFTC as a swap",
+       []
+      ],
+      [
+       "dealer (fictional). The pre-trade mid-market mark is not a price",
+       []
+      ],
+      [
+       "at which the Bank will deal and excludes its profit, credit",
+       []
+      ],
+      [
+       "charge and hedging costs; the material risks of the transaction",
+       []
+      ],
+      [
+       "are described in the Bank\u2019s risk disclosure statement.",
+       []
+      ]
+     ]
+    }
+   ],
+   "FXall RFQ": [
+    {
+     "meta": {
+      "std": "FXall RFQ ticket, illustrative layout",
+      "fam": "doc",
+      "name": "FXall RFQ",
+      "code": "RFQ",
+      "title": "Mattox Industries sends an RFQ on FXall to buy EUR 10,000,000 six months forward",
+      "frm": "Client",
+      "to": "Bank",
+      "note": "The forward is rolled at maturity with an FX swap; the trade feeds the fund\u2019s hedge records and the custodian\u2019s CLS instructions.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Venue",
+       "FXall RFQ",
+       [],
+       "LSEG\u2019s dealer-to-client FX platform; a deliverable forward trades off-SEF; layout illustrative",
+       "k0"
+      ],
+      [
+       "Client",
+       "Mattox Industries Inc.",
+       [],
+       "The corporate buys EUR to pay a German supplier in April 2027",
+       "k1"
+      ],
+      [
+       "Protocol",
+       "RFQ to 3",
+       [],
+       "The treasurer asks the banks that hold its credit lines; each streams firm offers for a few seconds",
+       "k2"
+      ],
+      [
+       "Side and amount",
+       "buy EUR 10,000,000",
+       [],
+       "The banks answer with offers",
+       "k3"
+      ],
+      [
+       "Value date",
+       "{0}",
+       [
+        "econ:Value date"
+       ],
+       "Spot October 30, 2026 plus 6 months, Modified Following",
+       "k4"
+      ],
+      [
+       "Sent",
+       "10:14:30",
+       [],
+       "Sent to the panel; illustrative time within the trade minute",
+       "k5"
+      ],
+      [
+       "Status",
+       "request sent",
+       [],
+       "No price yet: each bank checks the line and prices the points",
+       "k6"
+      ],
+      [
+       "Panel",
+       "three banks",
+       [],
+       "The banks with credit lines to the company; names of the other two illustrative",
+       "k7"
+      ]
+     ],
+     "lines": [
+      [
+       "FXALL   RFQ TICKET   FX FORWARD",
+       []
+      ],
+      [
+       "Venue      FXall (LSEG FX), off-SEF forward",
+       []
+      ],
+      [
+       "Client     Mattox Industries Inc., treasury, Chicago",
+       []
+      ],
+      [
+       "Protocol   RFQ to 3 banks with credit lines, disclosed, quotes live 15 seconds",
+       []
+      ],
+      [
+       "Trade      BUY EUR 10,000,000, EUR/USD outright",
+       []
+      ],
+      [
+       "Value      6M, Fri Apr 30, 2027 (182 days from spot)",
+       []
+      ],
+      [
+       "Sent       Wed Oct 28, 2026 10:14:30 ET",
+       []
+      ],
+      [
+       "Status     REQUEST SENT, awaiting quotes",
+       []
+      ],
+      [
+       "To         Hargrove Bank; Banque Vernoux; Wendlinger Bank",
+       []
+      ]
+     ]
+    },
+    {
+     "meta": {
+      "std": "FXall RFQ ticket, illustrative layout",
+      "fam": "doc",
+      "name": "FXall RFQ",
+      "code": "RFQ",
+      "title": "The banks\u2019 offers on the FXall RFQ: Hargrove Bank is best at 1.1253",
+      "frm": "Bank",
+      "to": "Client",
+      "note": "The forward is rolled at maturity with an FX swap; the trade feeds the fund\u2019s hedge records and the custodian\u2019s CLS instructions.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Venue",
+       "FXall RFQ",
+       [],
+       "LSEG\u2019s dealer-to-client FX platform; a deliverable forward trades off-SEF; layout illustrative",
+       "k0"
+      ],
+      [
+       "Client",
+       "Mattox Industries Inc.",
+       [],
+       "The corporate buys EUR to pay a German supplier in April 2027",
+       "k1"
+      ],
+      [
+       "Protocol",
+       "RFQ to 3",
+       [],
+       "The treasurer asks the banks that hold its credit lines; each streams firm offers for a few seconds",
+       "k2"
+      ],
+      [
+       "Side and amount",
+       "buy EUR 10,000,000",
+       [],
+       "The banks answer with offers",
+       "k3"
+      ],
+      [
+       "Value date",
+       "{0}",
+       [
+        "econ:Value date"
+       ],
+       "Spot October 30, 2026 plus 6 months, Modified Following",
+       "k4"
+      ],
+      [
+       "Sent",
+       "10:14:30",
+       [],
+       "The request time",
+       "k5"
+      ],
+      [
+       "Best offer",
+       "{0}",
+       [
+        "econ:Client rate"
+       ],
+       "Market outright offer 1.1250 (spot 1.1171 plus +79) plus 3 pips of margin and credit charge: 1.1253",
+       "k6"
+      ],
+      [
+       "Other offers",
+       "1.1254 / 1.1256",
+       [],
+       "Illustrative quotes of the two other banks",
+       "k7"
+      ],
+      [
+       "Mid",
+       "1.12485",
+       [],
+       "Mid of the market outright 1.1247 / 1.1250",
+       "k8"
+      ],
+      [
+       "Status",
+       "quotes live",
+       [],
+       "The treasurer can deal on any live quote",
+       "k9"
+      ]
+     ],
+     "lines": [
+      [
+       "FXALL   RFQ TICKET   FX FORWARD",
+       []
+      ],
+      [
+       "Venue      FXall (LSEG FX), off-SEF forward",
+       []
+      ],
+      [
+       "Client     Mattox Industries Inc., treasury, Chicago",
+       []
+      ],
+      [
+       "Protocol   RFQ to 3 banks with credit lines, disclosed, quotes live 15 seconds",
+       []
+      ],
+      [
+       "Trade      BUY EUR 10,000,000, EUR/USD outright",
+       []
+      ],
+      [
+       "Value      6M, Fri Apr 30, 2027 (182 days from spot)",
+       []
+      ],
+      [
+       "Sent       Wed Oct 28, 2026 10:14:30 ET",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Bank                  Spot      Points   All-in    Received",
+       []
+      ],
+      [
+       "Hargrove Bank   1.1171    +82.0    {0}    10:15:02 BEST",
+       [
+        "econ:Client rate"
+       ]
+      ],
+      [
+       "Banque Vernoux    1.1171    +83.0    1.1254    10:15:03",
+       []
+      ],
+      [
+       "Wendlinger Bank  1.1171    +85.0    1.1256    10:15:04",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "Mid        spot 1.11705, points +78, fwd 1.12485",
+       []
+      ],
+      [
+       "Status     QUOTES LIVE, 15 seconds",
+       []
+      ]
+     ]
+    },
+    {
+     "meta": {
+      "std": "FXall RFQ ticket, illustrative layout",
+      "fam": "doc",
+      "name": "FXall RFQ",
+      "code": "RFQ",
+      "title": "Mattox Industries deals on FXall: buys EUR 10,000,000 from Hargrove Bank at 1.1253 for April 30, 2027",
+      "frm": "Client",
+      "to": "Bank",
+      "note": "The forward is rolled at maturity with an FX swap; the trade feeds the fund\u2019s hedge records and the custodian\u2019s CLS instructions.",
+      "check": "A document: the layout is illustrative; the terms follow the worked example",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Venue",
+       "FXall RFQ",
+       [],
+       "LSEG\u2019s dealer-to-client FX platform; a deliverable forward trades off-SEF; layout illustrative",
+       "k0"
+      ],
+      [
+       "Client",
+       "Mattox Industries Inc.",
+       [],
+       "The corporate buys EUR to pay a German supplier in April 2027",
+       "k1"
+      ],
+      [
+       "Protocol",
+       "RFQ to 3",
+       [],
+       "The treasurer asks the banks that hold its credit lines; each streams firm offers for a few seconds",
+       "k2"
+      ],
+      [
+       "Side and amount",
+       "buy EUR 10,000,000",
+       [],
+       "The banks answer with offers",
+       "k3"
+      ],
+      [
+       "Value date",
+       "{0}",
+       [
+        "econ:Value date"
+       ],
+       "Spot October 30, 2026 plus 6 months, Modified Following",
+       "k4"
+      ],
+      [
+       "Done",
+       "10:15:00, {0}",
+       [
+        "econ:Client rate"
+       ],
+       "The trade time in the bank\u2019s record and the SDR report (14:15:00 UTC)",
+       "k5"
+      ],
+      [
+       "Amounts",
+       "{0}",
+       [
+        "econ:Client pays"
+       ],
+       "10,000,000 x 1.1253",
+       "k6"
+      ],
+      [
+       "Cover",
+       "1.1254",
+       [],
+       "The second best offer, illustrative; USD 1,000 on the amount",
+       "k7"
+      ],
+      [
+       "Bank reference",
+       "{0}",
+       [
+        "identifiers/0/value"
+       ],
+       "The bank\u2019s reference; UTI ZZHARGROVEUSBK000065FXF2610280001",
+       "k8"
+      ],
+      [
+       "Confirmation",
+       "MT300",
+       [],
+       "The bank also sends its MT300 with the common reference",
+       "k9"
+      ],
+      [
+       "Swap data repository",
+       "CFTC Part 45",
+       [],
+       "An FX forward is a swap for reporting: the bank, a swap dealer, reports it",
+       "k10"
+      ],
+      [
+       "Settlement",
+       "gross",
+       [],
+       "The company is not a CLS member: the bank pays EUR to its account at Kimbrough Bank, Frankfurt (MTTX-EUR-4410)",
+       "k11"
+      ]
+     ],
+     "lines": [
+      [
+       "FXALL   RFQ TICKET   FX FORWARD",
+       []
+      ],
+      [
+       "Venue      FXall (LSEG FX), off-SEF forward",
+       []
+      ],
+      [
+       "Client     Mattox Industries Inc., treasury, Chicago",
+       []
+      ],
+      [
+       "Protocol   RFQ to 3 banks with credit lines, disclosed, quotes live 15 seconds",
+       []
+      ],
+      [
+       "Trade      BUY EUR 10,000,000, EUR/USD outright",
+       []
+      ],
+      [
+       "Value      6M, Fri Apr 30, 2027 (182 days from spot)",
+       []
+      ],
+      [
+       "Done       Wed Oct 28, 2026 10:15:00 ET, Hargrove Bank, {0}",
+       [
+        "econ:Client rate"
+       ]
+      ],
+      [
+       "Amounts    EUR 10,000,000 / {0}",
+       [
+        "econ:Client pays"
+       ]
+      ],
+      [
+       "Cover      1.1254, Banque Vernoux",
+       []
+      ],
+      [
+       "Bank ref   {0}",
+       [
+        "identifiers/0/value"
+       ]
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "After the trade",
+       []
+      ],
+      [
+       "Confirm    matched on FXall, then MT300 {0}",
+       [
+        "identifiers/1/value"
+       ]
+      ],
+      [
+       "SDR        Hargrove Bank reports to the SDR",
+       []
+      ],
+      [
+       "Settlement gross on Fri Apr 30, 2027: EUR by T2, USD by Fedwire or CHIPS",
+       []
+      ]
+     ]
+    }
+   ],
+   "MT300": [
+    {
+     "meta": {
+      "std": "Swift MT (SR 2025)",
+      "fam": "mt",
+      "name": "MT300",
+      "code": "MT300",
+      "title": "Confirmation of the 6-month forward, bank to the corporate",
+      "frm": "Bank",
+      "to": "Corporate client (Mattox Industries)",
+      "note": "A forward is a swap under Dodd-Frank: sequence E carries the reporting data the bank sends to the SDR. A new client also signs a long-form confirmation under the ISDA.",
+      "check": "Checked against the MT300 field formats and mandatory fields (Swift Standards Release 2025, structures from Prowide Core)"
+     },
+     "rows": [
+      [
+       "Blocks 1 and 2",
+       "{0} to {1}",
+       [
+        "party_details/0/bic",
+        "party_details/1/bic"
+       ],
+       "Sender and receiver BICs; I for an input message, N for normal priority",
+       "hdr"
+      ],
+      [
+       ":15A:",
+       "",
+       [],
+       "Start of sequence A, general information",
+       "k0"
+      ],
+      [
+       ":20:",
+       "{0}",
+       [
+        "identifiers/0/value"
+       ],
+       "The bank\u2019s reference for the forward",
+       "k1"
+      ],
+      [
+       ":22A:",
+       "NEWT",
+       [],
+       "New confirmation (NEWT)",
+       "k2"
+      ],
+      [
+       ":94A:",
+       "BILA",
+       [],
+       "Bilateral trade between the two parties",
+       "k3"
+      ],
+      [
+       ":22C:",
+       "{0}",
+       [
+        "identifiers/1/value"
+       ],
+       "Common reference both sides rebuild: the two bank and location codes in alphabetical order around the four rightmost digits of the rate",
+       "k4"
+      ],
+      [
+       ":82A:",
+       "{0}",
+       [
+        "party_details/0/bic"
+       ],
+       "Party A, the sender: the bank",
+       "k5"
+      ],
+      [
+       ":87A:",
+       "{0}",
+       [
+        "party_details/1/bic"
+       ],
+       "Party B: Mattox Industries, connected to Swift through its treasury (SCORE)",
+       "k6"
+      ],
+      [
+       ":77H:",
+       "ISDA",
+       [],
+       "Master agreement: ISDA",
+       "k7"
+      ],
+      [
+       ":15B:",
+       "",
+       [],
+       "Start of sequence B, transaction details",
+       "k8"
+      ],
+      [
+       ":30T:",
+       "20261028",
+       [],
+       "Trade date, October 28, 2026",
+       "k9"
+      ],
+      [
+       ":30V:",
+       "20270430",
+       [],
+       "Value date: April 30, 2027, six months after the spot date",
+       "k10"
+      ],
+      [
+       ":36:",
+       "1,1253",
+       [],
+       "Forward rate 1.1253: the 1.1250 market outright plus 3 pips, a credit charge included",
+       "k11"
+      ],
+      [
+       ":32B:",
+       "USD11253000,",
+       [],
+       "Amount bought by the bank: USD 11,253,000, EUR 10,000,000 at 1.1253",
+       "k12"
+      ],
+      [
+       ":57A:",
+       "{0}",
+       [
+        "party_details/0/bic"
+       ],
+       "Where the bank receives the USD: its own account",
+       "k13"
+      ],
+      [
+       ":33B:",
+       "EUR10000000,",
+       [],
+       "Amount sold by the bank: EUR 10,000,000",
+       "k14"
+      ],
+      [
+       ":57A:",
+       "/MTTX-EUR-4410 KMBRDEFF",
+       [],
+       "Where Mattox Industries receives the EUR: its account at its bank\u2019s Frankfurt branch",
+       "k15"
+      ],
+      [
+       ":15E:",
+       "",
+       [],
+       "Start of sequence E, reporting information",
+       "k16"
+      ],
+      [
+       ":22L:",
+       "CFTC",
+       [],
+       "Reporting jurisdiction: CFTC (Part 45 swap data reporting)",
+       "k17"
+      ],
+      [
+       ":22M:",
+       "{0}",
+       [
+        "party_details/0/lei"
+       ],
+       "UTI, first part: the LEI of the bank that generated it",
+       "k18"
+      ],
+      [
+       ":22N:",
+       "{0}",
+       [
+        "identifiers/0/value"
+       ],
+       "UTI, second part: the bank\u2019s trade reference; the same identifier goes on the swap data report",
+       "k19"
+      ]
+     ],
+     "lines": [
+      [
+       "{{1:F01HRGVUS33AXXX0000000000}}{{2:I300MTTXUS33XXXXN}}{{4:",
+       []
+      ],
+      [
+       ":15A:",
+       []
+      ],
+      [
+       ":20:{0}",
+       [
+        "identifiers/0/value"
+       ]
+      ],
+      [
+       ":22A:NEWT",
+       []
+      ],
+      [
+       ":94A:BILA",
+       []
+      ],
+      [
+       ":22C:{0}",
+       [
+        "identifiers/1/value"
+       ]
+      ],
+      [
+       ":82A:{0}",
+       [
+        "party_details/0/bic"
+       ]
+      ],
+      [
+       ":87A:{0}",
+       [
+        "party_details/1/bic"
+       ]
+      ],
+      [
+       ":77H:ISDA",
+       []
+      ],
+      [
+       ":15B:",
+       []
+      ],
+      [
+       ":30T:20261028",
+       []
+      ],
+      [
+       ":30V:20270430",
+       []
+      ],
+      [
+       ":36:1,1253",
+       []
+      ],
+      [
+       ":32B:USD11253000,",
+       []
+      ],
+      [
+       ":57A:{0}",
+       [
+        "party_details/0/bic"
+       ]
+      ],
+      [
+       ":33B:EUR10000000,",
+       []
+      ],
+      [
+       ":57A:/MTTX-EUR-4410",
+       []
+      ],
+      [
+       "KMBRDEFF",
+       []
+      ],
+      [
+       ":15E:",
+       []
+      ],
+      [
+       ":22L:CFTC",
+       []
+      ],
+      [
+       ":22M:{0}",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       ":22N:{0}",
+       [
+        "identifiers/0/value"
+       ]
+      ],
+      [
+       "-}}",
+       []
+      ]
+     ]
+    },
+    {
+     "meta": {
+      "std": "Swift MT (SR 2025)",
+      "fam": "mt",
+      "name": "MT300",
+      "code": "MT300",
+      "title": "Confirmation of the hedge outright, bank to the market counterparty",
+      "frm": "Bank",
+      "to": "Hedge counterparty (Banque Vernoux)",
+      "check": "Checked against the MT300 field formats and mandatory fields (Swift Standards Release 2025, structures from Prowide Core)"
+     },
+     "rows": [
+      [
+       "Blocks 1 and 2",
+       "{0} to {1}",
+       [
+        "party_details/0/bic",
+        "party_details/5/bic"
+       ],
+       "Sender and receiver BICs; I for an input message, N for normal priority",
+       "hdr"
+      ],
+      [
+       ":15A:",
+       "",
+       [],
+       "Start of sequence A, general information",
+       "k0"
+      ],
+      [
+       ":20:",
+       "{0}",
+       [
+        "identifiers/3/value"
+       ],
+       "The bank\u2019s reference for the hedge",
+       "k1"
+      ],
+      [
+       ":22A:",
+       "NEWT",
+       [],
+       "New confirmation (NEWT)",
+       "k2"
+      ],
+      [
+       ":94A:",
+       "BILA",
+       [],
+       "Bilateral trade between the two parties",
+       "k3"
+      ],
+      [
+       ":22C:",
+       "{0}",
+       [
+        "identifiers/4/value"
+       ],
+       "Common reference both sides rebuild: the two bank and location codes in alphabetical order around the four rightmost digits of the rate",
+       "k4"
+      ],
+      [
+       ":82A:",
+       "{0}",
+       [
+        "party_details/0/bic"
+       ],
+       "Party A, the sender: the bank",
+       "k5"
+      ],
+      [
+       ":87A:",
+       "{0}",
+       [
+        "party_details/5/bic"
+       ],
+       "Party B: Banque Vernoux",
+       "k6"
+      ],
+      [
+       ":77H:",
+       "ISDA",
+       [],
+       "Master agreement: ISDA",
+       "k7"
+      ],
+      [
+       ":15B:",
+       "",
+       [],
+       "Start of sequence B, transaction details",
+       "k8"
+      ],
+      [
+       ":30T:",
+       "20261028",
+       [],
+       "Trade date",
+       "k9"
+      ],
+      [
+       ":30V:",
+       "20270430",
+       [],
+       "Value date: April 30, 2027, the same date as the client trade",
+       "k10"
+      ],
+      [
+       ":36:",
+       "1,125",
+       [],
+       "Market outright 1.1250: spot 1.1171 plus 79 points; the bank keeps 3 pips, USD 3,000",
+       "k11"
+      ],
+      [
+       ":32B:",
+       "EUR10000000,",
+       [],
+       "Amount bought by the bank: EUR 10,000,000",
+       "k12"
+      ],
+      [
+       ":57A:",
+       "HRGVDEFF",
+       [],
+       "Where the bank receives the EUR: its Frankfurt branch",
+       "k13"
+      ],
+      [
+       ":33B:",
+       "USD11250000,",
+       [],
+       "Amount sold by the bank: USD 11,250,000 at 1.1250",
+       "k14"
+      ],
+      [
+       ":57A:",
+       "VRNXUS33",
+       [],
+       "Where Banque Vernoux receives the USD: its New York branch",
+       "k15"
+      ],
+      [
+       ":15E:",
+       "",
+       [],
+       "Start of sequence E, reporting information",
+       "k16"
+      ],
+      [
+       ":22L:",
+       "CFTC",
+       [],
+       "Reporting jurisdiction: CFTC (Part 45 swap data reporting)",
+       "k17"
+      ],
+      [
+       ":22M:",
+       "{0}",
+       [
+        "party_details/0/lei"
+       ],
+       "UTI, first part: the LEI of the bank that generated it",
+       "k18"
+      ],
+      [
+       ":22N:",
+       "{0}",
+       [
+        "identifiers/3/value"
+       ],
+       "UTI, second part: the bank\u2019s trade reference; between two swap dealers the reporting side is agreed, here the bank",
+       "k19"
+      ]
+     ],
+     "lines": [
+      [
+       "{{1:F01HRGVUS33AXXX0000000000}}{{2:I300VRNXGB2LXXXXN}}{{4:",
+       []
+      ],
+      [
+       ":15A:",
+       []
+      ],
+      [
+       ":20:{0}",
+       [
+        "identifiers/3/value"
+       ]
+      ],
+      [
+       ":22A:NEWT",
+       []
+      ],
+      [
+       ":94A:BILA",
+       []
+      ],
+      [
+       ":22C:{0}",
+       [
+        "identifiers/4/value"
+       ]
+      ],
+      [
+       ":82A:{0}",
+       [
+        "party_details/0/bic"
+       ]
+      ],
+      [
+       ":87A:{0}",
+       [
+        "party_details/5/bic"
+       ]
+      ],
+      [
+       ":77H:ISDA",
+       []
+      ],
+      [
+       ":15B:",
+       []
+      ],
+      [
+       ":30T:20261028",
+       []
+      ],
+      [
+       ":30V:20270430",
+       []
+      ],
+      [
+       ":36:1,125",
+       []
+      ],
+      [
+       ":32B:EUR10000000,",
+       []
+      ],
+      [
+       ":57A:HRGVDEFF",
+       []
+      ],
+      [
+       ":33B:USD11250000,",
+       []
+      ],
+      [
+       ":57A:VRNXUS33",
+       []
+      ],
+      [
+       ":15E:",
+       []
+      ],
+      [
+       ":22L:CFTC",
+       []
+      ],
+      [
+       ":22M:{0}",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       ":22N:{0}",
+       [
+        "identifiers/3/value"
+       ]
+      ],
+      [
+       "-}}",
+       []
+      ]
+     ]
+    }
+   ],
+   "Part 45 SDR report": [
+    {
+     "meta": {
+      "std": "CFTC Parts 43 and 45 data elements (technical specification v3.3); SDR layout illustrative",
+      "fam": "doc",
+      "name": "Part 45 SDR report",
+      "code": "Part 45",
+      "title": "The swap data report to the SDR: EUR 10,000,000 bought 6 months forward by Mattox Industries at 1.1253",
+      "frm": "The swap dealer",
+      "to": "The swap data repository (the CFTC reads it)",
+      "note": "The bank reports by T+1, then the valuation daily until the forward settles; FX spot settled within two business days is not a swap and is not reported.",
+      "check": "Data element names from the CFTC Parts 43 and 45 technical specification; values computed from the illustrative levels; the SDR\u2019s file layout is not reproduced",
+      "generic": false
+     },
+     "rows": [
+      [
+       "Submitter",
+       "the swap dealer",
+       [],
+       "The bank, a swap dealer, is the reporting counterparty against a corporate",
+       "k0"
+      ],
+      [
+       "Action type / Event type",
+       "NEWT / TRAD",
+       [],
+       "A new trade",
+       "k1"
+      ],
+      [
+       "UTI",
+       "{0}",
+       [
+        "identifiers/16/value"
+       ],
+       "The bank\u2019s LEI followed by its trade reference FXF2610280001, as in the MT300 fields 22M and 22N",
+       "k2"
+      ],
+      [
+       "Counterparty 1",
+       "{0}",
+       [
+        "party_details/0/lei"
+       ],
+       "HARGROVE BANK, the reporting counterparty",
+       "k3"
+      ],
+      [
+       "Counterparty 2",
+       "{0}",
+       [
+        "party_details/1/lei"
+       ],
+       "MATTOX INDUSTRIES INC., which has no reporting obligation against a swap dealer",
+       "k4"
+      ],
+      [
+       "Unique product identifier",
+       "QZ6FX1D9T3P5 (fictional)",
+       [],
+       "The UPI of a deliverable EUR/USD forward",
+       "k5"
+      ],
+      [
+       "Platform identifier",
+       "BILT",
+       [],
+       "Bilateral, off facility (FX forwards are outside the trade execution mandate)",
+       "k6"
+      ],
+      [
+       "Execution timestamp",
+       "2026-10-28T14:15:00Z",
+       [],
+       "Execution time in UTC",
+       "k7"
+      ],
+      [
+       "Expiration date",
+       "{0}",
+       [
+        "econ:Value date"
+       ],
+       "The forward\u2019s value date, 6 months from spot",
+       "k8"
+      ],
+      [
+       "Notional amount leg 1",
+       "{0}",
+       [
+        "econ:Client buys"
+       ],
+       "The euros the client buys",
+       "k9"
+      ],
+      [
+       "Notional amount leg 2",
+       "{0}",
+       [
+        "econ:Client pays"
+       ],
+       "The dollars it pays at 1.1253",
+       "k10"
+      ],
+      [
+       "Exchange rate",
+       "{0}",
+       [
+        "econ:Client rate"
+       ],
+       "The client rate: market outright offer 1.1250 plus 3 pips",
+       "k11"
+      ],
+      [
+       "Exchange rate basis",
+       "EUR/USD",
+       [],
+       "The currency pair",
+       "k12"
+      ],
+      [
+       "Delivery type",
+       "PHYS",
+       [],
+       "Physically settled, gross on the value date",
+       "k13"
+      ],
+      [
+       "Cleared",
+       "N",
+       [],
+       "Not cleared: the Treasury\u2019s 2012 determination exempts the deliverable FX forwards and swaps from the swap definition for clearing and trading, not from reporting",
+       "k14"
+      ]
+     ],
+     "lines": [
+      [
+       "PART 45 SWAP CREATION DATA (SDR SUBMISSION)",
+       []
+      ],
+      [
+       "Submitted by                      Hargrove Bank",
+       []
+      ],
+      [
+       "Action type / Event type          NEWT / TRAD",
+       []
+      ],
+      [
+       "UTI                               {0}",
+       [
+        "identifiers/16/value"
+       ]
+      ],
+      [
+       "Counterparty 1                    {0}",
+       [
+        "party_details/0/lei"
+       ]
+      ],
+      [
+       "Counterparty 2                    {0}",
+       [
+        "party_details/1/lei"
+       ]
+      ],
+      [
+       "Unique product identifier         QZ6FX1D9T3P5 (fictional)",
+       []
+      ],
+      [
+       "Platform identifier               BILT",
+       []
+      ],
+      [
+       "Execution timestamp               2026-10-28T14:15:00Z",
+       []
+      ],
+      [
+       "Expiration date                   {0}",
+       [
+        "econ:Value date"
+       ]
+      ],
+      [
+       "Notional amount leg 1             {0}",
+       [
+        "econ:Client buys"
+       ]
+      ],
+      [
+       "Notional amount leg 2             {0}",
+       [
+        "econ:Client pays"
+       ]
+      ],
+      [
+       "Exchange rate                     {0}",
+       [
+        "econ:Client rate"
+       ]
+      ],
+      [
+       "Exchange rate basis               EUR/USD",
+       []
+      ],
+      [
+       "Delivery type                     PHYS",
+       []
+      ],
+      [
+       "Cleared                           N",
+       []
+      ],
+      [
+       "",
+       []
+      ],
+      [
+       "The CFTC data elements; each SDR (DTCC Data Repository,",
+       []
+      ],
+      [
+       "ICE Trade Vault) sets its own submission layout",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  "issue": [
+   [
+    "Document",
+    "Indicative terms",
+    "The indicative term sheet the bank\u2019s FX sales desk sends the corporate treasurer before the trade, for its approval and its hedge file. It mirrors the confirmation that follows execution; a vanilla forward has no filed document, so this is the closest thing to a term sheet. The pre-trade mid-market mark is the swap dealer\u2019s disclosure before the trade."
+   ],
+   [
+    "Business Days",
+    "New York and TARGET; Modified Following",
+    "The value date must be a business day for both currencies"
+   ],
+   [
+    "Purpose",
+    "Hedge of the EUR price of components from a German supplier, payable in April 2027",
+    "Stated by Party B: it supports the company\u2019s hedge documentation"
+   ],
+   [
+    "Settlement",
+    "Physical: both currencies delivered in full on the Value Date",
+    "A deliverable forward: the whole EUR and USD amounts move, gross, since the company is not a CLS member"
+   ],
+   [
+    "Early Delivery or Extension",
+    "On request, at the Bank\u2019s rates on the day",
+    "A dated forward cannot be moved free of charge: an early take-up or an extension is done with an FX swap at the points of the day"
+   ],
+   [
+    "Credit Support",
+    "None: within Party B\u2019s uncollateralized credit line",
+    "The Bank takes six months of exposure on its line and charges for it in the rate; no collateral moves"
+   ],
+   [
+    "Documentation",
+    "ISDA 2002 Master Agreement dated as of June 16, 2025, without a Credit Support Annex; the 1998 FX and Currency Option Definitions",
+    "The master agreement signed at onboarding: netting and close-out if either party defaults; the 1998 definitions (ISDA, EMTA and the Foreign Exchange Committee) define the FX terms"
+   ],
+   [
+    "Governing Law",
+    "New York law",
+    "The law of the master agreement, elected in its schedule"
+   ],
+   [
+    "Calculation Agent",
+    "Party A",
+    "Determines the amounts in a disruption or an early termination"
+   ],
+   [
+    "Confirmation",
+    "MT300 on the Trade Date",
+    "With the master agreement, the confirmation governs the trade; a new client also signs a long-form confirmation"
+   ],
+   [
+    "Regulatory Status",
+    "A swap under the Commodity Exchange Act, exempt from clearing, SEF trading and the uncleared margin rules under the Treasury determination of November 2012",
+    "A physically settled FX forward keeps the reporting and the business conduct rules of a swap"
+   ],
+   [
+    "Reporting",
+    "Party A reports the Transaction to a swap data repository as reporting counterparty",
+    "The swap dealer reports for both sides; the UTI built from its LEI also goes on the MT300"
+   ],
+   [
+    "Pre-Trade Mid-Market Mark",
+    "\u2212USD 4,408.74 for Party B",
+    "The forward valued at the mid outright 1.12485: 10,000,000 \u00d7 (1.12485 \u2212 1.1253) discounted over 184 days at 4.05%; the gap to zero is the Bank\u2019s margin and half the bid-offer spread"
+   ],
+   [
+    "Daily Mark",
+    "Provided each business day until the Value Date",
+    "The swap dealer rules give the client the daily mark of an uncleared trade"
+   ]
+  ]
+ },
+ "amendable_fields": [],
+ "trade_file_matches_spec": false,
+ "disclaimer": "Illustrative: all trades, firms, prices and figures in the Atlas are examples, not market data. Documentation by Ferr\u00e9ol de Naurois, atlas.naurois.net.",
+ "_snapshot": {
+  "fetched": "2026-12-12",
+  "tool": "atlas_trade_screen",
+  "institution": "BNK",
+  "jurisdiction": "us"
+ }
+}

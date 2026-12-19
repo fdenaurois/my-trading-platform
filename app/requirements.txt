@@ -1,0 +1,5 @@
+duckdb>=1.1
+pandas>=2.0
+pyarrow>=14
+numpy>=1.24
+holidays>=0.40

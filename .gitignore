@@ -1,0 +1,14 @@
+# Python environment and caches
+app/.venv/
+__pycache__/
+*.pyc
+
+# Chrome app-mode profile created by run.sh (holds browser state)
+app/.app-window/
+
+# Working copy of the database, rebuilt from data/base on first start
+data/work/
+
+# macOS and editor files
+.DS_Store
+.cursor/

@@ -1,0 +1,75 @@
+/* Stream F screens (front office and risk): positions, risk matrix, liquidity, market data and curves.
+   Colors come from the shell.css and blotter.css tokens only; shading uses color-mix on those tokens so it reads in both themes. */
+.scr .f-sub{color:var(--lab);text-transform:uppercase;font-size:11px;letter-spacing:.04em;margin:10px 0 4px}
+.scr .f-note{color:var(--mut);font-size:11.5px;white-space:normal;line-height:1.35}
+.scr .f-note b{color:var(--fg)}
+.scr .f-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;font-weight:700}
+.scr .f-chips{display:inline-flex;flex-wrap:wrap;gap:4px}
+.scr .f-chip{font:inherit;background:var(--bg);color:var(--btnfg);border:1px solid var(--btnbd);border-radius:12px;padding:1px 9px;cursor:pointer}
+.scr .f-chip:hover{border-color:var(--acc)}
+.scr .f-chip.on{background:var(--acc);border-color:var(--acc);color:#000;font-weight:700}
+.scr .f-chip .n{font-size:10.5px;margin-left:4px;color:var(--neg);font-weight:700}
+.scr .f-chip.on .n{color:#000}
+
+/* grouped tables */
+.scr table.hgt tr.f-grp td{background:var(--grp);color:var(--lab);font-weight:700;border-top:1px solid var(--cardbd)}
+.scr table.hgt tr.f-tot td{background:var(--cardhd);font-weight:700;border-top:1px solid var(--cardbd)}
+.scr table.hgt tfoot td{position:sticky;bottom:0;background:var(--cardhd);font-weight:700;border-top:1px solid var(--cardbd);z-index:1}
+.scr table.hgt td.neg,.scr .f-neg{color:var(--neg)}
+.scr .f-pos{color:var(--pos)}
+.scr table.hgt td.f-est::after{content:'*';color:var(--lab);margin-left:2px}
+.scr .f-cls{display:inline-block;min-width:54px;font-size:11px;color:var(--mut)}
+
+/* heat map */
+.scr table.f-heat td.f-hc{cursor:pointer;text-align:right;min-width:74px}
+.scr table.f-heat td.f-hc:hover{outline:1px solid var(--acc);outline-offset:-1px}
+.scr table.f-heat td.f-sel{outline:2px solid var(--acc);outline-offset:-2px}
+.scr table.f-heat td.f-book{cursor:pointer;font-weight:700}
+.scr table.f-heat td.f-book:hover{color:var(--link)}
+.scr table.f-heat th.f-sep,.scr table.f-heat td.f-sep{border-left:1px solid var(--cardbd)}
+.scr .f-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:6px;font-size:11.5px;color:var(--mut)}
+.scr .f-legend .sw{display:inline-flex;gap:1px;vertical-align:middle;margin:0 4px}
+.scr .f-legend .sw i{display:inline-block;width:16px;height:11px;border:1px solid var(--bd2)}
+.scr .f-bar{display:inline-block;position:relative;width:84px;height:9px;background:var(--bg);border:1px solid var(--bd);border-radius:2px;vertical-align:middle;margin-right:6px}
+.scr .f-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--pos)}
+.scr .f-bar.warning i{background:var(--lab)}
+.scr .f-bar.breach i{background:var(--neg)}
+.scr .f-bar b{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--fg)}
+.scr .f-g2{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.6fr);gap:10px;min-height:0}
+.scr .f-stale{opacity:.55}
+.scr .f-run{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+
+/* liquidity ladder */
+.scr table.f-lad td,.scr table.f-lad th{text-align:right}
+.scr table.f-lad td.l,.scr table.f-lad th.l{text-align:left}
+.scr table.f-lad td.f-cell{cursor:pointer}
+.scr table.f-lad td.f-cell:hover{outline:1px solid var(--acc);outline-offset:-1px}
+.scr table.f-lad td.f-sel{outline:2px solid var(--acc);outline-offset:-2px}
+.scr table.f-lad td.f-short{background:color-mix(in srgb,var(--neg) 18%,transparent);color:var(--neg);font-weight:700}
+.scr table.f-lad tr.f-cum td{font-weight:700}
+.scr table.f-lad tr.f-ccy td{border-top:2px solid var(--cardbd)}
+.scr table.f-lad th.f-w{border-bottom:2px solid var(--lab)}
+.scr table.f-lad td.f-unw{color:var(--mut)}
+.scr table.f-lad td.f-fr{animation:hgfresh 4s ease-out}
+
+/* market data */
+.scr .f-md{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;min-height:0}
+.scr .f-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.scr .f-chart{width:100%;height:auto;display:block}
+.scr .f-chart .ax{stroke:var(--bd);stroke-width:1}
+.scr .f-chart .gr{stroke:var(--bd2);stroke-width:1}
+.scr .f-chart text{fill:var(--mut);font-size:11px;font-family:inherit}
+.scr .f-chart .s0{stroke:var(--acc);stroke-width:2.2;fill:none}
+.scr .f-chart .s1{stroke:var(--link);stroke-width:1.5;fill:none}
+.scr .f-chart .s2{stroke:var(--mut);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.scr .f-chart .p0{fill:var(--acc)}
+.scr .f-chart .ov{fill:none;stroke:var(--neg);stroke-width:2}
+.scr .f-key{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--mut);margin-top:4px}
+.scr .f-key i{display:inline-block;width:18px;height:0;border-top:2px solid var(--acc);vertical-align:middle;margin-right:5px}
+.scr .f-key i.k1{border-top-color:var(--link)}
+.scr .f-key i.k2{border-top:2px dashed var(--mut)}
+.scr .f-ovr{color:var(--neg);font-weight:700}
+.scr td .f-small{font-size:11px;color:var(--mut);margin-left:4px}
+
+/* detail panels: numbers stay on one line (the shell wraps every cell of a detail panel) */
+.scr .f-dt table.hgt td.r,.scr .f-dt table.hgt th.r{white-space:nowrap;overflow-wrap:normal}
