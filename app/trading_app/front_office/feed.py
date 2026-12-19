@@ -1,6 +1,6 @@
 """Live trade feed: the trades booked during the live day (Tue 15 Dec 2026), written into the base tables.
 
-init(store, reset) generates HG_LIVE_TRADES trades (default 400) with the generator itself (generator/hg: same product mix,
+init(store, reset) generates HG_LIVE_TRADES trades (default 20) with the generator itself (generator/hg: same product mix,
 pricing and conventions as bulk.py, fixed seed), all dated 15 Dec 2026 and booked between 07:30 and 17:30, and writes for
 each one exactly the rows the base holds for a trade: trades, legs, security_trades, flows, blotter_values, valuations,
 valuations_by_ccy, pnl_daily, pnl_period, ledger_postings (15 Dec, previous close 14 Dec), gl_journal (batch GLB261215),
@@ -384,7 +384,7 @@ def init(store, reset=False):
     if have:                                    # live rows still in the base tables: take them out first (needs feed_gl, feed_flash)
         purge(store)
     ensure(store, True)
-    n = int(os.environ.get('HG_LIVE_TRADES', '400'))
+    n = int(os.environ.get('HG_LIVE_TRADES', '20'))
     if n <= 0:
         return
     LT, out, evs = build_rows(store, n)

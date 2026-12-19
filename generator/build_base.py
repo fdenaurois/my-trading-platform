@@ -1,5 +1,5 @@
 """Build the base dataset as Parquet files: the read-only data the service loads.
-Usage: python3 build_base.py OUT_DIR [--trades=50]   (for example ../data/base; 21 hand-built trades plus generated ones)
+Usage: python3 build_base.py OUT_DIR [--trades=100]   (for example ../data/base; 31 hand-built trades plus generated ones; default 100)
 
 Tables
   trades            one row per trade, common to every product, with terms_json for the full terms
@@ -18,7 +18,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 for a in sys.argv[1:]:
-    if a.startswith('--trades='):            # total number of trades: the 21 hand-built ones plus generated ones
+    if a.startswith('--trades='):            # total number of trades: the 31 hand-built ones plus generated ones
         os.environ['HG_TRADES'] = a.split('=', 1)[1]
 OUT = os.path.abspath(ARGS[0] if ARGS else os.path.join(HERE, '..', 'data', 'base'))
 SNAP_DATE = '2026-12-12'
@@ -111,7 +111,8 @@ counts = {}
 # Append historical closed trades (Expired / Exercised / Terminated) that settled <= 30 Nov 2026:
 # they contribute only to past cash (trades, blotter_values with 0 MTM/P&L, and settled flows).
 from hg.bulk import generate_historical_closed
-n_hist = int(os.environ.get('HG_HIST_TRADES', '9000'))
+# Off by default (HG_HIST_TRADES=0): the base opens with the live book only. Set HG_HIST_TRADES=9000 for the large history.
+n_hist = int(os.environ.get('HG_HIST_TRADES', '0'))
 fl = tables['trade_flows'].rename(columns={'state': 'state_at_obs'})
 fl.insert(0, 'flow_id', [f'{tid}-F{i:03d}' for tid, i in zip(fl.trade_id, fl.groupby('trade_id').cumcount() + 1)])
 fl_live = fl

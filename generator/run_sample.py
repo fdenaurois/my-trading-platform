@@ -18,9 +18,9 @@ rnd = random.Random(20261215)
 h = calibrate()
 p = Pricer(h)
 T = build_trades(p)
-# bulk trades on top of the hand-built sample: HG_TRADES is the total wanted (default 1000); the same total gives the same trades
+# bulk trades on top of the hand-built sample: HG_TRADES is the total wanted (default 100); the same total gives the same trades
 from hg.bulk import generate as generate_bulk
-_total = int(os.environ.get('HG_TRADES', '1000'))
+_total = int(os.environ.get('HG_TRADES', '100'))
 if _total > len(T):
     T = T + generate_bulk(p, T, _total - len(T))
 E = Engine(p, T)

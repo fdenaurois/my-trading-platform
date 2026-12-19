@@ -123,7 +123,7 @@ def ready(store):
     """The live feed has finished writing its trades (the modules initialise in name order, and a reset rebuilds the feed)."""
     if not _has(store, 'trades') or not _has(store, 'events'):
         return False
-    if int(os.environ.get('HG_LIVE_TRADES', '400')) <= 0:
+    if int(os.environ.get('HG_LIVE_TRADES', '20')) <= 0:
         return True
     if not _has(store, 'feed_trades'):
         return False
