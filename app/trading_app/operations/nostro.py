@@ -85,15 +85,26 @@ def recon(store, now):
         exp.append(dict(kind='margin', key=f"VM-{v['ccp']}-{v['ccy']}-{v['date']}", trade_id=None, ccy=v['ccy'], value_date=v['date'],
                         amount=v['amount'], refs=[], label=f"{v['ccp']}, futures variation margin", cpty=v['ccp'], ccp=v['ccp'],
                         trades=v['trades'], ledger_key=('C', v['ccp'], v['date'], v['ccy'])))
-    # ledger nostro lines, FX translation excluded
+    try:                                                # return payments approved during the day (nostro_day.py)
+        from . import nostro_day as ND
+        exp += [e for e in ND.expected(store, now) if e['ccy'] in by_ccy]
+    except Exception:
+        ND = None
+    # ledger nostro lines, FX translation excluded; the lines an approval posted come in below, on the line they resolve
     led = {}
     for l in store.q("""select l.line_id, l.date, l.trade_id, l.ccy, l.amount_txn, l.description, t.cleared_at, t.product from ledger_postings l
                         left join trades t on t.trade_id = l.trade_id
-                        where l.account like '1010%' and l.date between ? and ? and l.description <> 'FX translation, cash balance'""", [FIRST, TODAY]):
+                        where l.account like '1010%' and l.date between ? and ? and l.description <> 'FX translation, cash balance'
+                          and l.description not like 'Cash operations%'""", [FIRST, TODAY]):
         k = ('C', l['cleared_at'], l['date'], l['ccy']) if l['description'] == 'Variation margin settled' else ('T', l['trade_id'], l['date'], l['ccy'])
         g = led.setdefault(k, {'amount': 0.0, 'lines': []})
         g['amount'] = round(g['amount'] + l['amount_txn'], 2)
         g['lines'].append(l['line_id'])
+    if ND is not None:
+        try:
+            ND.ledger(store, now, led)
+        except Exception:
+            pass
     exp_by_lk = {}
     for e in exp:
         exp_by_lk.setdefault(e['ledger_key'], []).append(e)
@@ -160,7 +171,7 @@ def recon(store, now):
         r['ledger_lines'] = g['lines'] if g else []
         r['ledger_expected'] = round(sum(x['amount'] for x in grp), 2)
     for lk, g in led.items():
-        if lk not in exp_by_lk and abs(g['amount']) > 0.005:
+        if lk not in exp_by_lk and lk[0] != 'R' and abs(g['amount']) > 0.005:
             acc = by_ccy.get(lk[3], {}).get('account_id')
             rows.append(dict(day=lk[2], account_id=acc, ccy=lk[3], entry=None, statement_msg=None, stmt_amount=None, stmt_value_date=None,
                              ref=lk[1], uetr=None, info='Ledger nostro lines with no expected cash', exp=None, exp_amount=None, exp_value_date=None,
@@ -289,6 +300,8 @@ def r_row(app, a):
         msgs = st.q(f"""select msg_id, msg_type, step, direction, sent_at, status, ccy, amount, value_date from messages
                         where trade_id = ? and (flow_id = ? or (msg_type like 'sese%' and end_to_end_id = ?)) and {live.vis_ts('sent_at')} order by sent_at""",
                     [e['trade_id'], e['flow_id'], e['e2e'], now])
+        if e.get('pay_kind') == 'return':
+            msgs = st.q(f"select msg_id, msg_type, step, direction, sent_at, status, ccy, amount, value_date from messages where msg_id = ? and {live.vis_ts('sent_at')}", [e['msg_id'], now])
     out['messages'] = msgs
     return out
 

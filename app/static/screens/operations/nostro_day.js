@@ -32,7 +32,7 @@
     if (!box) return;
     var open = ['matched', 'awaiting statement', 'resolved'].indexOf(x.status) < 0;
     HG.api('/api/recon/case', {id: x.row_id}).then(function(k){
-      if (!open && !k.proposals.length && !k.files.length) { box.innerHTML = ''; return; }
+      if (!open && !k.proposals.length && !k.files.length && !(k.posted || []).length) { box.innerHTML = ''; return; }
       box.querySelectorAll('[data-p]').forEach(function(i){ keep[x.row_id + i.dataset.p] = i.value; });
       var h = '';
       if (x.resolution) h += '<div class="rc-res"><span class="hgb ok">resolved</span> ' + esc(x.resolution) + ' <span class="mut">was: ' + esc(x.was || '') + '</span></div>';
@@ -51,6 +51,9 @@
           '<label>Note</label><input data-p="dnote" value="' + esc(keep[x.row_id + 'dnote'] || '') + '"><span></span><span><button type="button" class="btn pri" data-dec="approve" data-id="' + esc(p.prop_id) + '">Approve</button> ' +
           '<button type="button" class="btn" data-dec="reject" data-id="' + esc(p.prop_id) + '">Reject</button></span></div>';
         return s + '</div>'; }).join('') : '<div class="mut">Nothing proposed yet.</div>');
+      if (k.posted && k.posted.length) h += '<div class="bsec">Posted on approval</div>' + k.posted.map(function(c){
+        return '<div class="rc-line"><b>' + esc(HG.hm(c.posted_at)) + '</b> ' + esc(c.ccy) + ' ' + (c.amount < 0 ? '<span class="neg">' + HG.num(c.amount, 2) + '</span>' : HG.num(c.amount, 2)) +
+          ' on the nostro <span class="mut">' + esc(c.line_id) + '</span> ' + esc(c.descr) + (c.msg_id ? ' ' + HG.link('msg', c.msg_id) : '') + '</div>'; }).join('');
       if (open && !k.proposals.some(function(p){ return p.status === 'pending'; })) {
         h += '<div class="hgform rc-form"><label>Acting as</label><input data-p="actor" value="' + esc(keep[x.row_id + 'actor'] || me()) + '">' +
           '<label>Cause</label><input data-p="cause" value="' + esc(keep[x.row_id + 'cause'] || '') + '" placeholder="what happened">' +

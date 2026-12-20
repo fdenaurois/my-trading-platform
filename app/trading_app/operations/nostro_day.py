@@ -10,6 +10,15 @@ Who decides a resolution:
 The decision is taken by another person than the one who proposed. An approved proposal resolves the break (a proposal to
 wait keeps it open).
 
+What an approval posts (on the live day, in the book of the trade, to the trading sub-ledger and to the GL batch of the day,
+so the two stay equal; the adjustment journal is not used because it writes to the GL alone):
+  write_off     the difference between the nostro and 6100 Bank charges and fees
+  return_funds  the receipt between the nostro and 2300 Unidentified receipts; then the return between 2300 and the nostro,
+                a payment to the sender's agent (pacs.008, with the UETR of the receipt in its reference) and its debit on the
+                statement of the day (18:30)
+The reconciliation shows the first two on the line of the break, on the day of the break; the return is a line of its own
+on the live day, awaiting the statement until 18:30 and matched then. A claim, a booking correction or a wait posts nothing.
+
 Scripted breaks (off with HG_DAY_ISSUES=0), both on the USD statement of 14 Dec, open from the start of the day.
 GET /api/recon/issues?answer_key=1 gives the cause, the expected outcome and the open or closed state of each.
   RB-1  E000065  receipt from Ashcombe Capital LP USD 35.00 short: a charge deducted on the way (under the write-off limit)
@@ -27,8 +36,8 @@ Routes
   POST /api/recon/propose                 {row_id, cause, resolution, amount, reason, actor}
   POST /api/recon/decide                  {prop_id, decision: approve|reject, note, actor}   (not the proposer)
 
-Tables: recon_script, recon_files, recon_props."""
-import os, re, time as _time, mimetypes
+Tables: recon_script, recon_files, recon_props, recon_cash (nostro effect of an approval), recon_posted (rows written elsewhere)."""
+import os, re, json, uuid, time as _time, mimetypes
 from datetime import date, datetime
 from .. import live
 
@@ -53,13 +62,16 @@ def _has(store, t):
 
 def init(store, reset=False):
     if reset:
-        for t in ('recon_script', 'recon_files', 'recon_props'):
+        for t in ('recon_script', 'recon_files', 'recon_props', 'recon_cash', 'recon_posted'):
             store.x(f'drop table if exists {t}')
     store.x('create table if not exists recon_script (step varchar, done_at timestamp)')
     store.x("""create table if not exists recon_files (file_id varchar, row_id varchar, title varchar, sender varchar, received_at timestamp, body varchar,
                file_name varchar, mime varchar, path varchar, size_bytes bigint, linked_by varchar, linked_at timestamp)""")
     store.x("""create table if not exists recon_props (prop_id varchar, row_id varchar, cause varchar, resolution varchar, team varchar, amount double, ccy varchar,
                reason varchar, proposed_by varchar, proposed_at timestamp, status varchar, decided_by varchar, decided_at timestamp, note varchar)""")
+    store.x("""create table if not exists recon_cash (prop_id varchar, row_id varchar, role varchar, ccy varchar, amount double, line_id varchar, key_trade varchar,
+               key_ref varchar, alloc_day date, uetr varchar, e2e varchar, msg_id varchar, entry_id varchar, cpty varchar, descr varchar, posted_at timestamp)""")
+    store.x('create table if not exists recon_posted (prop_id varchar, tbl varchar, id varchar, posted_at timestamp)')
     seed(store)
 
 
@@ -102,7 +114,11 @@ def overlay(store, rows, now):
     props = {}
     for p in store.q('select * from recon_props where proposed_at <= ? order by prop_id', [now]):
         props.setdefault(p['row_id'], []).append(p)
+    rec = {c['row_id']: c for c in cash(store, now) if c['role'] == 'recognize'}
     for r in rows:
+        c = rec.get(r['row_id'])
+        if c:
+            r['ledger_amount'], r['ledger_lines'] = round(c['amount'], 2), [c['line_id']]
         ps = props.get(r['row_id'])
         if not ps:
             continue
@@ -115,6 +131,133 @@ def overlay(store, rows, now):
             r['age'] = None
         elif any(p['status'] == 'pending' for p in ps):
             r['pending'] = True
+
+
+# ---------------------------------------------------------------- what an approval posts
+ACCT = {'6100': 'Bank charges and fees', '2300': 'Unidentified receipts'}
+TAG = 'Cash operations'
+
+
+def _usd(store, ccy, amt):
+    if ccy == 'USD':
+        return round(amt, 2)
+    from . import settle as S
+    return round(amt * float(S.usd_rates(store).get(ccy, 1.0)), 2)
+
+
+def _book(store, r, rows):
+    tid = r.get('trade_id')
+    if not tid and r.get('ref'):                      # an unexpected entry: the trade of another line with the same reference
+        tid = next((x.get('trade_id') for x in rows if x.get('trade_id') and x.get('ref') == r['ref']), None)
+    b = store.q('select book from trades where trade_id = ?', [tid]) if tid else []
+    return (b[0]['book'] if b else store.q('select book_id from ref_books order by 1 limit 1')[0]['book_id']), tid
+
+
+def _double(store, pid, book, ccy, nostro_amt, contra, descr, tag, now):
+    """One balanced posting on the live day: the nostro and its contra, in the sub-ledger and in the GL batch of the day.
+    Returns the line id of the nostro line."""
+    bk = store.q('select entity_id, cost_center from ref_books where book_id = ?', [book])[0]
+    nostro = store.q('select ledger_account from ref_accounts where ccy = ?', [ccy])[0]['ledger_account']
+    names = dict(ACCT)
+    names[nostro] = f'Nostro {ccy}'
+    usd = _usd(store, ccy, nostro_amt)
+    n0 = store.q("select coalesce(max(try_cast(substr(line_id, 2) as integer)), 0) s from ledger_postings")[0]['s']
+    g0 = store.q("select coalesce(max(try_cast(substr(gl_line_id, 2) as integer)), 0) s from gl_journal")[0]['s']
+    post_id = f"CO{D:%y%m%d}-{pid.replace('-', '')}-{tag}"
+    first = None
+    for i, (acct, txn, u) in enumerate(((nostro, nostro_amt, usd), (contra, -nostro_amt, -usd)), 1):
+        lid, gid = f'L{n0 + i:07d}', f'G{g0 + i:07d}'
+        first = first or lid
+        store.x('insert into ledger_postings (line_id, posting_id, date, book, trade_id, account, account_name, dr_cr, ccy, amount_txn, amount_usd, description) '
+                'values (?, ?, ?, ?, null, ?, ?, ?, ?, ?, ?, ?)', [lid, post_id, D, book, acct, names[acct], 'Dr' if txn > 0 else 'Cr', ccy, round(txn, 2), u, descr])
+        store.x('insert into gl_journal (gl_line_id, batch_id, posting_date, entity_id, book, cost_center, account, account_name, ccy, amount_txn, amount_usd, source) '
+                'values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                [gid, f'GLB{D:%y%m%d}', D, bk['entity_id'], book, bk['cost_center'], acct, names[acct], ccy, round(txn, 2), u, 'Trading sub-ledger'])
+        store.x('insert into recon_posted values (?, ?, ?, ?)', [pid, 'ledger_postings', lid, now])
+        store.x('insert into recon_posted values (?, ?, ?, ?)', [pid, 'gl_journal', gid, now])
+    return first
+
+
+def post_resolution(store, p, r, rows, now):
+    """Write what an approved proposal means for the cash account. r is the reconciliation line before the approval."""
+    pid, ccy, en = p['prop_id'], r['ccy'], r['entry']
+    book, tid = _book(store, r, rows)
+    out = []
+    if p['resolution'] == 'write_off' and r.get('exp') and en:
+        diff = round(r['stmt_amount'] - r['exp_amount'], 2)
+        d = f"{TAG}, prior day item: difference on {en['entry_id']} written off to bank charges ({pid})"
+        lid = _double(store, pid, book, ccy, diff, '6100', d, 'W', now)
+        store.x('insert into recon_cash values (?, ?, ?, ?, ?, ?, ?, ?, ?, null, null, null, ?, null, ?, ?)',
+                [pid, r['row_id'], 'adjust', ccy, diff, lid, r['exp']['ledger_key'][1], None, r['day'], en['entry_id'], d, now])
+        out.append(f"{ccy} {abs(diff):,.2f} posted between the nostro and 6100 Bank charges and fees, book {book}")
+    elif p['resolution'] == 'return_funds' and en and r.get('exp') is None and r['stmt_amount'] > 0:
+        amt = round(r['stmt_amount'], 2)
+        cpty = re.sub(r'^(From|To)\s+', '', en.get('info') or '').strip() or 'the sender'
+        d1 = f"{TAG}, prior day item: receipt {en['entry_id']} with no expected cash, held to return ({pid})"
+        l1 = _double(store, pid, book, ccy, amt, '2300', d1, 'R', now)
+        store.x('insert into recon_cash values (?, ?, ?, ?, ?, ?, null, ?, ?, null, null, null, ?, ?, ?, ?)',
+                [pid, r['row_id'], 'recognize', ccy, amt, l1, en['entry_id'], r['day'], en['entry_id'], cpty, d1, now])
+        key = f"RTN-{pid}"
+        uetr = str(uuid.uuid5(uuid.NAMESPACE_URL, f"hargrove/{key}/{en['entry_id']}"))
+        d2 = f"{TAG}: return of funds to {cpty} ({pid})"
+        l2 = _double(store, pid, book, ccy, -amt, '2300', d2, 'P', now)
+        acct = store.q('select * from ref_accounts where account_id = ?', [r['account_id']])[0]
+        mid = f"M9{store.q('select count(*) n from recon_cash')[0]['n'] + 1:05d}"
+        tpl = store.q("select * from messages where msg_type like 'pacs.008%' and direction = 'out' and ccy = ? order by sent_at desc limit 1", [ccy])
+        if not tpl:
+            tpl = store.q("select * from messages where msg_type like 'pacs.008%' and direction = 'out' order by sent_at desc limit 1")
+        m = dict(tpl[0])
+        f = json.loads(m.get('fields_json') or '{}')
+        f.update(kind='return of funds', purpose='RETN', rail=acct['rail'], dbtr='Hargrove Bank, N.A.', cdtr=cpty, cdtr_lei=None, cdtr_bic='',
+                 original_uetr=en['uetr'], original_end_to_end_id=en['end_to_end_id'], reason='Duplicate or unexpected receipt, returned on request')
+        m.update(trade_id=None, event='payment', step=f"Return {ccy} {amt:,.2f}", direction='out', receiver=en['counterparty_agent'], sent_at=now, status='Sent',
+                 reference=f"HRGV{D:%Y%m%d}{key.replace('-', '')}", value_date=D, ccy=ccy, amount=amt, msg_id=mid, flow_id=key, related_ref=en['uetr'],
+                 account_agent=en['counterparty_agent'], account=None, cpty_agent=acct['servicer_bic'], end_to_end_id=key, uetr=uetr,
+                 payment_ref=f"Return of {en['end_to_end_id']}, UETR {en['uetr']}", fields_json=json.dumps(f))
+        cols = list(m.keys())
+        store.x(f"insert into messages ({', '.join(cols)}) values ({', '.join('?' for _ in cols)})", [m[c] for c in cols])
+        store.x('insert into recon_posted values (?, ?, ?, ?)', [pid, 'messages', mid, now])
+        st = store.q("select msg_id, reference from messages where msg_type like 'camt.053%' and account = ? and value_date = ?", [r['account_id'], D])
+        eid = None
+        if st:
+            eid = f"E9{store.q('select count(*) n from recon_cash')[0]['n'] + 1:05d}"
+            no = store.q('select coalesce(max(entry_no), 0) + 1 n from statement_entries where msg_id = ?', [st[0]['msg_id']])[0]['n']
+            e2 = dict(en)
+            e2.update(entry_id=eid, msg_id=st[0]['msg_id'], statement_id=st[0]['reference'], entry_no=no, booking_date=D, value_date=D, amount=amt, cdt_dbt='DBIT',
+                      acct_svcr_ref=f"RTN-{D:%m%d}-{no:05d}", end_to_end_id=key, uetr=uetr, bank_tx_code='PMNT / ICDT / ESCT', info=f"To {cpty}, return of funds")
+            cols = list(e2.keys())
+            store.x(f"insert into statement_entries ({', '.join(cols)}) values ({', '.join('?' for _ in cols)})", [e2[c] for c in cols])
+            store.x('insert into recon_posted values (?, ?, ?, ?)', [pid, 'statement_entries', eid, now])
+        store.x('insert into recon_cash values (?, ?, ?, ?, ?, ?, null, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                [pid, r['row_id'], 'return', ccy, -amt, l2, key, D, uetr, key, mid, eid, cpty, d2, now])
+        out.append(f"{ccy} {amt:,.2f} held on 2300 Unidentified receipts and returned to {cpty}: payment {mid}, book {book}")
+    for t in out:
+        live.emit(store, 'recon', f"Nostro break {r['row_id'].split('|')[-1]}: {t}", sim_ts=now, source='nostro', ref_type='nostro_line', ref_id=r['row_id'],
+                  detail={'prop': pid})
+    return out
+
+
+def cash(store, now, row_id=None):
+    if not _has(store, 'recon_cash'):
+        return []
+    w, p = ('', [now]) if not row_id else (' and row_id = ?', [now, row_id])
+    return store.q(f'select * from recon_cash where posted_at <= ?{w} order by posted_at, role', p)
+
+
+def expected(store, now):
+    """Called by the reconciliation: the return payments, as expected cash of the live day."""
+    return [dict(kind='payment', key=c['key_ref'], trade_id=None, ccy=c['ccy'], value_date=c['alloc_day'], amount=round(c['amount'], 2),
+                 refs=[c['uetr'], c['e2e']], label=f"Return of funds to {c['cpty']}", cpty=c['cpty'], flow_id=c['key_ref'], uetr=c['uetr'], e2e=c['e2e'],
+                 pay_kind='return', msg_id=c['msg_id'], ledger_key=('R', c['key_ref'], c['alloc_day'], c['ccy'])) for c in cash(store, now) if c['role'] == 'return']
+
+
+def ledger(store, now, led):
+    """Called by the reconciliation: the nostro lines an approval posted, on the line and the day they resolve."""
+    for c in cash(store, now):
+        k = ('T', c['key_trade'], c['alloc_day'], c['ccy']) if c['role'] == 'adjust' else ('R', c['key_ref'], c['alloc_day'], c['ccy'])
+        g = led.setdefault(k, {'amount': 0.0, 'lines': []})
+        g['amount'] = round(g['amount'] + c['amount'], 2)
+        g['lines'].append(c['line_id'])
 
 
 # ---------------------------------------------------------------- files
@@ -249,17 +392,25 @@ def r_decide(app, b):
     dec = b.get('decision')
     if dec not in ('approve', 'reject'):
         raise ValueError('decision is approve or reject')
+    posted = []
+    if dec == 'approve':
+        rows = _rows(s, now)
+        r = next((x for x in rows if x['row_id'] == p['row_id']), None)
+        if r is not None and r['status'] not in ('matched', 'resolved'):
+            posted = post_resolution(s, p, r, rows, now)
     s.x('update recon_props set status = ?, decided_by = ?, decided_at = ?, note = ? where prop_id = ?',
         ['approved' if dec == 'approve' else 'rejected', actor, now, (b.get('note') or '').strip(), p['prop_id']])
     live.emit(s, 'recon', f"Nostro break {p['row_id'].split('|')[-1]}: {RES[p['resolution']][0].lower()} {'approved' if dec == 'approve' else 'rejected'} by {actor} ({p['team']})",
               sim_ts=now, source='nostro', ref_type='nostro_line', ref_id=p['row_id'], detail={'prop': p['prop_id'], 'decision': dec})
-    return dict(ok=True, prop_id=p['prop_id'], status='approved' if dec == 'approve' else 'rejected')
+    return dict(ok=True, prop_id=p['prop_id'], status='approved' if dec == 'approve' else 'rejected', posted=posted)
 
 
 def case(store, row_id, now):
     return dict(row_id=row_id, files=files(store, now, row_id), unlinked_files=files(store, now, unlinked=True),
                 proposals=store.q('select * from recon_props where row_id = ? and proposed_at <= ? order by prop_id', [row_id, now]),
-                resolutions=[dict(code=k, label=v[0], team=v[1]) for k, v in RES.items()], write_off_limit=WRITE_OFF_LIMIT)
+                resolutions=[dict(code=k, label=v[0], team=v[1]) for k, v in RES.items()], write_off_limit=WRITE_OFF_LIMIT,
+                posted=[dict(prop_id=c['prop_id'], role=c['role'], ccy=c['ccy'], amount=c['amount'], line_id=c['line_id'], msg_id=c['msg_id'], entry_id=c['entry_id'],
+                             descr=c['descr'], posted_at=c['posted_at']) for c in cash(store, now, row_id)])
 
 
 def r_case(app, a):
@@ -271,7 +422,7 @@ def r_case(app, a):
 
 # ---------------------------------------------------------------- clock
 def on_tick(store, now):
-    if not _has(store, 'recon_script'):
+    if not _has(store, 'recon_script') or not _has(store, 'recon_cash'):
         init(store, False)
     seed(store)
     try:
@@ -284,8 +435,15 @@ def on_tick(store, now):
 def on_rewind(store, at_):
     if not _has(store, 'recon_props'):
         return
-    store.x('delete from recon_props where proposed_at > ?', [at_])
     store.x('delete from recon_files where received_at > ?', [at_])
+    if _has(store, 'recon_posted'):
+        key = {'ledger_postings': 'line_id', 'gl_journal': 'gl_line_id', 'messages': 'msg_id', 'statement_entries': 'entry_id'}
+        for x in store.q('select tbl, id from recon_posted where posted_at > ?', [at_]):
+            store.x(f"delete from {x['tbl']} where {key[x['tbl']]} = ?", [x['id']])
+        store.x('delete from recon_posted where posted_at > ?', [at_])
+        store.x('delete from recon_cash where posted_at > ?', [at_])
+    store.x('update recon_props set status = \'pending\', decided_by = null, decided_at = null, note = null where decided_at > ? and proposed_at <= ?', [at_, at_])
+    store.x('delete from recon_props where proposed_at > ?', [at_])
 
 
 # ---------------------------------------------------------------- the answer key

@@ -152,8 +152,19 @@ work on a break to the Nostro reconciliation screen: files received, cause, prop
 `GET /api/recon/issues?answer_key=1` gives the cause, the outcome and the state of each. Files arrive in `inbox/recon` (samples in
 `samples/recon/`). A proposal (`POST /api/recon/propose`) names the cause, the resolution (`write_off`, `return_funds`, `claim`,
 `correct_booking`, `wait`), the amount and the reason; it is decided by another person (`POST /api/recon/decide`). An approved proposal
-turns the line to `resolved`; an approved `wait` keeps it open. The application records the decision only: it does not post the
-write-off journal or send the return payment.
+turns the line to `resolved`; an approved `wait` keeps it open.
+
+An approval posts what it means for the cash account, on the live day and in the book of the trade, to the trading sub-ledger and
+to the GL batch of the day (the two stay equal; the adjustment journal writes to the GL alone and is not used here):
+
+| Resolution | Posted on approval |
+|---|---|
+| `write_off` | The difference between the nostro and `6100 Bank charges and fees` |
+| `return_funds` | The receipt between the nostro and `2300 Unidentified receipts`; the return between `2300` and the nostro; a payment to the sender's agent (pacs.008 quoting the UETR of the receipt); its debit on the statement of the day at 18:30 |
+
+The reconciliation shows the write-off and the receipt on the line of the break, so the day of the break shows statement less ledger
+at zero. The return is a line of its own on the live day: awaiting the statement until 18:30, matched then. `claim`,
+`correct_booking` and `wait` post nothing. Back to 07:00 removes what was posted.
 
 ## Client Onboarding: Case Files and Scripted Issues
 
