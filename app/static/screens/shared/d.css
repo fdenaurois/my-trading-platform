@@ -2,6 +2,7 @@
 .hgd .hgsplit{flex:none;height:64vh;min-height:420px}
 .hgd .hgd-list,.hgd .hgd-detail{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
 .hgd .hgd-list>.panel{flex:1}
+.hgd .hgd-detail>.panel{flex:none}   /* detail panels keep their height; the detail column scrolls */
 .hgd .hgd-top:empty,.hgd .hgd-bottom:empty{display:none}
 .hgd .hgd-top,.hgd .hgd-bottom{display:flex;flex-direction:column;gap:10px}
 .hgd .hgd-dots{display:inline-flex;gap:2px;vertical-align:middle}

@@ -65,24 +65,27 @@
         ['Registry status', c.lei_registry_status ? '<span class="hgb ' + (c.lei_registry_status === 'Issued' ? 'ok' : 'bad') + '">' + esc(c.lei_registry_status) + '</span>' : '<span class="mut">not checked</span>']]
         .concat(c.reference_data && c.reference_data.lei !== c.lei ? [['LEI in reference data', '<span class="diff">' + esc(c.reference_data.lei) + '</span>']] : []));
       var cs = c.steps[4], cr = cs.request;
+      var cform = '<div class="hgform"><label>Limit (USD)</label><input data-f="limit" type="number" step="1000000" value="25000000">' +
+                  '<label>Maximum tenor (years)</label><input data-f="tenor" type="number" value="5"><label>Reason</label><input data-f="creason" value="Onboarding case ' + esc(c.case_id) + '">' +
+                  '<span></span><span><button class="btn pri" data-a="credit">Request credit line</button></span></div>';
+      var cdead = cr && (cr.status === 'withdrawn' || cr.status === 'rejected');     /* a closed request: a new one can be sent */
       var credit = cr ? HG.kv([['Request', esc(cr.req_id) + ' ' + HG.badge(cr.status)], ['Limit (USD)', D.money(cr.new_limit)], ['Maximum tenor', (cr.new_tenor || '') + ' years'],
                               ['Requested by', D.who(cr.requested_by, cr.requested_at)], ['Decided by', D.who(cr.decided_by, cr.decided_at)]]) +
-                        '<div class="mut">Credit risk approves it on the ' + HG.link('screen', 'limitscfg', 'Limit Changes') + ' screen.</div>'
+                        (cdead ? (open ? '<div class="hgd-sub">New request</div>' + cform : '')
+                               : '<div class="mut">Credit risk approves it on the ' + HG.link('screen', 'limitscfg', 'Limit Changes') + ' screen.</div>')
         : c.credit_line ? HG.kv([['Credit line', D.money(c.credit_line.limit_usd) + ' USD, ' + c.credit_line.tenor_max_years + ' years'], ['Status', HG.badge(c.credit_line.status)]])
-        : (open ? '<div class="hgform"><label>Limit (USD)</label><input data-f="limit" type="number" step="1000000" value="25000000">' +
-                  '<label>Maximum tenor (years)</label><input data-f="tenor" type="number" value="5"><label>Reason</label><input data-f="creason" value="Onboarding case ' + esc(c.case_id) + '">' +
-                  '<span></span><span><button class="btn pri" data-a="credit">Request credit line</button></span></div>' : '<span class="mut">none</span>');
+        : (open ? cform : '<span class="mut">none</span>');
       var approve = open ? '<div class="hgd-acts"><button class="btn pri" data-a="approve">Approve case</button><span class="mut">Four eyes: not the case owner (' + esc(c.owner) +
         ') nor the person who set the product permissions. Needs steps 1 to 6 complete.</span></div>' : '';
       var hist = '<table class="hgt"><thead><tr><th class="l">Time</th><th class="l">Step</th><th class="l">Action</th><th class="l">By</th><th class="l">Note</th></tr></thead><tbody>' +
         (c.history || []).slice().reverse().map(function(a){
           return '<tr><td class="l">' + esc(HG.dt(a.ts)) + '</td><td class="l">' + a.step_no + '</td><td class="l">' + esc(a.action + (a.detail ? ': ' + a.detail : '')) +
             '</td><td class="l">' + esc(a.actor) + '</td><td class="l wrap">' + esc(a.note || '') + '</td></tr>'; }).join('') + '</tbody></table>';
-      var file = '<table class="hgt"><thead><tr><th class="l">Received</th><th class="l">Document</th><th class="l">Step</th><th class="l">From</th><th class="l">Channel</th><th class="l"></th></tr></thead><tbody>' +
+      var file = '<table class="hgt"><thead><tr><th class="l">Received</th><th class="l">Document</th><th class="l">Step</th><th class="l">From</th><th class="l">Channel</th></tr></thead><tbody>' +
         ((c.file || []).length ? c.file.map(function(f){
           return '<tr><td class="l">' + esc(HG.dt(f.received_at)) + '</td><td class="l"><a href="#" class="obdoc-l" data-doc-id="' + esc(f.doc_id) + '">' + esc(f.title) + '</a> <span class="mut">' + esc(f.doc_id) + '</span></td><td class="l">' + f.step_no +
-            '</td><td class="l wrap">' + esc(f.sender) + '</td><td class="l wrap">' + esc(f.channel) + '</td><td class="l"><button type="button" class="btn" data-doc-id="' + esc(f.doc_id) + '">Open</button></td></tr>'; }).join('')
-          : '<tr><td class="l mut" colspan="6">No document on file.</td></tr>') + '</tbody></table>';
+            '</td><td class="l wrap">' + esc(f.sender) + '</td><td class="l wrap">' + esc(f.channel) + '</td></tr>'; }).join('')
+          : '<tr><td class="l mut" colspan="5">No document on file.</td></tr>') + '</tbody></table>';
       R.detail.innerHTML = D.panel(c.name, head + approve) + D.panel('Case file: documents received', file) + D.panel('Steps', steps + actForm) + D.panel('Legal documents', docs) +
         D.panel('LEI check', lei) + D.panel('Credit line request', credit) +
         D.panel('Settlement instructions on file', c.ssi && c.ssi.length ? '<div class="tb"></div>' : '<span class="mut">none loaded yet</span>') + D.panel('History', hist);
@@ -132,6 +135,7 @@
       EL = el;
       R = D.frame(el, '<label>Show</label><select data-f="status">' + D.opts([['open', 'Open cases'], ['', 'All cases'], ['blocked', 'Blocked'], ['in progress', 'In progress'], ['complete', 'Complete']], st.status) + '</select>' +
         '<input type="search" data-f="q" placeholder="Search name, LEI, case">');
+      R.detail.parentNode.dataset.cols = 'minmax(0,1fr) 8px minmax(520px,1fr)';   /* the case detail holds the case file: half of the width */
       R.bar.querySelector('[data-f=status]').addEventListener('change', function(){ st.status = this.value; st.sel = null; st.force = true; load(); });
       D.guard(R.detail);
       R.bar.querySelector('[data-f=q]').addEventListener('input', HGD.debounce(function(){ st.q = R.bar.querySelector('[data-f=q]').value; load(); }, 300));

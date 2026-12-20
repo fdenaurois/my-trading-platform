@@ -17,15 +17,16 @@
     if (sp.dataset.split || sp.children.length !== 2) return;
     sp.dataset.split = '1';
     var k = keyOf(sp), saved = store(k) || {};
+    var def = sp.dataset.cols || 'minmax(0,3fr) 8px minmax(400px,1fr)';   /* a screen may set its own default with data-cols */
     var g = document.createElement('div'); g.className = 'hggut'; g.title = 'Drag to resize the boxes; double-click to reset';
     sp.insertBefore(g, sp.children[1]);
-    if (saved.pct) cols(sp, saved.pct); else sp.style.gridTemplateColumns = 'minmax(0,3fr) 8px minmax(400px,1fr)';
+    if (saved.pct) cols(sp, saved.pct); else sp.style.gridTemplateColumns = def;
     g.addEventListener('mousedown', function(e){
       var r = sp.getBoundingClientRect();
       drag(e, function(ev){ var p = Math.max(20, Math.min(85, Math.round((ev.clientX - r.left) / r.width * 100))); saved.pct = p; cols(sp, p); },
            function(){ store(k, saved); });
     });
-    g.addEventListener('dblclick', function(){ delete saved.pct; store(k, saved); sp.style.gridTemplateColumns = 'minmax(0,3fr) 8px minmax(400px,1fr)'; });
+    g.addEventListener('dblclick', function(){ delete saved.pct; store(k, saved); sp.style.gridTemplateColumns = def; });
     var h = document.createElement('div'); h.className = 'hghgut'; h.title = 'Drag to change the height; double-click to reset';
     sp.parentNode.insertBefore(h, sp.nextSibling);
     function setH(px){ sp.style.height = px + 'px'; sp.style.flex = 'none'; }
