@@ -35,7 +35,7 @@ def calls(store, now):
     resp = {}
     for m in msgs:
         if m['msg_type'] == 'Margin call response' and m['related_ref']:
-            resp.setdefault(m['related_ref'], m)
+            resp[m['related_ref']] = m                    # the latest response stands (a dispute can end in an agreement)
     marg = {(S.todate(r['date']), r['counterparty']): r for r in store.q("select * from margin where agreement like 'CSA%'")}
     acts = {}
     for a in store.q('select * from collateral_actions order by sim_ts, action_id'):

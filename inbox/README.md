@@ -11,6 +11,7 @@ as if the client had sent it by email or uploaded it to a portal.
 | `OB-P004` | Pellham Maritime Tankers SA |
 | `incoming` | No case: the document has to be read and attached to its case |
 | `confirmations` | Trade confirmations signed by counterparties, for the Confirmation Matching screen (not client onboarding documents) |
+| `margin` | Portfolio files and dispute notices from counterparties, for the Collateral screen |
 
 - The document is received at the time of the application clock and gets the next id `OD-U01`, `OD-U02` ...
 - A text file (`.txt`, `.eml`, `.md`) becomes the text of the document; a text starting with a `From:` line is taken as an email
@@ -23,3 +24,6 @@ Sample files to drop are in `samples/onboarding/`, with the expected case and st
 
 A file in `confirmations` is received as a confirmation document (`CD-01`, `CD-02` ...). It has to be read, matched to its trade
 and recorded as the counterparty's reply with the values read from it. Samples are in `samples/confirmations/`.
+
+A file in `margin` is received as a margin file (`MF-01`, `MF-02` ...). A CSV with a trade identifier and a mark-to-market column is read as
+a portfolio and linked to that counterparty's call of the day; the reconciliation then shows on the call. Samples are in `samples/margin/`.

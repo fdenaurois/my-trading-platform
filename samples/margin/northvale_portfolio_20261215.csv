@@ -1,0 +1,5 @@
+portfolio_of,counterparty,as_of,curve_snapshot,their_ref,uti,product,trade_date,maturity,notional,notional_ccy,mtm_usd
+Northvale Insurance SE,"Hargrove Bank, N.A.",2026-12-15,EUR curves 16:15 London,NV-FX-104417,ZZHARGROVEUSBK000065FXSW2608261001,FX Swap,2026-08-26,2027-03-01,3000000,EUR,-164650.00
+Northvale Insurance SE,"Hargrove Bank, N.A.",2026-12-15,EUR curves 16:15 London,NV-FX-118802,ZZHARGROVEUSBK000065FXSW2612030006,FX Swap,2026-12-03,2027-01-07,15000000,EUR,165800.00
+Northvale Insurance SE,"Hargrove Bank, N.A.",2026-12-15,EUR curves 16:15 London,NV-IR-020931,ZZHARGROVEUSBK000065IRS2611180023,Interest Rate Swap,2026-11-18,2033-11-20,40000000,EUR,-1736300.00
+Northvale Insurance SE,"Hargrove Bank, N.A.",2026-12-15,EUR curves 16:15 London,NV-XC-007754,ZZHARGROVEUSBK000065XCCY2611191001,Cross-Currency Swap,2026-11-19,2031-11-23,110000000,USD,1526400.00

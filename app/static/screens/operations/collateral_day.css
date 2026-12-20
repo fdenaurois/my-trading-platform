@@ -1,0 +1,24 @@
+/* Collateral: dispute work of the day inside the call detail, and the margin file window */
+.scr[data-screen="collateral"] .mg-line{padding:3px 0;border-bottom:1px dotted var(--bd2)}
+.scr[data-screen="collateral"] .mg-line a{color:var(--link)}
+.scr[data-screen="collateral"] table.mg-rec tr.dif{background:rgba(255,90,80,.08)}
+.scr[data-screen="collateral"] table.mg-rec tr.mg-tot td{font-weight:700;border-top:1px solid var(--bd)}
+.scr[data-screen="collateral"] .mg-form{grid-template-columns:auto minmax(0,1fr);margin-top:4px}
+.scr[data-screen="collateral"] .mg-dec{margin:6px 0 6px 18px}
+.scr[data-screen="collateral"] .mg-msg{white-space:pre-wrap;background:var(--bg2);padding:6px 8px;margin:3px 0;border-radius:3px}
+.scr[data-screen="collateral"] textarea[data-m=text]{width:100%;box-sizing:border-box;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:3px;padding:5px 7px}
+#mgdlg{width:min(1100px,96vw);max-height:90vh;padding:0;border:1px solid #5A6378;border-radius:8px;overflow:hidden;background:var(--bg);color:var(--fg);
+  box-shadow:0 0 0 1px rgba(242,140,40,.35),0 24px 64px var(--shadow),0 4px 14px var(--shadow)}
+#mgdlg::backdrop{background:rgba(0,0,0,.6)}
+#mgdlg .mgd-h{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--acc);color:#000}
+#mgdlg .mgd-h .sp{flex:1}
+#mgdlg .mgd-h .mgd-m{font-weight:400}
+#mgdlg .mgd-h button{font:inherit;background:#000;color:var(--acc);border:none;border-radius:3px;padding:0 8px;cursor:pointer}
+#mgdlg .mgd-b{padding:10px 12px;overflow:auto;max-height:calc(90vh - 70px)}
+#mgdlg .mgd-sub{color:var(--lab);text-transform:uppercase;font-size:11px;letter-spacing:.04em;margin:12px 0 4px}
+#mgdlg .mgd-p{margin:0;padding:14px 18px;background:#F7F5EF;color:#1B1B1B;border:1px solid #D8D3C4;font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:12px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+#mgdlg .mgd-f{padding:5px 12px;background:#5A1512;color:#fff;font-size:11px}
+.scr[data-screen="collateral"] table.mg-rec td.r{white-space:nowrap}
+.scr[data-screen="collateral"] [data-r=ag]{max-height:170px}
+.scr[data-screen="collateral"] .hgsplit{min-height:560px}
+.scr[data-screen="collateral"] .hgbody>.panel{flex:none}

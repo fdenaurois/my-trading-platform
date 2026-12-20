@@ -117,6 +117,28 @@ amends the booking; a settlement agent can be amended by operations when the new
 
 A counterparty answers a reissued confirmation about twelve minutes later on the clock, so the clock has to run for the pair to match.
 
+## Margin Calls: Two Disputes
+
+The Collateral screen carries two disputes in the day (off with `HG_DAY_ISSUES=0`); the code is in
+`app/trading_app/operations/margin_day.py`.
+
+| Issue | Time | Call | Point |
+|---|---|---|---|
+| MG-2 | 10:15 | MC-C020-20261215, received from Alderney Credit Partners | The call is USD 395,235.17; its portfolio holds a swap that is not ours, and without it the amount due is under the minimum transfer amount |
+| MG-1 | 11:30 | MC-C008-20261215, issued to Northvale Insurance | Northvale answers that nothing is due; its portfolio lacks an FX forward (booking difference) and values the EUR swap lower (valuation difference) |
+
+The counterparty's portfolio arrives as a file dropped in `inbox/margin` (samples in `samples/margin`). A CSV is read as a
+portfolio, linked to the counterparty's call of the day, and reconciled trade by trade with ours as of the call. A booking
+difference is referred to Operations and a valuation difference to Risk; each referral is decided by another person than
+its requester. On MG-1, once both referrals are decided in our favor and the message is sent, Northvale agrees the call
+thirty minutes later on the clock.
+
+- `GET /api/margin/case?call=`: files, reconciliation, drivers, referrals and messages of a call
+- `GET /api/margin/files`, `GET /api/margin/file?id=`, `POST /api/margin/file/link`
+- `POST /api/margin/driver`, `POST /api/margin/refer`, `POST /api/margin/refer/decide`, `POST /api/margin/reply`
+- `POST /api/collateral/agree`, `POST /api/collateral/dispute`: the response to a call received
+- `GET /api/margin/issues?answer_key=1`: cause, drivers, expected outcome and open or closed state of each issue
+
 ## Client Onboarding: Case Files and Scripted Issues
 
 The Client Onboarding screen follows four prospects through seven steps (screening, LEI, legal documents, settlement

@@ -14,6 +14,7 @@
       '<div class="panel"><div class="ph">Collateral agreements<span class="sp"></span><span class="bsub" data-r="asub"></span></div><div class="pb" data-r="ag"></div></div>' +
       '<div class="hgsplit"><div class="panel"><div class="ph">Margin calls<span class="sp"></span><span class="bsub" data-r="n"></span></div><div class="pb" data-r="list"></div></div>' +
       '<div class="panel"><div class="ph">Detail</div><div class="pb" data-r="det"><div class="mut">Select a call.</div></div></div></div></div>';
+    el.querySelector('.hgsplit').dataset.cols = 'minmax(0,1fr) 8px minmax(560px,1.15fr)';   /* the detail holds the reconciliation */
     el.querySelectorAll('[data-f]').forEach(function(x){ x.addEventListener('change', function(){ S.f[x.dataset.f] = x.value; render(el); }); });
   }
 
@@ -79,7 +80,8 @@
       } else if (c.issued && c.status === 'awaiting response') {
         h += '<div class="bnote">Issued by Hargrove: the counterparty answers with a margin call response.</div>';
       }
-      box.innerHTML = h;
+      box.innerHTML = h + '<div data-r="mday"></div>';
+      if (window.HGMargin) HGMargin.render(box.querySelector('[data-r="mday"]'), c, function(){ load(el); });   /* dispute work of the day (collateral_day.js) */
       box.querySelectorAll('button[data-a]').forEach(function(b){
         b.addEventListener('click', function(){
           var g = function(n){ var i = box.querySelector('[data-a="' + n + '"]'); return i ? i.value : ''; };

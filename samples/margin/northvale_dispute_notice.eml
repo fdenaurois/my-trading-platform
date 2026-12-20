@@ -1,0 +1,21 @@
+From: Collateral Operations <collateral@northvale-insurance.example>
+To: Collateral Management, Hargrove Bank
+Date: December 15, 2026
+Subject: Northvale Insurance SE: dispute of margin call MC-C008-20261215
+
+Dear colleagues,
+
+We dispute your variation margin call MC-C008-20261215 for USD 274,284.80 in full.
+
+  Our exposure calculation      USD 208,750.00 in favor of Hargrove, on four trades
+  Collateral held by Hargrove   USD 81,297.30
+  Amount due by our numbers     USD 127,452.70
+  Minimum transfer amount       USD 250,000.00
+
+The amount due is under the minimum transfer amount, so no transfer is made today. Our portfolio as of
+December 15 is attached, valued on the 16:15 London EUR curves. Please send us your portfolio so that the
+difference can be reconciled.
+
+Regards,
+Ingrid Maurer
+Collateral Operations, Northvale Insurance SE
