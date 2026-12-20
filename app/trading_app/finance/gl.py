@@ -30,6 +30,10 @@ def init(store, reset):
                   ref_type='batch', ref_id=f'GLB{TODAY:%y%m%d}')
 
 
+def on_rewind(store, at):
+    store.x('delete from gl_signoff where sim_ts > ?', [at])
+
+
 def batch_in(d, now):
     return d < TODAY or now >= datetime.combine(TODAY, BATCH_AT)
 
@@ -40,7 +44,7 @@ def dates(store):
 
 def batches(store, now):
     rows = store.q("""select batch_id, posting_date, count(*) lines, count(distinct book) books, round(sum(case when amount_usd > 0 then amount_usd else 0 end), 2) dr,
-                             round(-sum(case when amount_usd < 0 then amount_usd else 0 end), 2) cr from gl_journal group by 1, 2 order by 2 desc""")
+                             round(-sum(case when amount_usd < 0 then amount_usd else 0 end), 2) cr from gl_journal where batch_id like 'GLB%' group by 1, 2 order by 2 desc""")
     rep = {(S.todate(r['date']), r['report_type']): r['report_id'] for r in store.q("select report_id, date, report_type from reports where report_type in ('gl_journal', 'subledger_gl_recon', 'pnl_to_gl', 'trial_balance', 'gl_balances')")}
     out = []
     for r in rows:

@@ -472,7 +472,8 @@ def _ledger(store, rows, d0):
 
 def _gl(store, d0):
     """GL journal lines by batch and book, summarised from the ledger as hg.reports.gl_journal does; a book and day whose totals
-    by account and currency changed is replaced (new line ids)."""
+    by account and currency changed is replaced (new line ids). Only the lines of the trading sub-ledger: adjustment journals
+    and lines of other sources are never rebuilt."""
     from ..front_office.feed import insert
     books = {r['book_id']: r for r in store.q('select book_id, entity_id, cost_center from ref_books')}
     agg = {}
@@ -480,7 +481,7 @@ def _gl(store, d0):
                         from ledger_postings where date >= ? group by date, book, account, ccy""", [d0]):
         agg.setdefault((str(r['date']), r['book']), []).append(r)
     old = {}
-    for r in store.q('select * from gl_journal where posting_date >= ?', [d0]):
+    for r in store.q("select * from gl_journal where posting_date >= ? and source = 'Trading sub-ledger'", [d0]):      # other sources stay as posted
         old.setdefault((str(r['posting_date']), r['book']), []).append(r)
     n0 = store.q("select coalesce(max(try_cast(substr(gl_line_id, 2) as integer)), 0) s from gl_journal")[0]['s']
     changed, add = 0, []
@@ -505,7 +506,7 @@ def _gl(store, d0):
         if same:
             continue
         changed += 1
-        store.con.execute('delete from gl_journal where posting_date = ? and book = ?', [k[0], k[1]])
+        store.con.execute("delete from gl_journal where posting_date = ? and book = ? and source = 'Trading sub-ledger'", [k[0], k[1]])
         b = books.get(k[1], {'entity_id': 'HGB-NY', 'cost_center': ''})
         d = date.fromisoformat(k[0])
         for l in newl:
@@ -523,6 +524,11 @@ def _flash(store, d0):
                              round(sum(p.mtd), 2) mtd, round(sum(p.qtd), 2) qtd, round(sum(p.ytd), 2) ytd
                       from pnl_daily d join pnl_period p on p.trade_id = d.trade_id and p.date = d.date
                       where d.date >= ? group by d.book, d.date""", [d0])
+    try:                                             # a signed flash stays as signed; desk adjustments stay on top of the trades
+        from ..finance import flash as fin_flash
+        rows = fin_flash.layer(store, rows)
+    except Exception:
+        traceback.print_exc()
     return _replace(store, 'flash', ['book', 'date'], rows, 'date >= ?', [d0])
 
 

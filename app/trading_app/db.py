@@ -83,6 +83,8 @@ class Store:
             raise ValueError(f'table {table} is not editable')
         if system not in SYSTEMS:
             raise ValueError(f'unknown system {system}')
+        if table == 'trades' and not (reason or '').strip():
+            raise ValueError('a trade amendment needs a reason')
         keys = EDITABLE[table]
         kv = str(key_value).split('|')
         if len(kv) != len(keys):

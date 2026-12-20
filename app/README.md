@@ -24,7 +24,7 @@ The app opens on the live day, Tuesday 15 Dec 2026. A simulated clock in the top
 | Front office & risk | `front_office/` (`pretrade`, `execution`, `positions`, `riskmx`, `liquidity`, `mktdata`, `feed`, `recalc`, `tradefile_api`) | `front_office/` (`pretrade`, `execution`, `positions`, `riskmx`, `liquidity`, `mktdata`) |
 | Middle office | `middle_office/` (`validation`, `limits`, `regrep`, `exceptions`, `trade_events`, `market_events`) | `middle_office/` (`validation`, `limits`, `regrep`, `exceptions`, `trade_events`, `market_events`) |
 | Operations | `operations/` (`confirm`, `settle`, `nostro`, `clearing`, `collateral`, `fails`, `calendar`, `inquiries`) | `operations/` (`confirmations`, `settlements`, `nostro`, `clearing`, `collateral`, `fails`, `calendar`, `inquiries`) |
-| Finance | `finance/` (`product_control`, `cash_balances`, `gl`) | `finance/` (`product_control`, `cash_balances`, `gl`) |
+| Finance | `finance/` (`product_control`, `cash_balances`, `gl`, `journal`, `flash`) | `finance/` (`product_control`, `cash_balances`, `gl`) |
 | Reference data | `reference_data/` (`parties`, `secsetup`, `onboarding`, `ssichange`, `limitscfg`, `glmap`, `mdo`) | `reference_data/` (`parties`, `secsetup`, `onboarding`, `ssichange`, `limitscfg`, `glmap`, `mdo`) |
 
 Modules under `trading_app/<block>/` are discovered automatically by `trading_app/live.py` and reloaded when changed. Screen scripts under `static/screens/` are served by `/api/ui/screens` (loading `shared/` helpers first).
@@ -56,6 +56,35 @@ Modules under `trading_app/<block>/` are discovered automatically by `trading_ap
 | `GET /api/changes[?trade_id=][&answer_key=1]` | Amendments in the working copy; the answer key columns only on request |
 | `POST /api/amend` | `{table, key, field, value, system, author, reason, planted, scenario, expected_cause, expected_amount, expected_treatment}` |
 | `POST /api/reset` | Reload the base; current amendments move to `changes_archive` |
+
+## Close of the Day: Flash, Adjustment Journal and Scripted Issues
+
+The live day carries five control issues that a product controller has to find and resolve after the 18:30 GL batch. They are part of the day: every reset replays them, and `HG_DAY_ISSUES=0 ./run.sh` starts a day without them.
+
+| Time | What happens | Shows as |
+|---|---|---|
+| 16:40 | The rates desk adds a USD 25,000.00 adjustment to the flash of `RATES-USD-NY`, with no posting behind it | Flash above the GL and above the trades |
+| 17:45 | The desks sign the flash of every book; from then on the flash is the signed figure | |
+| 18:05 | The middle office amends the pension fund swap `XCCY2612021001` (notional 85m to 86m) | Sub-ledger and GL follow, the signed flash of `XCCY-NY` does not |
+| 18:30 | The GL batch arrives with three errors: the EUR translation of `XCCY-NY` (4150 against 1500), the P&L of one bond trade of `GOVT-USD-NY` on 1200 instead of 4100, the interest accrual of `REPO-USD-NY` posted twice | Sub-ledger to GL breaks and P&L to GL differences |
+
+`GET /api/day/issues?answer_key=1` gives the expected cause, amount (flash minus GL, USD) and treatment of each one, and whether it is still open.
+
+Resolving them, and any other difference:
+
+| Call | Use |
+|---|---|
+| `POST /api/gl/adjust` | Post an adjustment journal: `{book, description, reason, actor, approved_by, lines: [{account, ccy, amount_usd, amount_txn}]}`. `amount_usd` above zero is a debit; the lines add up to zero in USD. Open once the batch is in |
+| `POST /api/gl/adjust/reverse` | Reverse a journal: `{journal_id, actor, approved_by, reason}` |
+| `GET /api/gl/adjustments`, `GET /api/gl/accounts` | The journals with their lines; the chart of accounts |
+| `POST /api/flash/restate` | Restate the signed flash of a book to the trades: `{book, actor, approved_by, reason}` |
+| `POST /api/flash/adjust`, `POST /api/flash/adjust/withdraw` | Add a desk adjustment `{book, amount_usd, comment, actor}`; take one out `{adj_id, actor, approved_by, reason}` |
+| `GET /api/flash/status` | Flash, signed figure, trade-level P&L, adjustments and restatements by book |
+| `POST /api/amend` | Change a deal (`trades.rate`, `trades.notional`): the change is logged with its author, system and reason (required for a trade), released as an `amend` event, and the day is revalued |
+
+Every one of these needs two different people: `actor` asks, `approved_by` approves. Adjustment journals are GL lines with the source `Adjustment journal` and the journal id as batch id, so the reconciliation, the P&L to GL, the T-accounts and the reports include them. A revaluation rebuilds only the lines of the trading sub-ledger: journals, the batch errors and a signed flash stay as they are. A deal changed after 17:45 therefore shows as a flash to GL difference on its book until the flash is restated.
+
+The GL Postings and Close screen lists the adjustment journals of the day and the flash sign-off, adjustments and restatements. Going back to 07:00 removes the journals, the restatements and the scripted amendment, and replays the day.
 
 ## Messages
 
@@ -110,7 +139,7 @@ The blotter marks amended trades in the Amd column, the Changes button lists the
 
 ## Current limits
 
-- An amendment changes the stored value only. Derived values (valuations, P&L, ledger, payments) are not recalculated, and all systems still read one set of tables. Per-system copies come with the break scenarios.
+- An amendment of a trade's rate or notional, or of market data, revalues the day (valuations, P&L, ledger, GL, risk). Amendments of other fields change the stored value only. Sent messages and statements never change, and all systems read one set of tables.
 - One writer at a time through the service. Several concurrent writers would call for PostgreSQL.
 - The amend form in the UI is not built yet; use the API.
 

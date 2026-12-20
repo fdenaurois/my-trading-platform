@@ -1,5 +1,6 @@
 /* GL postings and close (stream B): journal batches, sub-ledger to GL reconciliation and P&L to GL attestation by book,
-   sign-off per book and the close checklist of 15 Dec. API: /api/gl/list, /api/gl/book, POST /api/gl/signoff. */
+   sign-off per book, the close checklist of 15 Dec, the adjustment journal and the flash sign-off, adjustments and restatements.
+   API: /api/gl/list, /api/gl/book, POST /api/gl/signoff, /api/gl/adjustments, /api/flash/status. */
 (function(){
   if (!window.HG || !window.HGB) return;
   var B = HGB, esc = HG.esc, ID = 'gl';
@@ -19,7 +20,9 @@
       '<div class="bgrid"><div class="panel"><div class="ph">Close checklist, today<span class="sp"></span><span class="bsub" data-r="ckn"></span></div><div class="pb bmaxh" data-r="ck"></div></div>' +
       '<div class="panel"><div class="ph">Journal batches</div><div class="pb bmaxh" data-r="bt"></div></div></div>' +
       '<div class="hgsplit"><div class="panel"><div class="ph">Books: sub-ledger to GL and P&amp;L to GL<span class="sp"></span><span class="bsub" data-r="n"></span></div><div class="pb" data-r="list"></div></div>' +
-      '<div class="panel"><div class="ph">Detail</div><div class="pb" data-r="det"><div class="mut">Select a book.</div></div></div></div></div>' +
+      '<div class="panel"><div class="ph">Detail</div><div class="pb" data-r="det"><div class="mut">Select a book.</div></div></div></div>' +
+      '<div class="bgrid" style="margin-top:10px"><div class="panel"><div class="ph">Adjustment journal, today<span class="sp"></span><span class="bsub" data-r="adjn"></span></div><div class="pb bmaxh" data-r="adj"></div></div>' +
+      '<div class="panel"><div class="ph">Flash: sign-off, desk adjustments and restatements<span class="sp"></span><span class="bsub" data-r="fln"></span></div><div class="pb bmaxh" data-r="fl"></div></div></div></div>' +
       '<div data-r="taccwrap" hidden><div class="panel"><div class="ph">GL Postings &mdash; T-Accounts <span class="bsub" style="margin-left:8px">(click any account or line to drill down to trades)</span><span class="sp"></span>' +
       '<label style="text-transform:none;font-weight:400;color:var(--lab)">Book <select data-f="tbook"></select></label> ' +
       '<label style="text-transform:none;font-weight:400;color:var(--lab)">Period <select data-f="scope"><option value="day">Posting date</option><option value="mtd">Month to date (with opening)</option></select></label> ' +
@@ -151,9 +154,40 @@
       var fr = B.fresh(S.sigs && S.sigs._d === d.date ? S.sigs : null, d.books, 'book', function(x){ return x.status; });
       S.fresh = fr.fresh; S.sigs = fr.sigs; S.sigs._d = d.date; S.data = d;
       render(el);
+      extra(el);
       if (S.sel) detail(el, S.sel, true);
       if (S.view === 'tacc') loadTAccounts(el);
     }).catch(function(e){ B.err(r(el, 'list'), e); });
+  }
+
+  /* the adjustment journals of the day and what happened to the flash (sign-off, desk adjustments, restatements) */
+  function extra(el){
+    HG.api('/api/gl/adjustments').then(function(x){
+      var js = x.journals || [];
+      r(el, 'adjn').textContent = js.length + (js.length === 1 ? ' journal' : ' journals');
+      HG.table(r(el, 'adj'), {rows: js, empty: 'No adjustment journal posted today.', cols: [
+        {k: 'journal_id', label: 'Journal'}, {k: 'book', label: 'Book'},
+        {k: 'description', label: 'Description', fmt: function(j){ return '<span title="' + esc(j.reason || '') + '">' + esc(j.description) + '</span>'; }},
+        {k: 'gl_lines', label: 'Lines, USD', fmt: function(j){ return (j.gl_lines || []).map(function(l){ return esc(l.account + ' ' + l.ccy) + ' ' + (l.amount_usd >= 0 ? 'Dr ' : 'Cr ') + HG.num(Math.abs(l.amount_usd), 2); }).join('<br>'); }},
+        {k: 'author', label: 'Entered by'}, {k: 'approved_by', label: 'Approved by'},
+        {k: 'sim_ts', label: 'At', fmt: function(j){ return esc(HG.hm(j.sim_ts)); }},
+        {k: 'status', label: 'Status', fmt: function(j){ return B.badge(j.status); }}]});
+    }).catch(function(e){ B.err(r(el, 'adj'), e); });
+    HG.api('/api/flash/status').then(function(x){
+      var rows = [];
+      if (x.signed) { var s0 = (x.books || []).filter(function(b){ return b.signed; })[0];
+        rows.push({what: 'Sign-off', book: 'All books', amount: null, by: 'Desk heads', appr: '', at: s0 && s0.signed_at, note: 'From ' + x.cut + ' the flash is the signed figure', status: 'signed'}); }
+      (x.adjustments || []).forEach(function(a){ rows.push({what: 'Desk adjustment ' + a.adj_id, book: a.book, amount: a.amount_usd, by: a.entered_by, appr: a.approved_by || '', at: a.sim_ts,
+        note: a.comment + (a.reason ? '. Withdrawn by ' + a.withdrawn_by + ': ' + a.reason : ''), status: a.status}); });
+      (x.restatements || []).forEach(function(a){ rows.push({what: 'Restatement ' + a.restate_id, book: a.book, amount: a.new_total - a.old_total, by: a.actor, appr: a.approved_by, at: a.sim_ts, note: a.reason, status: 'restated'}); });
+      var open = (x.books || []).filter(function(b){ return Math.abs(b.flash_minus_trades) >= 0.005; });
+      r(el, 'fln').textContent = x.signed ? (open.length ? open.length + (open.length === 1 ? ' book' : ' books') + ' where the flash differs from the trades' : 'flash agrees with the trades') : 'signed at ' + x.cut;
+      open.forEach(function(b){ rows.push({what: 'Flash differs from the trades', book: b.book, amount: b.flash_minus_trades, by: '', appr: '', at: null, note: 'Trades changed after the sign-off', status: 'open'}); });
+      HG.table(r(el, 'fl'), {rows: rows, empty: 'The flash follows the trades until the desks sign it at ' + x.cut + '.', cols: [
+        {k: 'what', label: 'Event'}, {k: 'book', label: 'Book'}, {k: 'amount', label: 'USD', num: 2}, {k: 'by', label: 'By'}, {k: 'appr', label: 'Approved by'},
+        {k: 'at', label: 'At', fmt: function(a){ return esc(HG.hm(a.at)); }}, {k: 'note', label: 'Comment'},
+        {k: 'status', label: 'Status', fmt: function(a){ return B.badge(a.status); }}]});
+    }).catch(function(e){ B.err(r(el, 'fl'), e); });
   }
 
   function render(el){
@@ -233,7 +267,7 @@
     }).catch(function(e){ B.err(box, e); });
   }
 
-  var L = B.live({build: build, load: load, kinds: function(ev){ return ['gl', 'trade', 'amend'].indexOf(ev.kind) >= 0; }});
+  var L = B.live({build: build, load: load, kinds: function(ev){ return ['gl', 'trade', 'amend', 'flash', 'recalc'].indexOf(ev.kind) >= 0; }});
   HG.register({id: ID, title: 'GL postings and close', group: 'Finance', order: 20, mount: L.mount, show: L.show, onEvent: L.onEvent, onClock: L.onClock});
   B.watch(ID, '/api/gl/summary');
 })();
