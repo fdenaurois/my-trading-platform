@@ -87,6 +87,36 @@ Every one of these needs two different people: `actor` asks, `approved_by` appro
 The GL Postings and Close screen lists the adjustment journals of the day and the flash sign-off, adjustments and restatements, with forms to post or reverse a journal, add or withdraw a desk adjustment and restate a flash. The Changes window (top bar, or the Amend button of a trade screen) has the form to amend a deal, and lists every amendment with Change and Revert. Going back to 07:00 removes the journals, the restatements and the scripted amendment, and replays the day.
 
 
+## Confirmation Matching: the Work of the Day
+
+The Confirmation Matching screen pairs each confirmation the bank sends with the counterparty's reply and compares them
+field by field. The day carries eight issues (off with `HG_DAY_ISSUES=0`); the code is in
+`app/trading_app/operations/confirm_day.py`.
+
+| Issue | Time | Trade | Point |
+|---|---|---|---|
+| CF-2 | 09:06 | FXSW2612151004, far leg | The counterparty signs for January 18, 2027, a US holiday; our January 19 is right |
+| CF-7 | 12:20 | none (AL-01) | An affirmation arrives for a trade the bank does not have; it is addressed to an affiliate |
+| CF-3 | 14:23 | FXFW2612151002 | Our confirmation carries an old settlement agent of the counterparty |
+| CF-4 | 15:53 | XCCY2612151001 | The EUR amount differs by one cent of rounding |
+| CF-1 | 16:12 | FXFW2612151001 | The counterparty affirms 1.37035; the booking says 1.37305 |
+| CF-6 | 17:00 | IRS2612151004 | The signed long-form confirmation comes as a document, with another fixed leg day count |
+| CF-5 | 18:00 | FXSW2612151001 | No reply from a corporate by the deadline; the signed confirmation comes as a document |
+| CF-8 | 18:05 | XCCY2612021001 | The deal is amended after its confirmation was matched |
+
+Rule built into the service: financial terms go to the front office for validation, and only a front office decision
+amends the booking; a settlement agent can be amended by operations when the new value is the instruction on file.
+
+- `GET /api/confirm/list`, `GET /api/confirm/pair?id=`: the pairs and the field comparison; `POST /api/confirm/chase|dispute|accept`
+- `POST /api/confirm/fo/request`, `POST /api/confirm/fo/decide`, `GET /api/confirm/fo/list`: front office validation, decided by another person than the requester
+- `POST /api/confirm/agent`: amend a settlement agent on our confirmation to the instruction on file, and reissue
+- `POST /api/confirm/reissue`: reissue a confirmation whose deal was amended (status To reissue)
+- `GET /api/confirm/alleged`, `POST /api/confirm/alleged/close`: incoming confirmations with no trade; closing needs a front office decision
+- `GET /api/confirm/docs|doc|file`, `POST /api/confirm/doc/match`: confirmations received as documents in `inbox/confirmations`, recorded as the reply with the values read from them
+- `GET /api/confirm/issues?answer_key=1`: cause, expected outcome and open or closed state of each issue
+
+A counterparty answers a reissued confirmation about twelve minutes later on the clock, so the clock has to run for the pair to match.
+
 ## Client Onboarding: Case Files and Scripted Issues
 
 The Client Onboarding screen follows four prospects through seven steps (screening, LEI, legal documents, settlement

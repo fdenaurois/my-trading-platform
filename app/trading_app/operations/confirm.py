@@ -17,6 +17,11 @@ Accepted (a decision recorded against the current differences; a new difference 
 the trade date, swaps and bonds the next business day, at 18:00. Actions: chaser, dispute, accept (recorded with who and
 when, as events; the data is not changed).
 
+A confirmation whose deal was amended (rate or notional) after it was sent shows as To reissue. Superseded confirmations
+leave the list. A reply recorded from a document can carry terms read from it (day count, frequency, index), compared with
+the legs of our confirmation. Front office validation, amendments, reissues, documents and the script of the day are in
+confirm_day.py.
+
 Table: confirm_actions."""
 import os, sys, json
 from datetime import date, datetime, timedelta
@@ -85,6 +90,14 @@ def compare(ours, theirs):
         rows.append(dict(field=f, label=label, ours=ours.get(f), theirs=theirs.get(src), their_field=src, same=same))
         if not same:
             diff.append(f)
+    try:                                                # terms read from a document, against our legs
+        from . import confirm_day as CD
+        for r in CD.term_rows(ours, theirs):
+            rows.append(r)
+            if not r['same']:
+                diff.append(r['their_field'])
+    except Exception:
+        pass
     return rows, diff
 
 
@@ -114,7 +127,12 @@ def pairs(store, now=None, scope='all'):
     ts = [now]
     types = ', '.join(f"'{x}'" for x in OUT_TYPES)
     outs = store.q(f"""select {MCOLS} from messages where direction = 'out' and event in ('confirmation', 'clearing') and msg_type in ({types})
-                       and {live.vis_ts('sent_at')} order by sent_at desc, msg_id""", ts)
+                       and coalesce(status, '') <> 'Superseded' and {live.vis_ts('sent_at')} order by sent_at desc, msg_id""", ts)
+    try:
+        from . import confirm_day as CD
+        amended = CD.stale_changes(store, now)
+    except Exception:
+        amended = {}
     lfc = {m['trade_id'] for m in outs if m['msg_type'] == 'Long-form confirmation'}
     replies = {}
     for m in store.q(f"""select {MCOLS} from messages where direction = 'in' and event in ('confirmation', 'clearing') and related_ref is not null
@@ -138,12 +156,19 @@ def pairs(store, now=None, scope='all'):
         rs = [r for r in replies.get((o['trade_id'], o['reference']), []) if r['msg_type'] in REPLY_TYPES.get(o['msg_type'], ())]
         rep = rs[-1] if rs else None
         dl = deadline(t.get('product'), t.get('trade_date') or o['trade_date'])
+        if o['sent_at'] > dl:                           # a confirmation reissued after its first deadline is due the day it is sent
+            dl = o['sent_at'].replace(hour=CUTOFF, minute=0, second=0, microsecond=0)
+            if o['sent_at'] >= dl:
+                dl += timedelta(days=1)
         a = acts.get(o['msg_id'], [])
         chasers = [x for x in a if x['action'] == 'chaser']
         rows, diff = compare(o, rep) if rep else ([], [])
         sig = signature(rows) if rep else None
         decision = next((x for x in reversed(a) if x['action'] in ('dispute', 'accept') and x['signature'] == sig), None) if diff else None
-        if not rep:
+        stale = [c for c in amended.get(o['trade_id'], []) if c['ts'] > o['sent_at']]
+        if stale:
+            status = 'To reissue'
+        elif not rep:
             status = 'Awaiting reply'
         elif not diff:
             status = 'Matched'
@@ -151,6 +176,8 @@ def pairs(store, now=None, scope='all'):
             status = 'Disputed' if decision['action'] == 'dispute' else 'Accepted'
         else:
             status = 'Mismatched'
+        if stale:
+            dl = max(dl, max(c['ts'] for c in stale).replace(hour=CUTOFF, minute=0, second=0, microsecond=0))
         late = (rep is None and now > dl) or (rep is not None and rep['sent_at'] > dl)
         end = rep['sent_at'] if rep else now
         out.append(dict(pair_id=o['msg_id'], trade_id=o['trade_id'], product=t.get('product'), cpty_id=t.get('cpty_id'), cpty_name=t.get('cpty_name'),
@@ -162,7 +189,7 @@ def pairs(store, now=None, scope='all'):
                         chasers=len(chasers), last_chaser=chasers[-1]['sim_ts'] if chasers else None,
                         decision=dict(action=decision['action'], author=decision['author'], at=decision['sim_ts'], comment=decision['comment']) if decision else None,
                         reply_expected=pend.get((o['trade_id'], o['reference'])) is not None, history=t.get('trade_date') != D,
-                        _rows=rows, _o=o, _r=rep, _acts=a))
+                        stale=stale, _rows=rows, _o=o, _r=rep, _acts=a))
     return out
 
 
@@ -175,7 +202,7 @@ def kpis(ps):
     m = [p for p in today if p['status'] == 'Matched']
     times = [p['age_minutes'] for p in m]
     return dict(total=len(today), matched=len(m), awaiting=sum(1 for p in today if p['status'] == 'Awaiting reply'),
-                mismatched=sum(1 for p in ps if p['status'] in ('Mismatched', 'Disputed')),
+                mismatched=sum(1 for p in ps if p['status'] in ('Mismatched', 'Disputed', 'To reissue')),
                 overdue=sum(1 for p in ps if p['overdue']), accepted=sum(1 for p in ps if p['status'] == 'Accepted'),
                 avg_minutes=round(sum(times) / len(times), 1) if times else None,
                 match_rate=round(100.0 * len(m) / len(today), 1) if today else None)
@@ -191,6 +218,13 @@ def exceptions(store, now):
     out = []
     usd = None
     for p in pairs(store, now):
+        if p['status'] == 'To reissue':
+            c = p['stale'][-1]
+            out.append(dict(source='confirm', kind='confirmation to reissue', ref_type='message', ref_id=p['pair_id'], trade_id=p['trade_id'], severity='high',
+                            opened_at=c['ts'], due_at=p['deadline'], owner=OWNER,
+                            title=f"{p['our_type']} for {p['trade_id']} with {p['cpty_name']} no longer reflects the deal: {c['field']} amended",
+                            detail=f"{c['field']}: {c['old_value']} to {c['new_value']} by {c['author']} at {c['ts']:%d %b %H:%M}", amount_usd=None, ccy=p['ccy']))
+            continue
         if p['status'] not in ('Mismatched', 'Disputed') and not p['overdue']:
             continue
         usd = usd or _usd(store)
@@ -218,10 +252,10 @@ def r_list(app, a):
     k = kpis(ps)
     scope = a.get('scope') or 'today'
     if scope == 'today':
-        ps = [p for p in ps if not p['history'] or p['status'] != 'Matched']
+        ps = [p for p in ps if not p['history'] or p['status'] != 'Matched' or p['sent_at'].date() == D or any(x['sim_ts'].date() == D for x in p['_acts'])]
     st = a.get('status')
     if st and st != 'All':
-        ps = [p for p in ps if p['status'] == st or (st == 'Overdue' and p['overdue']) or (st == 'Open' and p['status'] in ('Awaiting reply', 'Mismatched', 'Disputed'))]
+        ps = [p for p in ps if p['status'] == st or (st == 'Overdue' and p['overdue']) or (st == 'Open' and p['status'] in ('Awaiting reply', 'Mismatched', 'Disputed', 'To reissue'))]
     if a.get('product'):
         ps = [p for p in ps if p['product'] == a['product']]
     if a.get('cpty'):
@@ -251,6 +285,21 @@ def r_pair(app, a):
     out['ours'] = {k: p['_o'][k] for k in keep}
     out['theirs'] = {k: p['_r'][k] for k in keep} if p['_r'] else None
     out['actions'] = p['_acts']
+    try:
+        from . import confirm_day as CD
+        now = live.now(s)
+        out['fo_requests'] = CD.fo_list(s, now, pair_id=p['pair_id'])
+        out['ssi_on_file'] = CD.ssi_on_file(s, p)
+        out['agents'] = {f: p['_o'].get(f) for f in CD.AGENT_FIELDS}
+        sup = s.q('select supersedes from confirm_msgs where msg_id = ?', [p['pair_id']])
+        out['supersedes'] = sup[0]['supersedes'] if sup else None
+        if out['supersedes']:                             # the history of the confirmation this one replaces
+            out['fo_requests'] = CD.fo_list(s, now, pair_id=out['supersedes']) + out['fo_requests']
+            out['actions'] = s.q('select * from confirm_actions where pair_id = ? and sim_ts <= ? order by sim_ts, action_id', [out['supersedes'], now]) + out['actions']
+        out['documents'] = s.q('select doc_id, linked_by, linked_at from confirm_doc_links where pair_id = ? and linked_at <= ? order by linked_at', [p['pair_id'], now])
+    except Exception:
+        import traceback
+        traceback.print_exc()
     return out
 
 
@@ -275,6 +324,12 @@ def _act(app, body, action):
              'accept': f"Counterparty version accepted on {what}: {', '.join(p['diff'])}"}[action]
     live.emit(s, 'chaser' if action == 'chaser' else 'confirmation', title + (f" ({comment})" if comment else ''), sim_ts=now, source='confirm',
               ref_type='message', ref_id=pid, trade_id=p['trade_id'], detail={'action': action, 'author': author, 'comment': comment, 'diff': p['diff']})
+    try:
+        from . import confirm_day as CD
+        CD.after_action(s, p, action, now)
+    except Exception:
+        import traceback
+        traceback.print_exc()
     live.release(s)
     return dict(ok=True, action_id=aid, pair_id=pid, action=action, author=author, at=now)
 

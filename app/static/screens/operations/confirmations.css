@@ -1,0 +1,28 @@
+/* Confirmation matching: work of the day (documents, incoming with no trade, front office validation) */
+.scr[data-screen="confirmations"] #ac_extra{display:flex;flex-direction:column;gap:10px}
+.scr[data-screen="confirmations"] #ac_extra:empty{display:none}
+.scr[data-screen="confirmations"] #ac_extra .ac-x .pb{max-height:190px}
+.scr[data-screen="confirmations"] #ac_me{width:170px}
+.scr[data-screen="confirmations"] .ac-fo{grid-template-columns:auto minmax(0,1fr)}
+.scr[data-screen="confirmations"] .a-act select{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:3px;padding:3px 6px}
+.scr[data-screen="confirmations"] #ac_extra a,.scr[data-screen="confirmations"] #ac_det a[data-doc]{color:var(--link)}
+#acdlg{width:min(1180px,96vw);max-height:92vh;padding:0;border:1px solid #5A6378;border-radius:8px;overflow:hidden;background:var(--bg);color:var(--fg);
+  box-shadow:0 0 0 1px rgba(242,140,40,.35),0 24px 64px var(--shadow),0 4px 14px var(--shadow)}
+#acdlg::backdrop{background:rgba(0,0,0,.6)}
+#acdlg .acd-h{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--acc);color:#000}
+#acdlg .acd-h .sp{flex:1}
+#acdlg .acd-h .acd-m{font-weight:400}
+#acdlg .acd-h button{font:inherit;background:#000;color:var(--acc);border:none;border-radius:3px;padding:0 8px;cursor:pointer}
+#acdlg .acd-b{padding:10px 12px;overflow:auto;max-height:calc(92vh - 70px)}
+#acdlg .acd-2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:12px;margin-top:8px}
+#acdlg .acd-doc{background:var(--bg2);padding:10px;margin-top:8px}
+#acdlg .acd-2 .acd-doc{margin-top:0}
+#acdlg .acd-p{margin:0;padding:18px 22px;background:#F7F5EF;color:#1B1B1B;border:1px solid #D8D3C4;font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:12.5px;line-height:1.45;white-space:pre-wrap}
+#acdlg .acd-file img{display:block;max-width:100%}
+#acdlg .acd-file embed{width:100%;height:68vh;border:0;background:#fff}
+#acdlg .acd-form select,#acdlg .acd-form input,#acdlg .hgform input,#acdlg .hgform select{max-width:100%;min-width:0;box-sizing:border-box}
+#acdlg .hgform{grid-template-columns:auto minmax(0,1fr)}
+#acdlg .a-sub{color:var(--lab);text-transform:uppercase;font-size:11px;letter-spacing:.04em;margin:12px 0 4px}
+#acdlg .acd-f{padding:5px 12px;background:#5A1512;color:#fff;font-size:11px}
+#acdlg table.hgt td.wrap{white-space:normal}
+.scr[data-screen="confirmations"] table.hgt td.wrap,#acdlg table.hgt td.wrap{white-space:normal;min-width:300px}
