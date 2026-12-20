@@ -10,8 +10,24 @@ Tables
 Steps: 1 KYC and sanctions screening, 2 LEI check, 3 legal documents, 4 settlement instructions, 5 credit line request
 (a request in limitscfg, complete when approved there), 6 product permissions, 7 final approval.
 
+Case file: onboarding_docs holds the documents of the four prospects as readable text (the client's account opening request,
+screening reports, registry records, signature pages, settlement instructions, internal memos, media alerts). A document is in
+the case file once the clock passes its receipt time. The texts are in trading_app/onboarding_docs.py.
+  GET /api/onboarding/docs?case_id=   the case file (without the text)       GET /api/onboarding/doc?id=   one document
+
+Scripted issues of the day (off with HG_DAY_ISSUES=0): seven points an onboarding analyst has to catch across the four
+prospects. GET /api/onboarding/issues?answer_key=1 gives the expected cause, evidence and outcome of each, and whether it is
+still open.
+  OB-1 Kestrel Valley   08:00  the LEI has lapsed (renewed by the client at 14:30)
+  OB-2 Brightwater      09:20  a director's name matches a sanctions list entry with another date and place of birth
+  OB-3 Halden Ridge     10:15  the GMRA comes back signed by a person who is not an authorized signatory
+  OB-4 Brightwater      13:05  settlement instructions arrive by email from an address that is not on file
+  OB-5 Halden Ridge     12:00  the credit line request is for USD 40 million; the client asked for USD 60 million
+  OB-6 Kestrel Valley   15:20  the draft product permissions leave out the cross-currency swaps the client asked for
+  OB-7 Pellham Maritime 11:10  adverse media: one of the client's tankers sank on 14 Dec
+
 Also serves GET /api/cfgd/badges: the nav badge counts of the six stream D screens."""
-import re, json
+import os, re, json
 from datetime import datetime, date, timedelta
 from .. import live
 
@@ -35,7 +51,14 @@ PROSPECTS = [
          products='GBP and EUR interest rate swaps (cleared), cross-currency swaps, EUR repo',
          documents=['ISDA 2002 with CSA (VM)', 'GMRA 2011', 'Client clearing agreement'], owner='Dana Whitfield',
          opened_at=datetime(2026, 12, 11, 9, 15), target_date=date(2026, 12, 21)),
+    dict(case_id='OB-P004', cpty_id='P004', name='Pellham Maritime Tankers SA', type='corporate', country='GR', lei='ZZPELLHAMMGRCO000031',
+         products='USD interest rate swaps, FX forwards', documents=['ISDA 2002 with CSA (VM)'], owner='Marcus Ilori',
+         opened_at=datetime(2026, 12, 9, 10, 30), target_date=date(2026, 12, 23)),
 ]
+
+
+def issues_on():
+    return os.environ.get('HG_DAY_ISSUES', '1') != '0'
 
 
 def T(h, m=0, d=15):
@@ -49,6 +72,8 @@ def _has(store, t):
 def _ready(store):
     if not _has(store, 'onboarding_actions') or not _has(store, 'onboarding_cases'):
         init(store, False)
+    elif not _has(store, 'onboarding_docs'):          # a working copy built before the case files: rebuild the onboarding tables
+        init(store, True)
 
 
 def lei_check(lei):
@@ -67,12 +92,15 @@ def init(store, reset=False):
     if reset:
         store.x('drop table if exists onboarding_cases')
         store.x('drop table if exists onboarding_actions')
+        store.x('drop table if exists onboarding_docs')
     store.x("""create table if not exists onboarding_cases (case_id varchar, cpty_id varchar, name varchar, type varchar, country varchar,
                lei varchar, products varchar, documents varchar, owner varchar, opened_at timestamp, target_date date, prospect boolean,
                status varchar, current_step varchar, blocked_reason varchar, steps_done integer, completed_at timestamp, approved_by varchar,
                updated_at timestamp)""")
     store.x("""create table if not exists onboarding_actions (action_id integer, case_id varchar, step_no integer, action varchar, actor varchar,
                ts timestamp, note varchar, detail varchar, origin varchar)""")
+    store.x("""create table if not exists onboarding_docs (doc_id varchar, case_id varchar, step_no integer, title varchar, kind varchar,
+               sender varchar, channel varchar, received_at timestamp, body varchar)""")
     if not store.q('select count(*) n from onboarding_cases')[0]['n']:
         seed(store)
     rebuild(store, force=True)
@@ -89,7 +117,7 @@ def seed(store):
     repo = {r['cpty_id'] for r in store.q("select distinct cpty_id from trades where family = 'Repo'")}
     for i, c in enumerate(store.q('select * from ref_counterparties order by cpty_id')):
         cid = f"OB-{c['cpty_id']}"
-        t0 = datetime(2024, 1, 15, 9, 0) + timedelta(days=37 * i)
+        t0 = datetime(2024, 1, 15, 9, 0) + timedelta(days=23 * (i % 30) + 5 * (i // 30))   # all existing counterparties onboarded before the live day
         if c['type'] == 'CCP':
             docs = ['Clearing membership agreement and rulebook']
         else:
@@ -125,7 +153,8 @@ def seed(store):
     act(c, 3, 'doc', 'Dana Whitfield', datetime(2026, 12, 11, 16, 0), 'Client clearing agreement', 'signed')
     act(c, 3, 'doc', 'Dana Whitfield', datetime(2026, 12, 9, 12, 0), 'GMRA 2011', 'sent to client')
     act(c, 3, 'doc', 'Dana Whitfield', T(10, 15), 'GMRA 2011', 'signed', 'scheduled')
-    act(c, 3, 'complete', 'Dana Whitfield', T(10, 15), 'Signed GMRA received from the client; all documents signed', origin='scheduled')
+    if not issues_on():                           # with the issues, the signed GMRA still has to be checked against the signatory list
+        act(c, 3, 'complete', 'Dana Whitfield', T(10, 15), 'Signed GMRA received from the client; all documents signed', origin='scheduled')
     act(c, 4, 'start', 'Priya Raman', datetime(2026, 12, 9, 14, 0), 'SSI requested from the client')
     act(c, 4, 'complete', 'Priya Raman', T(11, 30), 'USD instructions received on letterhead; call-back to the treasurer on file done', origin='scheduled')
     act(c, 5, 'start', 'Dana Whitfield', T(12, 0), 'Credit line request LR-0006 sent to credit risk', origin='scheduled')
@@ -153,6 +182,13 @@ def seed(store):
     act(c, 3, 'doc', 'Dana Whitfield', datetime(2026, 12, 14, 9, 0), 'GMRA 2011', 'in negotiation')
     act(c, 3, 'doc', 'Dana Whitfield', datetime(2026, 12, 14, 9, 0), 'Client clearing agreement', 'sent to client')
     act(c, 3, 'doc', 'Dana Whitfield', T(15, 0), 'ISDA 2002 with CSA (VM)', 'agreed, awaiting signature', 'scheduled')
+    # OB-P004: screening clear on 10 Dec, media monitoring raises an alert on the live day
+    c = 'OB-P004'
+    act(c, 1, 'start', 'Marcus Ilori', datetime(2026, 12, 9, 11, 0), 'Screening run; media monitoring active while the case is open')
+    act(c, 2, 'lei_status', 'Priya Raman', datetime(2026, 12, 10, 9, 0), 'Registry status Issued', 'Issued')
+    act(c, 2, 'complete', 'Priya Raman', datetime(2026, 12, 10, 9, 30), 'Format valid; registry status Issued')
+    act(c, 3, 'start', 'Marcus Ilori', datetime(2026, 12, 11, 15, 0), 'ISDA draft sent to the client')
+    act(c, 3, 'doc', 'Marcus Ilori', datetime(2026, 12, 11, 15, 0), 'ISDA 2002 with CSA (VM)', 'sent to client')
     store.xmany('insert into onboarding_cases (case_id, cpty_id, name, type, country, lei, products, documents, owner, opened_at, target_date, prospect) '
                 'values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', cases)
     store.xmany('insert into onboarding_actions values (?, ?, ?, ?, ?, ?, ?, ?, ?)', acts)
@@ -160,6 +196,14 @@ def seed(store):
     for a in acts:
         if a[5] > live.DAY_START:
             _emit(store, a[1], names[a[1]], a[2], a[3], a[4], a[6], a[7], a[5])
+    from .. import onboarding_docs as OD
+    skip = set() if issues_on() else {'OD-106', 'OD-204', 'OD-305', 'OD-403'}
+    docs = [d for d in OD.DOCS if d[0] not in skip]
+    store.xmany('insert into onboarding_docs values (?, ?, ?, ?, ?, ?, ?, ?, ?)', [list(d) for d in docs])
+    for d in docs:
+        if d[7] > live.DAY_START:
+            live.emit(store, 'onboarding', f"Onboarding {names[d[1]]}: document received, {d[3]}", sim_ts=d[7], source='onboarding',
+                      ref_type='onboarding_doc', ref_id=d[0], detail={'case_id': d[1], 'step': d[2], 'kind': d[4]})
 
 
 def _emit(store, case_id, name, step_no, action, actor, note, detail, ts):
@@ -373,6 +417,7 @@ def r_case(app, a):
         c['credit_line'] = (s.q('select * from cfg_credit_limits where cpty_id = ?', [c['cpty_id']]) or [None])[0]
     except Exception:
         c['credit_line'] = None
+    c['file'] = case_file(s, now, c['case_id'])
     c['history'] = [a2 for st in c['steps'] for a2 in st['actions']]
     c['history'].sort(key=lambda x: (x['ts'], x['action_id']))
     for st in c['steps']:
@@ -391,6 +436,99 @@ def r_summary(app, a):
                 prospects=len(pros), prospects_complete=sum(1 for c in pros if c['d_status'] == 'complete'),
                 awaiting_approval=sum(1 for c in cs if c['awaiting_approval_since']),
                 steps_today=s.q(f"select count(*) n from onboarding_actions where ts >= ? and {live.vis_ts('ts')}", [live.DAY_START, now])[0]['n'])
+
+
+def case_file(store, now, case_id=None):
+    """Documents received by now, newest first, without their text."""
+    w, p = (' and case_id = ?', [case_id]) if case_id else ('', [])
+    return store.q(f"""select doc_id, case_id, step_no, title, kind, sender, channel, received_at from onboarding_docs
+                       where {live.vis_ts('received_at')}{w} order by received_at desc, doc_id desc""", [now] + p)
+
+
+def r_docs(app, a):
+    _ready(app.store)
+    return case_file(app.store, live.now(app.store), a.get('case_id'))
+
+
+def r_doc(app, a):
+    s = app.store
+    _ready(s)
+    r = s.q(f"select * from onboarding_docs where doc_id = ? and {live.vis_ts('received_at')}", [a['id'], live.now(s)])
+    if not r:
+        raise KeyError(a['id'])
+    r = r[0]
+    r['case_name'] = (s.q('select name from onboarding_cases where case_id = ?', [r['case_id']]) or [{'name': ''}])[0]['name']
+    r['step'] = STEP[r['step_no']][0]
+    return r
+
+
+# ---------------------------------------------------------------- scripted issues of the day: the answer key
+def day_issues(store, now):
+    if not issues_on():
+        return []
+    cs = {c['case_id']: c for c in derive(store, now)}
+    seen = {d['doc_id'] for d in case_file(store, now)}
+
+    def step(cid, n):
+        return cs[cid]['steps'][n - 1]
+
+    def user_note(cid, n, *words):
+        return any(a['origin'] == 'user' and any(w in (a['note'] or '').lower() for w in words) for a in step(cid, n)['actions'])
+
+    def doc_status(cid, name):
+        return next((d['status'] for d in cs[cid]['docs'] if d['doc'] == name), None)
+    try:
+        lm = __import__('trading_app.reference_data.limitscfg', fromlist=['requests'])
+        lr = [r for r in lm.requests(store, now) if r['kind'] == 'credit' and r['key'] == 'P001']
+    except Exception:
+        lr = []
+    live_lr = [r for r in lr if r['status'] not in ('rejected', 'withdrawn')]
+    out = [
+        dict(issue='OB-1', case_id='OB-P003', client='Kestrel Valley Pension Trust', step='LEI check', at=T(8, 0), evidence=['OD-303', 'OD-304'], raised='OD-303' in seen,
+             cause='The LEI of the trust lapsed on September 30, 2026: it cannot be used to report a new trade',
+             outcome='The client is asked to renew the LEI; the step stays blocked until the registry shows it as issued (14:30)',
+             open=cs['OB-P003']['lei_registry_status'] != 'Issued' or step('OB-P003', 2)['state'] != 'complete'),
+        dict(issue='OB-2', case_id='OB-P002', client='Brightwater Orchards Inc', step='KYC and sanctions screening', at=T(9, 20), evidence=['OD-202', 'OD-201'], raised='OD-202' in seen,
+             cause='Director Tomas Varga matches a sanctions list entry by name only: the entry has another date of birth (1958 against 1971), '
+                   'another place of birth and no United States passport',
+             outcome='False match: Financial Crime clears it with the comparison on file, and the step is unblocked by a person',
+             open=step('OB-P002', 1)['state'] == 'blocked' or 'OD-202' not in seen),
+        dict(issue='OB-3', case_id='OB-P001', client='Halden Ridge Capital LP', step='Legal documents', at=T(10, 15), evidence=['OD-106', 'OD-102'], raised='OD-106' in seen,
+             cause='The GMRA is signed by Owen Pryce, Head of Operations, who is not on the authorized signatory list (Renee Castellan, Gideon Marsh)',
+             outcome='The GMRA is not accepted as signed: it goes back to the client for the signature of an authorized signatory, and the step stays open',
+             open=doc_status('OB-P001', 'GMRA 2011') == 'signed' and step('OB-P001', 3)['state'] != 'blocked'),
+        dict(issue='OB-4', case_id='OB-P002', client='Brightwater Orchards Inc', step='Settlement instructions', at=T(13, 5), evidence=['OD-204', 'OD-201'], raised='OD-204' in seen,
+             cause='The instructions come by email from an address that is not on file, name another account holder, and ask the bank not to call',
+             outcome='Nothing is loaded: the step is blocked and a call-back is made to the treasurer on the number on file',
+             open=not (step('OB-P002', 4)['state'] == 'blocked' or user_note('OB-P002', 4, 'call-back', 'callback', 'call back'))),
+        dict(issue='OB-5', case_id='OB-P001', client='Halden Ridge Capital LP', step='Credit line request', at=T(12, 0), evidence=['OD-108', 'OD-101'], raised='OD-108' in seen,
+             cause='Request LR-0006 asks for USD 40 million; the client asked for USD 60 million and plans a USD 60 million repo as its first trade',
+             outcome='LR-0006 is withdrawn or rejected and a request for USD 60 million goes to credit risk before any approval',
+             open=not lr or any((r['new_limit'] or 0) < 60e6 for r in live_lr) or not live_lr),
+        dict(issue='OB-6', case_id='OB-P003', client='Kestrel Valley Pension Trust', step='Product permissions', at=T(15, 20), evidence=['OD-305', 'OD-301'], raised='OD-305' in seen,
+             cause='The draft permissions list GBP swaps, EUR swaps and EUR repo; the cross-currency swaps of the request, and of the first trade, are missing',
+             outcome='Cross-currency swaps are added to the permissions before the step is completed (recorded on the step)',
+             open=not user_note('OB-P003', 6, 'cross-currency', 'cross currency', 'xccy')),
+        dict(issue='OB-7', case_id='OB-P004', client='Pellham Maritime Tankers SA', step='KYC and sanctions screening', at=T(11, 10), evidence=['OD-403', 'OD-401'], raised='OD-403' in seen,
+             cause='Adverse media: the tanker MT Pellham Dawn, about a fifth of the fleet capacity, sank on December 14 with an oil spill; '
+                   'the port authority is investigating and the lenders are reviewing covenants',
+             outcome='The screening step is blocked and the case is escalated to Financial Crime and Credit Risk for enhanced due diligence; '
+                     'the existing client Northvale Insurance SE, lead insurer of the vessel, is flagged for a credit review',
+             open=step('OB-P004', 1)['state'] != 'blocked'),
+    ]
+    for i in out:                                  # not raised yet at the clock: neither open nor closed
+        if not i['raised']:
+            i['open'] = None
+    return out
+
+
+def r_issues(app, a):
+    s = app.store
+    _ready(s)
+    iss = day_issues(s, live.now(s))
+    if a.get('answer_key') != '1':
+        return dict(count=len(iss), note='causes, evidence and outcomes with answer_key=1')
+    return dict(count=len(iss), issues=iss)
 
 
 DOC_STATES = ['not received', 'sent to client', 'in negotiation', 'agreed, awaiting signature', 'signed']
@@ -530,6 +668,9 @@ ROUTES = {
     'GET /api/onboarding/cases': r_cases,
     'GET /api/onboarding/case': r_case,
     'GET /api/onboarding/summary': r_summary,
+    'GET /api/onboarding/docs': r_docs,
+    'GET /api/onboarding/doc': r_doc,
+    'GET /api/onboarding/issues': r_issues,
     'POST /api/onboarding/act': r_act,
     'POST /api/onboarding/credit': r_credit,
     'GET /api/cfgd/badges': r_badges,

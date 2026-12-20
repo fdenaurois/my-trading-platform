@@ -78,7 +78,12 @@
         (c.history || []).slice().reverse().map(function(a){
           return '<tr><td class="l">' + esc(HG.dt(a.ts)) + '</td><td class="l">' + a.step_no + '</td><td class="l">' + esc(a.action + (a.detail ? ': ' + a.detail : '')) +
             '</td><td class="l">' + esc(a.actor) + '</td><td class="l wrap">' + esc(a.note || '') + '</td></tr>'; }).join('') + '</tbody></table>';
-      R.detail.innerHTML = D.panel(c.name, head + approve) + D.panel('Steps', steps + actForm) + D.panel('Legal documents', docs) +
+      var file = '<table class="hgt"><thead><tr><th class="l">Received</th><th class="l">Document</th><th class="l">Step</th><th class="l">From</th><th class="l">Channel</th><th class="l"></th></tr></thead><tbody>' +
+        ((c.file || []).length ? c.file.map(function(f){
+          return '<tr><td class="l">' + esc(HG.dt(f.received_at)) + '</td><td class="l"><a href="#" class="obdoc-l" data-doc-id="' + esc(f.doc_id) + '">' + esc(f.title) + '</a> <span class="mut">' + esc(f.doc_id) + '</span></td><td class="l">' + f.step_no +
+            '</td><td class="l wrap">' + esc(f.sender) + '</td><td class="l wrap">' + esc(f.channel) + '</td><td class="l"><button type="button" class="btn" data-doc-id="' + esc(f.doc_id) + '">Open</button></td></tr>'; }).join('')
+          : '<tr><td class="l mut" colspan="6">No document on file.</td></tr>') + '</tbody></table>';
+      R.detail.innerHTML = D.panel(c.name, head + approve) + D.panel('Case file: documents received', file) + D.panel('Steps', steps + actForm) + D.panel('Legal documents', docs) +
         D.panel('LEI check', lei) + D.panel('Credit line request', credit) +
         D.panel('Settlement instructions on file', c.ssi && c.ssi.length ? '<div class="tb"></div>' : '<span class="mut">none loaded yet</span>') + D.panel('History', hist);
       var tb = R.detail.querySelector('.tb');
@@ -87,7 +92,28 @@
     }).catch(function(e){ R.detail.innerHTML = '<div class="hgerr">' + esc(e.message) + '</div>'; });
   }
 
+  /* a document of the case file, shown as a sheet of paper */
+  function openDoc(id){
+    var dlg = document.getElementById('obdoc');
+    if (!dlg) {
+      dlg = document.createElement('dialog'); dlg.id = 'obdoc'; dlg.setAttribute('aria-label', 'Document');
+      dlg.innerHTML = '<div class="obd-h"><b class="obd-t"></b><span class="obd-m"></span><span class="sp"></span><button type="button" class="obd-x" aria-label="Close">&times;</button></div>' +
+        '<div class="obd-meta"></div><div class="obd-b"><pre class="obd-p"></pre></div><div class="obd-f">NOT A REAL DOCUMENT: fictional parties, people, identifiers and events</div>';
+      document.body.appendChild(dlg);
+      dlg.querySelector('.obd-x').addEventListener('click', function(){ dlg.close(); });
+    }
+    HG.api('/api/onboarding/doc', {id: id}).then(function(d){
+      dlg.querySelector('.obd-t').textContent = d.title;
+      dlg.querySelector('.obd-m').textContent = d.doc_id + ', ' + d.case_name;
+      dlg.querySelector('.obd-meta').innerHTML = HG.kv([['Received', esc(HG.dt(d.received_at))], ['From', esc(d.sender)], ['Channel', esc(d.channel)], ['Kind', esc(d.kind)], ['Step', d.step_no + ' ' + esc(d.step)]]);
+      dlg.querySelector('.obd-p').textContent = d.body;
+      if (!dlg.open) dlg.showModal();
+    }).catch(function(e){ HG.toast(e.message, 'bad'); });
+  }
   function wire(c){
+    R.detail.querySelectorAll('[data-doc-id]').forEach(function(b){
+      b.addEventListener('click', function(e){ e.preventDefault(); openDoc(b.dataset.docId); });
+    });
     R.detail.querySelectorAll('button[data-a]').forEach(function(b){
       b.addEventListener('click', function(){
         var a = b.dataset.a, p;
