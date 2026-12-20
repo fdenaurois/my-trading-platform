@@ -66,13 +66,13 @@
       function fail(e){ HG.toast(e.message, 'bad'); }
       box.querySelectorAll('[data-rf]').forEach(function(a){ a.addEventListener('click', function(ev){ ev.preventDefault(); fileDialog(a.dataset.rf); }); });
       box.querySelectorAll('[data-link]').forEach(function(b){ b.addEventListener('click', function(){
-        HG.api('/api/recon/file/link', {file_id: b.dataset.link, row_id: x.row_id, actor: val('actor') || me() || 'Operations'}).then(done('File linked'), fail); }); });
+        HG.post('/api/recon/file/link', {file_id: b.dataset.link, row_id: x.row_id, actor: val('actor') || me() || 'Operations'}).then(done('File linked'), fail); }); });
       var go = box.querySelector('[data-go="propose"]');
       if (go) go.addEventListener('click', function(){
         setMe(val('actor'));
-        HG.api('/api/recon/propose', {row_id: x.row_id, cause: val('cause'), resolution: val('res'), amount: val('amt'), reason: val('reason'), actor: val('actor')}).then(done('Resolution proposed'), fail); });
+        HG.post('/api/recon/propose', {row_id: x.row_id, cause: val('cause'), resolution: val('res'), amount: val('amt'), reason: val('reason'), actor: val('actor')}).then(done('Resolution proposed'), fail); });
       box.querySelectorAll('[data-dec]').forEach(function(b){ b.addEventListener('click', function(){
-        HG.api('/api/recon/decide', {prop_id: b.dataset.id, decision: b.dataset.dec, note: val('dnote'), actor: val('dby')}).then(done('Decision recorded'), fail); }); });
+        HG.post('/api/recon/decide', {prop_id: b.dataset.id, decision: b.dataset.dec, note: val('dnote'), actor: val('dby')}).then(done('Decision recorded'), fail); }); });
     }).catch(function(e){ box.innerHTML = '<div class="mut">' + esc(e.message) + '</div>'; });
   }
   window.HGRecon = {render: render};

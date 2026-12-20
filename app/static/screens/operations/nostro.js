@@ -4,7 +4,7 @@
   if (!window.HG || !window.HGB) return;
   var B = HGB, esc = HG.esc, ID = 'nostro';
   var S = {data: null, sel: null, sigs: null, fresh: {}, f: {acct: '', day: '', status: '', q: ''}};
-  var LAB = {payment: 'Payment', margin: 'Futures margin', ledger: 'Ledger only', unknown: ''};
+  var LAB = {payment: 'Payment', margin: 'Futures margin', ledger: 'Ledger only', unknown: 'Not expected'};
 
   function r(el, k){ return el.querySelector('[data-r="' + k + '"]'); }
   function build(el){
@@ -18,7 +18,7 @@
       '<div class="panel"><div class="ph">By account and day<span class="sp"></span><span class="bsub">statement net against the ledger nostro net</span></div><div class="pb bmaxh" data-r="days"></div></div>' +
       '<div class="hgsplit"><div class="panel"><div class="ph">Reconciliation lines<span class="sp"></span><span class="bsub" data-r="n"></span></div><div class="pb" data-r="list"></div></div>' +
       '<div class="panel"><div class="ph">Detail</div><div class="pb" data-r="det"><div class="mut">Select a line.</div></div></div></div></div>';
-    el.querySelector('.hgsplit').dataset.cols = 'minmax(0,1.3fr) 8px minmax(500px,1fr)';
+    el.querySelector('.hgsplit').dataset.cols = 'minmax(0,1.75fr) 8px minmax(470px,1fr)';
     el.querySelectorAll('[data-f]').forEach(function(x){
       x.addEventListener(x.tagName === 'INPUT' ? 'input' : 'change', function(){ S.f[x.dataset.f] = x.value; render(el); });
     });
