@@ -55,11 +55,20 @@
 
 <dialog id="chdlg" aria-label="Changes">
   <div class="chh"><b>Amendments in the working copy</b><span class="sp"></span><button type="button" class="chx" aria-label="Close">&times;</button></div>
-  <div class="chb"><table><thead><tr><th class="l">#</th><th class="l">When</th><th class="l">System</th><th class="l">Trade</th><th class="l">Table.field</th><th class="l">Old</th><th class="l">New</th><th class="l">Reason</th><th class="l">Planted</th></tr></thead><tbody id="chbd"></tbody></table></div>
+  <div class="chf"><b>Amend a deal</b>
+    <label>Trade <input id="am_trade" size="17" placeholder="Trade id" autocomplete="off"></label>
+    <label>Field <select id="am_field"><option value="notional">Notional</option><option value="rate">Rate or price</option></select></label>
+    <label>New value <input id="am_value" size="15" inputmode="decimal" autocomplete="off"></label>
+    <label>System <select id="am_system"></select></label>
+    <label>By <input id="am_author" size="16" placeholder="Your name" autocomplete="off"></label>
+    <label class="grow">Reason <input id="am_reason" autocomplete="off"></label>
+    <button type="button" id="am_go">Amend</button>
+    <div class="chn" id="am_cur">Enter a trade id. A change of notional or rate revalues the day; made after the flash sign-off, it shows as a flash to GL difference until the flash is restated.</div></div>
+  <div class="chb"><table><thead><tr><th class="l">#</th><th class="l">When</th><th class="l">System</th><th class="l">Trade</th><th class="l">Table.field</th><th class="l">Old</th><th class="l">New</th><th class="l">Reason</th><th class="l">By</th><th class="l">Status</th><th class="l"></th></tr></thead><tbody id="chbd"></tbody></table></div>
 </dialog>
 
 <dialog id="tsdlg" aria-label="Trade screen">
-  <div class="tb"><span class="tk"></span><span class="tt"></span><button class="ti" type="button" aria-label="Legend" aria-expanded="false" title="Legend">i</button><button class="th" type="button" aria-label="Switch to light theme" title="Dark or light"></button><button class="tx" type="button" aria-label="Close">&times;</button><div class="lg" role="note" hidden><b>s</b> stated in the trade file &nbsp; <b>d</b> derived from it (hover for the formula) &nbsp; <b>i</b> illustrative</div></div>
+  <div class="tb"><span class="tk"></span><span class="tt"></span><button class="ta" type="button" title="Amend the notional or the rate of this trade">Amend</button><button class="ti" type="button" aria-label="Legend" aria-expanded="false" title="Legend">i</button><button class="th" type="button" aria-label="Switch to light theme" title="Dark or light"></button><button class="tx" type="button" aria-label="Close">&times;</button><div class="lg" role="note" hidden><b>s</b> stated in the trade file &nbsp; <b>d</b> derived from it (hover for the formula) &nbsp; <b>i</b> illustrative</div></div>
   <div class="tsb">
     <div class="trs" hidden></div>
     <div class="hs"></div>

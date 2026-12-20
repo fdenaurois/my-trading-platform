@@ -21,8 +21,10 @@
       '<div class="panel"><div class="ph">Journal batches</div><div class="pb bmaxh" data-r="bt"></div></div></div>' +
       '<div class="hgsplit"><div class="panel"><div class="ph">Books: sub-ledger to GL and P&amp;L to GL<span class="sp"></span><span class="bsub" data-r="n"></span></div><div class="pb" data-r="list"></div></div>' +
       '<div class="panel"><div class="ph">Detail</div><div class="pb" data-r="det"><div class="mut">Select a book.</div></div></div></div>' +
-      '<div class="bgrid" style="margin-top:10px"><div class="panel"><div class="ph">Adjustment journal, today<span class="sp"></span><span class="bsub" data-r="adjn"></span></div><div class="pb bmaxh" data-r="adj"></div></div>' +
-      '<div class="panel"><div class="ph">Flash: sign-off, desk adjustments and restatements<span class="sp"></span><span class="bsub" data-r="fln"></span></div><div class="pb bmaxh" data-r="fl"></div></div></div></div>' +
+      '<div class="bgrid" style="margin-top:10px"><div class="panel"><div class="ph">Adjustment journal, today<span class="sp"></span><span class="bsub" data-r="adjn"></span>' +
+      '<button type="button" class="btn" data-a="jnew">New journal</button></div><div class="pb"><div class="glform" data-r="adjform" hidden></div><div class="bmaxh" style="overflow:auto" data-r="adj"></div></div></div>' +
+      '<div class="panel"><div class="ph">Flash: sign-off, desk adjustments and restatements<span class="sp"></span><span class="bsub" data-r="fln"></span>' +
+      '<button type="button" class="btn" data-a="fnew">New desk adjustment</button></div><div class="pb"><div class="glform" data-r="flform" hidden></div><div class="bmaxh" style="overflow:auto" data-r="fl"></div></div></div></div></div>' +
       '<div data-r="taccwrap" hidden><div class="panel"><div class="ph">GL Postings &mdash; T-Accounts <span class="bsub" style="margin-left:8px">(click any account or line to drill down to trades)</span><span class="sp"></span>' +
       '<label style="text-transform:none;font-weight:400;color:var(--lab)">Book <select data-f="tbook"></select></label> ' +
       '<label style="text-transform:none;font-weight:400;color:var(--lab)">Period <select data-f="scope"><option value="day">Posting date</option><option value="mtd">Month to date (with opening)</option></select></label> ' +
@@ -55,6 +57,82 @@
       });
     });
     el.querySelector('[data-da="close"]').addEventListener('click', function(){ S.drill = null; r(el, 'drillwrap').hidden = true; });
+    el.addEventListener('click', function(e){ var b = e.target.closest('button[data-a],button[data-ja]'); if (b) formClick(el, b); });
+    el.addEventListener('input', function(e){ if (e.target.closest('[data-r="jlines"]')) jbalance(r(el, 'adjform')); });
+  }
+
+  /* ---- entry forms: adjustment journal (post, reverse), desk adjustment (add, withdraw), flash restatement */
+  var ACCTS = null, CCYS = ['USD', 'EUR', 'GBP', 'CAD'];
+  function fval(box, k){ var x = box.querySelector('[data-j="' + k + '"]'); return x ? x.value.trim() : ''; }
+  function fnum(v){ var x = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isNaN(x) ? null : x; }
+  function closeForm(box){ if (box) { box.hidden = true; box.innerHTML = ''; box._ok = null; } }
+  function who(two){ return '<label>Entered by <input data-j="actor" size="18" value="' + esc(S.user || '') + '"></label>' +
+    (two ? '<label>Approved by <input data-j="approved_by" size="18" placeholder="Another person"></label>' : ''); }
+  function bookOpts(cur){ return B.opt(((S.data && S.data.books) || []).map(function(b){ return b.book; }), cur || S.sel || ''); }
+  function jline(){
+    return '<div class="glf-line"><select data-l="account" aria-label="Account">' + ACCTS.map(function(a){ return '<option value="' + esc(a.account) + '">' + esc(a.account + '  ' + a.account_name) + '</option>'; }).join('') + '</select>' +
+      '<select data-l="ccy" aria-label="Currency">' + B.opt(CCYS, 'USD') + '</select>' +
+      '<select data-l="side" aria-label="Debit or credit"><option value="1">Debit</option><option value="-1">Credit</option></select>' +
+      '<input data-l="usd" inputmode="decimal" size="14" placeholder="Amount, USD" aria-label="Amount in USD">' +
+      '<input data-l="txn" inputmode="decimal" size="20" placeholder="In currency (optional)" aria-label="Amount in the line currency">' +
+      '<button type="button" class="btn" data-a="jdel" title="Remove this line">&times;</button></div>';
+  }
+  function jlines(box){
+    return [].map.call(box.querySelectorAll('.glf-line'), function(l){
+      var g = function(k){ return l.querySelector('[data-l="' + k + '"]').value; }, side = +g('side'), usd = fnum(g('usd')), txn = fnum(g('txn'));
+      var o = {account: g('account'), ccy: g('ccy'), amount_usd: usd == null ? null : side * Math.abs(usd)};
+      if (txn != null) o.amount_txn = side * Math.abs(txn);
+      return o;
+    });
+  }
+  function jbalance(box){
+    var x = box.querySelector('[data-r="jbal"]'); if (!x) return;
+    var dr = 0, cr = 0; jlines(box).forEach(function(l){ if (l.amount_usd > 0) dr += l.amount_usd; else if (l.amount_usd < 0) cr -= l.amount_usd; });
+    var d = Math.round((dr - cr) * 100) / 100;
+    x.innerHTML = 'Debits ' + HG.num(dr, 2) + ', credits ' + HG.num(cr, 2) + (Math.abs(d) < 0.005 ? ', balanced' : ', <span class="neg">out of balance by ' + HG.num(Math.abs(d), 2) + '</span>');
+  }
+  function journalForm(el){
+    var box = r(el, 'adjform');
+    (ACCTS ? Promise.resolve() : HG.api('/api/gl/accounts').then(function(a){ ACCTS = a; })).then(function(){
+      box.innerHTML = '<div class="glf-t">New adjustment journal</div>' +
+        '<div class="glf-row"><label>Book <select data-j="book">' + bookOpts() + '</select></label><label class="grow">Description <input data-j="description"></label>' +
+        '<label class="grow">Reason <input data-j="reason"></label></div><div data-r="jlines">' + jline() + jline() + '</div>' +
+        '<div class="glf-row"><button type="button" class="btn" data-a="jadd">Add a line</button><span class="bsub" data-r="jbal"></span><span class="sp"></span>' + who(true) +
+        '<button type="button" class="btn pri" data-a="jpost">Post journal</button><button type="button" class="btn" data-a="cancel">Cancel</button></div>';
+      box.querySelectorAll('.glf-line')[1].querySelector('[data-l="side"]').value = '-1';
+      box.hidden = false; box._ok = null; jbalance(box);
+    }).catch(function(e){ HG.toast(e.message, 'bad'); });
+  }
+  function actForm(box, title, fn, label){
+    box.innerHTML = '<div class="glf-t">' + esc(title) + '</div><div class="glf-row">' + who(true) + '<label class="grow">Reason <input data-j="reason"></label>' +
+      '<button type="button" class="btn pri" data-a="ok">' + esc(label) + '</button><button type="button" class="btn" data-a="cancel">Cancel</button></div>';
+    box.hidden = false; box._ok = fn;
+  }
+  function send(el, box, path, body, ok){
+    HG.post(path, body).then(function(){ HG.toast(ok, 'ok'); closeForm(box); load(el); }).catch(function(e){ HG.toast(e.message, 'bad'); });
+  }
+  function formClick(el, b){
+    var a = b.dataset.a || b.dataset.ja, jf = r(el, 'adjform'), ff = r(el, 'flform'), box = b.closest('.glform'), id = b.dataset.id;
+    if (a === 'jnew') journalForm(el);
+    else if (a === 'jadd') { r(el, 'jlines').insertAdjacentHTML('beforeend', jline()); }
+    else if (a === 'jdel') { if (r(el, 'jlines').children.length > 2) { b.parentNode.remove(); jbalance(jf); } else HG.toast('A journal has at least two lines', 'bad'); }
+    else if (a === 'cancel') closeForm(box);
+    else if (a === 'ok') { if (box && box._ok) box._ok(box); }
+    else if (a === 'jpost') send(el, jf, '/api/gl/adjust', {book: fval(jf, 'book'), description: fval(jf, 'description'), reason: fval(jf, 'reason'), actor: fval(jf, 'actor'),
+      approved_by: fval(jf, 'approved_by'), lines: jlines(jf)}, 'Adjustment journal posted');
+    else if (a === 'jrev') actForm(jf, 'Reverse journal ' + id, function(bx){ send(el, bx, '/api/gl/adjust/reverse', {journal_id: id, actor: fval(bx, 'actor'),
+      approved_by: fval(bx, 'approved_by'), reason: fval(bx, 'reason')}, 'Journal ' + id + ' reversed'); }, 'Reverse');
+    else if (a === 'fnew') {
+      ff.innerHTML = '<div class="glf-t">New desk adjustment to the flash</div><div class="glf-row"><label>Book <select data-j="book">' + bookOpts() + '</select></label>' +
+        '<label>Amount, USD <input data-j="amount" inputmode="decimal" size="14" placeholder="Negative to reduce"></label><label class="grow">Comment <input data-j="comment"></label>' + who(false) +
+        '<button type="button" class="btn pri" data-a="ok">Add adjustment</button><button type="button" class="btn" data-a="cancel">Cancel</button></div>';
+      ff.hidden = false;
+      ff._ok = function(bx){ send(el, bx, '/api/flash/adjust', {book: fval(bx, 'book'), amount_usd: fnum(fval(bx, 'amount')) || 0, comment: fval(bx, 'comment'), actor: fval(bx, 'actor')}, 'Desk adjustment added'); };
+    }
+    else if (a === 'fwd') actForm(ff, 'Withdraw desk adjustment ' + id, function(bx){ send(el, bx, '/api/flash/adjust/withdraw', {adj_id: id, actor: fval(bx, 'actor'),
+      approved_by: fval(bx, 'approved_by'), reason: fval(bx, 'reason')}, 'Adjustment ' + id + ' withdrawn'); }, 'Withdraw');
+    else if (a === 'frs') actForm(ff, 'Restate the flash of ' + id + ' to its trades', function(bx){ send(el, bx, '/api/flash/restate', {book: id, actor: fval(bx, 'actor'),
+      approved_by: fval(bx, 'approved_by'), reason: fval(bx, 'reason')}, 'Flash of ' + id + ' restated'); }, 'Restate');
   }
 
   function openDrill(el, opts){
@@ -166,7 +244,9 @@
       var js = x.journals || [];
       r(el, 'adjn').textContent = js.length + (js.length === 1 ? ' journal' : ' journals');
       HG.table(r(el, 'adj'), {rows: js, empty: 'No adjustment journal posted today.', cols: [
-        {k: 'journal_id', label: 'Journal'}, {k: 'book', label: 'Book'},
+        {k: 'journal_id', label: 'Journal'},
+        {k: '_a', label: '', fmt: function(j){ return j.status === 'posted' && !j.reverses ? '<button type="button" class="btn" data-ja="jrev" data-id="' + esc(j.journal_id) + '">Reverse</button>' : ''; }},
+        {k: 'book', label: 'Book'},
         {k: 'description', label: 'Description', fmt: function(j){ return '<span title="' + esc(j.reason || '') + '">' + esc(j.description) + '</span>'; }},
         {k: 'gl_lines', label: 'Lines, USD', fmt: function(j){ return (j.gl_lines || []).map(function(l){ return esc(l.account + ' ' + l.ccy) + ' ' + (l.amount_usd >= 0 ? 'Dr ' : 'Cr ') + HG.num(Math.abs(l.amount_usd), 2); }).join('<br>'); }},
         {k: 'author', label: 'Entered by'}, {k: 'approved_by', label: 'Approved by'},
@@ -178,13 +258,15 @@
       if (x.signed) { var s0 = (x.books || []).filter(function(b){ return b.signed; })[0];
         rows.push({what: 'Sign-off', book: 'All books', amount: null, by: 'Desk heads', appr: '', at: s0 && s0.signed_at, note: 'From ' + x.cut + ' the flash is the signed figure', status: 'signed'}); }
       (x.adjustments || []).forEach(function(a){ rows.push({what: 'Desk adjustment ' + a.adj_id, book: a.book, amount: a.amount_usd, by: a.entered_by, appr: a.approved_by || '', at: a.sim_ts,
-        note: a.comment + (a.reason ? '. Withdrawn by ' + a.withdrawn_by + ': ' + a.reason : ''), status: a.status}); });
+        note: a.comment + (a.reason ? '. Withdrawn by ' + a.withdrawn_by + ': ' + a.reason : ''), status: a.status,
+        act: a.status === 'active' ? '<button type="button" class="btn" data-ja="fwd" data-id="' + esc(a.adj_id) + '">Withdraw</button>' : ''}); });
       (x.restatements || []).forEach(function(a){ rows.push({what: 'Restatement ' + a.restate_id, book: a.book, amount: a.new_total - a.old_total, by: a.actor, appr: a.approved_by, at: a.sim_ts, note: a.reason, status: 'restated'}); });
       var open = (x.books || []).filter(function(b){ return Math.abs(b.flash_minus_trades) >= 0.005; });
       r(el, 'fln').textContent = x.signed ? (open.length ? open.length + (open.length === 1 ? ' book' : ' books') + ' where the flash differs from the trades' : 'flash agrees with the trades') : 'signed at ' + x.cut;
-      open.forEach(function(b){ rows.push({what: 'Flash differs from the trades', book: b.book, amount: b.flash_minus_trades, by: '', appr: '', at: null, note: 'Trades changed after the sign-off', status: 'open'}); });
+      open.forEach(function(b){ rows.push({what: 'Flash differs from the trades', book: b.book, amount: b.flash_minus_trades, by: '', appr: '', at: null, note: 'Trades changed after the sign-off', status: 'open',
+        act: '<button type="button" class="btn" data-ja="frs" data-id="' + esc(b.book) + '">Restate</button>'}); });
       HG.table(r(el, 'fl'), {rows: rows, empty: 'The flash follows the trades until the desks sign it at ' + x.cut + '.', cols: [
-        {k: 'what', label: 'Event'}, {k: 'book', label: 'Book'}, {k: 'amount', label: 'USD', num: 2}, {k: 'by', label: 'By'}, {k: 'appr', label: 'Approved by'},
+        {k: 'what', label: 'Event'}, {k: 'act', label: '', fmt: function(a){ return a.act || ''; }}, {k: 'book', label: 'Book'}, {k: 'amount', label: 'USD', num: 2}, {k: 'by', label: 'By'}, {k: 'appr', label: 'Approved by'},
         {k: 'at', label: 'At', fmt: function(a){ return esc(HG.hm(a.at)); }}, {k: 'note', label: 'Comment'},
         {k: 'status', label: 'Status', fmt: function(a){ return B.badge(a.status); }}]});
     }).catch(function(e){ B.err(r(el, 'fl'), e); });

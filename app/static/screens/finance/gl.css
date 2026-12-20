@@ -1,0 +1,14 @@
+/* GL postings and close: entry forms (adjustment journal, desk adjustment, flash restatement) */
+.scr .glform{border:1px solid var(--cardbd);border-radius:6px;padding:8px 10px;margin-bottom:8px;background:var(--bg)}
+.scr .glform[hidden]{display:none}
+.scr .glform .glf-t{color:var(--link);font-weight:700;margin-bottom:6px}
+.scr .glform .glf-row,.scr .glform .glf-line{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:6px}
+.scr .glform label{color:var(--lab);display:inline-flex;gap:6px;align-items:center}
+.scr .glform label.grow{flex:1;min-width:200px}
+.scr .glform label.grow input{flex:1;min-width:0}
+.scr .glform input,.scr .glform select{font:inherit;background:var(--bg2);color:var(--fg);border:1px solid var(--bd);border-radius:3px;padding:3px 6px;color-scheme:dark}
+.scr .glform .glf-line select[data-l="account"]{flex:1;min-width:220px}
+.scr .glform .sp{flex:1}
+.scr .panel>.ph .btn{text-transform:none;font-weight:400;letter-spacing:0;padding:1px 8px}
+.scr .glform button.btn.pri{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.scr .panel td button.btn{padding:0 8px}

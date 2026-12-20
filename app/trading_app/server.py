@@ -1,6 +1,6 @@
 """Trading Application local service: JSON API on the working DuckDB store plus the static UI.
 
-    python -m trading_app.server [--port 8766] [--base ../data/base] [--work ../data/work/trading_app.duckdb]
+    python -m trading_app.server [--port 7568] [--base ../data/base] [--work ../data/work/trading_app.duckdb]
 
 GET  /api/meta                    dates, families, filter lists, products registry, systems, editable tables
 GET  /api/blotter?...             rows or groups with totals (asof, family, q, book, cpty, ccy, status, product, changed,
@@ -252,7 +252,7 @@ class Server(ThreadingHTTPServer):
 def main():
     root = os.path.dirname(os.path.dirname(HERE))
     ap = argparse.ArgumentParser()
-    ap.add_argument('--port', type=int, default=8766)
+    ap.add_argument('--port', type=int, default=7568)
     ap.add_argument('--host', default='127.0.0.1')
     ap.add_argument('--base', default=os.path.join(root, 'data', 'base'))
     ap.add_argument('--work', default=os.path.join(root, 'data', 'work', 'trading_app.duckdb'))

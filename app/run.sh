@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Start the Trading Application: builds the Parquet base if missing, starts the local service, opens Chrome.
-#   ./run.sh            start on port 8766
+#   ./run.sh            start on port 7568
 #   ./run.sh --rebuild  regenerate the base from the generator first (the working copy is then reset)
 set -euo pipefail
 cd "$(dirname "$0")"
 ROOT="$(cd .. && pwd)"
-PORT="${PORT:-8766}"
+PORT="${PORT:-7568}"
 
 if [ ! -d .venv ]; then
   python3 -m venv .venv

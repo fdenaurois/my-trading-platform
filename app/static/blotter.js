@@ -140,8 +140,10 @@
   }
 
   // ---- trade screens
+  var curTrade = null;
   function screen(id, startTab, startMode){
     api('/api/screen', {id:id, asof:st.asof}).then(function(s){
+      curTrade = id;
       window.cmfTsAdd(id, s); window.cmfTradeScreen(id, startTab, startMode);
       if (history.replaceState) history.replaceState(null, '', '#' + encodeURIComponent(id));
     }).catch(function(e){ alert('Trade screen for ' + id + ': ' + e.message); });
@@ -154,14 +156,60 @@
   function changes(){
     return api('/api/changes').then(function(c){
       $('chgn').textContent = c.length;
-      $('chbd').innerHTML = c.length ? c.map(function(r){ return '<tr><td>' + r.change_id + '</td><td>' + esc(String(r.ts).replace('T', ' ').slice(0, 16)) + '</td><td>' + esc(r.system) +
+      $('chbd').innerHTML = c.length ? c.map(function(r){
+        var deal = r.table_name === 'trades' && r.status === 'active' && (r.field === 'notional' || r.field === 'rate');
+        return '<tr><td>' + r.change_id + '</td><td>' + esc(String(r.ts).replace('T', ' ').slice(0, 16)) + '</td><td>' + esc(r.system) +
         '</td><td class="id">' + esc(r.trade_id) + '</td><td>' + esc(r.table_name + '.' + r.field) + '</td><td>' + esc(r.old_value) + '</td><td>' + esc(r.new_value) +
-        '</td><td>' + esc(r.reason) + '</td><td>' + (r.planted ? 'yes' : '') + '</td></tr>'; }).join('') : '<tr><td colspan="9" class="mut">No amendment. The working copy equals the base.</td></tr>';
+        '</td><td>' + esc(r.reason) + '</td><td>' + esc(r.author) + '</td><td>' + esc(r.status) + '</td><td>' +
+        (deal ? '<button type="button" data-am="change" data-c="' + r.change_id + '" title="Amend this field again">Change</button><button type="button" data-am="revert" data-c="' + r.change_id + '" title="Put the value before this amendment back">Revert</button>' : '') +
+        '</td></tr>'; }).join('') : '<tr><td colspan="11" class="mut">No amendment. The working copy equals the base.</td></tr>';
+      CH = c;
     });
   }
-  $('chg').addEventListener('click', function(){ changes().then(function(){ $('chdlg').showModal(); }); });
+  // amend a deal: the form of the Changes window (also opened by the Amend button of a trade screen)
+  var CH = [];
+  function amNote(t, bad){ var n = $('am_cur'); n.textContent = t; n.className = 'chn' + (bad ? ' bad' : ''); }
+  function amCur(){
+    var id = $('am_trade').value.trim(), f = $('am_field').value;
+    if (!id) return amNote('Enter a trade id. A change of notional or rate revalues the day; made after the flash sign-off, it shows as a flash to GL difference until the flash is restated.');
+    api('/api/record', {table: 'trades', key: id}).then(function(r){
+      var t = r[0]; if (!t) return amNote('Trade ' + id + ' not found.', true);
+      amNote(id + ': ' + t.product + ', ' + t.cpty_name + ', book ' + t.book + '. Current ' + (f === 'notional' ? 'notional ' + Number(t.notional).toLocaleString('en-US') + ' ' + (t.ccy || '') : 'rate or price ' + t.rate) + '.');
+    }).catch(function(e){ amNote(e.message, true); });
+  }
+  function amOpen(id, field, value, reason){
+    $('am_system').innerHTML = (M ? M.systems : ['Front office booking']).map(function(x){ return '<option>' + esc(x) + '</option>'; }).join('');
+    if (id != null) { $('am_trade').value = id; $('am_field').value = field || 'notional'; $('am_value').value = value == null ? '' : value; $('am_reason').value = reason || ''; }
+    amCur();
+    return changes().then(function(){ if (!$('chdlg').open) $('chdlg').showModal(); if (id != null) $(value == null ? 'am_value' : 'am_reason').focus(); });
+  }
+  $('am_trade').addEventListener('change', amCur);
+  $('am_field').addEventListener('change', amCur);
+  $('am_go').addEventListener('click', function(){
+    var id = $('am_trade').value.trim(), b = {table: 'trades', key: id, field: $('am_field').value, value: $('am_value').value.replace(/,/g, '').trim(), system: $('am_system').value,
+                                             author: $('am_author').value.trim(), reason: $('am_reason').value.trim()};
+    if (!id || !b.value || isNaN(+b.value)) return amNote('Give a trade id and a numeric new value.', true);
+    if (!b.author || !b.reason) return amNote('An amendment needs the name of the person making it and a reason.', true);
+    api('/api/amend', null, b).then(function(r){
+      $('am_value').value = ''; $('am_reason').value = '';
+      amNote('Amended ' + id + ' ' + b.field + ': ' + r.old + ' to ' + r['new'] + '. The day is being revalued.');
+      changes(); load(true);
+      if ($('tsdlg').open && curTrade === id) setTimeout(function(){ screen(id); }, 2500);
+    }).catch(function(e){ amNote(e.message, true); });
+  });
+  $('chg').addEventListener('click', function(){ amOpen(); });
   document.querySelector('#chdlg .chx').addEventListener('click', function(){ $('chdlg').close(); });
-  $('chbd').addEventListener('click', function(e){ var td = e.target.closest('td.id'); if (td) { $('chdlg').close(); screen(td.textContent); } });
+  document.querySelector('#tsdlg .ta').addEventListener('click', function(){ if (curTrade) amOpen(curTrade, 'notional', null, ''); });
+  $('chbd').addEventListener('click', function(e){
+    var bt = e.target.closest('button[data-am]');
+    if (bt) {
+      var c = CH.filter(function(x){ return String(x.change_id) === bt.dataset.c; })[0]; if (!c) return;
+      if (bt.dataset.am === 'revert') amOpen(c.key_value, c.field, c.old_value, 'Revert of amendment ' + c.change_id + ': ');
+      else amOpen(c.key_value, c.field, null, '');
+      return;
+    }
+    var td = e.target.closest('td.id'); if (td && td.textContent) { $('chdlg').close(); screen(td.textContent); }
+  });
   $('rst').addEventListener('click', function(){
     if (!confirm('Reload the base into the working copy? Amendments are archived and removed.')) return;
     api('/api/reset', null, {}).then(function(){ changes(); load(true); });
