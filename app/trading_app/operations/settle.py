@@ -317,10 +317,20 @@ def ladder(store, now, items=None):
                          from messages m left join statement_entries e on e.msg_id = m.msg_id
                          where m.msg_type like 'camt.053%' and m.value_date = ? and {live.vis_ts('m.sent_at')} group by all""", [TODAY, now]):
         stmt[r['account']] = r
+    extra = []
+    try:
+        from . import nostro_day as ND
+        seen = {r['account'] for r in stmt.values()} if stmt else set()
+        by_ccy = {x['ccy']: x['account_id'] for x in accts}
+        extra = [dict(ccy=x['ccy'], amount=round(x['amount'], 2), value_date=TODAY, status='settled' if by_ccy.get(x['ccy']) in seen else 'released')
+                 for x in ND.cash(store, now) if x['role'] == 'return']
+    except Exception:
+        extra = []
     out = []
     for a in accts:
         c = a['ccy']
         mine = [i for i in items if i['ccy'] == c and todate(i['value_date']) == TODAY]
+        mine = mine + [x for x in extra if x['ccy'] == c]          # returns of funds approved on a nostro break
         opening = round(a['opening_balance'] + prior.get(a['account_id'], 0), 2)
         exp_in = round(sum(i['amount'] for i in mine if i['amount'] > 0), 2)
         exp_out = round(sum(i['amount'] for i in mine if i['amount'] < 0), 2)

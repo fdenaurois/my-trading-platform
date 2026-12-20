@@ -165,6 +165,8 @@ to the GL batch of the day (the two stay equal; the adjustment journal writes to
 The reconciliation shows the write-off and the receipt on the line of the break, so the day of the break shows statement less ledger
 at zero. The return is a line of its own on the live day: awaiting the statement until 18:30, matched then. `claim`,
 `correct_booking` and `wait` post nothing. Back to 07:00 removes what was posted.
+The cash ladder of the Settlements screen counts an approved return in the expected outflows of the day, and as settled once the
+statement is in.
 
 ## Client Onboarding: Case Files and Scripted Issues
 
