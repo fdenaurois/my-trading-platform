@@ -18,6 +18,7 @@
       '<div class="panel"><div class="ph">By account and day<span class="sp"></span><span class="bsub">statement net against the ledger nostro net</span></div><div class="pb bmaxh" data-r="days"></div></div>' +
       '<div class="hgsplit"><div class="panel"><div class="ph">Reconciliation lines<span class="sp"></span><span class="bsub" data-r="n"></span></div><div class="pb" data-r="list"></div></div>' +
       '<div class="panel"><div class="ph">Detail</div><div class="pb" data-r="det"><div class="mut">Select a line.</div></div></div></div></div>';
+    el.querySelector('.hgsplit').dataset.cols = 'minmax(0,1.3fr) 8px minmax(500px,1fr)';
     el.querySelectorAll('[data-f]').forEach(function(x){
       x.addEventListener(x.tagName === 'INPUT' ? 'input' : 'change', function(){ S.f[x.dataset.f] = x.value; render(el); });
     });
@@ -38,7 +39,7 @@
     el.querySelector('[data-f="acct"]').innerHTML = B.opt([['', 'All']].concat(d.accounts.map(function(a){ return [a.account_id, a.ccy + ' ' + a.account_id]; })), f.acct);
     el.querySelector('[data-f="day"]').innerHTML = B.opt([['', 'All days']].concat(d.days.slice().reverse().map(function(x){ return [x, B.d(x) + (x === d.today ? ' (today)' : '')]; })), f.day);
     el.querySelector('[data-f="status"]').innerHTML = B.opt([['', 'All'], ['breaks', 'Open breaks'], 'matched', 'amount difference', 'date difference', 'ledger difference',
-      'unmatched on the statement', 'expected but missing', 'awaiting statement'], f.status);
+      'unmatched on the statement', 'expected but missing', 'awaiting statement', 'resolved'], f.status);
     r(el, 'run').innerHTML = d.run.ran ? 'Statements of ' + esc(B.d(d.today)) + ' received 18:30, today reconciled' : 'Today: statements arrive at 18:30, the day runs then';
     HG.kpis(r(el, 'kpi'), [
       {label: 'Lines reconciled', value: k.lines, tone: 'info'}, {label: 'Matched', value: k.matched, tone: 'ok'},
@@ -76,7 +77,7 @@
       {k: 'ref', label: 'Reference'}, {label: 'Trade', fmt: function(x){ return x.trade_id ? HG.link('trade', x.trade_id) : esc(x.cpty || ''); }},
       {k: 'stmt_amount', label: 'Statement', num: 2}, {k: 'exp_amount', label: 'Expected', num: 2}, {k: 'ledger_amount', label: 'Ledger', num: 2},
       {label: 'Difference', fmt: function(x){ return x.diff && Math.abs(x.diff) > 0.011 ? '<span class="neg">' + B.money(x.diff) + '</span>' : ''; }},
-      {label: 'Status', fmt: function(x){ return B.badge(x.status); }}, {label: 'Age', fmt: function(x){ return x.age == null ? '' : x.age + ' bd'; }}]});
+      {label: 'Status', fmt: function(x){ return B.badge(x.status) + (x.pending ? ' <span class="hgb warn">proposal pending</span>' : ''); }}, {label: 'Age', fmt: function(x){ return x.age == null ? '' : x.age + ' bd'; }}]});
   }
 
   function detail(el, id, quiet){
@@ -96,7 +97,12 @@
       h += '<div class="bsec">Ledger nostro lines</div>' + (x.ledger.length ? '<div class="hgtw"><table class="hgt"><tbody>' + x.ledger.map(function(l){
         return '<tr><td class="l">' + esc(l.line_id) + '</td><td class="l">' + esc(l.book) + '</td><td class="l">' + esc(l.account) + '</td><td class="r">' + B.money(l.amount_txn) + '</td><td class="l">' + esc(l.description) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="mut">None.</div>');
       if (x.kind === 'payment') h += '<div class="bsec">Payment messages</div>' + B.msgs(x.messages);
-      box.innerHTML = h;
+      var old = box.querySelector('[data-r="rday"]');
+      h += '<div data-r="rday"></div>';
+      var nd = document.createElement('div'); nd.innerHTML = h;
+      if (old && quiet) nd.querySelector('[data-r="rday"]').replaceWith(old);
+      box.innerHTML = ''; while (nd.firstChild) box.appendChild(nd.firstChild);
+      if (window.HGRecon) HGRecon.render(box.querySelector('[data-r="rday"]'), x, function(){ load(el); });
     }).catch(function(e){ B.err(box, e); });
   }
 

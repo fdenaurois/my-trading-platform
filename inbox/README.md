@@ -12,6 +12,7 @@ as if the client had sent it by email or uploaded it to a portal.
 | `incoming` | No case: the document has to be read and attached to its case |
 | `confirmations` | Trade confirmations signed by counterparties, for the Confirmation Matching screen (not client onboarding documents) |
 | `margin` | Portfolio files and dispute notices from counterparties, for the Collateral screen |
+| `recon` | Advices from the account servicer and requests from counterparties on a cash break, for the Nostro reconciliation screen |
 
 - The document is received at the time of the application clock and gets the next id `OD-U01`, `OD-U02` ...
 - A text file (`.txt`, `.eml`, `.md`) becomes the text of the document; a text starting with a `From:` line is taken as an email
@@ -27,3 +28,6 @@ and recorded as the counterparty's reply with the values read from it. Samples a
 
 A file in `margin` is received as a margin file (`MF-01`, `MF-02` ...). A CSV with a trade identifier and a mark-to-market column is read as
 a portfolio and linked to that counterparty's call of the day; the reconciliation then shows on the call. Samples are in `samples/margin/`.
+
+A file in `recon` is received as a reconciliation file (`RF-01`, `RF-02` ...) and linked to the open break whose UETR, servicer reference or
+statement entry it names; a file that names none is linked by hand on the break. Samples are in `samples/recon/`.

@@ -194,6 +194,11 @@ def recon(store, now):
     rows.sort(key=lambda r: (str(r['day']), r['account_id'] or '', r['entry']['entry_no'] if r['entry'] else 99, r['ref'] or ''))
     for i, r in enumerate(rows):
         r['row_id'] = f"{r['account_id']}|{r['day']}|{r['entry']['entry_id'] if r['entry'] else (r['exp']['key'] if r['exp'] else 'L-' + str(r['ref']))}"
+    try:                                                # resolutions recorded during the day (nostro_day.py)
+        from . import nostro_day as ND
+        ND.overlay(store, rows, now)
+    except Exception:
+        pass
     return accts, stmts, days, rows, led
 
 
@@ -205,7 +210,8 @@ def slim(r):
                 trade_id=r.get('trade_id'), entry_id=x['entry_id'] if x else None, statement_msg=r['statement_msg'],
                 kind=(e['kind'] if e else ('ledger' if r.get('ledger_only') else 'unknown')), ledger_lines=r.get('ledger_lines') or [],
                 payment_msg=e.get('msg_id') if e else None, flow_id=e.get('flow_id') if e else None, uetr=r.get('uetr'),
-                cpty=e.get('cpty') if e else None, trades=e.get('trades') if e else None, shared=r.get('ledger_shared', False))
+                cpty=e.get('cpty') if e else None, trades=e.get('trades') if e else None, shared=r.get('ledger_shared', False),
+                resolution=r.get('resolution'), was=r.get('was'), pending=r.get('pending', False))
 
 
 def summary_by(accts, stmts, days, rows, led, now):

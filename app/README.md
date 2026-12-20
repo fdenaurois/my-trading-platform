@@ -139,6 +139,22 @@ thirty minutes later on the clock.
 - `POST /api/collateral/agree`, `POST /api/collateral/dispute`: the response to a call received
 - `GET /api/margin/issues?answer_key=1`: cause, drivers, expected outcome and open or closed state of each issue
 
+## Nostro Reconciliation: Two Breaks
+
+`operations/nostro_day.py` plants two breaks on the USD statement of 14 Dec, open from 07:00 (off with `HG_DAY_ISSUES=0`), and adds the
+work on a break to the Nostro reconciliation screen: files received, cause, proposed resolution, decision.
+
+| Issue | Line | What is wrong | Expected outcome |
+|---|---|---|---|
+| RB-1 | E000065, FXSP2612100001 | Receipt from Ashcombe Capital LP USD 35.00 short, a charge deducted on the way | Written off to bank charges (limit USD 50.00), approved by Finance |
+| RB-2 | E900001 | USD 11,096,600.00 from Garrick Life Assurance plc received twice | Funds returned to the sender, approved by Payments operations |
+
+`GET /api/recon/issues?answer_key=1` gives the cause, the outcome and the state of each. Files arrive in `inbox/recon` (samples in
+`samples/recon/`). A proposal (`POST /api/recon/propose`) names the cause, the resolution (`write_off`, `return_funds`, `claim`,
+`correct_booking`, `wait`), the amount and the reason; it is decided by another person (`POST /api/recon/decide`). An approved proposal
+turns the line to `resolved`; an approved `wait` keeps it open. The application records the decision only: it does not post the
+write-off journal or send the return payment.
+
 ## Client Onboarding: Case Files and Scripted Issues
 
 The Client Onboarding screen follows four prospects through seven steps (screening, LEI, legal documents, settlement

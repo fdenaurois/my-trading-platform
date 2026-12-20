@@ -1,0 +1,20 @@
+From: Treasury Operations <treasury.ops@garrick-life.example>
+To: Payments Investigations, Hargrove Bank
+Date: December 15, 2026
+Subject: Garrick Life Assurance plc: request for return of a duplicate payment of December 14
+
+Dear colleagues,
+
+On December 14 we paid you USD 11,096,600.00 twice in settlement of the FX forward FXFW2611091001, through our
+agent Fenwick Bank plc (FNWKUS33). The second payment was released in error after a system restart.
+
+  First payment     UETR a0039aaa-75c1-46fa-9216-bd5e3180026b    reference FNWK-FX-711604    correct
+  Second payment    UETR 6c1d7e52-9b3a-4f0e-8a44-2e7d91c0b5f3    reference FNWK-FX-711604    duplicate
+
+Please return USD 11,096,600.00 for value today to our account with Fenwick Bank plc, New York, account
+C026-USD, quoting the UETR of the second payment. Our agent is sending the cancellation request through the
+payment system as well.
+
+Regards,
+Moira Fenn
+Treasury Operations, Garrick Life Assurance plc

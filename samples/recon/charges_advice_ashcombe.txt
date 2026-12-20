@@ -1,0 +1,16 @@
+ADVICE OF CHARGES                                                   Bascom Bank and Trust, New York (BSCMUS33)
+Date            December 14, 2026
+To              Hargrove Bank, N.A. (HRGVUS33), Cash Management
+
+Payment         Fedwire funds transfer, value December 14, 2026, settlement of FX spot FXSP2612100001
+UETR            74a926bb-dc0f-4807-9e55-c19317de6529
+Reference       BSCM-FX-710672
+Ordering party  Ashcombe Capital LP
+Beneficiary     Hargrove Bank, N.A.
+
+Instructed amount      USD 5,479,250.00
+Our charge             USD        35.00   deducted from the payment
+Amount credited        USD 5,479,215.00
+
+The ordering party instructed the payment with shared charges (SHA). Our outgoing payment charge was taken from the
+principal in error of our standard practice for this client. No further amount is due from the ordering party.
