@@ -83,7 +83,7 @@
             '</td><td class="l">' + esc(a.actor) + '</td><td class="l wrap">' + esc(a.note || '') + '</td></tr>'; }).join('') + '</tbody></table>';
       var file = '<table class="hgt"><thead><tr><th class="l">Received</th><th class="l">Document</th><th class="l">Step</th><th class="l">From</th><th class="l">Channel</th></tr></thead><tbody>' +
         ((c.file || []).length ? c.file.map(function(f){
-          return '<tr><td class="l">' + esc(HG.dt(f.received_at)) + '</td><td class="l"><a href="#" class="obdoc-l" data-doc-id="' + esc(f.doc_id) + '">' + esc(f.title) + '</a> <span class="mut">' + esc(f.doc_id) + '</span></td><td class="l">' + f.step_no +
+          return '<tr><td class="l">' + esc(HG.dt(f.received_at)) + '</td><td class="l"><a href="#" class="obdoc-l" data-doc-id="' + esc(f.doc_id) + '">' + esc(f.title) + '</a> <span class="mut">' + esc(f.doc_id) + (f.file_name ? ', ' + esc(f.file_name) : '') + '</span></td><td class="l">' + (f.step_no || '') +
             '</td><td class="l wrap">' + esc(f.sender) + '</td><td class="l wrap">' + esc(f.channel) + '</td></tr>'; }).join('')
           : '<tr><td class="l mut" colspan="5">No document on file.</td></tr>') + '</tbody></table>';
       R.detail.innerHTML = D.panel(c.name, head + approve) + D.panel('Case file: documents received', file) + D.panel('Steps', steps + actForm) + D.panel('Legal documents', docs) +
@@ -101,15 +101,25 @@
     if (!dlg) {
       dlg = document.createElement('dialog'); dlg.id = 'obdoc'; dlg.setAttribute('aria-label', 'Document');
       dlg.innerHTML = '<div class="obd-h"><b class="obd-t"></b><span class="obd-m"></span><span class="sp"></span><button type="button" class="obd-x" aria-label="Close">&times;</button></div>' +
-        '<div class="obd-meta"></div><div class="obd-b"><pre class="obd-p"></pre></div><div class="obd-f">NOT A REAL DOCUMENT: fictional parties, people, identifiers and events</div>';
+        '<div class="obd-meta"></div><div class="obd-b"><pre class="obd-p"></pre><div class="obd-file"></div></div><div class="obd-f">NOT A REAL DOCUMENT: fictional parties, people, identifiers and events</div>';
       document.body.appendChild(dlg);
       dlg.querySelector('.obd-x').addEventListener('click', function(){ dlg.close(); });
     }
     HG.api('/api/onboarding/doc', {id: id}).then(function(d){
       dlg.querySelector('.obd-t').textContent = d.title;
       dlg.querySelector('.obd-m').textContent = d.doc_id + ', ' + d.case_name;
-      dlg.querySelector('.obd-meta').innerHTML = HG.kv([['Received', esc(HG.dt(d.received_at))], ['From', esc(d.sender)], ['Channel', esc(d.channel)], ['Kind', esc(d.kind)], ['Step', d.step_no + ' ' + esc(d.step)]]);
-      dlg.querySelector('.obd-p').textContent = d.body;
+      dlg.querySelector('.obd-meta').innerHTML = HG.kv([['Received', esc(HG.dt(d.received_at))], ['From', esc(d.sender)], ['Channel', esc(d.channel)], ['Kind', esc(d.kind)], ['Step', (d.step_no ? d.step_no + ' ' : '') + esc(d.step)]]
+        .concat(d.file_name ? [['File', esc(d.file_name) + ' <span class="mut">' + esc(d.mime) + ', ' + Math.ceil(d.size_bytes / 1024) + ' KB</span>']] : []));
+      var pre = dlg.querySelector('.obd-p'), fbox = dlg.querySelector('.obd-file');
+      pre.textContent = d.body || ''; pre.hidden = !d.body; fbox.innerHTML = '';
+      if (d.file_name && !d.body) {                     /* a dropped file that is not text: shown from the service */
+        HG.api('/api/onboarding/file', {id: d.doc_id}).then(function(f){
+          var url = 'data:' + f.mime + ';base64,' + f.base64;
+          if (/^image\//.test(f.mime)) fbox.innerHTML = '<img alt="' + esc(f.file_name) + '" src="' + url + '">';
+          else if (f.mime === 'application/pdf') fbox.innerHTML = '<embed type="application/pdf" src="' + url + '">';
+          else fbox.innerHTML = '<a class="obdoc-l" download="' + esc(f.file_name) + '" href="' + url + '">Download ' + esc(f.file_name) + '</a>';
+        }).catch(function(e){ fbox.textContent = e.message; });
+      }
       if (!dlg.open) dlg.showModal();
     }).catch(function(e){ HG.toast(e.message, 'bad'); });
   }

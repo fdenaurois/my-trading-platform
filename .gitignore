@@ -12,3 +12,7 @@ data/work/
 # macOS and editor files
 .DS_Store
 .cursor/
+
+# Documents dropped for the onboarding cases (the folders stay, the files do not)
+inbox/*/*
+!inbox/*/.gitkeep

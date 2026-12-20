@@ -1,0 +1,19 @@
+# Drop Folder for Client Documents
+
+Place a file in the folder of a case and the Trading Application takes it into that case file within a few seconds,
+as if the client had sent it by email or uploaded it to a portal.
+
+| Folder | Prospect |
+|---|---|
+| `OB-P001` | Halden Ridge Capital LP |
+| `OB-P002` | Brightwater Orchards Inc |
+| `OB-P003` | Kestrel Valley Pension Trust |
+| `OB-P004` | Pellham Maritime Tankers SA |
+
+- The document is received at the time of the application clock and gets the next id `OD-U01`, `OD-U02` ...
+- A text file (`.txt`, `.eml`, `.md`) becomes the text of the document; a text starting with a `From:` line is taken as an email
+- Any other file (image, PDF) is kept as an attachment, shown on the screen and returned by `GET /api/onboarding/file?id=`
+- The file then moves to `_received/<case>/`; a reset of the application empties the case files, not this folder
+- Files of 10 MB or less; `README` files and files starting with a dot are ignored
+
+Sample files to drop are in `samples/onboarding/`.

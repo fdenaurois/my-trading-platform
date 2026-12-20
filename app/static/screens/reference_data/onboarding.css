@@ -14,3 +14,6 @@
 .scr a.obdoc-l{color:var(--link)}
 .scr[data-screen="onboarding"] .hgd-detail .hgb{white-space:nowrap}
 .scr[data-screen="onboarding"] .hgd-detail table.hgt td:first-child{white-space:nowrap}
+#obdoc .obd-file img{display:block;max-width:100%;margin:0 auto;border:1px solid #D8D3C4;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#obdoc .obd-file embed{width:100%;height:62vh;border:0;background:#fff}
+#obdoc .obd-file a{display:inline-block;padding:10px}

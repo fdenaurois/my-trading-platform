@@ -15,6 +15,14 @@ screening reports, registry records, signature pages, settlement instructions, i
 the case file once the clock passes its receipt time. The texts are in trading_app/onboarding_docs.py.
   GET /api/onboarding/docs?case_id=   the case file (without the text)       GET /api/onboarding/doc?id=   one document
 
+Drop folder: a file placed in <project>/inbox/<case id>/ (for example inbox/OB-P002/) is taken into that case file within
+a few seconds, as if the client had sent it by email or uploaded it to a portal. It is received at the time of the clock, gets
+the next id OD-U01, OD-U02 ..., raises a "document received" event, and moves to inbox/_received/<case id>/. A text file
+(.txt, .eml, .md, .csv, .json) is read as the text of the document; a text starting with a From: line is taken as an email.
+Any other file (image, PDF ...) is kept as an attachment: GET /api/onboarding/file?id= returns it in base64. The step is not
+assigned (step_no 0): deciding what the document is and which step it serves is part of the analysis. A reset empties the
+case files of dropped documents; the files stay in inbox/_received.
+
 Scripted issues of the day (off with HG_DAY_ISSUES=0): seven points an onboarding analyst has to catch across the four
 prospects. GET /api/onboarding/issues?answer_key=1 gives the expected cause, evidence and outcome of each, and whether it is
 still open.
@@ -27,7 +35,7 @@ still open.
   OB-7 Pellham Maritime 11:10  adverse media: one of the client's tankers sank on 14 Dec
 
 Also serves GET /api/cfgd/badges: the nav badge counts of the six stream D screens."""
-import os, re, json
+import os, re, json, time, base64, mimetypes
 from datetime import datetime, date, timedelta
 from .. import live
 
@@ -93,6 +101,7 @@ def init(store, reset=False):
         store.x('drop table if exists onboarding_cases')
         store.x('drop table if exists onboarding_actions')
         store.x('drop table if exists onboarding_docs')
+        store.x('drop table if exists onboarding_uploads')
     store.x("""create table if not exists onboarding_cases (case_id varchar, cpty_id varchar, name varchar, type varchar, country varchar,
                lei varchar, products varchar, documents varchar, owner varchar, opened_at timestamp, target_date date, prospect boolean,
                status varchar, current_step varchar, blocked_reason varchar, steps_done integer, completed_at timestamp, approved_by varchar,
@@ -326,8 +335,88 @@ def rebuild(store, force=False, now=None):
 
 
 # ---------------------------------------------------------------- live
+# ---------------------------------------------------------------- drop folder: documents sent by the client during the day
+INBOX = os.environ.get('HG_INBOX') or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), 'inbox')
+TEXT_EXT = {'.txt', '.eml', '.md', '.csv', '.json'}
+MAX_UPLOAD = 10 * 1024 * 1024
+
+
+def _uploads_table(store):
+    store.x("""create table if not exists onboarding_uploads (doc_id varchar, case_id varchar, file_name varchar, mime varchar,
+               path varchar, size_bytes bigint)""")
+
+
+def scan_inbox(store, now):
+    """Take the files dropped in inbox/<case id>/ into the case files. Returns the ids created."""
+    if not os.path.isdir(INBOX):
+        return []
+    made = []
+    cases = {c['case_id']: c['name'] for c in store.q('select case_id, name from onboarding_cases')}
+    for cid in sorted(os.listdir(INBOX)):
+        d = os.path.join(INBOX, cid)
+        if cid.startswith(('_', '.')) or not os.path.isdir(d) or cid not in cases:
+            continue
+        for fn in sorted(os.listdir(d)):
+            src = os.path.join(d, fn)
+            if fn.startswith('.') or fn.lower() in ('readme.md', 'readme.txt') or not os.path.isfile(src):
+                continue
+            st = os.stat(src)
+            if time.time() - st.st_mtime < 2 or st.st_size == 0 or st.st_size > MAX_UPLOAD:    # still being copied, empty or too large
+                continue
+            _uploads_table(store)
+            n = store.q("select count(*) n from onboarding_docs where doc_id like 'OD-U%'")[0]['n'] + 1
+            doc_id = f'OD-U{n:02d}'
+            ext = os.path.splitext(fn)[1].lower()
+            mime = mimetypes.guess_type(fn)[0] or 'application/octet-stream'
+            body, sender, channel, kind = '', 'Client', 'Client portal upload', 'Client document'
+            title = re.sub(r'^\d+[ _-]+', '', os.path.splitext(fn)[0]).replace('_', ' ').replace('-', ' ').strip() or fn
+            title = title[0].upper() + title[1:]
+            if ext in TEXT_EXT:
+                with open(src, 'r', encoding='utf-8', errors='replace') as f:
+                    body = f.read()
+                m = re.search(r'^From:\s*(.+)$', body, re.M)
+                if m:
+                    sender, channel, kind = m.group(1).strip(), 'Email', 'Client email'
+                    sj = re.search(r'^Subject:\s*(.+)$', body, re.M)
+                    title = sj.group(1).strip() if sj else title
+            dst_dir = os.path.join(INBOX, '_received', cid)
+            os.makedirs(dst_dir, exist_ok=True)
+            dst = os.path.join(dst_dir, f'{doc_id}_{int(time.time())}_{fn}')
+            os.replace(src, dst)
+            store.x('insert into onboarding_docs values (?, ?, ?, ?, ?, ?, ?, ?, ?)', [doc_id, cid, 0, title, kind, sender, channel, now, body])
+            store.x('insert into onboarding_uploads values (?, ?, ?, ?, ?, ?)', [doc_id, cid, fn, mime, dst, st.st_size])
+            live.emit(store, 'onboarding', f"Onboarding {cases[cid]}: document received, {title}", sim_ts=now, source='onboarding',
+                      ref_type='onboarding_doc', ref_id=doc_id, detail={'case_id': cid, 'step': 0, 'kind': kind, 'file': fn, 'mime': mime})
+            made.append(doc_id)
+    return made
+
+
+def _upload(store, doc_id):
+    if not _has(store, 'onboarding_uploads'):
+        return None
+    r = store.q('select file_name, mime, path, size_bytes from onboarding_uploads where doc_id = ?', [doc_id])
+    return r[0] if r else None
+
+
+def r_file(app, a):
+    """The file of a dropped document, in base64 (the service answers in JSON)."""
+    s = app.store
+    _ready(s)
+    u = _upload(s, a['id'])
+    if not u or not os.path.isfile(u['path']):
+        raise KeyError(a['id'])
+    with open(u['path'], 'rb') as f:
+        data = f.read()
+    return dict(doc_id=a['id'], file_name=u['file_name'], mime=u['mime'], size_bytes=u['size_bytes'], base64=base64.b64encode(data).decode())
+
+
 def on_tick(store, now):
     _ready(store)
+    try:
+        scan_inbox(store, now)
+    except Exception:
+        import traceback
+        traceback.print_exc()
     rebuild(store, now=now)
 
 
@@ -441,8 +530,12 @@ def r_summary(app, a):
 def case_file(store, now, case_id=None):
     """Documents received by now, newest first, without their text."""
     w, p = (' and case_id = ?', [case_id]) if case_id else ('', [])
-    return store.q(f"""select doc_id, case_id, step_no, title, kind, sender, channel, received_at from onboarding_docs
+    rows = store.q(f"""select doc_id, case_id, step_no, title, kind, sender, channel, received_at from onboarding_docs
                        where {live.vis_ts('received_at')}{w} order by received_at desc, doc_id desc""", [now] + p)
+    for r in rows:
+        u = _upload(store, r['doc_id']) if r['doc_id'].startswith('OD-U') else None
+        r['file_name'], r['mime'] = (u['file_name'], u['mime']) if u else (None, None)
+    return rows
 
 
 def r_docs(app, a):
@@ -458,7 +551,9 @@ def r_doc(app, a):
         raise KeyError(a['id'])
     r = r[0]
     r['case_name'] = (s.q('select name from onboarding_cases where case_id = ?', [r['case_id']]) or [{'name': ''}])[0]['name']
-    r['step'] = STEP[r['step_no']][0]
+    r['step'] = STEP[r['step_no']][0] if r['step_no'] in STEP else 'not assigned'
+    u = _upload(s, r['doc_id'])
+    r['file_name'], r['mime'], r['size_bytes'] = (u['file_name'], u['mime'], u['size_bytes']) if u else (None, None, None)
     return r
 
 
@@ -670,6 +765,7 @@ ROUTES = {
     'GET /api/onboarding/summary': r_summary,
     'GET /api/onboarding/docs': r_docs,
     'GET /api/onboarding/doc': r_doc,
+    'GET /api/onboarding/file': r_file,
     'GET /api/onboarding/issues': r_issues,
     'POST /api/onboarding/act': r_act,
     'POST /api/onboarding/credit': r_credit,
