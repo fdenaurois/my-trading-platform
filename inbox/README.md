@@ -9,11 +9,13 @@ as if the client had sent it by email or uploaded it to a portal.
 | `OB-P002` | Brightwater Orchards Inc |
 | `OB-P003` | Kestrel Valley Pension Trust |
 | `OB-P004` | Pellham Maritime Tankers SA |
+| `incoming` | No case: the document has to be read and attached to its case |
 
 - The document is received at the time of the application clock and gets the next id `OD-U01`, `OD-U02` ...
 - A text file (`.txt`, `.eml`, `.md`) becomes the text of the document; a text starting with a `From:` line is taken as an email
 - Any other file (image, PDF) is kept as an attachment, shown on the screen and returned by `GET /api/onboarding/file?id=`
+- A document from `incoming` shows in the panel "Incoming documents to attach to a case" until it is attached with the Attach form of the document or `POST /api/onboarding/doc/assign`
 - The file then moves to `_received/<case>/`; a reset of the application empties the case files, not this folder
 - Files of 10 MB or less; `README` files and files starting with a dot are ignored
 
-Sample files to drop are in `samples/onboarding/`.
+Sample files to drop are in `samples/onboarding/`, with the expected case and step of each in its README.

@@ -128,8 +128,14 @@ an email); an image or a PDF is kept as an attachment, shown on the screen and r
 `GET /api/onboarding/file?id=`. The step of a dropped document is not assigned. A reset empties the case files of
 dropped documents.
 
-`samples/onboarding/OB-P002/` holds two files for the Brightwater Orchards screening issue: an email from the treasurer
-and a passport data page of the director, drawn as a marked specimen by `samples/onboarding/make_specimen.py`.
+A file placed in `inbox/incoming/` is received without a case. It shows in the panel "Incoming documents to attach to a
+case" and under `GET /api/onboarding/docs?case_id=UNASSIGNED` until it is attached to a case and a step, on the screen
+(Attach form of the document) or with `POST /api/onboarding/doc/assign` (`doc_id`, `case_id`, `step_no`, `note`, `actor`).
+The same call sets the step of a document dropped in a case folder.
+
+`samples/onboarding/` holds ten sample files for the four prospects and for `incoming`: emails, a passport data page
+drawn as a marked specimen, a signature page, and letters as scanned PDFs without a text layer. Its README gives the
+expected case and step of each.
 
 
 ## Messages

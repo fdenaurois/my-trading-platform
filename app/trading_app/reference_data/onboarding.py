@@ -22,6 +22,10 @@ the next id OD-U01, OD-U02 ..., raises a "document received" event, and moves to
 Any other file (image, PDF ...) is kept as an attachment: GET /api/onboarding/file?id= returns it in base64. The step is not
 assigned (step_no 0): deciding what the document is and which step it serves is part of the analysis. A reset empties the
 case files of dropped documents; the files stay in inbox/_received.
+A file placed in inbox/incoming/ is received without a case (case UNASSIGNED): it has to be read, matched to an entity and
+attached to the right case and step with POST /api/onboarding/doc/assign {doc_id, case_id, step_no, note, actor}. The same call
+sets the step of a document dropped in a case folder, or moves a document filed under the wrong case.
+  GET /api/onboarding/docs?case_id=UNASSIGNED   the documents waiting for a case
 
 Scripted issues of the day (off with HG_DAY_ISSUES=0): seven points an onboarding analyst has to catch across the four
 prospects. GET /api/onboarding/issues?answer_key=1 gives the expected cause, evidence and outcome of each, and whether it is
@@ -339,11 +343,14 @@ def rebuild(store, force=False, now=None):
 INBOX = os.environ.get('HG_INBOX') or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), 'inbox')
 TEXT_EXT = {'.txt', '.eml', '.md', '.csv', '.json'}
 MAX_UPLOAD = 10 * 1024 * 1024
+UNASSIGNED = 'UNASSIGNED'
 
 
 def _uploads_table(store):
     store.x("""create table if not exists onboarding_uploads (doc_id varchar, case_id varchar, file_name varchar, mime varchar,
                path varchar, size_bytes bigint)""")
+    for col, typ in (('dropped_in', 'varchar'), ('assigned_by', 'varchar'), ('assigned_at', 'timestamp'), ('assign_note', 'varchar')):
+        store.x(f'alter table onboarding_uploads add column if not exists {col} {typ}')
 
 
 def scan_inbox(store, now):
@@ -352,9 +359,11 @@ def scan_inbox(store, now):
         return []
     made = []
     cases = {c['case_id']: c['name'] for c in store.q('select case_id, name from onboarding_cases')}
-    for cid in sorted(os.listdir(INBOX)):
-        d = os.path.join(INBOX, cid)
-        if cid.startswith(('_', '.')) or not os.path.isdir(d) or cid not in cases:
+    cases[UNASSIGNED] = 'Incoming'
+    for folder in sorted(os.listdir(INBOX)):
+        d = os.path.join(INBOX, folder)
+        cid = UNASSIGNED if folder == 'incoming' else folder
+        if folder.startswith(('_', '.')) or not os.path.isdir(d) or cid not in cases:
             continue
         for fn in sorted(os.listdir(d)):
             src = os.path.join(d, fn)
@@ -379,23 +388,52 @@ def scan_inbox(store, now):
                     sender, channel, kind = m.group(1).strip(), 'Email', 'Client email'
                     sj = re.search(r'^Subject:\s*(.+)$', body, re.M)
                     title = sj.group(1).strip() if sj else title
-            dst_dir = os.path.join(INBOX, '_received', cid)
+            dst_dir = os.path.join(INBOX, '_received', folder)
             os.makedirs(dst_dir, exist_ok=True)
             dst = os.path.join(dst_dir, f'{doc_id}_{int(time.time())}_{fn}')
             os.replace(src, dst)
             store.x('insert into onboarding_docs values (?, ?, ?, ?, ?, ?, ?, ?, ?)', [doc_id, cid, 0, title, kind, sender, channel, now, body])
-            store.x('insert into onboarding_uploads values (?, ?, ?, ?, ?, ?)', [doc_id, cid, fn, mime, dst, st.st_size])
-            live.emit(store, 'onboarding', f"Onboarding {cases[cid]}: document received, {title}", sim_ts=now, source='onboarding',
+            store.x('insert into onboarding_uploads (doc_id, case_id, file_name, mime, path, size_bytes, dropped_in) values (?, ?, ?, ?, ?, ?, ?)',
+                    [doc_id, cid, fn, mime, dst, st.st_size, folder])
+            head = 'Onboarding, document received without a case' if cid == UNASSIGNED else f"Onboarding {cases[cid]}: document received"
+            live.emit(store, 'onboarding', f"{head}, {title}", sim_ts=now, source='onboarding',
                       ref_type='onboarding_doc', ref_id=doc_id, detail={'case_id': cid, 'step': 0, 'kind': kind, 'file': fn, 'mime': mime})
             made.append(doc_id)
     return made
 
 
 def _upload(store, doc_id):
-    if not _has(store, 'onboarding_uploads'):
-        return None
-    r = store.q('select file_name, mime, path, size_bytes from onboarding_uploads where doc_id = ?', [doc_id])
+    _uploads_table(store)
+    r = store.q('select file_name, mime, path, size_bytes, dropped_in, assigned_by, assigned_at, assign_note from onboarding_uploads where doc_id = ?', [doc_id])
     return r[0] if r else None
+
+
+def r_assign(app, a):
+    """Attach a dropped document to a case and a step (or change them)."""
+    s = app.store
+    _ready(s)
+    now = live.now(s)
+    actor = (a.get('actor') or '').strip()
+    if not actor:
+        raise ValueError('choose who is acting')
+    doc_id = a.get('doc_id') or ''
+    if not doc_id.startswith('OD-U') or not _upload(s, doc_id):
+        raise ValueError('only a dropped document (OD-U...) can be assigned')
+    cid = a.get('case_id') or ''
+    c = s.q('select case_id, name from onboarding_cases where case_id = ?', [cid])
+    if not c:
+        raise ValueError(f'case {cid} not found')
+    step = int(a.get('step_no') or 0)
+    if step and step not in STEP:
+        raise ValueError('step_no is 0 (not assigned) or 1 to 7')
+    note = (a.get('note') or '').strip()
+    old = s.q('select case_id, step_no, title from onboarding_docs where doc_id = ?', [doc_id])[0]
+    s.x('update onboarding_docs set case_id = ?, step_no = ? where doc_id = ?', [cid, step, doc_id])
+    s.x('update onboarding_uploads set case_id = ?, assigned_by = ?, assigned_at = ?, assign_note = ? where doc_id = ?', [cid, actor, now, note, doc_id])
+    where = f"{c[0]['name']}" + (f", step {step} {STEP[step][0]}" if step else '')
+    live.emit(s, 'onboarding', f"Onboarding: document {doc_id} {old['title']} attached to {where} by {actor}", sim_ts=now, source='onboarding',
+              ref_type='onboarding_doc', ref_id=doc_id, detail={'case_id': cid, 'step': step, 'from_case': old['case_id'], 'note': note})
+    return {'ok': True, 'doc_id': doc_id, 'case_id': cid, 'step_no': step}
 
 
 def r_file(app, a):
@@ -535,6 +573,7 @@ def case_file(store, now, case_id=None):
     for r in rows:
         u = _upload(store, r['doc_id']) if r['doc_id'].startswith('OD-U') else None
         r['file_name'], r['mime'] = (u['file_name'], u['mime']) if u else (None, None)
+        r['assigned_by'] = u['assigned_by'] if u else None
     return rows
 
 
@@ -554,6 +593,8 @@ def r_doc(app, a):
     r['step'] = STEP[r['step_no']][0] if r['step_no'] in STEP else 'not assigned'
     u = _upload(s, r['doc_id'])
     r['file_name'], r['mime'], r['size_bytes'] = (u['file_name'], u['mime'], u['size_bytes']) if u else (None, None, None)
+    for k in ('dropped_in', 'assigned_by', 'assigned_at', 'assign_note'):
+        r[k] = u[k] if u else None
     return r
 
 
@@ -766,6 +807,7 @@ ROUTES = {
     'GET /api/onboarding/docs': r_docs,
     'GET /api/onboarding/doc': r_doc,
     'GET /api/onboarding/file': r_file,
+    'POST /api/onboarding/doc/assign': r_assign,
     'GET /api/onboarding/issues': r_issues,
     'POST /api/onboarding/act': r_act,
     'POST /api/onboarding/credit': r_credit,

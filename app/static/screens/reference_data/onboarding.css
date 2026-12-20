@@ -17,3 +17,7 @@
 #obdoc .obd-file img{display:block;max-width:100%;margin:0 auto;border:1px solid #D8D3C4;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #obdoc .obd-file embed{width:100%;height:62vh;border:0;background:#fff}
 #obdoc .obd-file a{display:inline-block;padding:10px}
+#obdoc .obd-assign{border-bottom:1px solid var(--bd)}
+#obdoc .obd-af{padding:8px 12px;grid-template-columns:auto minmax(0,1fr)}
+#obdoc .obd-b{max-height:calc(88vh - 330px)}
+.scr[data-screen="onboarding"] .hgd-top{margin-bottom:10px}

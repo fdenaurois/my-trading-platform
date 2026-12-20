@@ -15,6 +15,15 @@
         {label: 'Active counterparties', value: s.active, tone: 'ok', sub: 'onboarding complete'},
         {label: 'Steps recorded today', value: s.steps_today}]);
     }).catch(function(){});
+    HG.api('/api/onboarding/docs', {case_id: 'UNASSIGNED'}).then(function(docs){          /* documents dropped without a case */
+      if (!docs.length) { R.top.innerHTML = ''; return; }
+      R.top.innerHTML = D.panel('Incoming documents to attach to a case (' + docs.length + ')',
+        '<table class="hgt"><thead><tr><th class="l">Received</th><th class="l">Document</th><th class="l">From</th><th class="l">Channel</th></tr></thead><tbody>' +
+        docs.map(function(f){ return '<tr><td class="l">' + esc(HG.dt(f.received_at)) + '</td><td class="l"><a href="#" class="obdoc-l" data-doc-id="' + esc(f.doc_id) + '">' + esc(f.title) +
+          '</a> <span class="mut">' + esc(f.doc_id) + (f.file_name ? ', ' + esc(f.file_name) : '') + '</span></td><td class="l">' + esc(f.sender) + '</td><td class="l">' + esc(f.channel) + '</td></tr>'; }).join('') +
+        '</tbody></table>');
+      R.top.querySelectorAll('[data-doc-id]').forEach(function(b){ b.addEventListener('click', function(e){ e.preventDefault(); openDoc(b.dataset.docId); }); });
+    }).catch(function(){});
     HG.api('/api/onboarding/cases', {status: st.status, q: st.q}).then(function(rows){
       st.rows = rows;
       var host = R.list; host.innerHTML = D.panel('Cases (' + rows.length + ')', '<div class="tb"></div>');
@@ -101,15 +110,31 @@
     if (!dlg) {
       dlg = document.createElement('dialog'); dlg.id = 'obdoc'; dlg.setAttribute('aria-label', 'Document');
       dlg.innerHTML = '<div class="obd-h"><b class="obd-t"></b><span class="obd-m"></span><span class="sp"></span><button type="button" class="obd-x" aria-label="Close">&times;</button></div>' +
-        '<div class="obd-meta"></div><div class="obd-b"><pre class="obd-p"></pre><div class="obd-file"></div></div><div class="obd-f">NOT A REAL DOCUMENT: fictional parties, people, identifiers and events</div>';
+        '<div class="obd-meta"></div><div class="obd-assign"></div><div class="obd-b"><pre class="obd-p"></pre><div class="obd-file"></div></div><div class="obd-f">NOT A REAL DOCUMENT: fictional parties, people, identifiers and events</div>';
       document.body.appendChild(dlg);
       dlg.querySelector('.obd-x').addEventListener('click', function(){ dlg.close(); });
     }
     HG.api('/api/onboarding/doc', {id: id}).then(function(d){
       dlg.querySelector('.obd-t').textContent = d.title;
-      dlg.querySelector('.obd-m').textContent = d.doc_id + ', ' + d.case_name;
+      dlg.querySelector('.obd-m').textContent = d.doc_id + ', ' + (d.case_name || 'no case yet');
       dlg.querySelector('.obd-meta').innerHTML = HG.kv([['Received', esc(HG.dt(d.received_at))], ['From', esc(d.sender)], ['Channel', esc(d.channel)], ['Kind', esc(d.kind)], ['Step', (d.step_no ? d.step_no + ' ' : '') + esc(d.step)]]
         .concat(d.file_name ? [['File', esc(d.file_name) + ' <span class="mut">' + esc(d.mime) + ', ' + Math.ceil(d.size_bytes / 1024) + ' KB</span>']] : []));
+      var abox = dlg.querySelector('.obd-assign'); abox.innerHTML = '';
+      if (/^OD-U/.test(d.doc_id)) {                     /* a dropped document: attach it to a case and a step */
+        HG.api('/api/onboarding/cases', {}).then(function(cs){
+          abox.innerHTML = '<div class="hgform obd-af"><label>Attach to case</label><select data-f="acase">' +
+            D.opts(cs.map(function(c){ return [c.case_id, c.case_id + ' ' + c.name]; }), d.case_id === 'UNASSIGNED' ? '' : d.case_id, 'choose a case') + '</select>' +
+            '<label>Step</label><select data-f="astep">' + D.opts([[0, 'not assigned'], [1, '1 KYC and sanctions screening'], [2, '2 LEI check'], [3, '3 Legal documents'],
+              [4, '4 Settlement instructions'], [5, '5 Credit line request'], [6, '6 Product permissions'], [7, '7 Final approval']], d.step_no) + '</select>' +
+            '<label>Note</label><input data-f="anote" placeholder="Why this case and step" value="' + esc(d.assign_note || '') + '">' +
+            '<span></span><span><button type="button" class="btn pri" data-a="assign">Attach</button> <span class="mut">' +
+            (d.assigned_by ? 'Attached by ' + esc(d.assigned_by) + ' ' + esc(HG.dt(d.assigned_at)) : d.case_id === 'UNASSIGNED' ? 'Received without a case' : 'Dropped in the folder of the case') + '</span></span></div>';
+          abox.querySelector('[data-a=assign]').addEventListener('click', function(){
+            D.act('/api/onboarding/doc/assign', {doc_id: d.doc_id, case_id: abox.querySelector('[data-f=acase]').value, step_no: +abox.querySelector('[data-f=astep]').value,
+              note: abox.querySelector('[data-f=anote]').value}, 'Document attached').then(function(r){ st.sel = r.case_id; st.force = true; load(); openDoc(d.doc_id); }).catch(function(){});
+          });
+        }).catch(function(){});
+      }
       var pre = dlg.querySelector('.obd-p'), fbox = dlg.querySelector('.obd-file');
       pre.textContent = d.body || ''; pre.hidden = !d.body; fbox.innerHTML = '';
       if (d.file_name && !d.body) {                     /* a dropped file that is not text: shown from the service */
