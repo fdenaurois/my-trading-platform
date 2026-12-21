@@ -173,7 +173,7 @@ def seed(store):
     def mid():
         nonlocal n
         n += 1
-        return f'M8{n:05d}'
+        return f'MF{n:05d}'                          # letters after the M: the numbers other modules allocate do not move
     for s in SCRIPT:
         t = _one(store, 'select * from trades where trade_id = ?', [s['clone']])
         st = _one(store, 'select * from security_trades where trade_id = ?', [s['clone']])
@@ -660,13 +660,13 @@ def execute(store, p, c, det, now):
     from . import fails as F
     m = _one(store, 'select * from messages where msg_id = ?', [det['instruction']])
     f = json.loads(m['fields_json'] or '{}')
-    n0 = store.q("select count(*) n from messages where msg_id like 'M7%'")[0]['n']
+    n0 = store.q("select count(*) n from messages where msg_id like 'MR%'")[0]['n']
     k = 0
 
     def mid():
         nonlocal k
         k += 1
-        return f'M7{n0 + k:05d}'
+        return f'MR{n0 + k:05d}'
     out = []
     x = dict(m)
     x.update(msg_id=mid(), msg_type='sese.020.001.07', step='Cancellation request', sent_at=now, status='Cancelled', reference=m['reference'] + '-CXL', related_ref=m['reference'], flow_id=None)

@@ -173,7 +173,8 @@ statement is in.
 `operations/fails_day.py` plants five settlement fails, open from 07:00 (off with `HG_DAY_ISSUES=0`), and adds the fail case to the
 Securities Fails tab of the Custody screen: status advice, impact, the three records, files, cause and priority, actions and decisions.
 The five trades are added to the working copy with a trade date before the live day, with their capture, report, confirmation and
-settlement messages; they have no valuation, cash flow or ledger posting, so the flash, the GL and the cash screens do not change.
+settlement messages; they have no valuation, cash flow or ledger posting, so the flash, the GL and the cash screens do not change. Positions,
+DV01, the limits built on them and the custody inventory do include the five trades.
 
 | Issue | Trade | What is wrong | Expected action |
 |---|---|---|---|
