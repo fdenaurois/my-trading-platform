@@ -10,6 +10,7 @@ through the application. The agents themselves are out of scope: how they are bu
 | 3 | [Confirmation Matching](03_Confirmation_Matching.md) | Match confirmations, send financial differences to the front office, amend non-financial ones, read signed documents | Confirmation Matching | `inbox/confirmations` | `samples/confirmations` |
 | 4 | [Margin Dispute](04_Margin_Dispute.md) | Reconcile two disputed margin calls trade by trade, find the drivers, refer them, answer the counterparty | Collateral | `inbox/margin` | `samples/margin` |
 | 5 | [Reconciliation Break](05_Reconciliation_Break.md) | Find the cause of two cash breaks, propose the resolution, get the decision of the owning team | Nostro Reconciliation | `inbox/recon` | `samples/recon` |
+| 6 | [Failed Trade Management](06_Failed_Trade_Management.md) | Find the cause of five settlement fails across the allocation, holdings and delivery records, rank them by cost, chase and act | Custody, Securities Fails | `inbox/fails` | `samples/fails` |
 
 ## How Each Document Is Organized
 

@@ -1,0 +1,9 @@
+report,Daily fail report,as of 2026-12-15 07:15 New York
+source,Hargrove Bank custody network: Fedwire Securities Service; The Depository Trust Company; Euroclear Bank; Clearstream Banking Frankfurt
+note,NOT A REAL DOCUMENT: fictional parties and identifiers. Reason codes follow the ISO 20022 style and are illustrative.
+instruction_reference,trade,place_of_settlement,isin,movement,face,ccy,settlement_amount,intended_settlement_date,status,reason_code,reason,narrative
+BOND2612119001-SI,BOND2612119001,FRNYUS33,US9999T05P31,RECE,85000000,USD,84501442.31,2026-12-14,Failing,CLAC,Counterparty insufficient securities,Matched. Delivering agent PMRYUS33 did not deliver before the close.
+BOND2612119002-SI,BOND2612119002,DTCYUS33,ZZHLX0033031,DELI,9000000,USD,8950262.50,2026-12-14,Failing,LACK,Insufficient deliverable securities in the account,Matched. Account DTC-0907 holds 4000000 of 9000000. No partial delivery instructed.
+BOND2612119003-SI,BOND2612119003,DTCYUS33,ZZNFU0031061,DELI,20000000,USD,19116833.33,2026-12-14,Unmatched,CMIS,Matching instruction not found,No instruction from BSCMUS33 for 20000000. Three instructions from BSCMUS33 on the same ISIN and trade date are unmatched on their side: 9000000 and 7000000 and 4000000.
+BOND2612109004-SI,BOND2612109004,MGTCBEBE,ZZVLT0030061,DELI,15000000,EUR,15147688.36,2026-12-14,Unmatched,ICAG,Incorrect agent,No instruction from FNWKGB2L. An instruction from VRNXDEFF on the same ISIN and face is unmatched on its side.
+REPO2612049005-MT-SI,REPO2612049005,DAKVDEFF,ZZDBR0036081,RECE,31000000,EUR,30014291.67,2026-12-11,Failing,CLAC,Counterparty insufficient securities,Matched. Second business day failing. Delivering agent VRNXDEFF.

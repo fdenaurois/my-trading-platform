@@ -1,6 +1,7 @@
 /* Custody (Operations): Tab 1 = Inventory & Rebalancing (CSD / sub-custodian positions and FoP transfers);
    Tab 2 = Securities Fails (sese.023 / sese.025 deliveries, days failing, indicative EUR penalties).
-   API: /api/custodyrebal/list, /api/custodyrebal/act, /api/fails/list, /api/fails/item, /api/fails/summary. */
+   API: /api/custodyrebal/list, /api/custodyrebal/act, /api/fails/list, /api/fails/item, /api/fails/summary.
+   The fail case of a delivery is drawn by fails_day.js (window.HGFails). */
 (function(){
   if (!window.HG || !window.HGB) return;
   var B = HGB, esc = HG.esc, ID = 'custodyrebal';
@@ -41,13 +42,14 @@
         '</div>' +
         '<div data-r="failwrap" hidden>' +
           '<div data-r="fkpi"></div>' +
-          '<div class="bgrid"><div class="panel"><div class="ph">Indicative penalty rates (illustrative)</div><div class="pb" data-r="frates"></div></div>' +
-          '<div class="panel"><div class="ph">Settlement cut-offs, NY time (illustrative)</div><div class="pb" data-r="fcut"></div></div></div>' +
           '<div class="hgsplit"><div class="panel"><div class="ph">Deliveries by settlement date<span class="sp"></span><span class="bsub" data-r="fn"></span></div><div class="pb" data-r="flist"></div></div>' +
           '<div class="panel"><div class="ph">Detail</div><div class="pb" data-r="fdet"><div class="mut">Select a delivery.</div></div></div></div>' +
+          '<div class="bgrid" style="margin-top:12px"><div class="panel"><div class="ph">Indicative penalty rates (illustrative)</div><div class="pb" data-r="frates"></div></div>' +
+          '<div class="panel"><div class="ph">Settlement cut-offs, NY time (illustrative)</div><div class="pb" data-r="fcut"></div></div></div>' +
         '</div>' +
       '</div>';
 
+    r(el, 'failwrap').querySelector('.hgsplit').dataset.cols = 'minmax(0,1.15fr) 8px minmax(600px,1fr)';
     el.querySelectorAll('button[data-ctab]').forEach(function(b){
       b.addEventListener('click', function(){
         S.tab = b.dataset.ctab;
@@ -173,7 +175,7 @@
   function renderFails(el){
     var d = S.fdata; if (!d) return;
     var f = S.ff, k = d.kpis;
-    el.querySelector('[data-ff="status"]').innerHTML = B.opt([['', 'All'], 'pending', 'failed', 'settled', ['late', 'Settled late']], f.status);
+    el.querySelector('[data-ff="status"]').innerHTML = B.opt([['', 'All'], 'pending', 'failed', 'settled', ['late', 'Settled late'], 'cancelled'], f.status);
     el.querySelector('[data-ff="ccy"]').innerHTML = B.opt([['', 'All']].concat(B.uniq(d.items, 'ccy')), f.ccy);
     HG.kpis(r(el, 'fkpi'), [
       {label: 'Due today', value: k.due_today, tone: 'info'}, {label: 'Pending', value: k.pending, tone: k.pending ? 'warn' : ''},
@@ -193,15 +195,23 @@
       if (q && [x.trade_id, x.isin, x.counterparty, x.security].join(' ').toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
-    rows.sort(function(a, b){ return (b.status === 'failed') - (a.status === 'failed'); });
+    rows.sort(function(a, b){ return ((b.status === 'failed') - (a.status === 'failed')) || ((a.priority || 99) - (b.priority || 99)); });
     r(el, 'fn').textContent = rows.length + ' of ' + d.items.length;
     HG.table(r(el, 'flist'), {key: 'msg_id', rows: rows, selected: S.fsel, fresh: S.ffresh, empty: 'No delivery in this selection.',
       onRow: function(x){ S.fsel = x.msg_id; renderFails(el); failDetail(el, x.msg_id); }, cols: [
-      {label: 'Settlement date', fmt: function(x){ return esc(B.d(x.isd)); }}, {label: 'Trade', fmt: function(x){ return HG.link('trade', x.trade_id); }},
-      {label: 'Leg', fmt: function(x){ return esc(x.product + (x.leg ? ', ' + x.leg : '')); }}, {k: 'isin', label: 'ISIN'}, {k: 'movement', label: 'We'},
-      {k: 'counterparty', label: 'Counterparty'}, {k: 'ccy', label: 'Ccy'}, {k: 'amount', label: 'Settlement amount', num: 2},
+      {label: 'Settlement date', fmt: function(x){ return esc(B.d(x.isd)); }},
+      {label: 'Trade', fmt: function(x){ return HG.link('trade', x.trade_id); }},
       {label: 'Status', fmt: function(x){ return B.badge(x.status) + (x.late ? ' ' + B.badge('late') : ''); }},
       {label: 'Days failing', fmt: function(x){ return x.days_failing ? '<b class="neg">' + x.days_failing + '</b>' : ''; }},
+      {label: 'Case', fmt: function(x){ return x.case_id ? esc(x.case_id) + (x.priority ? ' <span class="hgb info">' + x.priority + '</span>' : '') + (x.case_pending ? ' <span class="hgb warn">to decide</span>' : '') : ''; }},
+      {label: 'Cause', fmt: function(x){ return x.case_id ? (x.cause_code ? esc(x.cause_code.replace(/_/g, ' ')) : '<span class="mut">not recorded</span>') : ''; }},
+      {label: 'Cost per day, USD', fmt: function(x){ return x.case_id && x.status === 'failed' ? B.money(x.cost_per_day_usd) : ''; }},
+      {k: 'movement', label: 'We'},
+      {k: 'counterparty', label: 'Counterparty'},
+      {k: 'ccy', label: 'Ccy'},
+      {k: 'amount', label: 'Settlement amount', num: 2},
+      {label: 'Leg', fmt: function(x){ return esc(x.product + (x.leg ? ', ' + x.leg : '')); }},
+      {k: 'isin', label: 'ISIN'},
       {label: 'Penalty, EUR', fmt: function(x){ return x.penalty ? B.money(x.penalty) + ' ' + esc(x.penalty_side) : ''; }}]});
   }
 
@@ -220,7 +230,12 @@
         ['Penalty per day', x.penalty_per_day == null ? '' : 'EUR ' + B.money(x.penalty_per_day)], ['Indicative penalty', x.penalty ? 'EUR ' + B.money(x.penalty) + ' ' + esc(x.penalty_side) : '']]);
       if (x.checks && x.checks.length) h += '<div class="bwarn">' + x.checks.map(esc).join('<br>') + '</div>';
       h += '<div class="bsec">Settlement messages</div>' + B.msgs(x.messages);
-      box.innerHTML = h;
+      var old = box.querySelector('[data-r="fday"]');
+      h += '<div data-r="fday"></div>';
+      var nd = document.createElement('div'); nd.innerHTML = h;
+      if (old && quiet) nd.querySelector('[data-r="fday"]').replaceWith(old);
+      box.innerHTML = ''; while (nd.firstChild) box.appendChild(nd.firstChild);
+      if (window.HGFails) HGFails.render(box.querySelector('[data-r="fday"]'), x, function(){ loadFails(el); });
     }).catch(function(e){ B.err(box, e); });
   }
 

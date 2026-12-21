@@ -5,6 +5,7 @@ Status, derived every time from the messages visible at the clock:
   pending   instructed, not yet settled, the settlement cut-off of the intended settlement date not passed
   settled   sese.025 received with status Settled (on the intended date, or later: settled late, with the days it failed)
   failed    no sese.025 by the cut-off of the intended settlement date
+  cancelled a sese.020 cancellation refers to the instruction: it was sent again from its fail case
 Days failing: business days from the intended settlement date to today (or to the actual settlement date).
 For EUR securities (settled in T2S, under the EU settlement discipline regime) an indicative cash penalty per business day
 failing: the settlement value times a daily rate from the illustrative table RATES below (not the official parameters).
@@ -52,6 +53,7 @@ def items(store, now):
                          order by sent_at""", [now]):
         if c['related_ref']:
             conf.setdefault(c['related_ref'], []).append(c)
+    cancelled = {c['related_ref'] for c in store.q(f"select related_ref from messages where msg_type like 'sese.020%' and {live.vis_ts('sent_at')}", [now])}
     out = []
     for m in ins:
         f = json.loads(m['fields_json'] or '{}')
@@ -67,6 +69,9 @@ def items(store, now):
             sd = S.todate(ok['sent_at'])
             st = 'settled'
             days = S.bdays(isd, sd, m['ccy']) if sd > isd else 0
+        elif m['reference'] in cancelled:
+            st = 'cancelled'                              # cancelled and sent again from its fail case (fails_day.py)
+            days = 0
         elif now >= cutoff or isd < TODAY:
             st = 'failed'
             days = S.bdays(isd, TODAY, m['ccy']) + (1 if (S.is_bd(TODAY, m['ccy']) and now >= datetime.combine(TODAY, ct)) else 0)
@@ -96,10 +101,20 @@ def items(store, now):
     return out
 
 
+def _cases(store, its, now):
+    try:                                                # the case, cause and priority of each fail (fails_day.py)
+        from . import fails_day as FD
+        FD.overlay(store, its, now)
+    except Exception:
+        import traceback
+        traceback.print_exc()
+
+
 def r_list(app, a):
     st = app.store
     now = live.now(st)
     it = items(st, now)
+    _cases(st, it, now)
     fx = S.usd_rates(st)
     fails = [r for r in it if r['status'] == 'failed']
     k = dict(due_today=sum(1 for r in it if r['isd'] == TODAY), pending=sum(1 for r in it if r['status'] == 'pending'),
@@ -118,6 +133,7 @@ def r_item(app, a):
     r = next((x for x in items(st, now) if x['msg_id'] == a['id']), None)
     if r is None:
         raise KeyError(a['id'])
+    _cases(st, [r], now)
     r['messages'] = st.q(f"""select msg_id, msg_type, step, direction, sent_at, status, reference, related_ref from messages
                              where trade_id = ? and msg_type like 'sese%' and {live.vis_ts('sent_at')} order by sent_at""", [r['trade_id'], now])
     return r

@@ -9,6 +9,7 @@ clock and moves it to `inbox/_received`. Each folder has its own note on what ev
 | [`confirmations/`](confirmations/README.md) | `inbox/confirmations` | Confirmation Matching | Two signed confirmations as PDF |
 | [`margin/`](margin/README.md) | `inbox/margin` | Margin Dispute | Two counterparty portfolios as CSV and a dispute notice |
 | [`recon/`](recon/README.md) | `inbox/recon` | Reconciliation Break | A charges advice and a request to return a duplicate payment |
+| [`fails/`](fails/README.md) | `inbox/fails` | Failed Trade Management | The custodian fail report and four messages from counterparties, plus one unrelated notice |
 
 All files are fictional and marked as such. The identity document is a marked specimen, not a replica of a real document.
 The scripts `make_samples.py` and `make_specimen.py` rebuild the generated files.

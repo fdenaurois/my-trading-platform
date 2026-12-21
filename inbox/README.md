@@ -13,6 +13,7 @@ as if the client had sent it by email or uploaded it to a portal.
 | `confirmations` | Trade confirmations signed by counterparties, for the Confirmation Matching screen (not client onboarding documents) |
 | `margin` | Portfolio files and dispute notices from counterparties, for the Collateral screen |
 | `recon` | Advices from the account servicer and requests from counterparties on a cash break, for the Nostro reconciliation screen |
+| `fails` | The custodian fail report and messages from counterparties on a settlement fail, for the Securities Fails tab of the Custody screen |
 
 - The document is received at the time of the application clock and gets the next id `OD-U01`, `OD-U02` ...
 - A text file (`.txt`, `.eml`, `.md`) becomes the text of the document; a text starting with a `From:` line is taken as an email
@@ -31,3 +32,6 @@ a portfolio and linked to that counterparty's call of the day; the reconciliatio
 
 A file in `recon` is received as a reconciliation file (`RF-01`, `RF-02` ...) and linked to the open break whose UETR, servicer reference or
 statement entry it names; a file that names none is linked by hand on the break. Samples are in `samples/recon/`.
+
+A file in `fails` is received as a fail file (`FF-01`, `FF-02` ...) and linked to every open fail case whose trade or instruction reference it
+names; a file that names none is linked by hand on the case. Samples are in `samples/fails/`.

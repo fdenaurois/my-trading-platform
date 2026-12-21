@@ -1,4 +1,4 @@
-[Documentation](README.md) · Scenarios: [1 Flash to GL](scenarios/01_Flash_to_GL_Attestation.md) · [2 Onboarding](scenarios/02_Client_Onboarding.md) · [3 Confirmations](scenarios/03_Confirmation_Matching.md) · [4 Margin](scenarios/04_Margin_Dispute.md) · [5 Reconciliation](scenarios/05_Reconciliation_Break.md)
+[Documentation](README.md) · Scenarios: [1 Flash to GL](scenarios/01_Flash_to_GL_Attestation.md) · [2 Onboarding](scenarios/02_Client_Onboarding.md) · [3 Confirmations](scenarios/03_Confirmation_Matching.md) · [4 Margin](scenarios/04_Margin_Dispute.md) · [5 Reconciliation](scenarios/05_Reconciliation_Break.md) · [6 Failed Trades](scenarios/06_Failed_Trade_Management.md)
 
 # Trading Application: Developer Guide
 
@@ -256,11 +256,11 @@ Trades registered at each clearing house, registrations pending, and the daily v
 
 ### Custody (`custodyrebal`)
 
-Two views. Inventory and Rebalancing shows the securities held by depot and the transfers proposed to move them where they are needed. Securities Fails shows bond and repo deliveries by intended settlement date and those that did not settle.
+Two views. Inventory and Rebalancing shows the securities held by depot and the transfers proposed to move them where they are needed. Securities Fails shows bond and repo deliveries by intended settlement date and those that did not settle. A delivery that fails carries a fail case: the status advice of the place of settlement, the cost per day, the allocation, holdings and delivery records, the files received, the cause and priority, and the actions with their decisions.
 
-- Actions: instruct a proposed transfer, or all of them
+- Actions: instruct a proposed transfer, or all of them; on a fail case, link a file, record the cause and priority, propose an action (chase, instruct again, partial delivery, put to the front office), approve or reject it
 
-- Service: `GET /api/custodyrebal/list`; `POST /api/custodyrebal/act`; `GET /api/fails/list`, `/item`, `/summary`
+- Service: `GET /api/custodyrebal/list`; `POST /api/custodyrebal/act`; `GET /api/fails/list`, `/item`, `/summary`; `GET /api/failcase/list`, `/case`, `/allocations`, `/holdings`, `/delivery`, `/files`, `/file`; `POST /api/failcase/file/link`, `/assess`, `/propose`, `/decide`
 
 ![Custody](img/guide/21.jpg)
 
@@ -459,7 +459,7 @@ The initial set is what the application holds at 07:00 after a reset. It is buil
 
 ### The Portfolio
 
-100 trades, dated from December 31, 2025 to the morning of December 15, 2026 (4 trades are booked between 06:10 and 06:19, before the day opens).
+100 trades, dated from December 31, 2025 to the morning of December 15, 2026 (4 trades are booked between 06:10 and 06:19, before the day opens). The failed trade management scenario adds 5 trades of December 4 to December 11 to the working copy when the service starts: 4 bonds and 1 repo whose deliveries are failing, with messages and no valuation, cash flow or ledger posting.
 
 | Family  | Products                                         | Trades |
 |---------|--------------------------------------------------|--------|
@@ -535,6 +535,7 @@ The day carries a set of planted issues for the agent scenarios. They are part o
 | Confirmation matching | 8      | `GET /api/confirm/issues?answer_key=1`    | [Confirmation Matching](scenarios/03_Confirmation_Matching.md) |
 | Margin dispute        | 2      | `GET /api/margin/issues?answer_key=1`     | [Margin Dispute](scenarios/04_Margin_Dispute.md)        |
 | Reconciliation break  | 2      | `GET /api/recon/issues?answer_key=1`      | [Reconciliation Break](scenarios/05_Reconciliation_Break.md)  |
+| Failed trade management | 5    | `GET /api/failcase/issues?answer_key=1`   | [Failed Trade Management](scenarios/06_Failed_Trade_Management.md) |
 
 Starting the service with `HG_DAY_ISSUES=0` gives a day without the planted issues.
 
@@ -549,6 +550,7 @@ Some evidence arrives as files, not on the clock. The presenter, or a test, copi
 | `inbox/confirmations`        | A signed confirmation                                   | Confirmation Matching |
 | `inbox/margin`               | A counterparty portfolio or dispute notice              | Collateral            |
 | `inbox/recon`                | A bank advice or a counterparty request on a cash break | Nostro Reconciliation |
+| `inbox/fails`                | The custodian fail report or a counterparty message on a settlement fail | Custody, Securities Fails |
 
 Sample files for each folder are in `samples`.
 

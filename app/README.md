@@ -168,6 +168,34 @@ at zero. The return is a line of its own on the live day: awaiting the statement
 The cash ladder of the Settlements screen counts an approved return in the expected outflows of the day, and as settled once the
 statement is in.
 
+## Securities Fails: Five Fails and Their Cases
+
+`operations/fails_day.py` plants five settlement fails, open from 07:00 (off with `HG_DAY_ISSUES=0`), and adds the fail case to the
+Securities Fails tab of the Custody screen: status advice, impact, the three records, files, cause and priority, actions and decisions.
+The five trades are added to the working copy with a trade date before the live day, with their capture, report, confirmation and
+settlement messages; they have no valuation, cash flow or ledger posting, so the flash, the GL and the cash screens do not change.
+
+| Issue | Trade | What is wrong | Expected action |
+|---|---|---|---|
+| FT-1 | BOND2612119001 | Receipt of USD 85,000,000 US Treasury from Pomeroy Securities: the counterparty is short | Chase with the evidence; last by impact |
+| FT-2 | BOND2612119002 | Delivery of USD 9,000,000 Halloran Logistics: 4,000,000 at DTC, the rest at the sub-custodian | Partial delivery of 4,000,000 |
+| FT-3 | BOND2612119003 | Delivery of USD 20,000,000 Northfield Utilities: allocated to three funds after the block was instructed | Instructed again, one per fund |
+| FT-4 | BOND2612109004 | Delivery of EUR 15,000,000 Veltmann Energie: instructed to the previous custodian of Tamsin Partners | Instructed again to the delivery record |
+| FT-5 | REPO2612049005 | Return of EUR 31,000,000 Bund collateral by Banque Vernoux: short for a second day | Put to the front office |
+
+`GET /api/failcase/issues?answer_key=1` gives the cause, the expected priority, the expected action and the state of each. Files arrive in
+`inbox/fails` (samples in `samples/fails/`). The cause is read from three records: `GET /api/failcase/allocations?trade=`,
+`GET /api/failcase/holdings?isin=`, `GET /api/failcase/delivery?party=`. The cause and the priority are recorded directly
+(`POST /api/failcase/assess`). An action (`POST /api/failcase/propose`: `chase`, `reinstruct`, `partial`, `escalate`) is decided by another
+person (`POST /api/failcase/decide`); the front office decides an escalation with `choice` (`buy_in`, `replace`, `wait`).
+
+An approved re-instruction or partial delivery sends a cancellation (sese.020) and the new instructions (sese.023) at the original
+settlement date; an instruction that can settle is confirmed (sese.025) 25 minutes later if that is before the cut-off of its place of
+settlement. A cancelled instruction shows as cancelled in the list. Taking the clock back removes what was sent after that time.
+
+Cost per day of a fail: funding of the cash not received on a delivery (settlement amount x overnight rate / 360, USD 4.30 percent and
+EUR 2.00 percent, illustrative) plus the indicative EUR penalty payable.
+
 ## Client Onboarding: Case Files and Scripted Issues
 
 The Client Onboarding screen follows four prospects through seven steps (screening, LEI, legal documents, settlement

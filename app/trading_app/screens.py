@@ -753,6 +753,12 @@ class ScreenBuilder:
             rows.append(['Regulatory report', f"{r['regime']} to {r['repository']}", ''])
         return rows
 
+    def _failing(self, trade_id):
+        """A delivery instructed and not confirmed: the settlement is failing (the Securities Fails list has the detail)."""
+        n = self.one("select sum(case when msg_type like 'sese.023%' then 1 else 0 end) i, sum(case when msg_type like 'sese.025%' then 1 else 0 end) s "
+                     'from messages where trade_id = ?', [trade_id])
+        return bool(n and n['i'] and not n['s'])
+
     def status(self, c):
         v = c['val']
         return v['status'] if v else ('Not yet traded' if c['t']['trade_date'] > c['asof'] else c['t']['status_at_obs'])
@@ -790,7 +796,7 @@ class ScreenBuilder:
         trade = {
             'tpl': 'bond', 'sub': 'Secondary', 'view': 'dealer',
             'name': f"{sec['name']}, {ccy} {face:,.0f} {'bought from' if buy else 'sold to'} a client at {short(px)}",
-            'status': (f'Settled {md(sd)}' if sd <= asof else f'Settles {md(sd)}'),
+            'status': (f'Settles {md(sd)}' if sd > asof else (f'Settlement failing since {md(sd)}' if self._failing(t['trade_id']) else f'Settled {md(sd)}')),
             'persp': persp,
             'side': [f'{verb[0]} {ccy} {face:,.0f} at {short(px)}', f'{verb[1]} {ccy} {face:,.0f} at {short(px)}'],
             'head': [['Face', f'{ccy} {face:,.0f}'], ['Traded', f"{md(td)} {t['trade_time']} ET"], ['Venue', t['channel']],
