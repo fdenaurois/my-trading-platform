@@ -12,6 +12,7 @@ All parties, people, identifiers, documents, prices and figures are fictional.
 |---|---|
 | Understand the application: sections, screens, actions, data, the day, deployment, technology | [Developer Guide](docs/Trading_Application_Developer_Guide.md) |
 | Build an agent for one of the seven scenarios | [Scenarios](docs/scenarios/README.md) |
+| Present the seven scenarios | [Sample deck](docs/deck/Agent_Factory_Use_Cases_Sample_20261221_v3.pptx) (PowerPoint, 29 slides) |
 | Run the application | [Quick start](#quick-start) below, then [app/README.md](app/README.md) |
 | Look up a service call or a module | [app/README.md](app/README.md) and the header of each module in `app/trading_app` |
 
@@ -34,7 +35,7 @@ run `python -m trading_app.server --port 7568` from `app`, then open the address
 
 | Folder | Holds |
 |---|---|
-| [`docs/`](docs/README.md) | The developer guide and the seven scenario documents, with their screenshots |
+| [`docs/`](docs/README.md) | The developer guide, the seven scenario documents with their screenshots, and the sample deck |
 | [`app/`](app/README.md) | The service (`trading_app/`), the browser interface (`static/`) and the start scripts |
 | [`data/`](data/README.md) | The initial set as Parquet files (`base/`); the working copy is created locally (`work/`, not in the repository) |
 | [`generator/`](generator/README.md) | The code that builds the initial set |
