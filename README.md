@@ -11,7 +11,7 @@ All parties, people, identifiers, documents, prices and figures are fictional.
 | If you want to | Read |
 |---|---|
 | Understand the application: sections, screens, actions, data, the day, deployment, technology | [Developer Guide](docs/Trading_Application_Developer_Guide.md) |
-| Build an agent for one of the six scenarios | [Scenarios](docs/scenarios/README.md) |
+| Build an agent for one of the seven scenarios | [Scenarios](docs/scenarios/README.md) |
 | Run the application | [Quick start](#quick-start) below, then [app/README.md](app/README.md) |
 | Look up a service call or a module | [app/README.md](app/README.md) and the header of each module in `app/trading_app` |
 
@@ -34,7 +34,7 @@ run `python -m trading_app.server --port 7568` from `app`, then open the address
 
 | Folder | Holds |
 |---|---|
-| [`docs/`](docs/README.md) | The developer guide and the six scenario documents, with their screenshots |
+| [`docs/`](docs/README.md) | The developer guide and the seven scenario documents, with their screenshots |
 | [`app/`](app/README.md) | The service (`trading_app/`), the browser interface (`static/`) and the start scripts |
 | [`data/`](data/README.md) | The initial set as Parquet files (`base/`); the working copy is created locally (`work/`, not in the repository) |
 | [`generator/`](generator/README.md) | The code that builds the initial set |
@@ -51,6 +51,7 @@ run `python -m trading_app.server --port 7568` from `app`, then open the address
 | 4 | Margin dispute | Collateral | 2 | `GET /api/margin/issues?answer_key=1` |
 | 5 | Reconciliation break | Nostro Reconciliation | 2 | `GET /api/recon/issues?answer_key=1` |
 | 6 | Failed trade management | Custody, Securities Fails | 5 | `GET /api/failcase/issues?answer_key=1` |
+| 7 | Corporate actions | Market Events, Corporate Actions | 5 | `GET /api/ca/issues?answer_key=1` |
 
 The issues are part of the day and replay after every reset. The answer keys are for testing and are not an input to the agents.
 

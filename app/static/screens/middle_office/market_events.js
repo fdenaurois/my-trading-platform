@@ -1,20 +1,24 @@
 /* Market Events affecting multiple trades simultaneously: corporate actions, credit events, benchmark shifts.
+   The Corporate Actions tab is drawn by ca_day.js (window.HGCA).
    API: /api/mktevents/list, /api/mktevents/detail, /api/mktevents/summary, POST /api/mktevents/act, POST /api/mktevents/create. */
 (function(){
   if (!window.HG || !window.HGB) return;
   var B = HGB, esc = HG.esc, ID = 'mktevents';
-  var S = {data: null, sel: null, type: '', status: '', q: '', addOpen: false};
+  var S = {data: null, sel: null, type: '', status: '', q: '', addOpen: false, tab: 'me'};
 
   function r(el, k){ return el.querySelector('[data-r="' + k + '"]'); }
   function build(el){
-    el.innerHTML = '<div class="hgbar">' +
+    el.innerHTML = '<div class="hgbar"><button type="button" class="btn pri" data-ctab="me">Market Events</button>' +
+      '<button type="button" class="btn" data-ctab="ca">Corporate Actions</button></div>' +
+      '<div class="hgbar" data-tab="me">' +
       '<label>Category <select data-f="type"></select></label>' +
       '<label>Status <select data-f="status"></select></label>' +
       '<input data-f="q" type="search" placeholder="Search issuer, security, index, summary" size="30">' +
       '<span class="sp"></span>' +
       '<button type="button" class="btn pri" data-a="toggle-add">+ Record market event</button>' +
       '</div>' +
-      '<div class="hgbody">' +
+      '<div class="hgbody" data-tab="ca" data-r="cawrap" hidden></div>' +
+      '<div class="hgbody" data-tab="me">' +
       '<div data-r="kpi"></div>' +
       '<div class="panel" data-r="addbox" hidden><div class="ph">Record market event<span class="sp"></span><button type="button" class="btn" data-a="close-add">Close</button></div>' +
       '<div class="pb"><div class="hgform">' +
@@ -31,6 +35,14 @@
       '<div class="panel"><div class="ph">Affected trades &amp; actions</div><div class="pb" data-r="det"><div class="mut">Select a market event to see all affected trades.</div></div></div>' +
       '</div></div>';
 
+    el.querySelectorAll('button[data-ctab]').forEach(function(b){
+      b.addEventListener('click', function(){
+        S.tab = b.dataset.ctab;
+        el.querySelectorAll('button[data-ctab]').forEach(function(x){ x.classList.toggle('pri', x.dataset.ctab === S.tab); });
+        el.querySelectorAll('[data-tab]').forEach(function(x){ x.hidden = x.dataset.tab !== S.tab; x.style.display = x.hidden ? 'none' : ''; });
+        load(el);
+      });
+    });
     el.querySelector('[data-f="type"]').addEventListener('change', function(){ S.type = this.value; load(el); });
     el.querySelector('[data-f="status"]').addEventListener('change', function(){ S.status = this.value; load(el); });
     el.querySelector('[data-f="q"]').addEventListener('input', function(){ S.q = this.value; load(el); });
@@ -49,6 +61,7 @@
   }
 
   function load(el){
+    if (S.tab === 'ca' && window.HGCA) return HGCA.load(r(el, 'cawrap'));
     var p = {};
     if (S.type) p.type = S.type;
     if (S.status) p.status = S.status;
@@ -139,7 +152,7 @@
     }).catch(function(e){ B.err(box, e); });
   }
 
-  var L = B.live({build: build, load: load, kinds: function(ev){ return ev.kind === 'market_event' || ev.kind === 'trade'; }});
+  var L = B.live({build: build, load: load, kinds: function(ev){ return ev.kind === 'market_event' || ev.kind === 'corporate_action' || ev.kind === 'trade'; }});
   HG.register({id: ID, title: 'Market events', group: 'Middle office', order: 60, mount: L.mount, show: L.show, onEvent: L.onEvent, onClock: L.onClock});
   B.watch(ID, '/api/mktevents/summary');
 })();

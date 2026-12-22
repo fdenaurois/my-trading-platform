@@ -1,4 +1,4 @@
-[Documentation](README.md) · Scenarios: [1 Flash to GL](scenarios/01_Flash_to_GL_Attestation.md) · [2 Onboarding](scenarios/02_Client_Onboarding.md) · [3 Confirmations](scenarios/03_Confirmation_Matching.md) · [4 Margin](scenarios/04_Margin_Dispute.md) · [5 Reconciliation](scenarios/05_Reconciliation_Break.md) · [6 Failed Trades](scenarios/06_Failed_Trade_Management.md)
+[Documentation](README.md) · Scenarios: [1 Flash to GL](scenarios/01_Flash_to_GL_Attestation.md) · [2 Onboarding](scenarios/02_Client_Onboarding.md) · [3 Confirmations](scenarios/03_Confirmation_Matching.md) · [4 Margin](scenarios/04_Margin_Dispute.md) · [5 Reconciliation](scenarios/05_Reconciliation_Break.md) · [6 Failed Trades](scenarios/06_Failed_Trade_Management.md) · [7 Corporate Actions](scenarios/07_Corporate_Actions.md)
 
 # Trading Application: Developer Guide
 
@@ -204,9 +204,11 @@ Events on single trades: option exercises and expiries, nettings, early terminat
 
 Events that touch several trades at once: corporate actions, credit events, benchmark and rate decisions. Each event lists the trades it affects and the estimated impact.
 
-- Actions: record a market event (the application finds the affected trades), act on one
+The Corporate Actions tab holds the corporate action cases on bonds kept in safekeeping for the bank's Treasury and three clients: the notices side by side, the validated terms, holdings by account, loans, entitlements, elections, files and proposals.
 
-- Service: `GET /api/mktevents/list`, `/detail`, `/summary`; `POST /api/mktevents/create`, `/act`
+- Actions: record a market event (the application finds the affected trades), act on one; on a corporate action case, link a file, validate the terms, agree the entitlements, send a message, record an election, instruct the custodian, approve or reject a proposal
+
+- Service: `GET /api/mktevents/list`, `/detail`, `/summary`; `POST /api/mktevents/create`, `/act`; `GET /api/ca/list`, `/case`, `/notices`, `/holdings`, `/loans`, `/files`, `/file`; `POST /api/ca/file/link`, `/propose`, `/decide`
 
 ![Market Events](img/guide/16.jpg)
 
@@ -536,6 +538,7 @@ The day carries a set of planted issues for the agent scenarios. They are part o
 | Margin dispute        | 2      | `GET /api/margin/issues?answer_key=1`     | [Margin Dispute](scenarios/04_Margin_Dispute.md)        |
 | Reconciliation break  | 2      | `GET /api/recon/issues?answer_key=1`      | [Reconciliation Break](scenarios/05_Reconciliation_Break.md)  |
 | Failed trade management | 5    | `GET /api/failcase/issues?answer_key=1`   | [Failed Trade Management](scenarios/06_Failed_Trade_Management.md) |
+| Corporate actions | 5 | `GET /api/ca/issues?answer_key=1` | [Corporate Actions](scenarios/07_Corporate_Actions.md) |
 
 Starting the service with `HG_DAY_ISSUES=0` gives a day without the planted issues.
 
@@ -551,6 +554,7 @@ Some evidence arrives as files, not on the clock. The presenter, or a test, copi
 | `inbox/margin`               | A counterparty portfolio or dispute notice              | Collateral            |
 | `inbox/recon`                | A bank advice or a counterparty request on a cash break | Nostro Reconciliation |
 | `inbox/fails`                | The custodian fail report or a counterparty message on a settlement fail | Custody, Securities Fails |
+| `inbox/corporate_actions` | An issuer notice or a client election on a corporate action | Market Events, Corporate Actions |
 
 Sample files for each folder are in `samples`.
 

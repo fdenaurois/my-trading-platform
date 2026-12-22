@@ -14,6 +14,7 @@ as if the client had sent it by email or uploaded it to a portal.
 | `margin` | Portfolio files and dispute notices from counterparties, for the Collateral screen |
 | `recon` | Advices from the account servicer and requests from counterparties on a cash break, for the Nostro reconciliation screen |
 | `fails` | The custodian fail report and messages from counterparties on a settlement fail, for the Securities Fails tab of the Custody screen |
+| `corporate_actions` | Issuer notices and client elections, for the Corporate Actions tab of the Market Events screen |
 
 - The document is received at the time of the application clock and gets the next id `OD-U01`, `OD-U02` ...
 - A text file (`.txt`, `.eml`, `.md`) becomes the text of the document; a text starting with a `From:` line is taken as an email
@@ -35,3 +36,6 @@ statement entry it names; a file that names none is linked by hand on the break.
 
 A file in `fails` is received as a fail file (`FF-01`, `FF-02` ...) and linked to every open fail case whose trade or instruction reference it
 names; a file that names none is linked by hand on the case. Samples are in `samples/fails/`.
+
+A file in `corporate_actions` is received as `CF-01`, `CF-02` ... and linked to the case whose ISIN or issuer it names. Samples are in
+`samples/corporate_actions/`.

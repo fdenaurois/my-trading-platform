@@ -11,6 +11,7 @@ through the application. The agents themselves are out of scope: how they are bu
 | 4 | [Margin Dispute](04_Margin_Dispute.md) | Reconcile two disputed margin calls trade by trade, find the drivers, refer them, answer the counterparty | Collateral | `inbox/margin` | `samples/margin` |
 | 5 | [Reconciliation Break](05_Reconciliation_Break.md) | Find the cause of two cash breaks, propose the resolution, get the decision of the owning team | Nostro Reconciliation | `inbox/recon` | `samples/recon` |
 | 6 | [Failed Trade Management](06_Failed_Trade_Management.md) | Find the cause of five settlement fails across the allocation, holdings and delivery records, rank them by cost, chase and act | Custody, Securities Fails | `inbox/fails` | `samples/fails` |
+| 7 | [Corporate Actions](07_Corporate_Actions.md) | Settle the terms of two events from notices that disagree, work out entitlements, collect elections before the custodian deadline | Market Events, Corporate Actions | `inbox/corporate_actions` | `samples/corporate_actions` |
 
 ## How Each Document Is Organized
 

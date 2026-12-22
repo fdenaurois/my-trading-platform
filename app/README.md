@@ -197,6 +197,27 @@ settlement. A cancelled instruction shows as cancelled in the list. Taking the c
 Cost per day of a fail: funding of the cash not received on a delivery (settlement amount x overnight rate / 360, USD 4.30 percent and
 EUR 2.00 percent, illustrative) plus the indicative EUR penalty payable.
 
+## Corporate Actions: Two Events and Five Issues
+
+`middle_office/ca_day.py` adds the Corporate Actions tab to the Market Events screen (off with `HG_DAY_ISSUES=0`): two events on bonds held
+in safekeeping, a case on each. The two bonds, the four accounts and the securities loan belong to this module only: they carry no
+trade, position, valuation or cash movement, and no other screen or scenario uses them. An open case shows in the Exceptions Queue.
+
+| Issue | Case | What is wrong | Expected outcome |
+|---|---|---|---|
+| CA-1 | CC-02 Corvane Water, partial call | The custodian gives 101.25 and the vendor 101.00 | Event validated at 101.25 with the issuer notice |
+| CA-2 | CC-02 | The custodian counts 34,000,000, the accounts hold 38,000,000: 4,000,000 was on loan | Iverness entitled on 14,000,000, with a claim on the borrower |
+| CA-3 | CC-01 Merrow Rail, exchange offer | Clients were told 16:30, the custodian needs the elections by 15:00 | Event validated again and the clients notified |
+| CA-4 | CC-01 | Bramwell elects 10,000,000 and holds 7,000,000 | Returned to the client |
+| CA-5 | CC-01 | Charenton Vie has not answered | Chased before 15:00 with the amount at stake |
+
+`GET /api/ca/issues?answer_key=1` gives the cause, the outcome and the state of each. The notices arrive with the clock (`GET
+/api/ca/notices`); files arrive in `inbox/corporate_actions` (samples in `samples/corporate_actions/`). All work is a proposal (`POST
+/api/ca/propose`: `event`, `entitle`, `message`, `election`, `instruct`) decided by another person (`POST /api/ca/decide`); Treasury
+decides on the bank's own bonds with `choice` (`SECU`, `NOAC`). A proposal the records do not support is refused, and `checks` lists
+what the person deciding should see. Elections and the instruction are refused from 15:00. The custodian confirms 20 minutes after the
+instruction. Messages, claims and the instruction are kept on the case: nothing leaves the application.
+
 ## Client Onboarding: Case Files and Scripted Issues
 
 The Client Onboarding screen follows four prospects through seven steps (screening, LEI, legal documents, settlement

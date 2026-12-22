@@ -12,5 +12,5 @@ the table of contents of a page: use the outline button at the top right of the 
 Suggested order: the guide first (sections "What the Application Is" and "How It Is Organized", then the screens of your scenario),
 then the scenario document, then `app/README.md` for the detail of the service calls.
 
-The documents are exports of living documents, taken on December 20, 2026; the sixth scenario was added on December 21, 2026 and the screenshot of the Custody screen in the guide predates it. The technical reference in `app/README.md` and the module
+The documents are exports of living documents, taken on December 20, 2026; the sixth and seventh scenarios were added on December 21, 2026 and the screenshots of the Custody and Market Events screens in the guide predate them. The technical reference in `app/README.md` and the module
 headers in `app/trading_app` follow the code and take precedence where they differ.

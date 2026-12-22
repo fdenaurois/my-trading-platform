@@ -2,7 +2,7 @@
 
 Dec 21, 2026 · Ferréol de Naurois
 
-The method used for the six scenarios of the Trading Application, written so it can be applied to another application or project. A scenario gives developers a piece of work that people do by hand today, in an environment where agents can do it through a service, with the expected result known in advance.
+The method used for the seven scenarios of the Trading Application, written so it can be applied to another application or project. A scenario gives developers a piece of work that people do by hand today, in an environment where agents can do it through a service, with the expected result known in advance.
 
 ## Principles
 
